@@ -1,0 +1,15 @@
+{
+  "revision": "2026-11-28",
+  "compiler": "Tectonic 0.17.0",
+  "platform": "Windows x86_64",
+  "compiler_sha256": "99ffcfdbf1ebf8bdda9e791942e3d06aedb12463fddc33f07de6f5211c8bf08d",
+  "command": "tectonic -C --keep-logs --keep-intermediates main.tex",
+  "working_directory": "build",
+  "exit_code": 0,
+  "pages": 18,
+  "tex_warnings": [],
+  "runtime_diagnostic": "Fontconfig reported a missing default configuration. Compilation completed.",
+  "source_sha256": "fecab326cb045f06c417cd99484f2dee71bf4ffa42458b9d02a829f38197c666",
+  "pdf_sha256": "60cd8485fa8a5a75a08cc427eedb866daf7a631105cc9f691d529464b75a750e",
+  "structure_inspection": "pdf-inspection.json"
+}
