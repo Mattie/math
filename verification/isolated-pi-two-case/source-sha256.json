@@ -32,7 +32,7 @@
     "formalizations/PiTwoCaseBridge/PiTwoCaseBridge/Audit.lean": "77bee228d01948cdf9ddee284dfc3b535dac2e1d1eb69dcb463293cfc76a171b"
   },
   "spec": {
-    "Challenge.lean": "e7b7b290089c8fd4c1cf7c085102b4d6958af38e30b33d97b1c65a9877921dbc",
+    "Challenge.lean": "a4fa3830fc4ab93332eb76b8da3e161faac3eedc765608a78b116eabff360434",
     "Solution.lean": "141c8434ef907d881867816fe848594c08e81135981519bcda14a21bd05da994",
     "config.json": "b80d6e87cc5e684697056a19dc36b86b255a8ae4d4f558baf88b53012e73cdad",
     "pins.json": "8b52e24219b3e1b448f6e5d7f4740c36fdd2b6189536b72fe32460244b2ff1a4"

@@ -5,7 +5,10 @@ import OAI.NumberTheory.PiExponent.Geometry.CurveContactSum
 import OAI.NumberTheory.PiExponent.Geometry.CurveInequalityIntrinsic
 
 /-! Trusted statements for the two-case pi paper. The challenge imports only
-pinned upstream definitions. Its proofs are intentionally admitted. -/
+pinned upstream definitions. Its proofs are intentionally admitted. The local
+definitions express the curve hypothesis and jet conclusion using the same
+names and grouping as the public theorem, since Comparator checks the
+statement and its definitions structurally. -/
 
 open scoped BigOperators
 open OAI OAI.PiExponent
@@ -24,36 +27,61 @@ structure BridgeData where
 
 namespace BridgeGeometry
 
-/-- The strict curve inequality uses all places above all centers. -/
-noncomputable def CurveBound (d : BridgeData) (s : ℚ) : Prop :=
+noncomputable section
+variable (d : BridgeData)
+variable {E : Type*} [Field E] [Algebra ℂ E] [Algebra.EssFiniteType ℂ E]
+
+def contactSum (y : E) (x : Fin d.m → E)
+    (hgen : IntermediateField.adjoin ℂ
+      (Set.range (Fin.cases y x : Fin (d.m+1) → E)) = ⊤)
+    (htrdeg : Algebra.trdeg ℂ E = 1) : ℝ :=
+  let hres := PlaceLocalRing.residue_integral htrdeg.le
+  let hfinite := CurveParameterFinite.finite_over_every_parameter ℂ E htrdeg
+  let z : Fin (d.m+1) → E := Fin.cases y x
+  let hz := CurveInequality.nonconstant_coordinates z hgen htrdeg
+  ∑ q ∈ CurveContactFamily.places hfinite z d.centers hz,
+    (CurveContactFamily.contact hres hfinite z d.centers hz d.V q : ℝ)
+
+def poleDegree (y : E) (x : Fin d.m → E) (htrdeg : Algebra.trdeg ℂ E = 1) : ℝ :=
+  CurveContactSum.weightedDegree
+    (CurveParameterFinite.finite_over_every_parameter ℂ E htrdeg)
+    (Fin.cases y x : Fin (d.m+1) → E) d.W
+
+/-- The branch-contact inequality for every affine integral curve, expressed in
+its function field with the generating affine coordinates. -/
+def CurveBound (s : ℚ) : Prop :=
   ∀ (E : Type) [Field E] [Algebra ℂ E] [Algebra.EssFiniteType ℂ E]
     (y : E) (x : Fin d.m → E)
     (hgen : IntermediateField.adjoin ℂ
-      (Set.range (Fin.cases y x : Fin (d.m + 1) → E)) = ⊤)
+      (Set.range (Fin.cases y x : Fin (d.m+1) → E)) = ⊤)
     (htrdeg : Algebra.trdeg ℂ E = 1),
-    let z : Fin (d.m + 1) → E := Fin.cases y x
-    let hfinite := CurveParameterFinite.finite_over_every_parameter ℂ E htrdeg
-    let hz := CurveInequality.nonconstant_coordinates z hgen htrdeg
-    (s : ℝ) * (∑ q ∈ CurveContactFamily.places hfinite z d.centers hz,
-      (CurveContactFamily.contact (PlaceLocalRing.residue_integral htrdeg.le)
-        hfinite z d.centers hz d.V q : ℝ)) ≤
-      CurveContactSum.weightedDegree hfinite z d.W
+    (s : ℝ) * contactSum d y x hgen htrdeg ≤ poleDegree d y x htrdeg
+
+end
 
 end BridgeGeometry
 end OAI.PiExponent
 
 namespace PiTwoCaseBridge
 
-open OAI.PiExponent.BridgeGeometry
+open OAI.PiExponent.BridgeGeometry PiExponentApprox MvPolynomial
+
+/-- All exponents in a logarithmic jet packet with real cutoff `T`. -/
+def RealPacketExponent {m : ℕ} (V : Fin (m+1) → ℚ) (T : ℝ) :=
+  {a : Fin (m+1) →₀ ℕ // Finsupp.weight (fun i => (V i : ℝ)) a < T}
+
+/-- The conclusion of Theorem 5.1 up to the eventual equal-cutoff corollary. -/
+def StrictInterpolation {m : ℕ} {J : Type*} (W V : Fin (m+1) → ℚ)
+    (c : J → Fin m → ℂ) : Prop :=
+  ∃ κ B : ℝ, 0 < κ ∧ κ < 1 ∧ 0 ≤ B ∧ ∀ T : ℝ, 0 < T →
+    ∀ y : J → RealPacketExponent V T → ℂ,
+      ∃ P : FramePolynomial m,
+        WeightedSliceDegree.SupportBound (fun i => (W i : ℝ)) (κ * T + B) P ∧
+        ∀ j a, MvPowerSeries.coeff a.1 (FormalLogJet.formalJet (c j) P) = y j a
 
 /-- Theorem 5.1 with one strict affine degree budget for every positive real cutoff. -/
 theorem theorem_5_1 (d : BridgeData) (s : ℚ) (hs : 1 < s) (hc : CurveBound d s) :
-    ∃ κ B : ℝ, 0 < κ ∧ κ < 1 ∧ 0 ≤ B ∧ ∀ T : ℝ, 0 < T →
-      ∀ values : Fin d.K →
-          {a : Fin (d.m + 1) →₀ ℕ // Finsupp.weight (fun i => (d.V i : ℝ)) a < T} → ℂ,
-        ∃ P : PiExponentApprox.FramePolynomial d.m,
-          WeightedSliceDegree.SupportBound (fun i => (d.W i : ℝ)) (κ * T + B) P ∧
-          ∀ j a, MvPowerSeries.coeff a.1 (FormalLogJet.formalJet (d.centers j) P) = values j a := by
+    StrictInterpolation d.W d.V d.centers := by
   sorry
 
 theorem pi_irrationalityExponent_eq_two : irrationalityExponent Real.pi = 2 := by
