@@ -11,6 +11,7 @@
     ".gitignore": "df3fce05b44c653d2c1047040ef4f927024d30173742899d241a0cef00b21a39",
     "paper.pdf": "e537fd88f9c1e53cf368011dcd39a4867e3709d92428f2f66a737133e6f65c55",
     "build/main.tex": "47bfa481f3f43ca2dd1ef80738a89884891cd47236178ee2b7e5344088a775e4",
+    "scripts/check-publication.py": "62dbd84963166ea3134fa5ab3e68088a1da1c40fd64adcf0c4591137c9c6d8b6",
     "scripts/build-paper.ps1": "cffacb49bad63a7f85f40dfff9259243f9942ef276340fc0e92bf4817071c00b",
     "licenses/CC-BY-4.0.txt": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
     "licenses/OpenAI-Apache-2.0.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
