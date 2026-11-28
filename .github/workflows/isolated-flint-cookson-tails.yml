@@ -1,0 +1,44 @@
+name: Isolated Flint and Cookson tail verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - codex/flint-cookson-hosted-verification
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Prepare the verification runner
+        run: |
+          set -euo pipefail
+          printf '%s\n' '3de51c75b00b595d30816bb643e61e7219ab9d611b39375762d0aa8855ed511c  verification/publication/prepare-independent-runner.sh' \
+            | sha256sum --check --strict -
+          bash verification/publication/prepare-independent-runner.sh
+          sudo install -d -o "$(id -u)" -g "$(id -g)" -m 0755 /opt/hostedtoolcache
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.25.12'
+          cache: false
+      - name: Build and compare all three frozen declarations
+        run: |
+          set -euo pipefail
+          python3 -I -B verification/isolated-flint-cookson-tails/verify.py \
+            --run "$RUNNER_TEMP/isolated-flint-cookson-tails"
+      - name: Retain verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: isolated-flint-cookson-tails-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolated-flint-cookson-tails/evidence/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 90
