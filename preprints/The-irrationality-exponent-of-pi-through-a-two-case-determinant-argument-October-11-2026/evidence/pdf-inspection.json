@@ -8,6 +8,7 @@
     "https://arxiv.org/abs/1806.05346v5",
     "https://arxiv.org/abs/2610.28079v1",
     "https://doi.org/10.5486/PMD.2000.2310",
+    "https://github.com/Mattie/math/blob/main/preprints/The-irrationality-exponent-of-pi-through-a-two-case-determinant-argument-October-11-2026/VERIFY.md",
     "https://github.com/Mattie/math/tree/4430312c0422ee667a0bf8a0d26c48e1bdda51b5/preprints/The-weighted-degree-bound-for-monomial-compactifications-holds-at-every-power-October-8-2026",
     "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026",
     "https://stacks.math.columbia.edu/tag/01OF",
@@ -19,6 +20,10 @@
     "https://www.numdam.org/item/AST_1991__198-199-200__209_0/"
   ],
   "external_retrieval_checked": false,
+  "companion_link": {
+    "page": 18,
+    "url": "https://github.com/Mattie/math/blob/main/preprints/The-irrationality-exponent-of-pi-through-a-two-case-determinant-argument-October-11-2026/VERIFY.md"
+  },
   "attachments": [
     {
       "page": 18,
@@ -33,7 +38,7 @@
     "/Subject": "A reorganized proof with a global-generation interpolation argument",
     "/Author": "Ryan Matthew Casper",
     "/Producer": "xdvipdfmx (0.1)",
-    "/CreationDate": "D:20261128040716-00'00'"
+    "/CreationDate": "D:20261128141507-00'00'"
   },
-  "pdf_sha256": "e537fd88f9c1e53cf368011dcd39a4867e3709d92428f2f66a737133e6f65c55"
+  "pdf_sha256": "60cd8485fa8a5a75a08cc427eedb866daf7a631105cc9f691d529464b75a750e"
 }

@@ -1,4 +1,4 @@
-# Verification of the November 27 package
+# Verification
 
 ## Manuscript and build
 
@@ -39,8 +39,8 @@ lean4export PiTwoCaseBridge.Main -- PiTwoCaseBridge.main > closure.ndjson
 
 ## Fresh local replay
 
-The separate [fresh-checkout replay](evidence/fresh-replay.json) rebuilt the required OpenAI modules and all 27 companion modules from source, using the pinned Mathlib cache. Both newly built checkers accepted the same new export of PiTwoCaseBridge.main. The export matches the November 26 export byte for byte. The hosted isolation check is tracked separately.
+The separate [fresh-checkout replay](evidence/fresh-replay.json) rebuilt the required OpenAI modules and all 27 companion modules from source, using the pinned Mathlib cache. Both newly built checkers accepted the same new export of PiTwoCaseBridge.main. The export matches the November 26 export byte for byte.
 
 ## Isolated source verification
 
-The [manual GitHub verifier](../../verification/isolated-pi-two-case/README.md) stages the frozen companion and checks three declarations against independently stated claims. Its local staging and challenge checks passed. GitHub execution and evidence review remain pending.
+The [manual GitHub verifier](../../verification/isolated-pi-two-case/README.md) stages the frozen companion and checks three declarations against independently stated claims. The hosted run built from commit `ea875c41a0b0efca7a504d0f84d6b4a440c27e67`. Comparator matched all three declarations against their trusted statements. Stock Lean and Nanoda accepted the solution export. The isolation probe and the mismatch, forbidden-axiom, and imported-admission rejection controls passed. The evidence audit checked the retained artifact, frozen inputs, and checker logs. [GitHub Actions run](https://github.com/Mattie/math/actions/runs/46157313758) · [Hosted audit](evidence/hosted-audit.json)

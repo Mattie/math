@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "evidence_kind": "audited GitHub-hosted fresh source comparison",
+  "run_url": "https://github.com/Mattie/math/actions/runs/46157313758",
+  "run_id": 46157313758,
+  "job_id": 141016720612,
+  "attempt": 1,
+  "head_sha": "ea875c41a0b0efca7a504d0f84d6b4a440c27e67",
+  "workflow": ".github/workflows/isolated-irrationality.yml",
+  "workflow_ref": "Mattie/math/.github/workflows/isolated-irrationality.yml@refs/heads/release/pi-two-case",
+  "started_utc": "2026-11-28T14:57:52Z",
+  "completed_utc": "2026-11-28T15:53:01Z",
+  "targets": [
+    "PiTwoCaseBridge.main",
+    "PiTwoCaseBridge.pi_irrationalityExponent_eq_two",
+    "PiTwoCaseBridge.theorem_5_1"
+  ],
+  "checks": {
+    "tools": "passed",
+    "isolation": "passed",
+    "valid": "passed",
+    "mismatch": "passed",
+    "axiom": "passed",
+    "imported-admission": "passed",
+    "trusted-dependencies": "passed",
+    "comparison": "passed",
+    "protected_inputs": "passed"
+  },
+  "pins": {
+    "schema_version": 1,
+    "lean_version": "4.34.1",
+    "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+    "lean_archive_sha256": "3013aba02bb8bf31b1cf8c9d956d60fb95bb1c10920dfe91abcaa59cb461ddac",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "rust": "1.99.0",
+    "exporter": "05d43a2bc773b40ecfdebb32294192a5ef756951",
+    "nanoda": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "comparator": "ca04cfc72b550331658ec314bf47685281bfd4bf",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "openai": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+    "pi_exponent_tree": "8a202af08bf5a2b708abfc07248834e4bd2a88fd"
+  },
+  "artifact": {
+    "id": 15270182673,
+    "name": "isolated-irrationality-pi-two-case-ea875c41a0b0efca7a504d0f84d6b4a440c27e67-1",
+    "size_in_bytes": 12317535,
+    "digest": "sha256:8290fed426430517a06e27e00aca936256c7ca232f17e0ecb2b7dba76b3eb81a",
+    "expires_at": "2027-02-26T14:57:38Z"
+  },
+  "audited": {
+    "files": 102,
+    "commands": 66,
+    "frozen_inputs": 30,
+    "candidate_inputs": 33,
+    "trusted_dependency_entries": 272584
+  },
+  "boundary": {
+    "allowed": 0,
+    "challenge": 13,
+    "config": 13,
+    "tool": 13,
+    "outside": 13,
+    "symlink": 13,
+    "unix_stream": 97,
+    "unix_dgram": 97
+  },
+  "runner_inputs": {
+    "verification/isolated-pi-two-case/verify.py": "9dc5aa1dd0ad7dac790c4f827db9d5b88f6f07525396804a0fca3bcb42fce907",
+    "verification/isolated-pi-two-case/source-sha256.json": "652ad6dac7136cc33b88fc6ff48e771725407f0926829830a15c01ba1a02c810",
+    "verification/isolated-6942/verify.py": "061475aa32588afce34d68e16e19763b5ec086602235e088f3f47874be183b47",
+    "verification/isolated-affine/verify.py": "6f423aa99edb7d57ff9f0a8c42a7dbc3a55b5a1c0dae7922ffe046f83633d392",
+    "verification/isolated-preflight/preflight.py": "b6149c3a2265533769fdf3eade0c56b1bcd94c8ad3d128570ce1eca7eefbd1f8",
+    "verification/isolated-preflight/boundary_probe.c": "1cf5105b89fa6207d4b5f8cc8d6c4b57370e91263abe82c81ed29c159fdd32ab",
+    "verification/publication/prepare-independent-runner.sh": "3de51c75b00b595d30816bb643e61e7219ab9d611b39375762d0aa8855ed511c",
+    ".github/workflows/isolated-irrationality.yml": "963d631f4abc552de88783f8b7f6aa2f783150471e9a97a77e3ac5a143921759"
+  },
+  "log_hashes": {
+    "valid-comparator": "6ddef0de04544db1d8b69d65c62b65873840a402a0919ad106a56fd5fb3aaee9",
+    "pi-two-case-comparator": "ed39f24285c746020cf4c43eeede34d67e90011dbfa1c9b3eb23ed4d5692afef",
+    "mismatch-comparator": "3844df77c2bab1cbe99f95e57c634bab0d902dce14b23133f6bcca562e092339",
+    "axiom-comparator": "1f86ba7e93297a593f48ae4d9928687c9e8688e5db164838d787dcf511399db8",
+    "imported-admission-comparator": "acbf9e7ad08ab0affba4bc061b81688bfbb2a5690e201c4e0832c51536b22b44"
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    "comparator": "afa65e57a1770f5961efe7681626a9a1cd99705262421658abd30b705f66e4a2",
+    "probe": "5518283b79624671900fc109104e363ad336582f264f7b92541680b43609c784",
+    "COMPARATOR_LANDRUN": "cede2679ee832750eabb7f16b0f48249c46c4a1efcd3fd4857874488e6cb0094",
+    "COMPARATOR_LEAN4EXPORT": "8c5d64ba68f4d3a68b3bcb7e1c5f188e35ae573b29470b8d4530a62324c9ddd1",
+    "COMPARATOR_NANODA": "00a52435685feeac7d1d88baeb313e735a1c34e212bc53180bb221ef13ee85c4"
+  },
+  "evidence_index_sha256": "e6338c2e0faa436f8c76a7c1d1f818f81045d90c27bf72f16f6af294cd23317a",
+  "receipt_sha256": "96bede53fd85722cfcf3fbd8e2e8cb9e4e9c2edd482bd81f96764330fdc298f8"
+}

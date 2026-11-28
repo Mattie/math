@@ -1,6 +1,6 @@
 # The irrationality exponent of pi through a two-case determinant argument
 
-Ryan Matthew Casper · October 11, 2026 · package revision November 27, 2026
+Ryan Matthew Casper · October 11, 2026 · package revision November 28, 2026
 
 [Paper](paper.pdf) · [LaTeX source](build/main.tex) · [Lean companion](../../formalizations/PiTwoCaseBridge/README.md) · [Verification](VERIFY.md) · [Source correspondence](SOURCE-MAP.md) · [Attached Lean source ZIP](build/PiTwoCaseBridge-2026-11-26.zip)
 
