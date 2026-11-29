@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Cite the preprint with its date and exact repository revision.
+title: The tails of the Flint Hills and Cookson Hills series decay with exponent one
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+version: "0.1.0"
+preferred-citation:
+  type: article
+  title: The tails of the Flint Hills and Cookson Hills series decay with exponent one
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
