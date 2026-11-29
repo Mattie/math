@@ -20,4 +20,10 @@ tectonic --untrusted --outdir . build/main.tex
 
 The command writes `main.pdf`. The distributed copy is named `paper.pdf`.
 
+Check the publication files and frozen Lean inputs with
+
+```console
+python3 -I -B scripts/check-publication.py
+```
+
 The Lean companion is covered by the [Flint–Cookson package license](../../formalizations/FlintCooksonHills/LICENSE).
