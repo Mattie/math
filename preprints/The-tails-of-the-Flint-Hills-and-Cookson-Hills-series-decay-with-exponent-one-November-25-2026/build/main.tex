@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+
+\title{The tails of the Flint Hills and Cookson Hills series decay with exponent one}
+\author{Ryan Matthew Casper}
+\date{November 25, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The tails of the Flint Hills and Cookson Hills series are both
+\(N^{-1+o(1)}\). For an irrational frequency \(\alpha\) with
+\(\mu(\alpha)=2\), a rational phase \(\beta\), and \(s>\max(1,t)\)
+with \(t>0\), the series with terms \(n^{-s}|\sin(\pi(n\alpha-\beta))|^{-t}\)
+has tail \(N^{\max(1,t)-s+o(1)}\). Clearing the phase denominator bounds
+how close \(n\alpha-\beta\) can get to an integer. Together with pairwise
+spacing, this gives the upper estimate on each dyadic block. For the lower
+estimate, the \(N\) terms in \([N,2N)\) suffice when \(t\le1\).
+When \(t>1\), a translated rational grid finds a single term large enough.
+The Lean companion checks the general result and both applications.
+\end{abstract}
+
+\section{The tail estimate}
+
+The Flint Hills and Cookson Hills series have respective terms
+\[
+ \frac{1}{n^3\sin^2 n}
+ \qquad\hbox{and}\qquad
+ \frac{1}{n^3\cos^2 n}.
+\]
+We estimate the sum of all terms starting at a given integer \(N\).
+Alekseyev and Meiburg
+related convergence of the Flint Hills series to the irrationality
+exponent of \(\pi\) \cite{alekseyev,meiburg}. OpenAI proved that this
+exponent is two and used dyadic spacing to establish the unshifted
+convergence criterion and upper block estimates \cite{openai}.
+Our earlier Lean proof of Cookson Hills convergence compares its terms
+with the even-indexed Flint Hills terms \cite{casper-cookson}.
+Dan's continued-fraction estimates also give the tail exponent for the
+unshifted series when \(\mu(\alpha)=2\) and \(s>t>1\) \cite[Section~3]{dan}.
+For shifted reciprocal-distance sums, see \cite{bhv,borda}. Here clearing
+the phase denominator controls the distance to the nearest integer, and
+a rational grid provides a lower estimate at every cutoff.
+
+Write \(\dist{x}=\min_{a\in\Z}|x-a|\). For irrational \(\alpha\),
+the irrationality exponent is the supremum of the exponents \(\nu\)
+for which \(|\alpha-p/q|<q^{-\nu}\) holds for infinitely many reduced
+fractions \(p/q\).
+
+\begin{theorem}\label{thm:tail}
+Let \(\alpha\in\R\) be irrational with \(\mu(\alpha)=2\), and let
+\(\beta\in\Q\), \(t>0\), and \(s>h=\max(1,t)\).
+The series with terms
+\[
+ u_n=n^{-s}|\sin(\pi(n\alpha-\beta))|^{-t},\qquad n\ge1,
+\]
+converges. For every \(\varepsilon>0\) there are \(c,C>0\), depending on
+\(\alpha,\beta,s,t,\varepsilon\), such that for every integer \(N\ge1\),
+\begin{equation}\label{eq:tail}
+ cN^{h-s-\varepsilon}\le
+ \sum_{n=N}^\infty u_n\le C N^{h-s+\varepsilon}.
+\end{equation}
+In particular the tail is \(N^{h-s+o(1)}\).
+\end{theorem}
+
+\begin{proof}
+For every \(\eta>0\), there is \(c_\eta>0\) with
+\begin{equation}\label{eq:uniform}
+ \dist{m\alpha}\ge c_\eta m^{-1-\eta}\qquad(m\ge1).
+\end{equation}
+Indeed, there are only finitely many reduced fractions with
+\(|\alpha-p/q|<q^{-2-\eta}\). Any of these exceptions has positive
+distance from \(\alpha\), so decreasing the constant gives a uniform
+lower bound. Reducing a fraction can only decrease its denominator.
+Applying the lower bound to a nearest integer divided by \(m\)
+and multiplying by \(m\) gives \eqref{eq:uniform}. For \(x\in\R\),
+\begin{equation}\label{eq:trig}
+ 2\dist{x}\le|\sin(\pi x)|\le\pi\dist{x}.
+\end{equation}
+Subtract a nearest integer and use the chord bound and
+\(|\sin y|\le |y|\) on \(|y|\le\pi/2\). Thus we can work with
+\(v_n=n^{-s}\dist{n\alpha-\beta}^{-t}\).
+Write \(\beta=a/b\) with \(b\ge1\). Clearing the denominator gives
+\begin{equation}\label{eq:phase}
+ \dist{n\alpha-\beta}\ge b^{-1}\dist{bn\alpha}
+ \ge c_\eta b^{-2-\eta}n^{-1-\eta}.
+\end{equation}
+In particular, none of the denominators vanishes.
+
+\emph{Upper bound.}
+Choose \(0<\delta<\min(\varepsilon,s-h)\) and set \(u=h+\delta/2\)
+and \(\eta=\delta/(2u)\). Since \(\dist{x}\le 1/2\) and \(u>t\),
+we may bound each reciprocal distance to power \(t\) by the
+corresponding power \(u\). In a block \(K\le n<2K\), the points
+\(n\alpha-\beta\) on the
+circle are separated by at least \(d=c'_\eta K^{-1-\eta}\), by
+\eqref{eq:uniform} applied to differences of indices. By
+\eqref{eq:phase}, decreasing \(c'_\eta\) if necessary also puts
+each point at least \(d\) from zero. Represent them in
+\([-1/2,1/2)\). On either side of zero the \(j\)-th nearest point
+has distance at least \(jd\). Consequently
+\[
+ \sum_{K\le n<2K} v_n
+ \le 2(c'_\eta)^{-u} K^{-s+u(1+\eta)}
+      \sum_{j=1}^{K}j^{-u}.
+\]
+The last sum is bounded because \(u>1\), and
+\(-s+u(1+\eta)=h-s+\delta<0\). Sum over \(K=N,2N,4N,\ldots\).
+The resulting geometric sum
+establishes convergence and gives the upper side of \eqref{eq:tail}.
+
+\emph{Lower bound.}
+If \(0<t\le1\), all \(N\) indices in \(N\le n<2N\) contribute at
+least \((2N)^{-s}\) to the original sine series.
+For \(t>1\), Dirichlet approximation supplies a reduced \(p/q\)
+with \(1\le q\le N\) and \(|q\alpha-p|\le1/N\).
+Set \(\eta=\varepsilon/t\). By \eqref{eq:uniform},
+\[
+ c_\eta N \le q^{1+\eta}\le qN^\eta,\qquad
+ q\ge c_\eta N^{1-\eta}.
+\]
+The \(q\) points \(N\alpha+kp/q\), for \(0\le k<q\), form
+a grid of mesh \(1/q\) on the circle. One lies within \(1/(2q)\)
+of \(\beta\). Replacing it by \((N+k)\alpha\) displaces it by
+at most \(1/N\). For this \(n=N+k\) we have \(n<2N\) and
+\(\dist{n\alpha-\beta}\le 3/(2q)\le 2/q\). Therefore
+\[
+ v_n \ge (2N)^{-s}(q/2)^t
+       \gg_{\alpha,\eta,s,t} N^{-s+t-\varepsilon} .
+\]
+The tail contains this summand. Inequality \eqref{eq:trig}
+transfers the lower estimate to the sine series.
+\end{proof}
+
+\newpage
+\section{Flint Hills and Cookson Hills}
+
+\begin{corollary}\label{cor:hills}
+For both classical series, the tail starting at \(N\) is
+\(N^{-1+o(1)}\).
+\end{corollary}
+
+\begin{proof}
+Inversion preserves the irrationality exponent of a nonzero irrational.
+For approximations sufficiently close to that number, taking
+reciprocals changes the error by bounded positive factors and
+interchanges numerator and denominator, which have comparable
+absolute values. Thus \(\mu(1/\pi)=2\) by OpenAI's theorem
+\cite{openai}. Apply Theorem~\ref{thm:tail} with
+\(\alpha=1/\pi\), \(s=3\), and \(t=2\).
+The phase \(0\) gives \(\sin n\). The phase \(1/2\)
+gives \(-\cos n\), with the same absolute value as \(\cos n\).
+\end{proof}
+
+The \(o(1)\) in the exponent leaves room for fluctuations from unusually
+good rational approximants. For example, an upper bound \(O(1/N)\)
+for the Flint Hills tail would imply bad approximability of \(1/\pi\).
+The term at \(N\) gives \(|\sin N|\gg 1/N\), so
+\eqref{eq:trig} gives \(\dist{N/\pi}\gg 1/N\).
+Conversely, that Diophantine inequality gives spacing \(d\gg K^{-1}\)
+in the upper proof. Using \(u=t=2\) gives a block bound \(O(K^{-1})\),
+and summing gives \(O(1/N)\).
+
+\paragraph{Lean formalization.}
+In \texttt{SmallDivisors.Tail}, the declaration
+\path{sine_hasTwoSidedTail_of_irrationalityExponent_eq_two}
+proves summability and the two inequalities in \eqref{eq:tail}.
+The declarations \path{flint_hills_tail} and \path{cookson_hills_tail}
+use the same tail estimates at frequency \(1/\pi\), with phases \(0\)
+and \(1/2\), respectively. In local checks, stock Lean and Nanoda
+accepted the same proof export for all three declarations.
+
+\paragraph{Acknowledgment.}
+OpenAI Astra agents assisted substantially with mathematical development,
+Lean formalization, manuscript preparation, and review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alekseyev} Max A. Alekseyev,
+\emph{On convergence of the Flint Hills series},
+\href{https://arxiv.org/abs/1104.5100}{arXiv:1104.5100}, 2011.
+\bibitem{bhv} Victor Beresnevich, Alan Haynes, and Sanju Velani,
+\emph{Sums of reciprocals of fractional parts and multiplicative
+Diophantine approximation},
+\href{https://arxiv.org/abs/1511.06862}{arXiv:1511.06862}.
+\bibitem{borda} Bence Borda,
+\emph{Remarks on sums of reciprocals of fractional parts},
+Acta Arithmetica 212 (2024), 373--389,
+\href{https://arxiv.org/abs/2305.07394}{arXiv:2305.07394}.
+\bibitem{casper-cookson} Ryan Matthew Casper,
+\emph{Flint Hills and Cookson Hills}, Lean formalization, 2026.
+\href{https://github.com/Mattie/math/blob/18aa986b8bbd21f80d2cbdfea685a2ca3abf3323/formalizations/FlintCooksonHills/SmallDivisors/Main.lean\#L42}{Cookson Hills convergence theorem}.
+\bibitem{dan} Yuya Dan,
+\emph{Critical convergence and Hausdorff measures for generalized
+Flint Hills series},
+\href{https://arxiv.org/abs/2609.12338v1}{arXiv:2609.12338v1}, 2026.
+\bibitem{meiburg} Alex Meiburg,
+\emph{Bounds on irrationality measures and the Flint-Hills series},
+\href{https://arxiv.org/abs/2208.13356}{arXiv:2208.13356}, 2022.
+\bibitem{openai} OpenAI,
+\emph{The irrationality exponent of pi is 2}, 2026.
+\href{https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026}{Manuscript and proof sources}.
+\end{thebibliography}
+\end{document}

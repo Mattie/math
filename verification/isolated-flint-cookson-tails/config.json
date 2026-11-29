@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SmallDivisors.sine_hasTwoSidedTail_of_irrationalityExponent_eq_two",
+    "SmallDivisors.flint_hills_tail",
+    "SmallDivisors.cookson_hills_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
