@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "completed_utc": "2026-12-01T15:04:50Z",
+  "scope": "All 843 local Lean modules were compiled from source in one clean package snapshot across resumed builds. Mathlib and its dependencies used the official cache. The stock checker replayed the two named modules against the rebuilt imports.",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-w64-windows-gnu",
+    "compiler_sha256": "af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d",
+    "lake_sha256": "565c3976275d79e104421014b6229f4fcf4a8c8edfe164a43b344c91af6f496c",
+    "leanchecker_sha256": "31b506f83737b7d629fd11699df5aaf88c3b50be23c28219e6b283f0de98f85c"
+  },
+  "pins": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lake_manifest_sha256": "bfec9d30de7bedb3da6a9e5e9d0763d0029db251220e1ddeacb219202b93da7c",
+    "dependency_heads_checked": 9,
+    "native_source_manifest_sha256": "9006d02a4edee5aac27f4f43ff43099f669cae8185f3d738b5ed0caa91f01dd8",
+    "generated_oai_manifest_sha256": "e2b76dfa7c722594b645831911a0115efe248d8101afae28c21ad4c39f9981e4"
+  },
+  "commands": [
+    {"command": "python -I scripts/prepare_oai.py", "exit": 0, "oai_modules": 829, "patched_modules": 84},
+    {"command": "lake exe cache get", "exit": 0, "cache_entries": 8690},
+    {
+      "command": "lake env python -I -X utf8 scripts/build_native.py --jobs 5",
+      "exit": 0,
+      "local_modules": 843,
+      "compiled_in_final_invocation": 753,
+      "compiled_in_earlier_attempts_in_same_snapshot": 90,
+      "note": "The unbounded Lake attempt exhausted Windows commit capacity. The bounded runner resumed with successful artifacts from the same clean source snapshot."
+    },
+    {"command": "lake env lean -DautoImplicit=false NativeAudit.lean", "exit": 0, "literal_endpoint_matches": true},
+    {"command": "lake env leanchecker --verbose SquareSine PinnedH1", "exit": 0, "replayed_modules": ["SquareSine", "PinnedH1"]},
+    {"command": "lake env lean -DautoImplicit=false ReusableExamples.lean", "exit": 0, "checks": 6}
+  ],
+  "checked_axioms": {
+    "SquareSine.limit": ["propext", "Classical.choice", "Quot.sound"],
+    "MO83550.PinnedEndpoint.h1": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "artifacts_sha256": {
+    "SquareSine.olean": "61454776da91e94dec610a5aad8ac741ad22ab37631fd1eee26ed26466a14ef5",
+    "PinnedH1.olean": "eb964ff68bedc4453e102eba17aed6a6a743a5a0a5a30c4ac4ddc490aa011969"
+  }
+}

@@ -1,0 +1,84 @@
+OAI.PiExponentJets.W22.affine_local_regular_list_bezout {k : Type} [Field k] (n : ℕ)
+  (P : Ideal (MvPolynomial (Fin n) k)) [P.IsPrime] (gs : List (MvPolynomial (Fin n) k)) (D : ℕ)
+  (hdegree : ∀ g ∈ gs, g.totalDegree ≤ D)
+  (hreg :
+    RingTheory.Sequence.IsRegular (Localization.AtPrime P)
+      (List.map (⇑(algebraMap (MvPolynomial (Fin n) k) (Localization.AtPrime P))) gs))
+  (hlen : gs.length ≤ n) (hP : P ∈ (Ideal.ofList gs).minimalPrimes) :
+  Module.length (Localization.AtPrime P)
+      (Localization.AtPrime P ⧸
+        Ideal.map (algebraMap (MvPolynomial (Fin n) k) (Localization.AtPrime P)) (Ideal.ofList gs)) ≤
+    ↑(D ^ gs.length)
+OAI.PiExponent.NumericalAmpleness.isAmple_of_uniform_curve_margin {X : AlgebraicGeometry.Scheme}
+  (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of ℂ)) [AlgebraicGeometry.IsProper p]
+  (H L : OAI.PiExponentSeshadri.Geometry.LineBundle X) (hH : OAI.PiExponentSeshadri.Geometry.LineBundle.IsAmple X H)
+  (ε : ℝ) (hε : 0 < ε)
+  (hmargin :
+    ∀ (C : OAI.PiExponent.NumericalAmpleness.IntegralCurve X),
+      ε * ↑(OAI.PiExponent.NumericalAmpleness.curveDegree p H C) ≤
+        ↑(OAI.PiExponent.NumericalAmpleness.curveDegree p L C)) :
+  OAI.PiExponentSeshadri.Geometry.LineBundle.IsAmple X L
+OAI.PiExponent.BlowupJetSurjectivity.eventual_blowup_jetRestriction_surjective {X : AlgebraicGeometry.Scheme} {R : Type}
+  [CommRing R] [IsNoetherianRing R] (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.IsProper p]
+  (I : X.IdealSheafData) (A : OAI.PiExponentSeshadri.Geometry.LineBundle X)
+  (hample :
+    OAI.PiExponentSeshadri.Geometry.LineBundle.IsAmple (OAI.PiExponentSeshadri.BlowupGluing.scheme I)
+      (OAI.PiExponent.BlowupJetSurjectivity.blowupBundle I A)) :
+  ∃ N, ∀ (n : ℕ), N ≤ n → Function.Surjective (OAI.PiExponent.BlowupJetSurjectivity.jetRestriction I A n)
+MO83550PullbackGeometry.pullback_polynomial {K ι σ : Type} [Field K] (a : σ → ι →₀ ℕ) (z : σ) (hz : a z = 0)
+  (coordinate : ι → σ) (hcoordinate : ∀ (i : ι), a (coordinate i) = fun₀ | i => 1) (n : ℕ)
+  (e :
+    OAI.PiExponent.AffineJetCoefficientInterface.Frame
+      (OAI.PiExponent.WeightedCompactification.affineChartMap a z hz coordinate hcoordinate)
+      (OAI.PiExponent.WeightedCompactification.lineBundle a))
+  (s : OAI.PiExponent.AffineJetCoefficientInterface.Sections OAI.PiExponent.ProjectiveO1.lineBundle n)
+  (p : ↥(MvPolynomial.homogeneousSubmodule σ K n))
+  (hp :
+    (OAI.PiExponentSeshadri.Projective.dehomogenize z) ↑p =
+      OAI.PiExponent.ProjectiveO1.globalSectionChartPolynomial n z
+        (OAI.PiExponent.ProjectiveSectionInterface.sectionHom OAI.PiExponent.ProjectiveO1.lineBundle n s)) :
+  ∃ c,
+    OAI.PiExponent.AffineJetCoefficientInterface.coefficient
+        (OAI.PiExponent.WeightedCompactification.affineChartMap a z hz coordinate hcoordinate)
+        (OAI.PiExponent.WeightedCompactification.lineBundle a) n e
+        (OAI.PiExponent.ProjectiveSectionInterface.pullback OAI.PiExponent.ProjectiveO1.lineBundle
+          (OAI.PiExponent.WeightedCompactification.projectiveMonomialMap a) n s) =
+      MvPolynomial.C c * (MvPolynomial.aeval fun j => (MvPolynomial.monomial (a j)) 1) ↑p
+MO83550Jet.eventual_homogeneous_quotient {ν Λ D : ℝ} (d : OAI.PiExponent.AdmissibleParameters ν Λ D)
+  (hjet :
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      Function.Surjective
+        (OAI.PiExponent.BlowupJetSurjectivity.jetRestriction (OAI.PiExponent.AdmissibleBlowupGeometry.centerIdeal d)
+          (OAI.PiExponent.AdmissibleBlowupGeometry.hyperplane d) n)) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    Function.Surjective fun u =>
+      (Ideal.Quotient.mk
+          (OAI.PiExponent.CompactLogJetIdeal.polynomialIdeal d.curveCenters
+              (OAI.PiExponent.AdmissibleBlowupGeometry.logCutoff d)
+              (OAI.PiExponent.AdmissibleBlowupGeometry.scale d).jetPowers ^
+            n))
+        (MvPolynomial.C u.1 *
+          (MvPolynomial.aeval fun i =>
+              (MvPolynomial.monomial (OAI.PiExponent.AdmissibleBlowupGeometry.exponents d i)) 1)
+            ↑u.2)
+OAI.PiExponent.CurveNormalizationDegree.pullback_euler_degree_of_open_iso {X Y : AlgebraicGeometry.Scheme}
+  [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] (f : Y ⟶ X)
+  [AlgebraicGeometry.IsFinite f] (p : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of ℂ)) (hd : topologicalKrullDim ↥X ≤ 1)
+  (W : X.Opens) (hW : W ≠ ⊥) [CategoryTheory.IsIso (f ∣_ W)] (U V : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+  (hV : AlgebraicGeometry.IsAffineOpen V) (hcover : U ⊔ V = ⊤) (L : OAI.PiExponentSeshadri.Geometry.LineBundle X)
+  (hO :
+    OAI.PiExponent.CurveNormalizationDegree.LowCohomologyFinite p (OAI.PiExponentSeshadri.Geometry.structureSheaf X))
+  (hL : OAI.PiExponent.CurveNormalizationDegree.LowCohomologyFinite p L.sheaf)
+  (hOY :
+    OAI.PiExponent.CurveNormalizationDegree.LowCohomologyFinite (CategoryTheory.CategoryStruct.comp f p)
+      (OAI.PiExponentSeshadri.Geometry.structureSheaf Y))
+  (hLY :
+    OAI.PiExponent.CurveNormalizationDegree.LowCohomologyFinite (CategoryTheory.CategoryStruct.comp f p)
+      (L.pullback f).sheaf)
+  [Subsingleton (OAI.PiExponentSeshadri.Geometry.cohomology (OAI.PiExponentSeshadri.Geometry.structureSheaf X) 2)]
+  [Subsingleton (OAI.PiExponentSeshadri.Geometry.cohomology L.sheaf 2)] :
+  OAI.PiExponentSeshadri.Geometry.eulerCharacteristic (CategoryTheory.CategoryStruct.comp f p) 1 (L.pullback f).sheaf -
+      OAI.PiExponentSeshadri.Geometry.eulerCharacteristic (CategoryTheory.CategoryStruct.comp f p) 1
+        (OAI.PiExponentSeshadri.Geometry.structureSheaf Y) =
+    OAI.PiExponentSeshadri.Geometry.eulerCharacteristic p 1 L.sheaf -
+      OAI.PiExponentSeshadri.Geometry.eulerCharacteristic p 1 (OAI.PiExponentSeshadri.Geometry.structureSheaf X)

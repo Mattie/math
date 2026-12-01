@@ -1,0 +1,5 @@
+uncaught exception: while replaying declaration 'square_sine_verifier_control':
+(kernel) declaration type mismatch, 'square_sine_verifier_control' has type
+  Prop
+but it is expected to have type
+  True

@@ -1,0 +1,13 @@
+import OAI.NumberTheory.PiExponent.LocalAlgebra.AffineLocalRegularBezout
+import OAI.NumberTheory.PiExponent.Ampleness.NumericalAmplenessTheorem
+import OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivityComplete
+import OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationInvariance
+import JetQuotient
+
+-- Each #check displays the hypotheses a caller must supply.
+#check OAI.PiExponentJets.W22.affine_local_regular_list_bezout
+#check OAI.PiExponent.NumericalAmpleness.isAmple_of_uniform_curve_margin
+#check OAI.PiExponent.BlowupJetSurjectivity.eventual_blowup_jetRestriction_surjective
+#check MO83550PullbackGeometry.pullback_polynomial
+#check MO83550Jet.eventual_homogeneous_quotient
+#check OAI.PiExponent.CurveNormalizationDegree.pullback_euler_degree_of_open_iso
