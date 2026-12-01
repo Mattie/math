@@ -1,5 +1,14 @@
 # Verify the square-sine limit
 
+## Recorded results
+
+| Check | Result for this package |
+| --- | --- |
+| Catalogue statement and site tree | The local stock checker accepted all 357 files. The archive audit matched their source digests and closed all 136 reductions with 221 terminal proofs. |
+| Native source reproduction | Preparing the clean review checkout reproduced all 829 older-pin OAI source digests. |
+| Clean native Lake build and kernel replay | Fresh reproduction in progress. |
+| Independent native export, comparator and Nanoda | Fresh reproduction in progress. |
+
 ## Native proof on Lean 4.33.1
 
 Run these commands from `formalizations/SquareSine` in a checkout of this repository with Python 3, Git, Elan and Lake available. The preparation step verifies the source hashes of the 829 imported OAI modules, applies the older-pin changes, and checks the generated files. The cache download supplies Mathlib build artifacts. See the [native sources and revisions](SOURCES.md).
