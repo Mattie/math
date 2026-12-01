@@ -1,0 +1,25 @@
+import Comparator.Compare
+
+private def standardAxioms := #[`propext, `Quot.sound, `Classical.choice]
+
+private def primitives := #[
+  `Quot, `Quot.mk, `Quot.lift, `Quot.ind,
+  `Nat.add, `Nat.sub, `Nat.mul, `Nat.pow, `Nat.gcd, `Nat.div, `Nat.mod, `Nat.beq,
+  `Nat.ble, `Nat.land, `Nat.lor, `Nat.xor, `Nat.shiftLeft, `Nat.shiftRight,
+  `String.ofList, `Char.ofNat, `List, `eagerReduce, `Nat, `String, `String.mk,
+  `Char, `optParam, `autoParam, `semiOutParam, `outParam]
+
+def main (args : List String) : IO Unit := do
+  let target := `SquareSine.limit
+  let targets := #[target] ++ standardAxioms
+  if args == ["--targets"] then
+    for name in targets ++ primitives do
+      IO.println name
+    return
+  let [challengePath, solutionPath] := args
+    | throw <| IO.userError "Usage: compare CHALLENGE SOLUTION"
+  let challenge ← Export.parseStream (.ofHandle (← IO.FS.Handle.mk challengePath .read))
+  let solution ← Export.parseStream (.ofHandle (← IO.FS.Handle.mk solutionPath .read))
+  IO.ofExcept <| Comparator.compareAt challenge solution targets #[] primitives
+  IO.ofExcept <| Comparator.checkAxioms solution #[target] #[] standardAxioms
+  IO.println "Comparator matched SquareSine.limit and the standard axioms."

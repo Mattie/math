@@ -1,0 +1,17 @@
+name = "SquareSineVerification"
+
+[[require]]
+name = "lean4export"
+path = "lean4export"
+
+[[lean_lib]]
+name = "Comparator"
+srcDir = "comparator"
+
+[[lean_exe]]
+name = "replay"
+root = "Replay"
+
+[[lean_exe]]
+name = "compare"
+root = "Compare"
