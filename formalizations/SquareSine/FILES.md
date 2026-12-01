@@ -42,6 +42,7 @@ The [complete guide](site/FILE-GUIDE.md) gives all 357 files a mathematical desc
 
 | File | Question answered |
 | --- | --- |
+| [check.py](check.py) | Do the source hashes, recorded replay logs and site archive match the proof in this checkout? |
 | [NativeAudit.lean](NativeAudit.lean) | Does the proof inhabit the literal limit and catalogue types, and what axioms do the limit and its geometric input use? |
 | [site/check.py](site/check.py) | Does the archived tree close, with matching Lean sources, accepted receipts and reading notes? |
 | [Challenge.lean](../../verification/isolated-square-sine/Challenge.lean) | What is the trusted target when only Mathlib is imported? Its placeholder supplies the comparison statement. |

@@ -25,6 +25,8 @@ def main():
             require(entry.isfile() and entry.name not in data, f"Unexpected member {entry.name}")
             data[entry.name] = archive.extractfile(entry).read()
 
+    require(data.pop("LICENSE") == (HERE.parent / "LICENSE").read_bytes(), "Archive license differs")
+    require(data.pop("NOTICE") == (HERE / "NOTICE").read_bytes(), "Archive notice differs")
     order = data.pop("check-order.txt").decode().splitlines()
     sums = data.pop("sources.sha256").decode().splitlines()
     verdicts = [json.loads(line) for line in data.pop("verdicts.jsonl").splitlines()]

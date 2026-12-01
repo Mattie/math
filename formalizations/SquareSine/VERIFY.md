@@ -11,6 +11,8 @@
 | Clean native rebuild | Passed. The build compiled all 843 local modules from source, and stock Lean replayed `SquareSine` and `PinnedH1`. The rebuilt endpoint object matches the one used for independent replay. [Receipt](evidence/native-build.json) · [Build log](evidence/native-build/native-build-resume.log) · [Kernel log](evidence/native-build/native-kernel.log) |
 | Independent native export, comparator and Nanoda | Passed on the complete theorem dependency closure. Stock Lean and Nanoda replayed the same 1,279,389,277 bytes. Comparator matched the separate Mathlib-only statement and rejected both negative controls. [Receipt](../../verification/isolated-square-sine/evidence/receipt.json) · [Scope and reproduction](../../verification/isolated-square-sine/VERIFY.md) |
 
+Run `python3 -I check.py` from this directory for the same integrity check used by CI. It matches the source files to the recorded build and export, verifies the independent replay logs, and checks closure of the site proof tree. A fresh proof replay uses the commands below.
+
 ## Native proof on Lean 4.33.1
 
 Run these commands from `formalizations/SquareSine` in a checkout of this repository with Python 3, Git, Elan and Lake available. The preparation step verifies the source hashes of the 829 imported OAI modules, applies the older-pin changes, and checks the generated files. The cache download supplies Mathlib build artifacts. See the [native sources and revisions](SOURCES.md).

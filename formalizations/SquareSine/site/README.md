@@ -2,6 +2,8 @@
 
 The archive contains the catalogue statement, 136 reductions, 221 terminal proofs and one reading note for every proof or reduction. Start at file 001 to follow the limit or at file 030 for the independent numerical ampleness criterion. The file numbers are for navigation. The site identifies each submission by the path in `check-order.txt`. [File guide](FILE-GUIDE.md) · [Source archive](mo-83550.tar.gz)
 
+The archive includes the Apache 2.0 license and the Left to Solve notice. Individual Lean sources retain their attribution and any inherited notices. [License](../LICENSE) · [Included notice](NOTICE) · [Upstream notice](https://github.com/lefttosolve2/open-math-agents/blob/ab7858525dba22a1c81336f1b1cba53bfee5144b/NOTICE)
+
 `python3 -I check.py` checks the catalogue digest, every Lean file digest, the recorded axiom reports, parent-first order, closure of every hypothesis, and coverage of the companion notes. This takes only the archive and Python's standard library. These are checks on the recorded results. Running Lean again requires the pinned Formal Conjectures checkout.
 
 ## Run the stock checker
