@@ -1,0 +1,91 @@
+{
+  "status": "failed",
+  "checks": {
+    "lean-version": {
+      "exit": 0,
+      "log_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "comparison-targets": {
+      "exit": 0,
+      "log_sha256": "a695ea30e7923d280788ed266ad1c75faa77ba0cfc819a882208247f187c2994"
+    },
+    "control-Control-build": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control-Control-export": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-body-positive": {
+      "exit": 0,
+      "log_sha256": "8095dbd0af879ee32315647e263e8af074e71b384efb8bad9f7b60ac5990e57c"
+    },
+    "lean-body-negative-parses": {
+      "exit": 0,
+      "log_sha256": "bca3214577d4b066dd3a14eb423a51d9d3490e06aeab3b1a9e7df38d5440bb59"
+    },
+    "lean-body-negative": {
+      "exit": 1,
+      "log_sha256": "fa114c87a3a3217dbda8dc6081439123c484fea6d8607ea0d68991744650d8ba"
+    },
+    "nanoda-body-positive": {
+      "exit": 0,
+      "log_sha256": "0b6ea6996a0d03aa296eaaa81e6d3c3310f86e7ee603eb01a2c373f2e7e5a4c3",
+      "result": "Checked 4 declarations with no errors"
+    },
+    "nanoda-body-negative": {
+      "exit": 101,
+      "log_sha256": "9374e61311788c659a5a84ffb8a71e62bbe59851581948b233235cc21933d4c8"
+    },
+    "solution-SquareSine-build": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leanchecker": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-axioms": {
+      "exit": 0,
+      "log_sha256": "050f6df1d65ec058d58fe70167773ca1ad010ac0653034c270925795498574e6"
+    }
+  },
+  "pins": {
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "comparator": "ca04cfc72b550331658ec314bf47685281bfd4bf",
+    "nanoda": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929"
+  },
+  "binaries_sha256": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "exporter": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5",
+    "compare": "4897d7f5667119bfced1bfd660eb971e96e21355755ce8b98b776e7d11b3cfb9",
+    "replay": "ef12419710dcb60549f0ef3e2cda649aab3066ccf94b20448d9b049a4c97dc44",
+    "nanoda": "bb82334d33b681515dceda71d5a916f6b330d0432d2f14c9298540499617b9a5"
+  },
+  "inputs_sha256": {
+    "SquareSine.lean": "b27502f24aedabb091cefc46ea97b447353facbd5c0b4fed8d12c8bf9bf93154",
+    "Challenge.lean": "1c67bc1f12637c43087ddee9afc5d23fbafbe8843e313b39141ddc04d71cb594",
+    "Audit.lean": "523a83af99fa1009205f9f18ec4e631d13843c653e55d5b16fb911f77666d03c",
+    "Control.lean": "1feb341d26e307ab28af598d203bce592f202165258e33f436e8f8e13ad68f43",
+    "Compare.lean": "234eb936c827446151125bfb02224ded64eee114ed22e7db2d21e4cb0caff62b",
+    "Replay.lean": "8eaa24bf88a1ea78f11314bab1c407e7ffee84d7ffff92b3c21376592fbc110d",
+    "lakefile.toml": "2691e02bddca47911798b3db200f230cddf26ec0708195eee46f740f8ebadefa",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "run.py": "65457e298f2f18811476ee162ff5823f391981e50d0113ab4739c64b319818b0"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "body_controls": {
+    "positive_sha256": "d330510547bedbe0598f6e182efed6b44070ad85ef01a456f99d578a95dfce57",
+    "negative_sha256": "53ca72fb2e4e2627d1d8fde1d2a55aef90947a4dfa13bb5b59bbfc97a74fb8a3",
+    "mutation": "Single theorem value index replaced by its type index"
+  },
+  "source_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "error": "BrokenPipeError: [Errno 32] Broken pipe"
+}

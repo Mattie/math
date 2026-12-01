@@ -6,6 +6,7 @@
 | --- | --- |
 | Catalogue statement and site tree | The local stock checker accepted all 357 files. The archive audit matched their source digests and closed all 136 reductions with 221 terminal proofs. |
 | Native source reproduction | Preparing the clean review checkout reproduced all 829 older-pin OAI source digests. |
+| Endpoint against the prebuilt proof dependencies | Lean 4.33.1 compiled the exact wrapper, leanchecker exited zero, and the axiom audit passed. The run later stopped at a broken output pipe. [Original receipt](../../verification/isolated-square-sine/evidence/interrupted-export/receipt.json) · [Axiom output](../../verification/isolated-square-sine/evidence/interrupted-export/logs/source-axioms.log) |
 | Clean native Lake build and kernel replay | Fresh reproduction in progress. |
 | Independent native export, comparator and Nanoda | Fresh reproduction in progress. |
 
