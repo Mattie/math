@@ -21,7 +21,7 @@ JetConditionalLimit + PinProofs + six OMAReductions
            SquareSine.limit
 ```
 
-The [native file-by-file notes](SOURCES.md) identify the role of the statement, each of the six reductions, the arithmetic and geometric modules, and the native audit. The [inherited module inventory](OAI-FILES.md) links all 829 OpenAI files in this proof and marks the 84 whose source changes for Lean 4.33.1. The [import examples](ReusableExamples.lean) give the exact names for the four reusable components.
+The [native file-by-file notes](SOURCES.md) identify the role of the statement, each of the six reductions, the arithmetic and geometric modules, and the native audit. The [inherited module inventory](OAI-FILES.md) links all 829 OpenAI files in this proof and marks the 84 whose source changes for Lean 4.33.1. The [import examples](ReusableExamples.lean) show how to import the local Bézout, numerical ampleness, jet restriction and homogeneous pullback components. The reuse guide also identifies the Euler-degree theorem used when passing to a normalization.
 
 ## Where the site version branches
 
