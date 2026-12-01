@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "date_utc": "2026-12-01",
+  "host": "DellXps",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pins": {
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "comparator": "ca04cfc72b550331658ec314bf47685281bfd4bf",
+    "nanoda": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929"
+  },
+  "source_path": "formalizations/SquareSine/SquareSine.lean",
+  "source_sha256": "b27502f24aedabb091cefc46ea97b447353facbd5c0b4fed8d12c8bf9bf93154",
+  "compiled_module_sha256": "61454776da91e94dec610a5aad8ac741ad22ab37631fd1eee26ed26466a14ef5",
+  "binaries_sha256": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "exporter": "805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5",
+    "compare": "26d62f35cc3497661f2e7d530c464e84ad76f6e4c6b1632cbdd78d5823265d8c",
+    "replay": "ef12419710dcb60549f0ef3e2cda649aab3066ccf94b20448d9b049a4c97dc44",
+    "nanoda": "bb82334d33b681515dceda71d5a916f6b330d0432d2f14c9298540499617b9a5"
+  },
+  "verifier_sources_sha256": {
+    "Challenge.lean": "1c67bc1f12637c43087ddee9afc5d23fbafbe8843e313b39141ddc04d71cb594",
+    "Compare.lean": "aa3e1ca43faef400126a7d32e781d5a9d4b19eba081263d03093b478f6e38598",
+    "Replay.lean": "8eaa24bf88a1ea78f11314bab1c407e7ffee84d7ffff92b3c21376592fbc110d",
+    "Audit.lean": "523a83af99fa1009205f9f18ec4e631d13843c653e55d5b16fb911f77666d03c",
+    "Control.lean": "1feb341d26e307ab28af598d203bce592f202165258e33f436e8f8e13ad68f43",
+    "lakefile.toml": "2691e02bddca47911798b3db200f230cddf26ec0708195eee46f740f8ebadefa",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "run.py": "9f5ef80027991fde5002e0740a8f91232145d58c34311d7e0640624b5a29185e"
+  },
+  "solution_export": {
+    "sha256": "00b54a994b8220815f9b54e47020bcce369ad6eb91d8df2ee9ac9800fa8cf2a5",
+    "bytes": 1279389277,
+    "theorem": "SquareSine.limit",
+    "expression_indices": {
+      "type": 1431684,
+      "value": 22761667
+    },
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mode": "theorem dependency closure",
+    "post_replay_digest_matched": true,
+    "origin": "Complete native theorem record and all preceding records from the pinned exporter"
+  },
+  "challenge_export": {
+    "sha256": "5dafc5dcba8bdeb76c4959da2e5543783aa9430f8ee07f38e5f34fcac380b192",
+    "bytes": 46745668
+  },
+  "source_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "body_controls": {
+    "positive_sha256": "d330510547bedbe0598f6e182efed6b44070ad85ef01a456f99d578a95dfce57",
+    "negative_sha256": "53ca72fb2e4e2627d1d8fde1d2a55aef90947a4dfa13bb5b59bbfc97a74fb8a3",
+    "mutation": "Single theorem value index replaced by its type index"
+  },
+  "checks": {
+    "solution-SquareSine-build": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leanchecker": {
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-version": {
+      "exit": 0,
+      "log_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "source-axioms": {
+      "exit": 0,
+      "log_sha256": "050f6df1d65ec058d58fe70167773ca1ad010ac0653034c270925795498574e6"
+    },
+    "lean-body-positive": {
+      "exit": 0,
+      "log_sha256": "8095dbd0af879ee32315647e263e8af074e71b384efb8bad9f7b60ac5990e57c"
+    },
+    "lean-body-negative-parses": {
+      "exit": 0,
+      "log_sha256": "bca3214577d4b066dd3a14eb423a51d9d3490e06aeab3b1a9e7df38d5440bb59"
+    },
+    "lean-body-negative": {
+      "exit": 1,
+      "log_sha256": "fa114c87a3a3217dbda8dc6081439123c484fea6d8607ea0d68991744650d8ba"
+    },
+    "nanoda-body-positive": {
+      "exit": 0,
+      "log_sha256": "0b6ea6996a0d03aa296eaaa81e6d3c3310f86e7ee603eb01a2c373f2e7e5a4c3",
+      "result": "Checked 4 declarations with no errors"
+    },
+    "nanoda-body-negative": {
+      "exit": 101,
+      "log_sha256": "9668dd36695fe58ff9663873a983942f875136e26ecf38a5cefc50e19a5355df"
+    },
+    "standalone-lean": {
+      "exit": 0,
+      "log_sha256": "dd5c7d03d051d7daacc5fb9dda1e6aa4f9848ae5e6c71a553cf35e734fd79ba6",
+      "result": "Accepted 117980 declarations."
+    },
+    "standalone-nanoda": {
+      "exit": 0,
+      "log_sha256": "ef3079d613e51767bb52cdf69c840c11444489327c344bee3a9795ce4032b94d",
+      "result": "Checked 117983 declarations with no errors"
+    },
+    "comparator": {
+      "exit": 0,
+      "log_sha256": "c2716d9a80bc8aca5a7106e1341b24c9dfed12056a2ae71c4810c4e531a5fd44",
+      "result": "Comparator matched SquareSine.limit and the standard axioms."
+    },
+    "comparator-mismatch": {
+      "exit": 1,
+      "log_sha256": "71ec28224d2d23f5b5bcc1b7e2e9c323cc57750c231e6b8dd72a51fc3f23f283",
+      "result": "uncaught exception: Challenge and solution theorem statement do not match: 'SquareSine.limit'"
+    },
+    "comparator-admission": {
+      "exit": 1,
+      "log_sha256": "8e3e62573f1848fe37a7bf493d712016fcf635b28ab9d6fcccd7014bfd8b36a6",
+      "result": "uncaught exception: Illegal axiom detected: 'sorryAx'"
+    }
+  }
+}

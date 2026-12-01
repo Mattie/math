@@ -7,8 +7,9 @@
 | Catalogue statement and site tree | The local stock checker accepted all 357 files. The archive audit matched their source digests and closed all 136 reductions with 221 terminal proofs. |
 | Native source reproduction | Preparing the clean review checkout reproduced all 829 older-pin OAI source digests. |
 | Endpoint against the prebuilt proof dependencies | Lean 4.33.1 compiled the exact wrapper, leanchecker exited zero, and the axiom audit passed. The run later stopped at a broken output pipe. [Original receipt](../../verification/isolated-square-sine/evidence/interrupted-export/receipt.json) · [Axiom output](../../verification/isolated-square-sine/evidence/interrupted-export/logs/source-axioms.log) |
-| Clean native Lake build and kernel replay | Fresh reproduction in progress. |
-| Independent native export, comparator and Nanoda | Fresh reproduction in progress. |
+| Native checkpoint against archived dependencies | The endpoint and geometric input passed kernel replay. All six reusable-declaration checks passed. The Windows and Linux runs produced the same endpoint object hash. [Native receipt](evidence/native-checkpoint.json) |
+| Clean native rebuild | Fresh reproduction in progress. |
+| Independent native export, comparator and Nanoda | Passed on the complete theorem dependency closure. Stock Lean and Nanoda replayed the same 1,279,389,277 bytes. Comparator matched the separate Mathlib-only statement and rejected both negative controls. [Receipt](../../verification/isolated-square-sine/evidence/receipt.json) · [Scope and reproduction](../../verification/isolated-square-sine/VERIFY.md) |
 
 ## Native proof on Lean 4.33.1
 

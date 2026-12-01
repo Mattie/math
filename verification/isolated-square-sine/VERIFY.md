@@ -1,10 +1,20 @@
 # Square-sine export verification
 
-The [challenge](Challenge.lean) states `SquareSine.limit` using only Mathlib. It specifies the limit of `n² |sin n|` along the natural numbers, with sine in radians and both filters equal to `atTop`. The checker compiles the native [endpoint](../../formalizations/SquareSine/SquareSine.lean) separately from that challenge. The challenge's `sorry` supplies a statement for comparison. The solution's entire exported dependency closure must contain exactly `propext`, `Classical.choice`, and `Quot.sound` as axioms.
+The challenge states `SquareSine.limit` using only Mathlib. It specifies the limit of `n² |sin n|` along the natural numbers, with sine in radians and both filters equal to `atTop`. The checker compiles the native endpoint separately from that challenge. The challenge's `sorry` supplies a statement for comparison. The solution's entire exported dependency closure must contain exactly `propext`, `Classical.choice`, and `Quot.sound` as axioms. [Challenge](Challenge.lean) · [Native endpoint](../../formalizations/SquareSine/SquareSine.lean)
 
-The runner builds the endpoint and checks it with `leanchecker`. It exports the theorem body and the pinned Comparator's standard constants. [Replay.lean](Replay.lean) loads those bytes into stock Lean's empty environment and passes the declarations to Lean 4.33.1's `Environment.replay`. Nanoda independently checks the same file. [Compare.lean](Compare.lean) calls pinned Comparator routines to compare the two theorem types and their recursive definitions, compare the built-in quotient declarations, and independently check the solution's transitive axioms. The runner hashes the export before and after those checks.
+The runner builds the endpoint and checks it with `leanchecker`. It exports the theorem body and its complete dependency closure. The standalone reader loads those bytes into stock Lean's empty environment and passes the declarations to Lean 4.33.1's `Environment.replay`. Nanoda independently checks the same file. The comparison runner calls pinned Comparator routines to compare the theorem types and their recursive definitions, check every kernel primitive included in the solution export against the trusted challenge, and audit the solution's transitive axioms. The runner hashes the export before and after those checks. [Replay.lean](Replay.lean) · [Compare.lean](Compare.lean)
 
 The controls replace a tiny valid theorem's proof with its type expression while preserving its header. The invalid export must parse and then fail in the Lean kernel. Nanoda must accept the unmodified fixture and reject the mutated one. Comparator must reject a square-sine statement with target filter `atBot` and reject `sorryAx` in an otherwise matching proof.
+
+## DellXps result, December 1, 2026
+
+Lean 4.33.1 freshly compiled the native wrapper against the existing older-pin proof and Mathlib objects. `leanchecker` accepted the module. The source axiom report and the exported closure both give exactly `propext`, `Classical.choice`, and `Quot.sound`. [Axiom report](evidence/source-axioms.log)
+
+- Standalone Lean accepted 117,980 declarations. The reader lets Lean generate three auxiliary quotient declarations when it adds `Quot`. [Lean replay](evidence/standalone-lean.log)
+- Nanoda accepted 117,983 declarations from the same export. [Nanoda replay](evidence/standalone-nanoda.log)
+- Comparator matched the exact theorem statement and rejected the changed `atBot` statement and the admitted proof. Both kernels accepted the valid body control and rejected its ill-typed mutation. [Comparator match](evidence/comparator.log) · [Statement control](evidence/comparator-mismatch.log) · [Admission control](evidence/comparator-admission.log) · [Receipt](evidence/receipt.json)
+
+The exporter wrote the theorem and its dependencies before archive disk I/O stalled on the extra comparison declarations. The replayed file ends at the complete `SquareSine.limit` theorem record. Its 1,279,389,277 bytes retained SHA-256 `00b54a994b8220815f9b54e47020bcce369ad6eb91d8df2ee9ac9800fa8cf2a5` after verification. The `--proof-only` command below selects that dependency closure directly. [Receipt](evidence/receipt.json)
 
 ## Reproduce on Linux
 
@@ -22,7 +32,7 @@ git -C nanoda checkout --detach 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929
 cargo build --locked --release --manifest-path nanoda/Cargo.toml --bin nanoda_bin
 lake --keep-toolchain build lean4export/lean4export replay compare
 python3 run.py "$math_repo/formalizations/SquareSine/SquareSine.lean" run \
-  --mathlib "$mathlib_checkout" --nanoda nanoda
+  --mathlib "$mathlib_checkout" --nanoda nanoda --proof-only
 ```
 
 Use Python 3.11 or newer. The runner creates the fresh `run` directory with the generated exports, command logs, and `receipt.json`. The sizeable export files stay in verification scratch. Compare their digests and status with the recorded receipt.

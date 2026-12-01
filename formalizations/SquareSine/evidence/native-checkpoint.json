@@ -1,0 +1,29 @@
+{
+  "scope": "Fresh SquareSine entry point compiled with prebuilt, source-matched proof dependencies from the Lean 4.33.1 backport. This run tests the endpoint and reusable declarations with the archived graph.",
+  "completed_utc": "2026-12-01T14:03:43Z",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-w64-windows-gnu",
+    "compiler_sha256": "af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d",
+    "leanchecker_sha256": "31b506f83737b7d629fd11699df5aaf88c3b50be23c28219e6b283f0de98f85c"
+  },
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_manifest_sha256": "9006d02a4edee5aac27f4f43ff43099f669cae8185f3d738b5ed0caa91f01dd8",
+  "retained_dependency_archive_sha256": "4ec572e4bc534f9e2c01a78405df88db8ca17531c8fa4221d9637f2ee73a563c",
+  "square_sine_olean_sha256": "61454776da91e94dec610a5aad8ac741ad22ab37631fd1eee26ed26466a14ef5",
+  "commands_with_pinned_import_path": [
+    {"command": "lean -j1 -DautoImplicit=false ReusableExamples.lean", "exit": 0, "checks": 6},
+    {"command": "lean -j1 -DautoImplicit=false -o SquareSine.olean SquareSine.lean", "exit": 0},
+    {"command": "lean -j1 -DautoImplicit=false NativeAudit.lean", "exit": 0},
+    {"command": "leanchecker --verbose SquareSine PinnedH1", "exit": 0}
+  ],
+  "checked_axioms": {
+    "SquareSine.limit": ["propext", "Classical.choice", "Quot.sound"],
+    "MO83550.PinnedEndpoint.h1": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "axiom_guard_controls": {
+    "outcome": "rejected as expected",
+    "detected": ["custom axiom", "sorryAx"]
+  }
+}

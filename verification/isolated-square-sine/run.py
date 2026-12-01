@@ -80,12 +80,13 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--mathlib', required=True, type=Path)
     parser.add_argument('--nanoda', required=True, type=Path, help='Nanoda source checkout with a release build')
+    parser.add_argument('--proof-only', action='store_true', help='Export the native theorem and its dependencies')
     args = parser.parse_args()
     work = args.output.resolve()
     work.mkdir()
     logs = work / 'logs'
     logs.mkdir()
-    receipt = {'status': 'running', 'checks': {}}
+    receipt = {'status': 'running', 'proof_only': args.proof_only, 'checks': {}}
 
     def save():
         (work / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
@@ -187,7 +188,8 @@ def main():
         match = re.search(r"'SquareSine\.limit' depends on axioms: \[([^]]*)\]", audit)
         require(match is not None and set(match[1].split(', ')) == set(AXIOMS), 'Unexpected source axiom report')
         receipt['source_axioms'] = sorted(AXIOMS)
-        solution_export = export(solution, 'SquareSine', targets, proof_path)
+        solution_targets = ['SquareSine.limit'] if args.proof_only else targets
+        solution_export = export(solution, 'SquareSine', solution_targets, proof_path)
         receipt['solution_export'] = inspect_export(solution_export)
         save()
 
@@ -197,7 +199,9 @@ def main():
         compile_file(challenge, 'Challenge', mathlib_path)
         trusted_export = export(challenge, 'Challenge', targets, mathlib_path)
         receipt['challenge_export'] = {'sha256': sha256(trusted_export), 'bytes': trusted_export.stat().st_size}
-        run('comparator', [compare, trusted_export, solution_export], marker='Comparator matched SquareSine.limit')
+        comparison_options = ['--proof-only'] if args.proof_only else []
+        run('comparator', [compare, *comparison_options, trusted_export, solution_export],
+            marker='Comparator matched SquareSine.limit')
 
         compile_file(mismatch, 'Challenge', mathlib_path)
         mismatch_export = export(mismatch, 'Challenge', targets, mathlib_path)
