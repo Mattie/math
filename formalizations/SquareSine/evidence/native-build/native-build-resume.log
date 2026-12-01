@@ -1,0 +1,916 @@
+[75/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedMonomialMap
+[76/843] Built OAI.NumberTheory.PiExponent.Geometry.SheafificationUnitIso
+[77/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveChartSections
+[79/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveEuler
+[80/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleGluing
+[81/843] Built OAI.NumberTheory.PiExponent.Geometry.SupportedSheaf
+[82/843] Built OAI.NumberTheory.PiExponent.Polynomials.FrameCoefficients
+[83/843] Built OAI.NumberTheory.PiExponent.Approximation.ModuleLinePowerLaws
+[84/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechLinear
+[85/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveRatioCocycle
+[86/843] Built OAI.NumberTheory.PiExponent.Cohomology.CohomologyIso
+[87/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameSubopens
+[88/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameSections
+[89/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechZero
+[90/843] Built OAI.NumberTheory.PiExponent.Cohomology.LaurentCechFinite
+[91/843] Built OAI.NumberTheory.PiExponent.Cohomology.NakaiCohomology
+[92/843] Built OAI.NumberTheory.PiExponent.Ampleness.NumericalAmpleness
+[93/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameSubopensCoherence
+[94/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechExtFinite
+[95/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechOneConverse
+[96/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechZeroAdditive
+[97/843] Built OAI.NumberTheory.PiExponent.Approximation.NumericalMarginRestriction
+[98/843] Built OAI.NumberTheory.PiExponent.Geometry.IntegralCurveExistence
+[99/843] Built OAI.NumberTheory.PiExponent.Cohomology.LaurentExtFinite
+[100/843] Built OAI.NumberTheory.PiExponent.Cohomology.CechH1Transfer
+[101/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionDivision
+[102/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentMultiplicity
+[103/843] Built OAI.NumberTheory.PiExponent.Approximation.GlueGlobalGenerators
+[104/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionOpens
+[105/843] Built OAI.NumberTheory.PiExponent.Approximation.PushforwardOpenSections
+[106/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistSections
+[107/843] Built OAI.NumberTheory.PiExponent.Geometry.ReducedComponentStalk
+[108/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealModule
+[109/843] Built OAI.NumberTheory.PiExponent.Approximation.IntegralLineSections
+[110/843] Built OAI.NumberTheory.PiExponent.Approximation.PushforwardSectionComparison
+[111/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistSectionScalars
+[112/843] Built OAI.NumberTheory.PiExponent.Geometry.PrincipalCartierSequence
+[113/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupIdeal
+[114/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedThickeningSections
+[115/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistSectionClearing
+[116/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TwistLocalExtension
+[117/843] Built OAI.NumberTheory.PiExponent.Geometry.IdealSheafPowers
+[118/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesExceptional
+[119/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteGlobalPresentation
+[120/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffineIdealSections
+[121/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesExceptionalSheaf
+[122/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TwistLocalSections
+[123/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistGlobalExtension
+[124/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedAnnihilatedDescent
+[125/843] Built OAI.NumberTheory.PiExponent.Approximation.SerrePowerDescent
+[126/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedPushforwardAffine
+[127/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleCoherent
+[128/843] Built OAI.NumberTheory.PiExponent.Approximation.CoherentCokernels
+[129/843] Built OAI.NumberTheory.PiExponent.Approximation.AffineClosedAnnihilatedDescent
+[130/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesPrincipalLift
+[131/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedPushforwardCoherent
+[132/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesCohomologySetup
+[133/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomologySections
+[134/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveFinitePushforwardCoherent
+[135/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedImmersionSerreTransfer
+[136/843] Built OAI.NumberTheory.PiExponent.Jets.CompactJetIdealCoherent
+[137/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesUniversalUniqueness
+[138/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomologyCharts
+[139/843] Built OAI.NumberTheory.PiExponent.Approximation.RegularSectionMono
+[140/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPowerFiltration
+[141/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteSupportLocalIso
+[142/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinates
+[143/843] Built OAI.NumberTheory.PiExponent.Ampleness.ComponentAmpleDescentIdeal
+[144/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SectionImageIdeal
+[145/843] Built OAI.NumberTheory.PiExponent.Cohomology.IdealPowerCohomology
+[146/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomologyCech
+[147/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateValues
+[148/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveEmbeddingCharts
+[149/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveFramedAtlas
+[150/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionImageSupport
+[151/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveLineCharts
+[152/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveFinitePushforwardCohomology
+[153/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveFramedSections
+[154/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPowerAnnihilator
+[155/843] Built OAI.NumberTheory.PiExponent.Approximation.InverseFrames
+[156/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveLineReciprocal
+[157/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveFrameNaturality
+[158/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealModuleRestriction
+[159/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSectionReindex
+[160/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPullbackMap
+[161/843] Built OAI.NumberTheory.PiExponent.Approximation.InverseFrameRestriction
+[162/843] Built OAI.NumberTheory.PiExponent.Polynomials.FrameCoefficientLaws
+[163/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPowerRestriction
+[164/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealSectionRestriction
+[165/843] Built OAI.NumberTheory.PiExponent.Approximation.PushforwardTensor
+[166/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleFrameCocycle
+[167/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameTensorPowers
+[168/843] Built OAI.NumberTheory.PiExponent.Ampleness.ComponentAmpleDescentLocal
+[169/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPullbackOpenSquare
+[170/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionPullback
+[171/843] Built OAI.NumberTheory.PiExponent.Approximation.CoordinateFrameIdentification
+[172/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedFrameDegree
+[173/843] Built OAI.NumberTheory.PiExponent.Approximation.ConstantPullbackDegree
+[174/843] Built OAI.NumberTheory.PiExponent.Approximation.TensorPowerRestriction
+[175/843] Built OAI.NumberTheory.PiExponent.Approximation.FramedPullback
+[176/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleGluingTransitions
+[177/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveRepresentedCoefficient
+[178/843] Built OAI.NumberTheory.PiExponent.Approximation.TensorOpenBaseChange
+[179/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionPowerOpens
+[180/843] Built OAI.NumberTheory.PiExponent.Approximation.ModulePullbackCoherent
+[181/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleCommonDegree
+[182/843] Built OAI.NumberTheory.PiExponent.Approximation.LinePullbackPowers
+[183/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleGluingSections
+[184/843] Built OAI.NumberTheory.PiExponent.Approximation.CocycleTensor
+[185/843] Built OAI.NumberTheory.PiExponent.Approximation.PowerSectionExtension
+[186/843] Built OAI.NumberTheory.PiExponent.Ampleness.ClosedAmpleRestriction
+[187/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveO1Sections
+[188/843] Built OAI.NumberTheory.PiExponent.Approximation.CocycleTensorIso
+[189/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleGlobalGeneration
+[190/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleProjectiveSections
+[191/843] Built OAI.NumberTheory.PiExponent.Ampleness.ClosedAmpleBaseChange
+[192/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.InvertibleIdealLocal
+[193/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleInverse
+[194/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleAllPowersGeneration
+[195/843] Built OAI.NumberTheory.PiExponent.Geometry.LineBundleProduct
+[196/843] Built OAI.NumberTheory.PiExponent.Ampleness.AffineBlowupUniversal
+[197/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionPowerFrames
+[198/843] Built OAI.NumberTheory.PiExponent.Approximation.InverseDualRestriction
+[199/843] Built OAI.NumberTheory.PiExponent.Ampleness.FiniteAffineFrames
+[200/843] Built OAI.NumberTheory.PiExponent.Approximation.GeneratorsSectionCover
+[201/843] Built OAI.NumberTheory.PiExponent.Approximation.TensorSectionOpen
+[202/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SectionZeroIdeal
+[203/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateSections
+[204/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerRegularTwists
+[205/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleFromCover
+[206/843] Built OAI.NumberTheory.PiExponent.Approximation.SectionZeroSupport
+[207/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveEffectiveTwist
+[208/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateFiniteSections
+[209/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerSupportDimension
+[210/843] Built OAI.NumberTheory.PiExponent.Ampleness.FinitePullbackAmple
+[211/843] Built OAI.NumberTheory.PiExponent.Ampleness.LineAmpleOperations
+[212/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentZeroPoints
+[213/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveTupleCharts
+[214/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateRingNaturality
+[215/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleGeneratedTensor
+[216/843] Built OAI.NumberTheory.PiExponent.Approximation.MixedSectionExtension
+[217/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentIncidence
+[218/843] Built OAI.NumberTheory.PiExponent.Approximation.TensorMixedSection
+[219/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateConstants
+[220/843] Built OAI.NumberTheory.PiExponent.Ampleness.ComponentAmpleDescentCover
+[221/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateRatios
+[222/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TensorIdealInclusion
+[223/843] Built OAI.NumberTheory.PiExponent.Approximation.MixedFrameExtension
+[224/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomologyFiniteCharts
+[225/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateFiniteValues
+[226/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveNegativeFrames
+[227/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealTensorPowers
+[228/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmplePositiveTwist
+[229/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomologyPencil
+[230/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateTransitions
+[231/843] Built OAI.NumberTheory.PiExponent.Approximation.MixedSectionOpenExtension
+[232/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleSlopeAlgebra
+[233/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveO1ChartMap
+[234/843] Built OAI.NumberTheory.PiExponent.Cohomology.PencilCohomology
+[235/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateOverlapNaturality
+[236/843] Built OAI.NumberTheory.PiExponent.Ampleness.RelativeAffineSectionAmple
+[237/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleSlopeTopology
+[238/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateChartMap
+[239/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveO1LocalIdentity
+[240/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSpaceBasics
+[241/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectivePencilScalars
+[242/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveNegativeTransitions
+[243/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistPowerSection
+[244/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.GlobalInvertibleIdeal
+[245/843] Built OAI.NumberTheory.PiExponent.Approximation.OpenPullbackUnit
+[246/843] Built OAI.NumberTheory.PiExponent.Cohomology.ProjectiveEmbeddingCohomologyBound
+[247/843] Built OAI.NumberTheory.PiExponent.Approximation.ProjectionFormula
+[248/843] Built OAI.NumberTheory.PiExponent.Approximation.NoetherianPowerExtension
+[249/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupUniversalBaseChange
+[250/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedPullbackUnitRestriction
+[251/843] Built OAI.NumberTheory.PiExponent.Approximation.LineClosedUnit
+[252/843] Built OAI.NumberTheory.PiExponent.Ampleness.NoetherianAmpleProjectiveSections
+[253/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedRestrictionTensor
+[254/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupGluing
+[255/843] Built OAI.NumberTheory.PiExponent.Approximation.GlobalClosedAnnihilatedDescent
+[256/843] Built OAI.NumberTheory.PiExponent.Geometry.CartierSequence
+[257/843] Built OAI.NumberTheory.PiExponent.Ampleness.ProperAmpleFiniteDimension
+[258/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedPowerSectionLifting
+[259/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupComplement
+[260/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupRestriction
+[261/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealPowerDescent
+[262/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesRelativeSections
+[263/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.InvertibleIdealAway
+[264/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalPowerSections
+[265/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupPresentationRestriction
+[266/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupProperIntegral
+[267/843] Built OAI.NumberTheory.PiExponent.Polynomials.PullbackFrameCoefficient
+[268/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PresentedIdealIso
+[269/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalAffineChart
+[270/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupAffineSections
+[271/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveTwoAffineVanishing
+[272/843] Built OAI.NumberTheory.PiExponent.Approximation.CompositePullbackFrame
+[273/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalPowerPresentation
+[274/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalAffineChartRestriction
+[275/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalExceptionalComparison
+[276/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectivePullbackFrames
+[277/843] Built OAI.NumberTheory.PiExponent.Polynomials.CompositePullbackCoefficient
+[278/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalRecoveryMap
+[279/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalRepresentedValue
+[280/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupAffineSquare
+[281/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSectionsPullback
+[282/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinatePullback
+[283/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalRecoveryTwist
+[284/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalChartPullbackValue
+[285/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalRepresentedOpaque
+[286/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupAmpleTwist
+[287/843] Built OAI.NumberTheory.PiExponent.Ampleness.FiniteReesComparison
+[288/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveO1Morphism
+[289/843] Built OAI.NumberTheory.PiExponent.Geometry.CanonicalRecoveryProperties
+[290/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalRepresentedTypes
+[291/843] Built OAI.NumberTheory.PiExponent.Cohomology.NakaiEulerGrowth
+[292/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerExact
+[293/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalReesRecoveryComparison
+[294/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveFinitePencil
+[295/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalTypedRestriction
+[296/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiCartier
+[297/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedPushforwardLinear
+[298/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalTypedTransport
+[299/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoherentExtFiniteness
+[300/843] Built OAI.NumberTheory.PiExponent.Approximation.CanonicalAffineRecovery
+[301/843] Built OAI.NumberTheory.PiExponent.Cohomology.CartierEulerDifference
+[304/843] Built OAI.NumberTheory.PiExponent.Geometry.CartierPowerFrames
+[305/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalTypedTransportNaturality
+[306/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveO1Identity
+[308/843] Built OAI.NumberTheory.PiExponent.Jets.ResidueConormalPairing
+[309/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedCurveDegree
+[311/843] Built OAI.NumberTheory.PiExponent.Geometry.SectionCartierPower
+[312/843] Built OAI.NumberTheory.PiExponent.Jets.FormalBranchOrder
+[314/843] Built OAI.NumberTheory.PiExponent.Jets.GradedGeneration
+[315/843] Built OAI.NumberTheory.PiExponent.Jets.DVRBranchExpansion
+[316/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveLocalOrder
+[317/843] Built OAI.NumberTheory.PiExponent.Geometry.SectionCartierRegular
+[318/843] Built OAI.NumberTheory.PiExponent.Jets.CotangentGeneration
+[319/843] Built OAI.NumberTheory.PiExponent.Jets.FormalJetDerivatives
+[320/843] Built OAI.NumberTheory.PiExponent.Jets.FormalBranchOrderRational
+[321/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveZeroEuler
+[322/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiSectionLifting
+[323/843] Built OAI.NumberTheory.PiExponent.Jets.BranchContact
+[324/843] Built OAI.NumberTheory.PiExponent.Cohomology.CartierMixedEuler
+[325/843] Built OAI.NumberTheory.PiExponent.Jets.TransverseMultiplicity
+[326/843] Built OAI.NumberTheory.PiExponent.Cohomology.FiniteZeroEuler
+[327/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiBasepointFree
+[328/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedSectionLifting
+[329/843] Built OAI.NumberTheory.PiExponent.Jets.RectangularCotangent
+[330/843] Built OAI.NumberTheory.PiExponent.Geometry.FiniteCurveZeros
+[331/843] Built OAI.NumberTheory.PiExponent.Cohomology.CartierEulerPair
+[332/843] Built OAI.NumberTheory.PiExponent.Jets.TransverseWeightedMultiplicity
+[333/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedUnitKernel
+[334/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalSectionOrder
+[335/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationDegree
+[336/843] Built OAI.NumberTheory.PiExponent.Cohomology.FiniteSupportCohomology
+[337/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCurveTwoAffine
+[338/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveLocalCoefficients
+[339/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveZeroPole
+[340/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveNormalizationEuler
+[341/843] Built OAI.NumberTheory.PiExponent.Cohomology.FiniteLineEuler
+[342/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationUnit
+[343/843] Built OAI.NumberTheory.PiExponent.Geometry.SectionZeroStalk
+[344/843] Built OAI.NumberTheory.PiExponent.Jets.DVRBranchOrder
+[345/843] Built OAI.NumberTheory.PiExponent.Ampleness.ZeroDimensionalAmple
+[346/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationModel
+[347/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationInvariance
+[348/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveCutQuotient
+[349/843] Built OAI.NumberTheory.PiExponent.Jets.DVRBranch
+[350/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveLocalMultiplicity
+[351/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationLocalRing
+[352/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerZeroDimensional
+[353/843] Built OAI.NumberTheory.PiExponent.Geometry.CartierDegreeLength
+[354/843] Built OAI.NumberTheory.PiExponent.Jets.BranchContactIdeal
+[355/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.DVRValuationUnique
+[356/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveFunctionFieldCompatibility
+[357/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerTwistTransport
+[358/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveDegreeAdditivity
+[359/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveSectionDegree
+[360/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerAlgebra
+OAI\NumberTheory\PiExponent\Ampleness\AffineFunctionFieldCompatibility.lean:76:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[361/843] Built OAI.NumberTheory.PiExponent.Ampleness.AffineFunctionFieldCompatibility
+[362/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveValuationCenter
+[363/843] Built OAI.NumberTheory.PiExponent.Ampleness.CurveBlowupImageBase
+[364/843] Built OAI.NumberTheory.PiExponent.Geometry.SectionOrderDivisor
+[365/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveChartFunctionField
+[366/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerPolarization
+[367/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveProductFormula
+[368/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveImageOpenLocus
+[369/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.OpenIsoFunctionField
+[370/843] Built OAI.NumberTheory.PiExponent.Geometry.PlaceValuationRing
+[371/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ParameterResidueField
+[372/843] Built OAI.NumberTheory.PiExponent.Geometry.GeneralCartierDegreeLength
+[373/843] Built OAI.NumberTheory.PiExponent.Ampleness.CurveBlowupImage
+[375/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationDimension
+[376/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationOverlap
+[377/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveProperExtension
+[378/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.WeightedLocalLattice
+[379/843] Built OAI.NumberTheory.PiExponent.Jets.NormalBasisProducts
+[380/843] Built OAI.NumberTheory.PiExponent.Jets.NormalFrameBasis
+[381/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationProper
+[382/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveModelFieldEmbedding
+[383/843] Built OAI.NumberTheory.PiExponent.Approximation.FibreWeightSeparation
+[384/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedLocalSheaf
+[385/843] Built OAI.NumberTheory.PiExponent.Geometry.PlaceParameterModel
+[386/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveNormalizationCohomology
+[387/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveModelGenericPoint
+[388/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationNonaffine
+[389/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AssociatedPrimeAvoidance
+[390/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CyclicPrimeFactor
+[391/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveModelPlaces
+[392/843] Built OAI.NumberTheory.PiExponent.Geometry.PlaceLocalRing
+[393/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveModelInfinityGenericPoint
+[394/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedCyclicFactor
+[395/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiltrationLength
+[396/843] Built OAI.NumberTheory.PiExponent.Approximation.RegularSectionChoice
+[397/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteFreeExtTransfer
+[398/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalComponentDegree
+[399/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveModelLocalOrder
+[400/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteFreeResolutionExt
+[402/843] Built OAI.NumberTheory.PiExponent.Geometry.CurvePlaceCenter
+[403/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerRegularSections
+[404/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConeLocalLength
+[405/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FiniteFromClosedFibers
+[406/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.GenericCombination
+[407/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FreeResolutionAssociatedHeight
+[408/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalPullbackSectionOrder
+[409/843] Built OAI.NumberTheory.PiExponent.Geometry.CurvePlaceCenterStalk
+[410/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IsolatedIntersectionSteps
+[411/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.HilbertDifferenceDegree
+[412/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalLength
+[413/843] Built OAI.NumberTheory.PiExponent.Geometry.FiniteOfNoContractedCurves
+[414/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ParameterCombinations
+[415/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedComponent
+[416/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IdealFiniteGenerators
+[417/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FinsuppCandidates
+[418/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ParameterKilledFiniteLength
+[420/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedRadical
+[421/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedAlgebraEvaluation
+[422/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeHilbertDimension
+[423/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalLengthTransport
+[424/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalPrimeTower
+[425/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedLengthEquivalence
+[426/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeHypersurfaceDimension
+[427/843] Built OAI.NumberTheory.PiExponent.Geometry.NormalizationGrowth
+[428/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedMinimalPrimeFamily
+[429/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffineTranscendenceDimension
+[430/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConePrimeLocalization
+[431/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizationQuotientParameters
+[432/843] Built OAI.NumberTheory.PiExponent.Geometry.FiniteNormalizationGrowth
+[433/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.QuotientPrimeResidueBasis
+[434/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeResidueAlgebraEquiv
+[435/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.QuotientLocalizedLength
+[436/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffineResidueTranscendence
+[437/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveGeometricFunctionField
+[438/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IntegralAffineOpenDimension
+[439/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularDegreePositivity
+[440/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateFiniteSlice
+[441/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RamifiedLocalLength
+OAI\NumberTheory\PiExponent\LocalAlgebra\RamifiedLocalization.lean:22:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[442/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RamifiedLocalization
+[443/843] Built OAI.NumberTheory.PiExponent.Ampleness.LocalHomogeneousDegrees
+[444/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularParameterAvoidance
+[445/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceHomZero
+[446/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceQuotientTail
+[447/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveImageAffineCoordinates
+[448/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceResolution
+[449/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularParameterSelection2
+[450/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.StabilizedColonPowers
+[451/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConeComplex
+[452/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConeQuotientAugmentation
+[453/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualCone
+[454/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SerreDimensionShift
+[455/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulFiniteFree
+[456/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceAugmentation
+[457/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveImageAffineChart
+[458/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualEndpoint
+[460/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SubquotientLength
+[461/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualTransport
+[462/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulBounded
+[463/843] Built OAI.NumberTheory.PiExponent.Analysis.AlgebraicLogarithmicObstruction
+[464/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionLength
+[465/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualBottom
+[466/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.IteratedKoszulExactness
+[467/843] Built OAI.NumberTheory.PiExponent.Approximation.TwistPresentations
+[468/843] Built OAI.NumberTheory.PiExponent.Jets.DifferentialConstant
+[469/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionPrimeFactors
+[470/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualStep
+[471/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceExt
+[472/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionDimensionOne
+[473/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionTransport
+[474/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceExtObstruction
+[475/843] Built OAI.NumberTheory.PiExponent.Approximation.SerreAssembly
+[476/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionExactStep
+[477/843] Built OAI.NumberTheory.PiExponent.Jets.PolynomialTangentDifferential
+[478/843] Built OAI.NumberTheory.PiExponent.Approximation.NegativeTwistPresentations
+[479/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulTopTerm
+[480/843] Built OAI.NumberTheory.PiExponent.Jets.PrimeNormalCotangent
+[481/843] Built OAI.NumberTheory.PiExponent.Jets.KoszulTopDifferential
+[482/843] Built OAI.NumberTheory.PiExponent.Cohomology.ProjectiveCoordinateAcyclicity
+[483/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSerreTransfer
+[484/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeNormalKernel
+[485/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PositiveCoherentExtFiniteness
+[486/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulTopAugmentation
+[487/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSpaceSerre
+[488/843] Built OAI.NumberTheory.PiExponent.Cohomology.ProjectiveFramedCech
+[489/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.KoszulDualInitial
+[490/843] Built OAI.NumberTheory.PiExponent.Jets.PrimeTaylorCotangent
+[491/843] Built OAI.NumberTheory.PiExponent.Geometry.CoherentProjectiveFinite
+[492/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceDualExactness
+[493/843] Built OAI.NumberTheory.PiExponent.Cohomology.NoetherianAmpleSerreVanishing
+[494/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateScalars
+[495/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularSequenceLowExt
+[496/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveNegativeCoordinates
+[497/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoherentInverseFinite
+[498/843] Built OAI.NumberTheory.PiExponent.Ampleness.ComponentAmpleDescentSupported
+[499/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiDivisorAmple
+[500/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiStationarity
+[501/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveNegativeScalars
+[502/843] Built OAI.NumberTheory.PiExponent.Approximation.ClosedSupportedSerre
+[503/843] Built OAI.NumberTheory.PiExponent.Approximation.SerreSectionLifting
+[504/843] Built OAI.NumberTheory.PiExponent.Ampleness.ComponentAmpleDescent
+[505/843] Built OAI.NumberTheory.PiExponent.Cohomology.LineCohomologyDimension
+[506/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoordinateFinite
+[507/843] Built OAI.NumberTheory.PiExponent.Cohomology.NilpotentIdealVanishing
+[508/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivity
+[509/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReducedComponentAmple
+[510/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerCutoff
+[511/843] Built OAI.NumberTheory.PiExponent.Cohomology.CohomologyFinite
+[512/843] Built OAI.NumberTheory.PiExponent.Ampleness.NilpotentAmpleDescent
+[513/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalBlowupJetSurjectivity
+[514/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetSupport
+[515/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveVertexCompatibility
+[516/843] Built OAI.NumberTheory.PiExponent.Ampleness.IntegralComponentAmple
+[517/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveFiniteCoordinates
+[518/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupJetReesReduction
+[519/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetQuotient
+[520/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSpaceFinite
+[521/843] Built OAI.NumberTheory.PiExponent.Cohomology.AmpleCohomologyFinite
+[522/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateTranscendenceBasis
+[523/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialNormalNonzero
+[524/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetPolynomial
+[525/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiEffectivity
+[526/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleCurveDegreePositive
+[527/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleFiniteProjectiveEmbedding
+[528/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeNormalRigidity
+[529/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetCoefficientFrame
+[530/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetCoefficientInterface
+[531/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleDivisorDimensionBase
+[532/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiAmpleFromSections
+[533/843] Built OAI.NumberTheory.PiExponent.Approximation.GenericNormalRigidity
+[534/843] Built OAI.NumberTheory.PiExponent.Approximation.FibreNormalRigidity
+[535/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveDegreeLaws
+[536/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentsDimension
+[538/843] Built OAI.NumberTheory.PiExponent.Cohomology.AmpleLineCohomology
+[539/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedFiltrationLength
+[540/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PointLengthEquiv
+[541/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionPrimeFiltration
+[542/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveRegularEuler
+[543/843] Built OAI.NumberTheory.PiExponent.Approximation.GenericFibreRigidity
+[544/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RamifiedPointMap
+[545/843] Built OAI.NumberTheory.PiExponent.Cohomology.LocalIntersectionEulerFiltration
+[546/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveTensorEuler
+[547/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SeparablePointLength
+[548/843] Built OAI.NumberTheory.PiExponent.Approximation.OrdinaryComponentRigidity
+[549/843] Built OAI.NumberTheory.PiExponent.Cohomology.LocalIntersectionRegularEuler
+[550/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousPrimeFactor
+[551/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousSections
+[552/843] Built OAI.NumberTheory.PiExponent.Polynomials.GradedSubring
+[553/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionMinimalSum
+[554/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousPrimeFiltration
+[555/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.QuotientSections
+[556/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousSubmoduleGrading
+[557/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousComponentLength
+[558/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeHilbertDegree
+[559/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedMonomialImage
+[560/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousIdealStep
+[561/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveLocalAssociativity
+[562/843] Built OAI.NumberTheory.PiExponent.Polynomials.CoordinateQuotientGrading
+[563/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.HilbertGrowthComparison
+[564/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularHilbertStep
+[565/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousQuotientDimension
+[566/843] Built OAI.NumberTheory.PiExponent.Analysis.HilbertSeries
+[567/843] Built OAI.NumberTheory.PiExponent.Approximation.RegularComponentSection
+[568/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentLocalLengths
+[569/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CumulativeHilbertSections
+[570/843] Built OAI.NumberTheory.PiExponent.Polynomials.HilbertPolynomialBase
+[571/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ColonHilbertStep
+[572/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedCompactification
+[573/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.HilbertZeroVariables
+[574/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularPrefixes
+[575/843] Built OAI.NumberTheory.PiExponent.Analysis.ColonSeriesTelescope
+[576/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentCutLengths
+[577/843] Built OAI.NumberTheory.PiExponent.Analysis.RegularSequenceSeries
+[578/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.HilbertDenominatorReduction
+[579/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionQuotientTransport
+[580/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveDenseChart
+[581/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousHilbertExistence
+[583/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CompleteIntersectionHilbert
+[584/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalIntersectionFormula
+[585/843] Built OAI.NumberTheory.PiExponent.Polynomials.ConeHomogeneousEquations
+[586/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PositiveDimensionalHilbert
+[587/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveCycleLengths
+[588/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSpaceIntegral
+[589/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalizedOneCutPropagation
+[590/843] Built OAI.NumberTheory.PiExponent.Polynomials.ColonHilbertPolynomial
+[591/843] Built OAI.NumberTheory.PiExponent.Geometry.ConePrimeProperties
+[592/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousHilbertPolynomial
+[593/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConeEquationLength
+[594/843] Built OAI.NumberTheory.PiExponent.Geometry.ProperHypersurfaceHilbert
+[595/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveCycleEuler
+[596/843] Built OAI.NumberTheory.PiExponent.Ampleness.ProjectiveO1Ample
+[597/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeDegreeExistence
+[598/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ConeRegularSequence
+[599/843] Built OAI.NumberTheory.PiExponent.Polynomials.HilbertPolynomial
+[600/843] Built OAI.NumberTheory.PiExponent.Polynomials.MixedSlopePolynomial
+[601/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveCycleNumerical
+[603/843] Built OAI.NumberTheory.PiExponent.Ampleness.CurveNormalizationPolarization
+[604/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.HilbertMultiplicityFiltration
+[605/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialCoordinateMinpolyQuotient
+[606/843] Built OAI.NumberTheory.PiExponent.Cohomology.EulerPolynomialDegree
+[607/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TriangularLocalParameters
+[608/843] Built OAI.NumberTheory.PiExponent.Polynomials.NatToIntGrading
+[609/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ComponentMultiplicityBound
+[610/843] Built OAI.NumberTheory.PiExponent.Geometry.CurvePlaceSectionDivisor
+[611/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TriangularLocalParametersAssembly
+[612/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ComponentMultiplicitySum
+[613/843] Built OAI.NumberTheory.PiExponent.Ampleness.NakaiInductionStep
+[614/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.TriangularLocalParametersTransport
+[616/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialCumulative
+[617/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerCartier
+[618/843] Built OAI.NumberTheory.PiExponent.Geometry.CurvePlaceSectionOrder
+[619/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialFrame
+[620/843] Built OAI.NumberTheory.PiExponent.Approximation.NumericalSlopeInduction
+[621/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialPoleBound
+[622/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameResidueDirections
+[623/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerDimension
+[624/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerCartierAmple
+[625/843] Built OAI.NumberTheory.PiExponent.Approximation.NumericalThresholdStep
+[626/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedPolynomialPole
+[627/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialGrowthRanks
+[628/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveContact
+[629/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerAmpleDimension
+[630/843] Built OAI.NumberTheory.PiExponent.Jets.FormalLogJet
+[631/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeHilbertComparison
+[632/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedMonomialPole
+[633/843] Built OAI.NumberTheory.PiExponent.Approximation.FrameEquationFamily
+[634/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerRestriction
+[635/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CompleteIntersectionComponentBound
+[636/843] Built OAI.NumberTheory.PiExponent.Analysis.FormalLogTruncation
+[637/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeCutBudget
+[638/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedMonomialLattice
+[639/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedSectionOrder
+[640/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerTop
+[641/843] Built OAI.NumberTheory.PiExponent.Analysis.FormalLogTailOrder
+[642/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RetainedIntersectionCycles
+[643/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RetainedMinimalPrimeFamily
+[644/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveLatticePullback
+[645/843] Built OAI.NumberTheory.PiExponent.Jets.FormalBranchEvaluation
+[646/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerSlope
+[647/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveComponentRigidity
+[648/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.NaturalMultiplicityPropagation
+[650/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveLatticeOrder
+[651/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateTranscendenceLocalization
+[652/843] Built OAI.NumberTheory.PiExponent.Jets.DVRBranchJet
+[653/843] Built OAI.NumberTheory.PiExponent.Jets.FormalBranchCoordinates
+[654/843] Built OAI.NumberTheory.PiExponent.Jets.TaylorRectangular
+[655/843] Built OAI.NumberTheory.PiExponent.Polynomials.CoefficientLocalizationMaximal
+[656/843] Built OAI.NumberTheory.PiExponent.Polynomials.RationalResidueCoefficientField
+[657/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SplitCoordinateClosedPoint
+[658/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveContactSum
+[659/843] Built OAI.NumberTheory.PiExponent.Jets.FormalBranchContact
+[660/843] Built OAI.NumberTheory.PiExponent.Jets.FrameTransverseMultiplicity
+[661/843] Built OAI.NumberTheory.PiExponent.Jets.OrdinaryTaylor
+[662/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.SplitClosedPointCompatibility
+[663/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialPrimeClosedPointEquiv
+[664/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveCenters
+[665/843] Built OAI.NumberTheory.PiExponent.Analysis.LogarithmicContactIdeal
+[666/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeFrameMultiplicity
+[667/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.OrdinaryMultiplicity
+[668/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateBasisSplitting
+[669/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialLocalUnmixedness
+[670/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffineClosedPointLocalization
+[671/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialMaximalHeight
+[672/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PairResolutionShortComplex
+[673/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateSliceLength
+[674/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.ClosedPointLocalDimension
+[675/843] Built OAI.NumberTheory.PiExponent.Polynomials.PowerCoverExponents
+[676/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularPairExtObstruction
+[677/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffinePrimeDimensionBridge
+[678/843] Built OAI.NumberTheory.PiExponent.Polynomials.ShiftedFreeGrading
+[679/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialAssociatedLocalization
+[680/843] Built OAI.NumberTheory.PiExponent.Approximation.CoordinateSliceComparison
+[681/843] Built OAI.NumberTheory.PiExponent.Polynomials.PowerCoverSubstitution
+[682/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialPrimeDimension
+[683/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularPrefixLocalization
+[684/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrincipalQuotientDimension
+[685/843] Built OAI.NumberTheory.PiExponent.Polynomials.GradedSerre
+[686/843] Built OAI.NumberTheory.PiExponent.Geometry.CurvePrimeHeight
+[687/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalPrefixCutDimension
+[688/843] Built OAI.NumberTheory.PiExponent.Polynomials.PowerCoverBasis
+[689/843] Built OAI.NumberTheory.PiExponent.Ampleness.AmpleDivisorDimension
+[690/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesPolynomialPresentation
+[691/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedH0
+[692/843] Built OAI.NumberTheory.PiExponent.Polynomials.GradedLocalizationExact
+[693/843] Built OAI.NumberTheory.PiExponent.Polynomials.TranslatedPowerCover
+[694/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerPositivity
+[695/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFiniteCover
+[696/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveGlobalPolynomialAlgebra
+[697/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RamifiedPowerLength
+[698/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedCech
+[699/843] Built OAI.NumberTheory.PiExponent.Cohomology.MixedEulerCurveMargin
+[700/843] Built OAI.NumberTheory.PiExponent.Polynomials.GradedLocalizationFree
+[701/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeHypersurfaceEquidimension
+[702/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveGlobalPolynomials
+[703/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.EquidimensionalRetainedCut
+[704/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedCechBound
+[705/843] Built OAI.NumberTheory.PiExponent.Cohomology.NumericalEulerSlopeInputs
+[706/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedCechExactness
+[707/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSectionExtension
+[708/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.MultiplicityCycles
+[709/843] Built OAI.NumberTheory.PiExponent.Polynomials.GlobalPolynomialCoefficientLaw
+[710/843] Built OAI.NumberTheory.PiExponent.Ampleness.NumericalAmplenessTheorem
+[711/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularCutHistory
+[712/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSectionPullback
+[713/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedPolynomialLaurent
+[714/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialLocalRegularParameters
+[715/843] Built OAI.NumberTheory.PiExponent.Polynomials.HomogeneousListHistory
+[716/843] Built OAI.NumberTheory.PiExponent.Polynomials.GlobalPolynomialWeightedBound
+[717/843] Built OAI.NumberTheory.PiExponent.Polynomials.PolynomialLocalLowExt
+[718/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveSectionInterface
+[719/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.AffineLocalRegularBezout
+[720/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesGradedModule
+[721/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.RegularParameterSelection
+[722/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedPolynomialCech
+[723/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.LocalBezout
+[724/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveCoefficientBound
+[726/843] Built OAI.NumberTheory.PiExponent.Polynomials.SimplexFloor
+[727/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesLocalizedChart
+[728/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesCechInjectivity
+[729/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.WeightedBezoutBound
+[730/843] Built OAI.NumberTheory.PiExponent.Polynomials.SimplexUnweighted
+[731/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedFreeCech
+[732/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesLocalizedIntersections
+[733/843] Built OAI.NumberTheory.PiExponent.Polynomials.SurjectiveGradedMap
+[734/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.PrimeWeightedBezout
+[735/843] Built OAI.NumberTheory.PiExponent.Polynomials.GradedSerreStep
+[736/843] Built OAI.NumberTheory.PiExponent.Polynomials.SimplexCounting
+[737/843] Built OAI.NumberTheory.PiExponent.Approximation.OrdinarySliceComparison
+[738/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductChart
+[739/843] Built OAI.NumberTheory.PiExponent.Cohomology.GradedSerreVanishing
+[740/843] Built OAI.NumberTheory.PiExponent.Approximation.InterpolationMatrix
+[741/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedCompactificationImmersion
+[742/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedGeometryScale
+[743/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesCechRecovery
+[744/843] Built OAI.NumberTheory.PiExponent.Approximation.MatrixArithmetic
+[745/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedProjectiveStructure
+[746/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductPower
+[747/843] Built OAI.NumberTheory.PiExponent.Polynomials.SimplexRational
+[748/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductSchemeChart
+[749/843] Built OAI.NumberTheory.PiExponent.Jets.TransverseSliceComparison
+[750/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductAugmentation
+[751/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedCompactificationGeometry
+[752/843] Built OAI.NumberTheory.PiExponent.Polynomials.AuxiliaryPolynomial
+[753/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductFrames
+[754/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductRestriction
+[755/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedAffineParametrization
+[756/843] Built OAI.NumberTheory.PiExponent.Approximation.PersistentWeightComparison
+[757/843] Built OAI.NumberTheory.PiExponent.Jets.FormalAuxiliaryJet
+[758/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFixedChart
+[759/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesProductSchemeRestriction
+[760/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveMonomialMap
+[761/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveWeights
+[762/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedCurveRigidity
+[763/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFixedFrames
+[764/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFixedRestriction
+[765/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveGlobalMonomial
+[766/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFixedPower
+[767/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveFieldRigidity
+[768/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.WeightedChartRingEvaluation
+[769/843] Built OAI.NumberTheory.PiExponent.Jets.FormalJetIndices
+[770/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveGlobalMonomialLocal
+[771/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesFixedPowerRestriction
+[772/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesSheafCechBase
+[773/843] Built OAI.NumberTheory.PiExponent.Jets.PolynomialJetPackets
+[774/843] Built OAI.NumberTheory.PiExponent.Geometry.ProjectiveIntrinsicCoefficientLaw
+[775/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveGlobalCoordinateOrder
+[776/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedMonomialFamilyLattice
+[777/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesSectionInclusion
+[778/843] Built OAI.NumberTheory.PiExponent.Jets.AlgebraicJetPackets
+[779/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesSheafCechNaturality
+[780/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationMorphism
+[781/843] Built OAI.NumberTheory.PiExponent.Jets.OrdinaryAuxiliaryJet
+[782/843] Built OAI.NumberTheory.PiExponent.Jets.CompactJetPolynomial
+[783/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedProjectiveLineBundle
+[784/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizationProjective
+[785/843] Built OAI.NumberTheory.PiExponent.Jets.OrdinaryJetDerivatives
+[786/843] Built OAI.NumberTheory.PiExponent.Cohomology.ReesSheafCechRecovery
+[787/843] Built OAI.NumberTheory.PiExponent.Jets.CompactLogJetIdeal
+[788/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedProjectiveCurveDegree
+[789/843] Built OAI.NumberTheory.PiExponent.Jets.OrdinaryBranchEvaluation
+[790/843] Built OAI.NumberTheory.PiExponent.Geometry.WeightedProjectiveEmbedding
+[791/843] Built OAI.NumberTheory.PiExponent.Ampleness.ReesSheafCanonicalValue
+[792/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveNormalizedDegreeTransfer
+[793/843] Built OAI.NumberTheory.PiExponent.Jets.JetProductLocalization
+[794/843] Built OAI.NumberTheory.PiExponent.Jets.OrdinaryDVRBranchJet
+[795/843] Built OAI.NumberTheory.PiExponent.Ampleness.WeightedProjectiveAmple
+[796/843] Built OAI.NumberTheory.PiExponent.Ampleness.AffineReesCanonicalRecovery
+OMAStatements\S_mo_83550.lean:22:8: warning: declaration uses `sorry`
+[797/843] Built OMAStatements.S_mo_83550
+[798/843] Built OAI.NumberTheory.PiExponent.Jets.JetPowerIdealCoprime
+[799/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.FibreContact
+[800/843] Built OAI.NumberTheory.PiExponent.Ampleness.GlobalReesCanonicalRecovery
+[801/843] Built OMAReductions.R_mo_83550_R1
+[802/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetPackets
+[803/843] Built OAI.NumberTheory.PiExponent.Geometry.PlaceCenteredBranch
+[804/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupJetSurjectivityComplete
+[805/843] Built OAI.NumberTheory.PiExponent.Jets.AffineJetFramedPackets
+[806/843] Built OMAReductions.R_mo_83550_R1_H1_R1
+[807/843] Built OAI.NumberTheory.PiExponent.Jets.JetCenterIdentification
+[808/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveContactFamily
+[809/843] Built OAI.NumberTheory.PiExponent.LocalAlgebra.CoordinateContactBound
+[810/843] Built OMAReductions.R_mo_83550_R1_H1_R1_H1_R1
+[811/843] Built OAI.NumberTheory.PiExponent.Cohomology.CurveDerivativeVanishing
+[812/843] Built OMAReductions.R_mo_83550_R1_H1_R1_H1_R1_H3_R1
+[813/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveInequality
+[814/843] Built OMAReductions.R_mo_83550_R1_H1_R1_H1_R1_H3_R1_H1_R1
+[815/843] Built OAI.NumberTheory.PiExponent.Geometry.CurveInequalityIntrinsic
+[816/843] Built OMAReductions.R_mo_83550_R1_H1_R1_H1_R1_H3_R1_H1_R1_H1_R1
+[817/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveInequality
+[818/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleBlowupGeometry
+[819/843] Built OAI.NumberTheory.PiExponent.Ampleness.BlowupCurveMargin
+PinnedH1Inputs.lean:109:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'MO83550.PinnedEndpoint.h1_of_fixed_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+[820/843] Built PinnedH1Inputs
+[821/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveImage
+[822/843] Built OAI.NumberTheory.PiExponent.Ampleness.WeightedAffineFrame
+[823/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleBlowupMargin
+[824/843] Built OAI.NumberTheory.PiExponent.Ampleness.ExceptionalCurveDegree
+[825/843] Built OAI.NumberTheory.PiExponent.Approximation.AdmissibleMatrixFrame
+[826/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveCoordinates
+[827/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleBlowupPolarization
+[828/843] Built OAI.NumberTheory.PiExponent.Jets.AdmissibleJetPackets
+[829/843] Built OAI.NumberTheory.PiExponent.Polynomials.WeightedHomogeneousSubstitution
+[830/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveModel
+PinProofs.lean:362:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.eta_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:349:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.A`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:354:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.theta_lt_A`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:358:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.one_lt_C`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:348:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.theta`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:360:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.B_lt_C_theta`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:352:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.eta`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:356:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.B_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:361:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.C_theta_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:363:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.eta_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:347:10: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:353:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.theta_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:350:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.B`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:355:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.A_lt_B`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:364:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.gap_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:351:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.C`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:357:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.approximation_gap`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:359:2: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.B_lt_inv_C`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:347:10: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:378:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.A_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:380:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.B_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:382:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.C_pos`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:384:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.A_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:386:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.theta_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:388:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.CB_lt_one`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:392:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.one_lt_C_theta_div_B`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:396:8: warning: The namespace `Parameters` is duplicated in the declaration `MO83550Pin.Parameters.OAI.PiExponent.Parameters.one_lt_B_div_A`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:1614:8: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.multiIndex_apply`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:1617:0: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.shifted_X_pow`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:1642:0: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.shift_monomial_one`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:1705:0: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.row_coefficient_identity`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:1740:0: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.rowScalar_ne_zero_le`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:1790:0: warning: automatically included section variable(s) unused in theorem `MO83550Pin.RankLoss.OAIPi.PiExponent.RowTranslation.multi_choose_product_le_four_pow`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+PinProofs.lean:5302:4: warning: The namespace `RankLoss` is duplicated in the declaration `MO83550Pin.RankLoss.OMA.FCHRankLoss.RankLoss`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+PinProofs.lean:5502:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+[831/843] Built PinProofs
+[832/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleCurveModelDegrees
+[833/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedPullbackDegree
+'MO83550Pin.limit_of_homogeneous_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+[834/843] Built JetConditionalLimit
+[835/843] Built OAI.NumberTheory.PiExponent.Geometry.AdmissibleCurveDegreeData
+[836/843] Built OAI.NumberTheory.PiExponent.Approximation.WeightedGlobalSectionBound
+[837/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleBlowupAmple
+'MO83550PullbackGeometry.eventual_section_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+[838/843] Built HomogeneousPullback
+[839/843] Built OAI.NumberTheory.PiExponent.Ampleness.AdmissibleJetAmpleness
+'MO83550Jet.polynomialIdeal_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO83550Jet.homogeneous_quotient_of_jetRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MO83550Jet.eventual_homogeneous_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+[840/843] Built JetQuotient
+[841/843] Built OAI.NumberTheory.PiExponent.Jets.AdmissibleJetSurjectivity
+'MO83550.PinnedEndpoint.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+[842/843] Built PinnedH1
+[843/843] Built SquareSine
+Verified build of 843 Lean modules (753 compiled in this invocation)
