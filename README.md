@@ -4,6 +4,8 @@ Preprints and formal AI-researched proofs driven by Ryan Matthew Casper.
 
 ## Preprints
 
+- **December 3, 2026:** [A wider irrationality range for rational-base Lambert series](preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026/README.md) — proves irrationality for reduced bases $a/b>1$ with $b^{406}<a^{233}$, including $46/9$ and $333/28$, with a Lean formalization.
+
 - **November 25, 2026:** [The tails of the Flint Hills and Cookson Hills series decay with exponent one](preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/README.md) — a two-sided tail estimate for rationally shifted sine series, with Lean proofs and hosted verification.
 - **November 25, 2026:** [The irrationality exponent of π² is less than 4.589897](preprints/The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026/README.md) — translated prime intervals improve the upper bound for unrestricted rational approximation to π².
 - **October 13, 2026:** [The irrationality exponent of log(2) + ∛2 is at most 6](preprints/The-irrationality-exponent-of-log-2-plus-cuberoot2-is-at-most-6-October-12-2026/README.md) — cubic extension of the affine determinant bound, with manuscript, Lean formalization, and retained hosted verification evidence.

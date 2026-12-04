@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A wider irrationality range for rational-base Lambert series},
+  pdfauthor={Ryan Matthew Casper}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ord}{\operatorname{ord}}
+\title{A wider irrationality range for rational-base Lambert series}
+\author{Ryan Matthew Casper}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chowla asked whether the Lambert series is irrational at every rational
+base greater than one.
+For coprime integers $a>b\ge1$ with $b^{406}<a^{233}$, we prove that
+$\sum_{n\ge1}((a/b)^n-1)^{-1}$ is irrational. We count collisions
+within the residue classes of the selected rows and columns of
+Lambrinoudis's bordered Lambert determinant. The stronger pole bound
+at each root of unity gives the denominator saving. This proves
+irrationality of the Lambert series at $46/9$, a case beyond the earlier
+pole bounds at the same determinant parameters. The range also includes $333/28$, which the symmetric-gap construction
+reaches separately.
+A Lean formalization proves the range theorem and derives both
+irrationality results from it.
+\end{abstract}
+
+\section{The range}
+
+For real $p>1$ write
+\[
+ F(p)=\sum_{j\ge1}\frac{1}{p^j-1}=\sum_{i,j\ge1}p^{-ij}.
+\]
+Both sums converge absolutely. Chowla~\cite[p.~171]{chowla1947}
+conjectured that $F(p)$ is irrational for every rational $p>1$.
+Erd\H{o}s~\cite{erdos1948} proved this for integer $p>1$.
+The rational-base conjecture is listed as Erd\H{o}s problem 1049~\cite{erdos}.
+
+\begin{theorem}\label{thm:main}
+Let $a>b\ge1$ be coprime integers. If $b^{406}<a^{233}$, then $F(a/b)$
+is irrational.
+\end{theorem}
+
+\begin{corollary}\label{cor:values}
+Both $F(46/9)$ and $F(333/28)$ are irrational.
+\end{corollary}
+
+The condition in Theorem~\ref{thm:main} is
+$\log b/\log a<233/406$. The corollary follows from the exact comparisons
+$9^{406}<46^{233}$ and $28^{406}<333^{233}$.
+
+Lambrinoudis~\cite{lambrinoudis} introduced the bordered Lambert
+determinant with independent row and column parameters. His
+irrationality bound gives a cutoff of $0.5732901099\ldots$ for
+$\log b/\log a$. The December 2 manuscript~\cite{bordered} gives a
+negative-index presentation, an origin estimate by disjoint paths,
+and a pole estimate from two blocks of the power matrix. Its displayed
+consecutive equal-width estimates give a cutoff of
+$0.5736209749\ldots$ at width $7/100$.
+
+We count the pairs of indices that collide modulo the root order within
+each of the two blocks. The symmetric example, which reaches $333/28$,
+uses the same set of indices on both axes. With unequal borders the
+row and column counts can differ. At the parameters for $46/9$, taking
+their minimum pole allowance improves the range even when we give the
+earlier estimates the same bounds at zero, at infinity, and on the
+positive real axis.
+
+\section{The matrix and its pole bounds}\label{sec:poles}
+
+For nonnegative integers $s,t$, set
+\[
+ M_{st}(p,Y)=p^{st}\left(Y+\sum_{\ell=1}^s\frac1{1-p^\ell}\right)
+       +\sum_{j=0}^{t-1}\frac{p^{sj}}{1-p^{t-j}}.
+\]
+If $q=p^{-1}$ and $p>1$, removing the first $s$ rows and then the
+first $t$ columns of the double series gives
+\begin{equation}\label{eq:tail}
+ M_{st}(p,F(p))=p^{st}\sum_{i>s,\,j>t}q^{ij}
+                =\sum_{i,j\ge1}q^{ij+sj+ti}.
+\end{equation}
+In particular $M_{st}=M_{ts}$ as a rational-function identity.
+Indeed the difference is independent of $Y$ and vanishes for every
+real $p>1$ by \eqref{eq:tail}.
+
+Choose positive $h$ and nonnegative border sizes $m_R,m_C$. Let $S$
+and $T$ be increasing sets of $h+m_C$ and $h+m_R$ nonnegative
+integers, respectively. Use the ordered row and column sets
+\[
+ {\cal R}=[-m_R,0)\cup S,\qquad {\cal C}=[-m_C,0)\cup T,
+\]
+where integer indices are understood. Put
+\begin{equation}\label{eq:Z}
+ Z_{st}=
+ \begin{cases}
+ M_{st}(p,Y)&s,t\ge0,\\
+ p^{st}&\text{exactly one of }s,t\text{ is negative},\\
+ 0&s,t<0,
+ \end{cases}
+ \qquad \Delta_h(p,Y)=\det Z .
+\end{equation}
+A nonzero determinant product uses exactly $h$ entries of the
+nonnegative block, so $\deg_Y\Delta_h\le h$.
+
+For the symmetric example take $h=1000n$, $m_R=m_C=70n$, and
+\begin{equation}\label{eq:symmetric}
+ S=T=[0,n)\cup[17n,1086n).
+\end{equation}
+At a primitive root of order $400n$, translating the full index set
+by $70n$ gives intervals $[0,71n)$ and $[87n,1156n)$. Each residue
+class has two indices from the long interval, and $269n$ classes have
+one more. The $71n$ residues in the short interval are disjoint from
+those extra classes. There are therefore $340n$ classes of size
+three. Splitting such a class between two blocks leaves at least
+one pair together. The next lemma makes this count a saving in the
+pole exponent.
+
+For an integer $e\ge1$, let $n_{{\cal R},j}(e)$ and
+$n_{{\cal C},j}(e)$ be the sizes of the residue classes $j$ modulo $e$
+in the full row and column sets. Define
+\[
+ B(k)=\left\lfloor\frac k2\right\rfloor
+      \left(\left\lceil\frac k2\right\rceil-1\right),\qquad
+ C_{\cal R}(e)=\sum_{j=0}^{e-1} B(n_{{\cal R},j}(e)),
+\]
+and define $C_{\cal C}(e)$ in the same way. Write
+\begin{equation}\label{eq:allowance}
+ U_h(e)=\#\{s\in S:s\ge e\}+\#\{t\in T:t\ge e\},\qquad
+ f_h(e)=\min\{U_h(e),h-C_{\cal R}(e),h-C_{\cal C}(e)\}.
+\end{equation}
+
+\begin{lemma}\label{lem:poles}
+At every primitive $e$th root of unity $\zeta$,
+$\ord_\zeta\Delta_h(p,Y)\ge-f_h(e)$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=p-\zeta$. The denominators in a single entry have at
+most simple poles. Multiplying the rows and columns of nonnegative
+index at least $e$ by $\lambda$ clears the poles, since the other
+entries involve only factors $1-p^k$ with $0<k<e$ or powers of $p$.
+This gives the bound $U_h(e)$.
+
+For the row count multiply only the nonnegative block by $\lambda$.
+The resulting matrix $\widehat Z$ has determinant
+$\lambda^h\Delta_h$. For finite index sets $I,J$ write
+$V_{IJ}=(p^{ij})_{i\in I,j\in J}$. Let
+$J=[-m_C,0)\cup\{0,\ldots,\max T\}$.
+Let $P_{\cal R},P_{\cal C}$ be the diagonal projections onto the
+nonnegative indices and let $L$ be the diagonal matrix on
+$\cal R$ whose entry is $1$ when $s<0$ and
+$\lambda(Y+\sum_{\ell=1}^s(1-p^\ell)^{-1})$ otherwise. With
+\[
+ W_{jt}=\begin{cases}
+ 1&j=t<0,\\
+ \lambda/(1-p^{t-j})&0\le j<t,\\
+ 0&\text{otherwise},
+ \end{cases}
+\]
+the regularized matrix is
+\[
+ \widehat Z=L V_{{\cal R}{\cal C}}P_{\cal C}
+              + P_{\cal R} V_{{\cal R}J}W.
+\]
+All these entries are regular at $\zeta$. The intermediate nonnegative
+indices in $J$ include those absent from $T$.
+
+Expand the determinant by choosing one summand in each row.
+Laplace expansion by the two resulting row sets, followed by
+Cauchy--Binet in the intermediate columns, expresses every term
+using one power-matrix minor for each row set, times regular
+factors. In a power minor, a pair of row indices equal modulo $e$
+contributes a factor divisible by $\lambda$. This follows by
+Vandermonde divisibility in the nodes $p^s$. Negative exponents can
+be removed by multiplying each row of the minor by a power of its
+node, which is a unit at $\zeta$.
+
+A class of size $k$ split into parts of size $l$ and $k-l$ contributes
+at least
+$\binom l2+\binom{k-l}2\ge B(k)$ such factors. The restriction that
+negative rows come from the first summand preserves this lower bound.
+Thus $\ord_\zeta\det\widehat Z\ge C_{\cal R}(e)$. Subtracting $h$
+gives the second allowance in \eqref{eq:allowance}. By symmetry
+of $M$, transposing exchanges the row and column sets. The same
+argument on the transpose gives the third allowance for the same
+determinant.
+\end{proof}
+
+For \eqref{eq:symmetric}, the count at order $400n$ gives
+$h-C_{\cal R}(400n)=660n$. The two counts agree there. Keeping them
+separate will matter for the shifted intervals below.
+
+\section{Size, degree, and order at zero}\label{sec:estimates}
+
+Write $S=\{s_0<\cdots<s_{r_h-1}\}$ and
+$T=\{t_0<\cdots<t_{s_h-1}\}$, where $r_h=h+m_C$ and $s_h=h+m_R$.
+
+\paragraph{Positive real axis.}
+At fixed $p>1$ the determinant at $Y=F(p)$ is nonzero, and
+\begin{equation}\label{eq:real}
+ 0<|\Delta_h(p,F(p))|
+ \le p^{-E_h+O_p(h\log(2h))}
+\end{equation}
+when $m_R,m_C=O(h)$, where
+\begin{equation}\label{eq:Eh}
+ E_h=\sum_{\ell=1}^{r_h}s_{r_h-\ell}\ell
+          +\sum_{\ell=1}^{s_h}t_{s_h-\ell}\ell
+          +\sum_{\ell=1}^h(m_C+\ell)(m_R+h+1-\ell).
+\end{equation}
+To see this, put $v_j=(q^{sj})_{s\in S}$ and
+$w_i=(q^{ti})_{t\in T}$. In a finite truncation of \eqref{eq:tail},
+expand in the borders and use Cauchy--Binet on the core.
+Up to a global sign the resulting terms are
+\[
+ \det(v_1,\ldots,v_{m_C},v_{j_1},\ldots,v_{j_h})\,
+ \det(w_1,\ldots,w_{m_R},w_{i_1},\ldots,w_{i_h})\,
+ \det(q^{i_\ell j_k})_{\ell,k=1}^h
+\]
+with increasing lists $j_1<\cdots<j_h$, $i_1<\cdots<i_h$.
+Terms repeating a forced border node vanish. All other terms have
+the same sign. Each determinant is a generalized Vandermonde on
+decreasing positive nodes with increasing exponents (or its
+transpose). Its quotient by the ordinary Vandermonde is a Schur
+polynomial, positive on positive variables.
+
+Rearrangement bounds the absolute value of each determinant by
+its size factorial times its largest permutation monomial. For
+the first outer determinant, a sorted list of node indices
+$n_1,\ldots,n_{r_h}$ gives exponent
+$\sum_\ell s_{r_h-\ell}n_\ell$ in that monomial. The other outer
+determinant has the corresponding bound with $T$. The inner bound
+has exponent $\sum_\ell i_\ell j_{h+1-\ell}$. The smallest lists are
+$j_\ell=m_C+\ell$ and $i_\ell=m_R+\ell$, giving \eqref{eq:Eh}.
+Increasing either list increases the inner exponent by at least
+the total increment, and the outer exponents are nondecreasing.
+Summing over all increments costs at most $(1-q)^{-2h}$. The
+factorials give the remaining factor in \eqref{eq:real}.
+The bound proves absolute convergence of the expansion, and the
+nonzero summand from the smallest lists proves nonvanishing.
+
+\paragraph{Infinity.}
+For fixed rational $Y$ each nonzero entry has degree at infinity at
+most $st$. In a maximizing assignment, the negative columns use the
+smallest $m_C$ nonnegative rows and the negative rows use the
+smallest $m_R$ nonnegative columns. Swapping an available smaller
+nonnegative index into either border pairing increases the sum.
+Sorting within the two pairings and the remaining core yields
+\begin{equation}\label{eq:Kh}
+ \deg_\infty\Delta_h
+ \le \sum_{i=0}^{h-1}s_{m_C+i}t_{m_R+i}
+   -\sum_{i=0}^{m_C-1}(m_C-i)s_i
+   -\sum_{i=0}^{m_R-1}(m_R-i)t_i .
+\end{equation}
+
+\paragraph{Origin.}
+Laplace expansion in the two borders costs at worst
+\begin{equation}\label{eq:borderzero}
+ -\sum_{j=1}^{m_C}j s_{h+j-1}-\sum_{j=1}^{m_R}j t_{h+j-1},
+\end{equation}
+by using the largest allowed nonnegative indices in the two border
+pairings. We bound every remaining $h$-row, $h$-column core minor.
+On nonnegative indices the core is $B_0 V C+V T_0$, where
+$V=(p^{sj})_{s\in S,\,0\le j\le\max T}$, $C$ selects the columns
+in $T$, $B_0$ is diagonal with entries
+$Y+\sum_{\ell=1}^s(1-p^\ell)^{-1}$, and
+$(T_0)_{jt}=(1-p^{t-j})^{-1}$ for $j<t$ and zero otherwise.
+
+Use a set $P$ of columns from $B_0VC$ and the remaining set $Q$
+from $VT_0$. Cauchy--Binet selects intermediate indices $J'$ of
+size $|Q|$. Put $u_k=\#\{t\in P\cup Q:t\ge k\}$. If a
+permutation of the triangular minor is nonzero, the number
+of paths crossing cut $k\ge1$ is
+\[
+ d_k=\#\{j\in J':j<k\}-\#\{t\in Q:t<k\},\qquad
+ 0\le d_k\le\min(k,u_k).
+\]
+The other determinant has columns $B_0 v_t$ for $t\in P$ and $v_j$
+for $j\in J'$, where $v_i$ denotes column $i$ of $V$ here.
+Since $|J'|=|Q|$, the definition of $d_k$ gives
+$\#(P\cap[k,\infty))+\#(J'\cap[k,\infty))=u_k-d_k$.
+This counts column indices with multiplicity.
+Since $B_0$ is regular at zero, the order paid at
+cut $k$ is at least the sum of the smallest $u_k-d_k$ allowed
+row indices.
+
+To bound the triangular minor, use the path expansion of
+\cite{bordered}. In the expansion
+$(1-p^{t-j})^{-1}=\sum_{d\ge0}p^{d(t-j)}$, a path in mode $d$
+passes through the vertices $(k,d)$ of weight $p^d$ for
+$j<k\le t$. Intersecting path families cancel in pairs by exchanging
+the tails at the first shared vertex in cut order, breaking ties
+by mode and source index. The exchange preserves the weight and
+transposes two sinks. In a disjoint family, the $d_k$ modes at
+cut $k$ are distinct and sum to at least $\binom{d_k}{2}$.
+Every path has positive length, so a mode above a prescribed
+degree cannot affect that coefficient. Finite mode truncations
+therefore stabilize coefficientwise.
+
+It follows that the core order is at least
+\begin{equation}\label{eq:core-cut}
+ \sum_{k=1}^{\max T}
+ \min_{0\le d\le\min(k,u_k)}
+ \left(\sum_{i=0}^{u_k-d-1}s_i+\binom d2\right),
+\end{equation}
+with the minimum over integers. The minimum is nondecreasing in
+$u_k$. When $u_k$ decreases by one, remove a row-cost term when
+$u_k>d$, or decrease $d$ when $u_k=d>0$. We can therefore use
+the smallest $h$ columns of $T$ to define $u_k$. This choice
+minimizes all the $u_k$ at once. Applying the same argument
+to the transpose gives a second lower bound on the same order.
+
+\section{Clearing denominators and specialization}\label{sec:criterion}
+
+Both index choices below come from fixed half-open intervals scaled
+by $h$, with integer endpoints at each allowed height. For $t>0$ let
+$H_{\cal R}(t)$ be the integral over $z\in[0,t)$ of $B$ of the
+number of points $z+jt$, $j\in\mathbb Z$, in the scaled row intervals.
+Define $H_{\cal C}(t)$ using the column intervals. Let $U(t)$ be the
+total length of the two nonnegative sets above $t$, counted on
+their respective axes, and let $L_*$ be their largest endpoint.
+For $t=e/h$ each residue cell of width $1/h$ has the same count
+as its left endpoint. Thus $hH_{\cal R}(e/h)=C_{\cal R}(e)$,
+and the same identity holds for the columns. Also
+$hU(e/h)=U_h(e)$.
+
+Put
+\begin{equation}\label{eq:integral}
+ I=\int_0^{L_*}t\min\{U(t),1-H_{\cal R}(t),1-H_{\cal C}(t)\}\,dt,
+ \qquad D=\frac6{\pi^2}I.
+\end{equation}
+Set $D_h(p)=\prod_{e\le\max(\max S,\max T)}\Phi_e(p)^{f_h(e)}$.
+The exponent $f_h(e)$ may be negative. The signed product
+$D_h$ has degree at infinity $(D+o(1))h^3$. Indeed, on every
+compact subinterval away from zero the profiles are piecewise
+affine. The summatory totient formula
+$\sum_{e\le z}\varphi(e)=3z^2/\pi^2+O(z\log(2z))$
+and partial summation give the integral on that interval.
+Each residue class has $O(h/e)$ indices for $e$ in range, so
+$|f_h(e)|=O(h^2/e)$ and the omitted part $e<\epsilon h$
+costs $O(\epsilon h^3)$. The integrand is bounded near zero.
+
+For $p>1$ every $\Phi_e(p)$ is positive, and the cyclotomic
+product formula gives
+\[
+ |\log\Phi_e(p)-\varphi(e)\log p|
+ \le\sum_{k\mid e}|\log(1-p^{-k})|=O_p(1).
+\]
+Since $\sum_e |f_h(e)|=O(h^2\log(2h))$, this also gives
+$\log D_h(p)=(D+o(1))h^3\log p$.
+
+\begin{proposition}\label{prop:criterion}
+Suppose the bounds of Section~\ref{sec:estimates} have leading
+constants $E_h=Eh^3+o(h^3)$, $\deg_\infty\Delta_h\le Kh^3+o(h^3)$,
+and $\ord_0\Delta_h\ge Ah^3-o(h^3)$. If $A>0$ and $K+E>0$, then
+$F(a/b)$ is irrational whenever $a>b\ge1$ and
+\[
+ \frac{\log b}{\log a}<\theta,\qquad
+ \theta=\frac{A+E-D}{K+E}.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose $Y=F(a/b)$ is rational with positive denominator $d$.
+First multiply $\Delta_h$ by $d^h\prod_e\Phi_e^h$ over the
+range of $D_h$. This clears all denominators except powers of
+$p$, since at most $h$ entries from the core occur in any
+nonzero determinant product. Lemma~\ref{lem:poles} allows
+exact division by each $\Phi_e^{h-f_h(e)}$. The powers of $p$
+are units at these roots. Monic division after clearing those
+powers preserves integral Laurent coefficients, even when
+$f_h(e)<0$.
+
+Thus $Q_h=d^h D_h\Delta_h$ is an integer Laurent polynomial.
+It has order $o_h\ge Ah^3-o(h^3)$ at zero since the cyclotomic
+factors are units there. The integer polynomial $p^{-o_h}Q_h$
+has degree $k_h\le(K+D+o(1))h^3-o_h$. At $p=a/b$ its value
+multiplied by $b^{k_h}$ is a nonzero integer by \eqref{eq:real}.
+Its logarithmic absolute value is at most
+\[
+ h^3\bigl((K+E)\log b-(A+E-D)\log a+o(1)\bigr).
+\]
+Here the order at zero contributes $-o_h(\log(a/b)+\log b)
+=-o_h\log a$. The displayed strict inequality makes this bound
+negative for all sufficiently large heights, a contradiction.
+\end{proof}
+
+\section{Two choices of indices}\label{sec:applications}
+
+\paragraph{The symmetric gap.}
+In \eqref{eq:symmetric} write $w=7/100$, $c=1/1000$, $g=16/1000$,
+and $r=1+w$. Then the ordered nonnegative indices are
+$s_i=t_i=i+gh\,\mathbf1_{i\ge ch}$. In \eqref{eq:Eh} the gap adds
+$2gh\sum_{\ell=1}^{(r-c)h}\ell$. In \eqref{eq:Kh} it changes the
+core square sum on $[wh,rh)$ and the border sum on $[0,wh)$.
+The resulting constants are
+\begin{align*}
+ E&=\tfrac12+2w+2w^2+w^3/3+g(r-c)^2,\\
+ K&=\tfrac13+w+w^2-w^3/3
+       +g(r^2-w^2)+g^2(r-w)-g(w-c)^2 .
+\end{align*}
+For the origin, let $u(k)$ be the length above $k$ in
+$[0,c)\cup[c+g,1+g)$. The sum of the smallest $vh$ allowed
+row indices is $h^2(v^2/2+g(v-c)_+)+O(h)$.
+After scaling the cuts and the number of paths by $h$,
+\eqref{eq:core-cut} divided by $h^3$ yields
+\[
+ J=\int_0^{1+g}\min_{0\le d\le\min(k,u(k))}
+       \left(\frac{(u(k)-d)^2+d^2}{2}+g(u(k)-d-c)_+\right)\,dk .
+\]
+Rounding a scaled minimizer changes the unscaled cost by $O(h)$
+per cut, and the piecewise polynomial integral is the limit of the
+resulting Riemann sums. The border cost \eqref{eq:borderzero}
+gives $A=J-w^2-2w^3/3-gw^2$.
+
+\paragraph{Unequal shifted intervals.}
+Choose
+\begin{equation}\label{eq:asymmetric}
+ (v,w,x,y)=(9,8,3,5)/160,\quad r=1+w,\quad s=1+v,\quad
+ m_R=vh,\quad m_C=wh,
+\end{equation}
+where $h$ runs through multiples of $160$. Here
+$S=[xh,(x+r)h)$ and $T=[yh,(y+s)h)$. In \eqref{eq:Eh} the
+outer sums give $(r^3+s^3)/6+(xr^2+ys^2)/2$ after division by
+$h^3$ and passage to the limit. The inner sum gives
+$wv+(w+v)/2+1/6$. The degree bound \eqref{eq:Kh} gives
+\[
+ K=(x+w)(y+v)+(x+w+y+v)/2+1/3
+       -(xw^2+yv^2)/2-(w^3+v^3)/6 .
+\]
+For the origin the smallest $h$ column indices occupy
+$[yh,(y+1)h)$. Thus the scaled count is
+$u(k)=\min(1,(1+y-k)_+)$ and the integrand of \eqref{eq:core-cut}
+is minimized at $d=\min(k,u(k),(u(k)+x)/2)$. Write $J(x,y)$ for
+the integral of $(u-d)^2/2+x(u-d)+d^2/2$ over $[0,1+y]$, with
+this choice of $d$. The same rounding argument applies. Using
+the better origin estimate in the two directions gives
+\[
+ A=\max\{J(x,y),J(y,x)\}
+        -\big((1+x)w^2+(1+y)v^2\big)/2-(w^3+v^3)/3 .
+\]
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Choice & $A$ & $E$ & $K$\\
+\midrule
+Symmetric gap & $\dfrac{21866881}{187500000}$ & $\dfrac{250574441}{375000000}$ & $\dfrac{53317353}{125000000}$\\[7pt]
+Unequal intervals & $\dfrac{614107}{4915200}$ & $\dfrac{1965199}{3072000}$ & $\dfrac{427367}{1024000}$\\[3pt]
+\bottomrule
+\end{tabular}
+\caption{The cubic constants for the two choices.}\label{tab:constants}
+\end{table}
+
+For the symmetric gap the two sets used to compute $H$ in
+\eqref{eq:integral} both translate to
+$[0,w+c)\cup[w+c+g,1+2w+g)$.
+For the unequal intervals their translated forms are
+\[
+ [0,v)\cup[v+x,v+x+r),\qquad [0,w)\cup[w+y,w+y+s).
+\]
+Appendix~\ref{app:certificate} evaluates the origin integrals,
+encloses $I$ in each case, and verifies the constants in
+Table~\ref{tab:constants}. The resulting cutoffs satisfy
+\[
+ \theta_{\mathrm{sym}}>0.5737198119>\frac{179}{312},
+ \qquad
+ \theta_{\mathrm{unequal}}>0.5738953862>\frac{233}{406}.
+\]
+The first construction therefore gives $F(333/28)$ irrational
+by $28^{312}<333^{179}$. The second proves
+Theorem~\ref{thm:main} and covers both bases.
+
+The displayed estimates in \cite{bordered}, applied to consecutive
+indices with equal widths, give the quotient
+\[
+ \frac{47/72+9w/4+3w^2/2-(7/4+9w/2+3w^2)/\pi^2}
+      {5/6+3w+3w^2}.
+\]
+This is below $0.573622$ for every $w\ge0$. Replacing $\pi$ by
+$355/113$ increases the quotient. Subtracting the resulting
+numerator from $0.573622$ times the denominator gives a quadratic
+with positive leading coefficient and negative discriminant.
+The exact inequality $333^{74}<28^{129}$ and
+$74/129>0.573622$ put $333/28$ outside this consecutive
+equal-width estimate.
+
+\section{The same determinant at the unequal parameters}\label{sec:comparison}
+
+Here we identify \eqref{eq:Z} with the earlier matrix and compare
+the pole estimates while holding the real-size, origin, and infinity
+bounds fixed. Write $V=m_R$, $W=m_C$, $X=\min S$, and $Y_0=\min T$.
+Use $z$ for the free Lambert value in the matrix.
+
+For shifted intervals on both axes, Lambrinoudis's bordered matrix
+has parameters $(h,A_{\rm O},b_{\rm O},d_{\rm O},s_{\rm O})
+=(h,W,Y_0+W,V,X+V)$. Its upper row $i$ has evaluation entries
+$p^{ij}$ for $0\le j<W$ and pole entries
+$M_{i+X+V,Y_0+W+j}(p,z)$ for $0\le j<h+V$.
+Its lower row $\ell$ has zero evaluation entries and pole entries
+$p^{(Y_0+W+j)\ell}$ for $0\le\ell<V$.
+
+Multiply row $s$ of \eqref{eq:Z} by $p^{Ws}$ and column $t$
+by $p^{V(t+W)}$. Move the negative rows to the bottom. Divide
+each evaluation column $j=t+W$ by $p^{(X+V)j}$. The border
+entries now have the required forms. The scaled core is
+$p^{W(s+V)+Vt}M_{st}$. The recurrences
+\[
+ M_{s+1,t}=p^tM_{st}-(p^{s+1}-1)^{-1},\qquad
+ M_{s,t+1}=p^sM_{st}-(p^{t+1}-1)^{-1},
+\]
+which follow from \eqref{eq:tail}, identify the desired core
+entry $M_{s+V,t+W}$ after subtracting
+\[
+ p^{W(s+V)}\sum_{k=1}^{V}\frac{p^{(V-k)t}}{p^{s+k}-1},
+ \qquad
+ \sum_{k=1}^{W}\frac{p^{(W-k)(s+V)}}{p^{t+k}-1}.
+\]
+At each upper row the first sum is a combination of lower
+rows, and at each pole column the second is a combination of
+evaluation columns. The zero corner keeps both border blocks
+fixed. The determinant multiplier for these operations is
+\[
+ (-1)^{V(h+W)}
+ p^{\,W\sum_{s\in{\cal R}}s+V\sum_{t\in{\cal C}}(t+W)
+      -(X+V)\binom W2}.
+\]
+For \eqref{eq:asymmetric} Lambrinoudis's parameters are
+$(160,8,13,9,12)n$ with $h=160n$. For \eqref{eq:symmetric}
+the same operations give the square minor of the larger
+bordered matrix with parameters $(1016,70,70,70,70)n$ obtained by
+keeping all borders and restricting the upper rows and pole
+columns to \eqref{eq:symmetric}.
+
+At the unequal parameters, six presentations in Lambrinoudis's
+transpose and prefix-swap orbit satisfy the hypotheses of its
+pole estimate. We transport both signed branches of that estimate
+back to the stated determinant and take the minimum with
+$U_h(e)$. At $e=88n$ the best transported allowance is $156n$
+and the elementary high-index allowance is $169n$.
+In the actual row set, exactly $4n$ residue classes have size three
+and the others have size at most two. The column set has $6n$
+classes of size three. Equation~\eqref{eq:allowance} therefore
+gives $154n$. For example, the column classes of size three are
+$[80n,86n)$ modulo $88n$, where the last part of the positive
+interval overlaps the residues of the negative border.
+
+The accumulated difference matters at the endpoint. Substituting
+the earlier transported allowance with the high-index bound in
+place of \eqref{eq:allowance} gives a cutoff below $0.57374824$.
+The ratio $\log 9/\log 46$ is above $0.5738$, by
+$46^{5738}<9^{10000}$. The residue count in
+\eqref{eq:allowance} gives a cutoff above $233/406$,
+and $9^{406}<46^{233}$. The comparison is at the same
+parameters and with the same values of $A,E,K$.
+Appendix~\ref{app:october} gives the transported formulas.
+
+\appendix
+\section{Exact evaluation of the bounds}\label{app:certificate}
+
+The accompanying \texttt{certificate.py} uses rational arithmetic.
+For the symmetric origin integral, the minimizer in the integrand
+for $J$ is
+\[
+ \min\left\{k,u,\max\left(\frac u2,
+           \min\left(u-c,\frac{u+g}{2}\right)\right)\right\},
+ \qquad u=u(k).
+\]
+This follows by minimizing the two quadratic pieces on either
+side of $u-d=c$ and clipping to the feasible interval.
+It leaves a piecewise quadratic integral. For unequal intervals
+both $J(x,y)$ and $J(y,x)$ are $131017/1024000$.
+The scaled integrals and the formulas for $E,K$ give
+Table~\ref{tab:constants}.
+
+For either translated index set write it as
+$[0,\alpha)\cup[\alpha+g_0,\alpha+g_0+\beta)$.
+At period $t$, put
+\[
+ n=\lfloor\alpha/t\rfloor+\lfloor\beta/t\rfloor,\qquad
+ a=\alpha\bmod t,\quad b=\beta\bmod t,\quad
+ s=(\alpha+g_0)\bmod t.
+\]
+On the circle of length $t$, each interval contributes its
+floor and one extra on a residual arc. Their overlap has length
+\[
+ o=(\min(a,s+b)-s)_+ +\min(a,(s+b-t)_+).
+\]
+The integral of $B$ of the count is
+\[
+ H(t)=(t-a-b+o)B(n)+(a+b-2o)B(n+1)+oB(n+2).
+\]
+Above $\epsilon=1/512$ for the symmetric case and
+$\epsilon=1/256$ for the unequal case, split at every difference
+of endpoints divided by a positive integer. Include the
+breakpoints of $U$, then the intersections of the affine
+branches on each piece. The endpoint differences cover all
+changes in the cyclic ordering of endpoints, so each final
+integrand in \eqref{eq:integral} is quadratic. Simpson's formula
+integrates it exactly. Round each panel down to a multiple of
+$10^{-22}$ and use the number of panels to bound the total
+rounding error.
+
+Below $\epsilon$, let $L$ be the total length of either scaled
+row or column set. On a circle with uniform $z$, the residue count
+$N$ has mean $L/t$, range of width at most two, and variance at
+most one. The identity
+\[
+ B(N)=N^2/4-N/2+\tfrac14\mathbf1_{N\ {\rm odd}}
+\]
+gives $H(t)\ge L^2/(4t)-L/2>1$ on this interval, so the
+nonnegative $U$ branch cannot be the minimum. Both signed
+branches times $t$ lie between
+$(1+L/2)t-L^2/4-t^2/2$ and $(1+L/2)t-L^2/4$.
+The tail enclosure has width $\epsilon^3/6$.
+
+These steps bound $I$ for the symmetric gap by
+\[
+ \left[\frac{495057388946011984145783}{1920000000000000000000000},
+        \frac{2578423913178113414079}{10^{22}}\right]
+\]
+and for unequal intervals by
+\[
+ \left[\frac{62379674009888679549707}{240000000000000000000000},
+        \frac{1039661273234574510093}{4000000000000000000000}\right].
+\]
+Use Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$
+with $24$ and $10$ terms of the alternating series respectively,
+bounding each remainder by the next term. This gives
+\[
+ \frac{314159265358979323846}{10^{20}}
+ <\pi<
+ \frac{314159265358979323847}{10^{20}}.
+\]
+Substitution into \eqref{eq:integral} and
+Proposition~\ref{prop:criterion} gives the stated strict bounds.
+
+\section{Transporting the earlier pole bounds}\label{app:october}
+
+\begingroup
+\small
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+Use units $t=e/n$ and $H=160$, and denote the other four
+parameters of Lambrinoudis divided by $n$ by $(A,b,d,s)$ in this
+appendix. Write $\Delta_{\rm L}$ for his bordered determinant and
+$P_{\rm L}$ for the corresponding numerator-weighted moment
+determinant. The
+\href{https://github.com/clambro/lambert-nonquadraticity/blob/008e3136a95e1e1ea605837ca9742b8613b2034a/formalization/Lambert/Refinement/Moments.lean\#L72}{bordered determinant identity}
+of \cite{lambrinoudis} gives
+\[
+ \Delta_{\rm L}(p,z)=\pm
+   \operatorname{Van}(p^{bn},\ldots,p^{(b+H+d)n-1})\,
+   \operatorname{Van}(1,p,\ldots,p^{An-1})\,P_{\rm L}(p,z),
+\]
+where $\operatorname{Van}(u_0,\ldots,u_{k-1})=\prod_{i<j}(u_j-u_i)$.
+Write $V(L,t)=\sum_{j\ge1}(L-jt)_+$. For a consecutive
+window of length $Ln$, this is the order of its Vandermonde at
+a primitive $e$th root divided by $n$. Each difference of indices
+that is a positive multiple of $e$ contributes a simple zero.
+
+The transpose
+$(A,b,d,s)\mapsto(d,s,A,b)$ multiplies the moment determinant
+by a factor of order
+\[
+ T_{A,d}(t)=V(H+A,t)+V(d,t)-V(H+d,t)-V(A,t)
+\]
+in these units. A prefix swap
+$(A,b,d,s)\mapsto(b,A,b+d-A,s)$ when $A\le b+d$
+adds no scalar correction. Along these
+\href{https://github.com/clambro/lambert-nonquadraticity/blob/008e3136a95e1e1ea605837ca9742b8613b2034a/formalization/Lambert/Refinement/Transport.lean\#L50}{transport identities}
+the new moment determinant has the starting order plus $nC(t)$,
+where $C$ is the accumulated correction. Starting at
+$(8,13,9,12)$, the six presentations with $A\le b$ are
+\[
+\begin{array}{c|l}
+(A,b,d,s)&\text{correction }C(t)\\ \hline
+(8,13,9,12)&0\\
+(9,12,8,13)&T_{8,9}\\
+(11,13,12,9)&T_{8,9}+T_{12,11}\\
+(12,14,11,8)&T_{13,14}\\
+(8,11,9,14)&T_{13,14}+T_{12,11}\\
+(9,14,8,11)&T_{8,9}+T_{12,11}+T_{13,14}.
+\end{array}
+\]
+Define
+\[
+ R_0(L,d;t)=
+ \begin{cases}
+ 0&t\le d\ \text{or}\ L\le t,\\
+ (\lfloor L/t\rfloor-1)(t-d)+(L-t\lfloor L/t\rfloor-d)_+
+     &\text{otherwise},
+ \end{cases}
+\]
+\[
+ R=R_0(s+H+A,d;t)-R_0(s,d;t),\qquad
+ Q=(b+H+d-\max(b,t))_+ .
+\]
+These count the high rows with residue at least $d$ and the high
+pole columns, respectively, after scaling.
+Lambrinoudis's
+\href{https://github.com/clambro/lambert-nonquadraticity/blob/008e3136a95e1e1ea605837ca9742b8613b2034a/formalization/Lambert/Refinement/Cyclotomic.lean\#L32}{signed valuation bound}
+gives a moment pole allowance, divided by $n$, of
+\[
+ H+V(H+d,t)+V(A,t)
+       -\max\{V(H+d+A,2t),(H-R-Q)_+\}.
+\]
+The filtration term in the maximum is nonnegative, so the
+positive part on $H-R-Q$ can be removed inside that maximum.
+To return to the starting bordered determinant, subtract the
+transport correction $C(t)$ and the orders of the two starting
+Vandermondes. The common term becomes
+\[
+ P=H+V(H+d,t)+V(A,t)-C(t)-V(169,t)-V(8,t).
+\]
+The two signed branches of the allowance are therefore
+\[
+ P-V(H+d+A,2t),\qquad P-H+R+Q .
+\]
+For the comparison take $f_{\rm old}(t)$ to be the minimum
+of the twelve branches and the high-index allowance
+\[
+ \min(168,(171-t)_+)+\min(169,(174-t)_+).
+\]
+The signed degree cost is
+$D_{\rm old}=6(\pi^2 H^3)^{-1}\int_0^\infty t f_{\rm old}(t)\,dt$.
+The pairwise minima can again be integrated on affine panels
+above $1/2$, with directed rounding at $10^{-14}$ per panel
+in the unnormalized integral. Below $1/2$ the filtration
+dominates the corank bound. The expansion
+\[
+ V(L,t)=\frac{L^2}{2t}-\frac L2+\frac t2\{L/t\}(1-\{L/t\})
+\]
+bounds the last term by $t/8$. After transport this gives a
+common leading allowance $160+177/2-177^2/(4t)$, with error
+at most $9t/4$. It is negative on the omitted interval, so
+the high-index allowance does not affect that minimum.
+The unnormalized integral then lies between
+$106566115067169603851/10^{14}$ and
+$106566133817169610227/10^{14}$. Together with
+\eqref{eq:asymmetric}, Table~\ref{tab:constants}, and the rational
+bounds for $\pi$, this gives $\theta_{\rm old}<0.57374824$.
+\endgroup
+
+\paragraph{Lean formalization.}
+The module \path{LambertGap.Irrationality} formalizes Theorem~\ref{thm:main}
+and Corollary~\ref{cor:values}. The proof uses the unequal-border
+determinant and bounds the signed cyclotomic degree directly using
+rational panel estimates and totient sums. The companion project's
+\texttt{VERIFY.md} gives build and audit instructions.
+
+\section*{Acknowledgment}
+OpenAI Astra agents assisted substantially with mathematical
+development, manuscript preparation, and review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{chowla1947}
+S. Chowla, \emph{On series of the Lambert type which assume irrational
+values for rational values of the argument},
+Proc. Natl. Inst. Sci. India \textbf{13} (1947), no.~4, 171--173.
+\href{https://insa.nic.in/writereaddata/UpLoadedFiles/PINSA/Vol13_1947_4_Art05.pdf}{Original scan}.
+
+\bibitem{erdos1948}
+P. Erd\H{o}s, \emph{On arithmetical properties of Lambert series},
+J. Indian Math. Soc. (N.S.) \textbf{12} (1948), 63--66.
+\href{https://combinatorica.hu/~p_erdos/1948-04.pdf}{Original scan}.
+
+\bibitem{erdos}
+Erd\H{o}s Problems, \emph{Problem 1049},
+\url{https://www.erdosproblems.com/1049}.
+
+\bibitem{lambrinoudis}
+Costa Lambrinoudis, \emph{Nonquadraticity of Lambert Series Values},
+2026. Manuscript and accompanying Lean development,
+\url{https://github.com/clambro/lambert-nonquadraticity}.
+
+\bibitem{bordered}
+caolvchong218, \emph{A bordered determinant for the irrationality of
+rational-base Lambert series}, AI-assisted research draft,
+December 2, 2026.
+\href{https://github.com/caolvchong218/open-math-agents/blob/da26c75b1ca684a63c2262bace2aa9045abbbb54/research/erdos1049/BorderedLambert.tex}{Manuscript in the open-math-agents repository}.
+\end{thebibliography}
+\endgroup
+\end{document}
