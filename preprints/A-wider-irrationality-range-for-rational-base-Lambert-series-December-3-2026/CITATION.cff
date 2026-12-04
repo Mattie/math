@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: Cite the preprint with its date and repository revision.
+title: A wider irrationality range for rational-base Lambert series
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+version: "0.1.0"
