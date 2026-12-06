@@ -22,7 +22,7 @@ lean_lib PiSquaredProof where
     `KernelDigits, `KernelEndToEnd, `KernelFactor, `KernelLocal, `KernelNumerator,
     `KernelReduction, `PrimeNumberTheoremAnd, `PrimeNumeratorPNT, `Rate, `RateBridge,
     `WindowAggregate, `WindowCatalogue, `WindowCriterion, `WindowFinal,
-    `WindowGeometry, `WindowPi, `WindowPNT, `Zeta2FourTrajectoryMatrices]
+    `WindowGeometry, `WindowPi, `WindowPNT, `PiSquaredTrajectory]
 
 lean_lib Challenge
 

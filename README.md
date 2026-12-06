@@ -11,8 +11,10 @@ finiteness of the exceptional rational approximations and both bounds in Mathlib
 `Challenge.lean` states the five targets independently using Mathlib.
 `Solution.lean` exposes their proofs. The solution starts from the verified
 November 25 Lean inputs. The Lake configuration reconstructs the source overlay
-inside Lake's scratch directory, checks the original source hashes, and applies
-module headers for this package. Palomar prepares the dependencies from
+inside Lake's scratch directory and checks the original source hashes. The
+reconstructed trajectory modules build under `PiSquaredTrajectory` to give
+them distinct Lake module paths while preserving their declaration names.
+Palomar prepares the dependencies from
 `lake-manifest.json` before it loads the Lake configuration. To reproduce the
 build outside Palomar on Linux, first fetch the trajectory dependency at its
 pinned revision:

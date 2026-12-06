@@ -15,6 +15,8 @@ CONFIG = ROOT / ".lake" / "config"
 UPSTREAM = ROOT / ".lake" / "packages" / "Zeta2FourTrajectoryMatrices"
 MODULE_PREFIX = "module\n\n"
 PNT_SOURCE = "Zeta2FourTrajectoryMatrices/ArithmeticRate/arith_rate.lean"
+TRAJECTORY_ROOT = "Zeta2FourTrajectoryMatrices"
+OVERLAY_ROOT = "PiSquaredTrajectory"
 
 
 def git_source(revision, path):
@@ -28,6 +30,7 @@ def module_source(source):
     imports = list(re.finditer(r"^import [^\n]+\n", source, flags=re.MULTILINE))
     end = imports[-1].end() if imports else 0
     header = re.sub(r"^import ", "public import ", source[:end], flags=re.MULTILINE)
+    header = header.replace(f"public import {TRAJECTORY_ROOT}.", f"public import {OVERLAY_ROOT}.")
     # The legacy proofs used Mathlib declarations carried by private transitive imports.
     prelude = MODULE_PREFIX + "public import Mathlib\n"
     return prelude + header + "\n@[expose] public section\n" + source[end:]
@@ -81,7 +84,7 @@ def stage():
             )
             raise ValueError(f"historical source hashes differ: {', '.join(differences)}")
 
-        for path in (UPSTREAM / "Zeta2FourTrajectoryMatrices").rglob("*.lean"):
+        for path in (UPSTREAM / TRAJECTORY_ROOT).rglob("*.lean"):
             target = raw / path.relative_to(UPSTREAM)
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -89,6 +92,8 @@ def stage():
         for path in raw.rglob("*.lean"):
             transformed = module_source(path.read_text(encoding="utf-8"))
             name = path.relative_to(raw)
+            if name.parts[0] == TRAJECTORY_ROOT:
+                name = Path(OVERLAY_ROOT, *name.parts[1:])
             if len(transformed.splitlines()) > 10_000:
                 raise ValueError(f"generated Lean source exceeds 10,000 lines: {name}")
             target = output / name
