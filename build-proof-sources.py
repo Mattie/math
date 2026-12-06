@@ -28,7 +28,9 @@ def module_source(source):
     imports = list(re.finditer(r"^import [^\n]+\n", source, flags=re.MULTILINE))
     end = imports[-1].end() if imports else 0
     header = re.sub(r"^import ", "public import ", source[:end], flags=re.MULTILINE)
-    return MODULE_PREFIX + header + "\n@[expose] public section\n" + source[end:]
+    # The legacy proofs used Mathlib declarations carried by private transitive imports.
+    prelude = MODULE_PREFIX + "public import Mathlib\n"
+    return prelude + header + "\n@[expose] public section\n" + source[end:]
 
 
 def stage():
