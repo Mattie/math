@@ -3,12 +3,15 @@ version: "v0.4"
 project:
   name: "The irrationality exponent of π² is less than 4.589897"
   description: >-
-    A certified rate bound for an integer trajectory gives the exact rational
-    upper bound 821200073639400000000/178914706731744129841 for the
-    irrationality exponent of π². In particular, the exponent is strictly
-    less than 4.589897. The proof also gives finiteness of the exceptional
-    reduced rational approximations and bounds the equivalent Liouville
-    supremum.
+    We use the rational approximants, growth and error estimates, and
+    six-interval prime normalization of Leibtag et al. Extending their
+    divisibility argument to positive integer translates of those intervals
+    gives additional common prime factors after normalization. The certified
+    rate gives the exact rational upper bound
+    821200073639400000000/178914706731744129841 for the irrationality exponent
+    of π², and hence the strict bound 4.589897. The proof also establishes
+    finiteness of the exceptional reduced rational approximations and bounds
+    the equivalent Liouville supremum.
   authors: ["Ryan Matthew Casper"]
   responsible_maintainers: ["Ryan Matthew Casper"]
   license: "MIT"
@@ -23,20 +26,30 @@ sources:
     type: preprint
     relationship: formalizes
     id: "https://github.com/Mattie/math/tree/340a6788e1fa269bc760bf4d71867e47897f578b/preprints/The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026"
+    location: "https://github.com/Mattie/math/blob/340a6788e1fa269bc760bf4d71867e47897f578b/preprints/The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026/paper.pdf"
     license: "CC-BY-4.0"
-  - title: "Four-trajectory formalization and rational rate enclosure for ζ(2)"
+  - title: "New directions in irrationality"
     authors: ["E. Leibtag", "H. Barkan", "R. Kalisch", "S. Weinbaum", "M. Shalyt", "I. Kaminer"]
-    type: formalization
+    type: preprint
     relationship: adapts
-    id: "https://github.com/RamanujanMachine/zeta2_four_trajectory_matrices/tree/a0e8ac417cddc6ffa88e43cfd68d2b58ea339517"
-    note: "Supplies the underlying trajectory and integer linear forms."
-    license: unknown
-  - title: "Prime Number Theorem and More"
-    type: formalization
-    relationship: background
-    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
-    note: "Adapted proof dependencies supply the prime number theorem used in the trajectory."
-    license: "Apache-2.0"
+    id: "https://arxiv.org/abs/2610.27799v1"
+    note: "Source of the ζ(2) bound 4.62675 and the underlying trajectory, estimates, and prime normalization."
+
+related_formalizations:
+  - id: "https://github.com/RamanujanMachine/zeta2_four_trajectory_matrices/tree/a0e8ac417cddc6ffa88e43cfd68d2b58ea339517"
+    relationship: adapts
+    note: >-
+      The companion Lean development by Leibtag, Barkan, Kalisch, Weinbaum,
+      Shalyt, and Kaminer supplies the trajectory, integer linear forms, and
+      kernel congruences. The build reconstructs adapted modules from this
+      pinned dependency. The pinned tree has no identified code license.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
+    relationship: adapts
+    note: >-
+      Adapted Apache-2.0 code from the PrimeNumberTheoremAnd contributors
+      supplies the proof of the prime number theorem that replaces the
+      trajectory development's axiom. The package retains the attribution and
+      license under third-party/.
 
 status:
   scope: >-
