@@ -1,0 +1,98 @@
+version: "v0.4"
+
+project:
+  name: "The irrationality exponent of π² is less than 4.589897"
+  description: >-
+    A certified rate bound for an integer trajectory gives the exact rational
+    upper bound 821200073639400000000/178914706731744129841 for the
+    irrationality exponent of π². In particular, the exponent is strictly
+    less than 4.589897. The proof also gives finiteness of the exceptional
+    reduced rational approximations and bounds the equivalent Liouville
+    supremum.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82"]
+
+sources:
+  - title: "The irrationality exponent of π² is less than 4.589897"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: formalizes
+    id: "https://github.com/Mattie/math/tree/340a6788e1fa269bc760bf4d71867e47897f578b/preprints/The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026"
+    license: "CC-BY-4.0"
+  - title: "Four-trajectory formalization and rational rate enclosure for ζ(2)"
+    authors: ["E. Leibtag", "H. Barkan", "R. Kalisch", "S. Weinbaum", "M. Shalyt", "I. Kaminer"]
+    type: formalization
+    relationship: adapts
+    id: "https://github.com/RamanujanMachine/zeta2_four_trajectory_matrices/tree/a0e8ac417cddc6ffa88e43cfd68d2b58ea339517"
+    note: "Supplies the underlying trajectory and integer linear forms."
+    license: unknown
+  - title: "Prime Number Theorem and More"
+    type: formalization
+    relationship: background
+    id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea"
+    note: "Adapted proof dependencies supply the prime number theorem used in the trajectory."
+    license: "Apache-2.0"
+
+status:
+  scope: >-
+    Lean proves both upper bounds for the unrestricted irrationality exponent,
+    the finite exceptional set of rational approximations, and both upper
+    bounds in the LiouvilleWith supremum convention.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["Classical.choice", "propext", "Quot.sound"]
+  main_results:
+    - "PrimeNumerator.WindowFinal.irrationality_measure_pi_sq"
+    - "PrimeNumerator.WindowFinal.rational_upper_bound"
+    - "PrimeNumerator.WindowFinal.finite_good_ratios"
+    - "PrimeNumerator.WindowCatalogue.pi_sq_catalogue_bound"
+    - "PrimeNumerator.WindowCatalogue.pi_sq_catalogue_lt"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Astra agents assisted with proof development, formalization, checking, and the manuscript. OpenAI Codex prepared the Palomar package."
+  notes: "See the preprint acknowledgement and the published verification receipt."
+
+fidelity:
+  divergences: >-
+    The mathematical endpoints use the five independently compared statements
+    in the November 25 proof package. The Palomar package changes the Lake
+    layout and module boundaries. It reconstructs the trajectory adaptations
+    during the build using the same pinned inputs and historical source hashes.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The earlier source package was checked against an independent Lean Challenge
+    and accepted by Lean and NanoDa. The Palomar preflight checks this separately
+    packaged snapshot.
+
+alignment:
+  namespace: "PrimeNumerator"
+  statements:
+    - source: "Theorem 1, strict numerical bound"
+      lean: "PrimeNumerator.WindowFinal.irrationality_measure_pi_sq"
+      module: "WindowFinal"
+      status: proved
+    - source: "Theorem 1, exact rational bound"
+      lean: "PrimeNumerator.WindowFinal.rational_upper_bound"
+      module: "WindowFinal"
+      status: proved
+    - source: "Finite set of exceptional reduced rationals"
+      lean: "PrimeNumerator.WindowFinal.finite_good_ratios"
+      module: "WindowFinal"
+      status: proved
+    - source: "Exact rational bound in the LiouvilleWith supremum convention"
+      lean: "PrimeNumerator.WindowCatalogue.pi_sq_catalogue_bound"
+      module: "WindowCatalogue"
+      status: proved
+    - source: "Strict numerical bound in the LiouvilleWith supremum convention"
+      lean: "PrimeNumerator.WindowCatalogue.pi_sq_catalogue_lt"
+      module: "WindowCatalogue"
+      status: proved
