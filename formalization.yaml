@@ -82,9 +82,13 @@ fidelity:
 review:
   status: "agent-reviewed"
   notes: >-
-    The earlier source package was checked against an independent Lean Challenge
-    and accepted by Lean and NanoDa. The Palomar preflight checks this separately
-    packaged snapshot.
+    A separate OpenAI Codex CLI session cold-read a frozen November 21, 2026
+    manuscript draft using only its rendered pages and TeX. A follow-up
+    correspondence pass compared the draft with extracts of the pinned
+    companion proof. A separate Lean specification review formulated the
+    intended theorem before inspecting Lean, then checked the quantifiers,
+    reduced denominators and strict bound for the three WindowFinal declarations
+    in the November 21 build.
 
 alignment:
   namespace: "PrimeNumerator"
