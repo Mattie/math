@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ElementaryPeriodsChallenge",
+  "solution_module": "ElementaryPeriods",
+  "theorem_names": [
+    "CurvePeriodReplay.pi_zpow_exponent",
+    "CurvePeriodReplay.log_exponent",
+    "CurvePeriodReplay.affine_log_exponent",
+    "CurvePeriodReplay.zeta_even_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

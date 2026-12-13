@@ -26,6 +26,7 @@ Each preprint includes its own citation metadata, license notices, and AI-use di
 
 ## Formalization contributions
 
+- [The irrationality exponents of powers of π, affine logarithms and even zeta values are 2](formalizations/PiPowers/README.md) — Lean corollaries of OpenAI’s curve-period theorem, including π², π³ and ζ(2).
 - [The square-sine limit](formalizations/SquareSine/README.md) — a Lean 4.33.1 proof that n² |sin n| tends to infinity, with the complete local Left to Solve proof tree for mo-83550.
 - [Flint Hills and Cookson Hills](formalizations/FlintCooksonHills/README.md) — a short Cookson convergence proof and catalogue endpoints, using OpenAI's existing formal Flint theorem.
 

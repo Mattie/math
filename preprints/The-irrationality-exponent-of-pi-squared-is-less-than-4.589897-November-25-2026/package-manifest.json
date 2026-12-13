@@ -157,8 +157,8 @@
       "sha256": "0853c52eca220de0137bc782b93fde815b99170c45f43087fd5f9ff46a5ac441"
     },
     "README.md": {
-      "bytes": 1067,
-      "sha256": "dedc60ab68aee83fba864db4990dd5c29ff091c4a5fbb5d918ef7adfd11ab4c4"
+      "bytes": 1328,
+      "sha256": "2e05ee07a5f8c953a9e54c8a9fce4d703d23ee1aa9660c43f4a4b74d39e6c396"
     },
     "scripts/build.py": {
       "bytes": 1235,

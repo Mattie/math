@@ -1,0 +1,13 @@
+{
+  "challenge_module": "SpecializationChallenge",
+  "solution_module": "Specialization",
+  "theorem_names": [
+    "OAI.NumberTheory.Transcendence.CurvePeriods.irrationality_exponent",
+    "CurvePeriodReplay.pi_pow_exponent",
+    "CurvePeriodReplay.pi_squared_exponent",
+    "CurvePeriodReplay.zeta_two_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": false
+}
