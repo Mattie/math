@@ -1,0 +1,23 @@
+name = "LambertGap"
+version = "0.1.0"
+defaultTargets = ["LambertGap"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "LambertGap"
+
+[[lean_lib]]
+name = "Challenge"
+# The independent specification deliberately has three placeholder proofs.
+leanOptions = { warningAsError = false }
+
+[[lean_lib]]
+name = "Solution"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "1f414401f69059aa7eead47b53ee40bd38455eeb"

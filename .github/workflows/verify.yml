@@ -1,0 +1,30 @@
+name: Isolated Lambert port verification
+on:
+  push:
+    branches: [verification/lambert-port]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 0d14ff604e1160156f5b9996e9fe5337e3e4d6d7
+          path: source
+          persist-credentials: false
+      - run: bash verify.sh --check
+      - run: bash capacity.sh
+      - run: command -v bwrap || (sudo apt-get update -qq && sudo apt-get install -y bubblewrap)
+      - run: bash verify.sh --run
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lambert-port-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn
+          retention-days: 90
