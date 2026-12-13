@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the preprint with its date and the repository revision."
+title: "Under abc, the spacing exponent for k-term arithmetic progressions of powerful numbers is (2k−4)/(2k−3) for k ≥ 4"
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+version: "0.1.0"
+preferred-citation:
+  type: article
+  title: "Under abc, the spacing exponent for k-term arithmetic progressions of powerful numbers is (2k−4)/(2k−3) for k ≥ 4"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
+  month: 12
+  repository-code: https://github.com/Mattie/math
