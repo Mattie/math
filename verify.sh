@@ -62,6 +62,11 @@ roots=(propext Quot.sound Classical.choice Quot Quot.mk Quot.lift Quot.ind
  Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble
  Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat
  List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam)
+# Run the trusted kernel on exported data only. The outer read-only Docker
+# namespace provides isolation for both controls and the real comparison.
+compare() {
+  "${box[@]}" -v "$PWD:/judge:ro" -w /judge "$image" lake comparator --inadvisably-no-sandbox "$@"
+}
 mkdir controls
 (
  cd controls
@@ -77,12 +82,12 @@ mkdir controls
    leanexport Fixture -- testClaim "${roots[@]}" > "$kind.ndjson"
  done
  for kind in valid mismatch axiom; do
-   if lake comparator --config comparator.json --challenge-from-export valid.ndjson --solution-from-export "$kind.ndjson" > "$ev/$kind.log" 2>&1; then
+   if compare --config comparator.json --challenge-from-export valid.ndjson --solution-from-export "$kind.ndjson" > "$ev/$kind.log" 2>&1; then
      test "$kind" = valid
      grep -F 'Your solution is okay!' "$ev/$kind.log"
    else
-     test "$kind" != valid
      cat "$ev/$kind.log"
+     test "$kind" != valid
      if [[ $kind == mismatch ]]; then grep -F 'theorem statement do not match' "$ev/$kind.log"; else grep -F 'Illegal axiom detected' "$ev/$kind.log"; fi
    fi
  done
@@ -93,7 +98,7 @@ for module in Challenge Solution; do
 done
 sha256sum judge/*.ndjson | tee "$ev/exports.sha256"
 judge=("${box[@]}" -v "$PWD/judge:/judge:ro" -v "$nano:/nano:ro" -w /judge "$image")
-"${judge[@]}" lake comparator --config comparator.json --challenge-from-export Challenge.ndjson --solution-from-export Solution.ndjson 2>&1 | tee "$ev/lean.log"
+(cd judge && compare --config comparator.json --challenge-from-export Challenge.ndjson --solution-from-export Solution.ndjson) 2>&1 | tee "$ev/lean.log"
 grep -F 'Lean default kernel accepts the solution' "$ev/lean.log"
 grep -F 'Your solution is okay!' "$ev/lean.log"
 cp "$here/nanoda.json" judge/
