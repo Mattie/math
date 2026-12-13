@@ -1,0 +1,44 @@
+@PowerfulProgressions.radical_block : ∀ {k a b g : ℕ},
+  0 < g →
+    PowerfulProgressions.Block k (g * a) (g * b) →
+      UniqueFactorizationMonoid.radical (∏ i ∈ Finset.range k, (a + i * b)) ^ 2 ∣
+        (∏ i ∈ Finset.range k, (a + i * b)) * UniqueFactorizationMonoid.radical g
+'PowerfulProgressions.radical_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PowerfulProgressions.weighted_spacing : ∀ {k : ℕ},
+  4 ≤ k →
+    PowerfulProgressions.MarkedBound k →
+      ∀ {η : ℝ},
+        0 < η →
+          η < 1 / 4 →
+            ∃ C,
+              ∀ (N d : ℕ),
+                0 < d →
+                  d ≤ N →
+                    PowerfulProgressions.Block k N d →
+                      (2 * ↑k - 4 - 4 * η) * Real.log ↑N + (2 * ↑k - 7 - 4 * η) * Real.log ↑(d / N.gcd d) ≤
+                        (2 * ↑k - 3 - 4 * η) * Real.log ↑d + C
+'PowerfulProgressions.weighted_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PowerfulProgressions.spacing_lower : ∀ {k : ℕ},
+  4 ≤ k →
+    PowerfulProgressions.MarkedBound k →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ C,
+            0 < C ∧
+              ∀ (N d : ℕ), 0 < N → 0 < d → PowerfulProgressions.Block k N d → ↑N ^ (1 - 1 / (2 * ↑k - 3) - ε) ≤ C * ↑d
+'PowerfulProgressions.spacing_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PowerfulProgressions.spacing_upper : ∀ {k : ℕ}, 4 ≤ k → PowerfulProgressions.Admissible k (1 - 1 / (2 * ↑k - 3))
+'PowerfulProgressions.spacing_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PowerfulProgressions.spacing_exact : ∀ {k : ℕ},
+  4 ≤ k → PowerfulProgressions.MarkedBound k → IsLeast {θ | PowerfulProgressions.Admissible k θ} (1 - 1 / (2 * ↑k - 3))
+'PowerfulProgressions.spacing_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@marked_of_abc : ∀ {k : ℕ}, 2 ≤ k → ClassicalABC → MarkedBound k
+'PowerfulProgressions.marked_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lower_of_abc : ∀ {k : ℕ},
+  4 ≤ k →
+    ClassicalABC →
+      ∀ (ε : ℝ),
+        0 < ε → ∃ C, 0 < C ∧ ∀ (N d : ℕ), 0 < N → 0 < d → Block k N d → ↑N ^ (1 - 1 / (2 * ↑k - 3) - ε) ≤ C * ↑d
+'PowerfulProgressions.lower_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@spacing_of_abc : ∀ {k : ℕ}, 4 ≤ k → ClassicalABC → IsLeast {θ | Admissible k θ} (1 - 1 / (2 * ↑k - 3))
+'PowerfulProgressions.spacing_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]

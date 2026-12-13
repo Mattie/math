@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PowerfulProgressions.radical_block",
+    "PowerfulProgressions.weighted_spacing",
+    "PowerfulProgressions.spacing_lower",
+    "PowerfulProgressions.spacing_upper",
+    "PowerfulProgressions.spacing_exact",
+    "PowerfulProgressions.marked_of_abc",
+    "PowerfulProgressions.lower_of_abc",
+    "PowerfulProgressions.spacing_of_abc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

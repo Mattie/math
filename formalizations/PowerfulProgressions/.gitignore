@@ -1,0 +1,7 @@
+.lake/
+*.ndjson
+*.olean*
+*.ir
+*.ir.sig
+Altered.lean
+replay/

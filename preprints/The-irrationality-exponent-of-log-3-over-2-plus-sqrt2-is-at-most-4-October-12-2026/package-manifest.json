@@ -19,8 +19,8 @@
       "bytes": 5333
     },
     "README.md": {
-      "sha256": "429f5a9389ad0e908657eabfabfa6d558965c88fdb0c2dac068c020b0f29e3a2",
-      "bytes": 5059
+      "sha256": "2041a6e338f08cc89b0448f0094dd47fda743a4df3ac3e7a8f9ce703dfd4be8a",
+      "bytes": 5488
     },
     "formalizations/AffineDenominators/DenominatorAffine/Arithmetic.lean": {
       "sha256": "242914827725f43a656faaf7867b7660716b7d3f5b11daf8f31e3db7d97df73f",
@@ -263,8 +263,8 @@
       "bytes": 11802
     },
     ".github/workflows/verify.yml": {
-      "sha256": "f17f462463d616319b6e03f1b853bfdd705f76b2f237e5cf241c4677d4b8f2ea",
-      "bytes": 10471
+      "sha256": "931923584a8c5c467a90cc37a88bd7ac7967907cfe6ef938c095aef815f3a248",
+      "bytes": 10604
     },
     "preprints/The-irrationality-exponent-of-log-3-over-2-plus-sqrt2-is-at-most-4-October-12-2026/scripts/check-publication.py": {
       "sha256": "43ab267ed519358ff68cf1e493779da66014ca5bf2f0046751e1731f9471f61f",
