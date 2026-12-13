@@ -1,0 +1,113 @@
+version: "v0.4"
+
+project:
+  name: "Irrationality of the Lambert series for rational bases with b^406 < a^233"
+  description: >-
+    For coprime positive integers a > b with b^406 < a^233, the sum over
+    n ≥ 1 of 1/((a/b)^n − 1) is irrational. This gives a partial answer
+    to Chowla's conjecture (Erdős problem 1049), including the bases 46/9
+    and 333/28. We count pairs of selected indices in the same residue
+    class separately for rows and columns of a bordered determinant.
+    Taking the smaller of the two pole bounds at each root of unity
+    reduces the denominator needed to clear the determinant.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72"]
+
+sources:
+  - title: "A wider irrationality range for rational-base Lambert series"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: formalizes
+    id: "https://github.com/Mattie/math/tree/b268792fdca834536dd190a8f1d89efadbf9af03/preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026"
+    location: "https://github.com/Mattie/math/blob/b268792fdca834536dd190a8f1d89efadbf9af03/preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026/paper.pdf"
+    note: "Theorem 1 and Corollary 2 in the December 3, 2026 version at b268792."
+  - title: "Nonquadraticity of Lambert Series Values"
+    authors: ["Costa Lambrinoudis"]
+    type: preprint
+    relationship: adapts
+    id: "https://github.com/clambro/lambert-nonquadraticity/tree/008e3136a95e1e1ea605837ca9742b8613b2034a"
+    note: "Source of the bordered Lambert determinant with independent row and column parameters."
+  - title: "A bordered determinant for the irrationality of rational-base Lambert series"
+    authors: ["caolvchong218"]
+    type: preprint
+    relationship: adapts
+    id: "https://github.com/caolvchong218/open-math-agents/blob/da26c75b1ca684a63c2262bace2aa9045abbbb54/research/erdos1049/BorderedLambert.tex"
+    note: >-
+      The December 2, 2026 AI-assisted draft supplies the negative-index
+      presentation, the disjoint-path estimate at the origin and the
+      two-block pole estimate refined here.
+
+related_formalizations:
+  - id: "https://github.com/Mattie/math/tree/b268792fdca834536dd190a8f1d89efadbf9af03/formalizations/LambertGap"
+    relationship: adapts
+    note: "The original Lean 4.33.1 proof, ported here to Lean 4.35.0-rc4."
+  - id: "https://github.com/clambro/lambert-nonquadraticity/tree/008e3136a95e1e1ea605837ca9742b8613b2034a/formalization"
+    relationship: background
+    note: >-
+      The paper cites Lambrinoudis's Lean development for comparison with
+      the earlier determinant, transport identities and signed valuation
+      bound. The present proof imports only Mathlib and local modules.
+
+status:
+  scope: >-
+    Lean proves the stated range and both examples using unequal borders.
+    The historical comparisons and the separate symmetric construction
+    in the paper lie outside these three claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["Classical.choice", "propext", "Quot.sound"]
+  main_results:
+    - "LambertGap.irrationalityInWiderRange"
+    - "LambertGap.irrational_fortySixOverNine"
+    - "LambertGap.irrational_threeThirtyThreeOverTwentyEight"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Astra agents assisted substantially with mathematical development,
+        manuscript preparation and review. OpenAI agents assisted with the Lean
+        formalization. OpenAI Codex ported the proof and prepared this package.
+  notes: >-
+    The hosted Lean and NanoDa comparison at
+    https://github.com/Mattie/math/actions/runs/47391483393 covers the
+    original Lean 4.33.1 package. For this port, local checks compared
+    all three statements and replayed the same solution export with Lean,
+    con-ron and standalone NanoDa.
+
+fidelity:
+  divergences: >-
+    The series uses natural indices shifted by one. The proof bounds the
+    discrete signed degree directly. The port changes module visibility
+    and updates Mathlib calls while preserving the three statements.
+    The later range b^636 < a^365 is outside this formalization.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Before submission, a separate agent compared the pinned paper with the
+    Challenge, checking the indexing, coprimality, strict bound and both
+    numerical specializations. A second agent checked the port's Lean
+    statements, Comparator targets, source hashes, axiom audit and replay
+    logs against the claims for these three declarations.
+
+alignment:
+  namespace: "LambertGap"
+  statements:
+    - source: "Theorem 1"
+      lean: "LambertGap.irrationalityInWiderRange"
+      module: "LambertGap.Irrationality"
+      status: proved
+    - source: "Corollary 2, base 46/9"
+      lean: "LambertGap.irrational_fortySixOverNine"
+      module: "LambertGap.Irrationality"
+      status: proved
+    - source: "Corollary 2, base 333/28"
+      lean: "LambertGap.irrational_threeThirtyThreeOverTwentyEight"
+      module: "LambertGap.Irrationality"
+      status: proved

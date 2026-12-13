@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LambertGap.irrationalityInWiderRange",
+    "LambertGap.irrational_fortySixOverNine",
+    "LambertGap.irrational_threeThirtyThreeOverTwentyEight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}
