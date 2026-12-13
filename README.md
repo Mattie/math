@@ -4,6 +4,7 @@ Preprints and formal AI-researched proofs driven by Ryan Matthew Casper.
 
 ## Preprints
 
+- **December 12, 2026:** [Under abc, the spacing exponent for k-term arithmetic progressions of powerful numbers is (2k−4)/(2k−3) for k ≥ 4](preprints/Under-abc-the-spacing-exponent-for-k-term-arithmetic-progressions-of-powerful-numbers-is-2k-4-over-2k-3-December-12-2026/README.md) — Lean verifies the equality under abc and the unconditional power bound. The paper also improves the logarithmic saving unconditionally.
 - **November 25, 2026:** [The tails of the Flint Hills and Cookson Hills series decay with exponent one](preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/README.md) — a two-sided tail estimate for rationally shifted sine series, with Lean proofs and hosted verification.
 - **November 25, 2026:** [The irrationality exponent of π² is less than 4.589897](preprints/The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026/README.md) — translated prime intervals improve the upper bound for unrestricted rational approximation to π².
 - **October 13, 2026:** [The irrationality exponent of log(2) + ∛2 is at most 6](preprints/The-irrationality-exponent-of-log-2-plus-cuberoot2-is-at-most-6-October-12-2026/README.md) — cubic extension of the affine determinant bound, with manuscript, Lean formalization, and retained hosted verification evidence.

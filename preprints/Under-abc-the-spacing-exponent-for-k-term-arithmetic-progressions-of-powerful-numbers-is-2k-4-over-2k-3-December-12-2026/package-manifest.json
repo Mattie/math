@@ -1,0 +1,31 @@
+{
+  "preprint": {
+    "build/main.tex": "8e543e0d24538eff9336c456acd7b750d4e3988a8b1e6bd47a8e7009c47606c9",
+    "CITATION.cff": "ff87b962d468be209a6d6dc304f64595b7a87124fa80eb4df1e9175fd845fce5",
+    "paper.pdf": "dfdd8226a415b9e2225ae6ab4856469bbf1ae9ece194b20e567d078146092457",
+    "README.md": "516b4bf8ce6df412bdf53ed0e55abf3b0993ef6d3352c4ce9cd4369c3c38a6ad",
+    "scripts/check-publication.py": "1db9d2618f0acf76b0dee75b35386432f4e5af38adbe34d33d2414246795e4f4",
+    "VERIFY.md": "e96d6db73c92a522f1a6c6f0e3f148d490c3cb9cf34e217840f9e8d86c65689e"
+  },
+  "lean": {
+    ".gitignore": "281b5eb4535955b00a72685e7dc67eb7b796468e3164e08da4d0ed728e33e90e",
+    "Audit.lean": "6df62c7ca0cdc822c6d4ea2f74275861dbaade226638d03377de6885a058efed",
+    "Challenge.lean": "312c4d241ad8d7056caec91a8ffd7c06106b887411a71e1da2623e5802a80c2a",
+    "comparator.json": "aef7363ddc64bd25dae85ad2bfaf5356a6f57a75837b25d192ed0750757e5097",
+    "control.sh": "26352f7dd94f049163fbef80a4b345c0edaa291b5f64f59b0c43acf128353464",
+    "evidence/axioms.log": "3c513b12434912bfc533bfb0241fa79d218076ea97611101a2c5d2efcd4a06f2",
+    "evidence/checkers.sha256": "e70577f6be766a8ab8e08bb7d8332478f26b4f4039bcce4cf3865c57c0ad3ac4",
+    "evidence/comparator.log": "5b304adfe00c8107856812ee5184f11fcb2582fe7931ce1f2038375a4cce8171",
+    "evidence/control.log": "792da36901880877a6df65da434109e10512b134d4d4e3c4f7d3164f8b87b694",
+    "evidence/exports.sha256": "695c4ee17bb07b2ad5976afeeb522e5751b78b6bcaf69cca80f4130878c19975",
+    "evidence/inputs.sha256": "6febc9b9ee7769b36e1ca387ded528c6998442b4850cf2aed2b575a048724b57",
+    "evidence/lake.log": "f4d307d842077f0a00414a333946615006eec0f949a4e3b9e49b4f2850de3a98",
+    "evidence/toolchain.log": "b59019843b995b9fe04238187211393a7a029faf8c84faba27ded2ce17e370a4",
+    "lake-manifest.json": "b16a27bc19cd98753fd9381ea34eff9d7cac865a4ab45a1dd6e98eb5834a4830",
+    "lakefile.toml": "ad77be9ce5ff0af047c4d509e75e094abd9ac7fcbe1f88ebffdd7c5ffdc75801",
+    "lean-toolchain": "8f89aa44fccdb1a0b6cc768c7c9f54b94cd40e47a08d582f82d1235f13075cf7",
+    "README.md": "d382a67e64fecb214994077d52f594907ac4da5bdbc13154d60674ce03d98a39",
+    "Solution.lean": "86bb27544e15e08aca44a65a1db5d012c053ee1949a581492f8978d6d806caf7",
+    "verify.sh": "e58dc84aab946e8f2a65ca8344c0a7c35753d97725b79283725689ef14e8d606"
+  }
+}

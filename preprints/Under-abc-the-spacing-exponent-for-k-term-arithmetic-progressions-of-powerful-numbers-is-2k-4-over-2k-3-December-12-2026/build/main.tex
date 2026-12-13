@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=25mm,vmargin=22mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\hypersetup{pdfauthor={Ryan Matthew Casper},
+  pdftitle={Under abc, the spacing exponent for k-term arithmetic progressions of powerful numbers is (2k-4)/(2k-3) for k >= 4}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\raggedbottom
+\title{Under $abc$, the spacing exponent for $k$-term\\
+arithmetic progressions of powerful numbers\\
+is $(2k-4)/(2k-3)$ for $k\ge4$}
+\author{Ryan Matthew Casper}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chan asked how small the common difference can be in an arithmetic
+progression of powerful numbers. Assuming the $abc$ conjecture over
+$\Q$, we prove that the spacing exponent is $(2k-4)/(2k-3)$ for
+every $k\ge4$, attaining the upper bound of Bajpai, Bennett, and Chan.
+We divide the progression by its gcd. Every prime dividing the
+resulting product exactly once divides the gcd we removed.
+Unconditionally, for $s=2k-3$ we construct progressions with first
+term $N$ and common difference $N^{1-1/s}(\log N)^{-4/s+o(1)}$.
+We use Hughes's simultaneous congruences in the Pell construction
+of Bajpai, Bennett, and Chan and estimate the least common multiple
+of the indices.
+\end{abstract}
+
+\section{Introduction and main results}
+
+A positive integer $n$ is \emph{powerful}, or \emph{squarefull}, if
+$p^2\mid n$ whenever $p$ is a prime dividing it.
+For instance, $8$ and $9$ are powerful. We can make all four terms
+of $8,9,10,11$ powerful by multiplying them by $(10\cdot11)^2$.
+The multiplier is also the common difference. How small can we make
+it relative to the first term?
+
+Following Chan~\cite[Theorem~8]{chan}, let $\theta_k$ be the infimum
+of the real numbers $\theta$ for which there are infinitely many
+progressions of powerful numbers
+\[
+ N,\ N+d,\ \ldots,\ N+(k-1)d,\qquad N,d\in\Z_{>0},
+\]
+with $d\ll_{k,\theta}N^\theta$. We allow $N$ and $d$ to have common
+factors. For $k\ge4$, Bajpai, Bennett, and Chan~\cite[Proposition~6.1]{bbc}
+proved that
+\[
+ \frac{3k-6}{4k-6}\le\theta_k\le\frac{2k-4}{2k-3},
+\]
+assuming $abc$ for the lower bound. We obtain equality on the right
+under the same hypothesis.
+
+\begin{theorem}\label{thm:spacing}
+Assume $abc$ over $\Q$. For $k\ge4$ and $s=2k-3$, every such progression
+satisfies $d\gg_{k,\epsilon}N^{1-1/s-\epsilon}$ for each $\epsilon>0$.
+Consequently $\theta_k=1-1/s$.
+\end{theorem}
+
+For four terms this raises the lower exponent from $3/5$ to $4/5$.
+Under $abc$, any sequence with $d=N^{1-1/s+o(1)}$ must satisfy
+$d/\gcd(N,d)=N^{o(1)}$ as $N\to\infty$.
+
+The construction in~\cite[Theorem~6.2]{bbc} gives
+$d\ll_k N^{1-1/s}(\log N)^{-2/s}$. To improve the logarithmic factor,
+we combine Hughes's argument for several primes~\cite{hughes}
+with Kalmynin's method for estimating least common multiples of
+shifted primes~\cite{kalmynin}.
+
+\begin{theorem}\label{thm:construction}
+For each fixed $k\ge4$, put $s=2k-3$. Unconditionally there is a
+sequence of $k$-term progressions of powerful numbers with $N\to\infty$
+and
+\[
+ d=N^{1-1/s}(\log N)^{-4/s+o(1)}.
+\]
+\end{theorem}
+
+\section{The lower bound for the common difference}
+
+Dividing a powerful number by a powerful divisor can leave a prime
+to the first power. Dividing $8$ by $4$, for instance, leaves $2$.
+In a progression we divide every term by the same number, and this
+lets us bound the contribution of all such primes at once.
+
+Put $g=\gcd(N,d)$, $a=N/g$, $b=d/g$, and $P=\prod_{i=0}^{k-1}(a+ib)$.
+Write $\rad(n)$ for the product of the distinct primes dividing $n$.
+
+\begin{lemma}\label{lem:rad}
+For a progression of powerful numbers we have
+$\rad(P)^2\le P\rad(g)$. If $d\le N$, then
+$\rad(P)\ll_k a^{k/2}g^{1/4}$.
+\end{lemma}
+\begin{proof}
+The gcd of two powerful numbers is powerful. Since $g=\gcd(N,N+d)$,
+we have $\rad(g)\le g^{1/2}$. Now take a prime dividing $P$.
+If it divides $P$ at least twice, $P$ already supplies both copies
+needed for $\rad(P)^2$. Otherwise it divides just one factor $a+ib$,
+and only once. Since $g(a+ib)$ is powerful, $g$ supplies the missing
+copy. This proves the first inequality. For the second, $b\le a$ gives $P\le(ka)^k$.
+\end{proof}
+
+Bajpai, Bennett, and Chan also estimate $\rad(P)$ for the whole
+progression~\cite[Lemma~2.2 and (4.6)]{bbc}. Writing each term as
+$u^2v^3$ and using $uv\le (u^2v^3)^{1/2}$ in their estimate gives,
+for $d\le N$,
+\[
+ \rad(P)\ll_k N^{k/2}g^{-k/3}=a^{k/2}g^{k/6}.
+\]
+The exponent of $g$ in Lemma~\ref{lem:rad} is $1/4$ for every $k$.
+We use this estimate in the argument of Bajpai, Bennett, and
+Chan~\cite[\S4]{bbc}, obtaining the required consequence of $abc$
+from Surroca's theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spacing}]
+The lower bound is immediate for $d>N$, so suppose $d\le N$.
+Fix $0<\eta<1/4$. Remove $\infty,0,-1,\ldots,-(k-1)$ from the projective line.
+The resulting curve has Euler characteristic $1-k$. The point $a/b$
+has logarithmic height $\log a$ and is integral outside the primes
+dividing $bP$, since $b$ and all the $a+ib$ are units there.
+Apply Surroca~\cite[Theorem 1, (1)]{surroca} over $\Q$ with this set
+of finite primes and the infinite place. This gives
+\[
+ (k-1-\eta)\log a\le\sum_{p\mid bP}\log p+O_{k,\eta}(1).
+\]
+The additive constant is independent of the set of primes, and absorbs
+any fixed primes of bad reduction. Exponentiating gives
+\begin{equation}\label{eq:marks}
+ a^{k-1-\eta}\ll_{k,\eta}\rad(bP).
+\end{equation}
+
+Combining \eqref{eq:marks} with Lemma~\ref{lem:rad} gives
+$a^{k/2-1-\eta}\ll_{k,\eta} b g^{1/4}$. Raise this to the fourth
+power and substitute $a=Nb/d$ and $g=d/b$ to obtain
+\begin{equation}\label{eq:sharp}
+ N^{s-1-4\eta} b^{s-4-4\eta}\ll_{k,\eta}d^{s-4\eta}.
+\end{equation}
+Since $s\ge5$, the exponent of $b$ is positive. Dropping this factor
+and taking $\eta$ sufficiently small in terms of $\epsilon$ gives
+the lower bound. The upper bound follows from~\cite[Theorem 6.2]{bbc}.
+\end{proof}
+
+Keeping $b$ in \eqref{eq:sharp} gives a little more. If
+$d=N^{1-1/s+o(1)}$ along a sequence with $N\to\infty$, then
+\[
+ (s-4-4\eta)\limsup\frac{\log b}{\log N}\le\frac{4\eta}{s}.
+\]
+Letting $\eta$ tend to zero gives the asserted $b=N^{o(1)}$ under $abc$.
+
+\section{A smaller multiplier for the Pell construction}
+
+Write $U=3+\sqrt8$ and $U^j=x_j+y_j\sqrt8$. Then $a=8y_j^2$
+and $a+1=x_j^2$ are powerful. In the construction of
+\cite[Theorem 6.2 and Lemma 6.3]{bbc}, a high power of $5$ divides
+$a+2$. This lets us omit that power before squaring the multiplier.
+The same congruence appears in the discussion of Erd\H{o}s problem
+367 by van Doorn and Tao~\cite{forum}. Hughes~\cite{hughes} showed
+how to use many primes at once and suggested taking a least common
+multiple of their indices. We estimate its size for the full set
+\[
+ \mathcal P=\{p\le X:p\text{ prime},\ p\equiv5\pmod8\},\qquad
+ Q=\prod_{p\in\mathcal P}p,\qquad L=\lcm_{p\in\mathcal P}\frac{p+1}{2}.
+\]
+
+In the opening example we squared the product of the last two terms.
+For $k$ terms we square the product from $a+2$ through $a+k-1$.
+Dividing $a+2$ by $Q^2$ before squaring saves a factor $Q^4$.
+To get that saving we use the Pell index $(QL-1)/2$, so we need to
+know how much $L$ adds to the logarithm of the index.
+
+\begin{lemma}\label{lem:size}
+As $X\to\infty$, $\log Q\sim X/4$ and $\log L=o(X)$.
+\end{lemma}
+\begin{proof}
+The first assertion is the prime number theorem in arithmetic
+progressions. For the second we adapt Kalmynin's argument for the
+shifts $p-1$~\cite{kalmynin}. For our purpose we can use fixed moduli
+throughout.
+
+Fix an integer $H\ge2$. The contribution of prime powers at most
+$X/H$ to $\log L$ is at most $\psi(X/H)\sim X/H$, where
+$\psi(z)=\sum_{r^v\le z}\log r$ sums over prime powers. All powers
+with $v\ge2$ contribute at most $O(\sqrt X\log X)$, since each base
+$r\le\sqrt X$ contributes at most $\log X$. Each remaining prime
+$r>X/H$ divides some $(p+1)/2$, so $p=2ur-1$ for an integer
+$1\le u\le H$.
+
+For each fixed $u$, the primes $r\le X$ for which $2ur-1$ is also
+prime have total logarithmic weight $o(X)$. To see this, fix a finite
+product $W$ of distinct primes $\ell\nmid 2u$. Apart from finitely many
+exceptions, $r$ lies in a reduced class modulo each $\ell$ and avoids
+the class $(2u)^{-1}\bmod\ell$. By the Chinese remainder theorem and
+the prime number theorem modulo $W$,
+\[
+ \limsup_{X\to\infty}\frac1X
+ \sum_{\substack{r\le X\\r,\,2ur-1\ \mathrm{prime}}}\log r
+ \le\prod_{\ell\mid W}\left(1-\frac1{\ell-1}\right).
+\]
+The product can be made arbitrarily small by divergence of the sum of
+reciprocal primes. Summing over the finitely many $u$ leaves
+$\limsup(\log L)/X\le1/H$. Now let $H$ tend to infinity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:construction}]
+Set $T=QL$ and $j=(T-1)/2$. For $p\in\mathcal P$, both $p$ and
+$(p+1)/2$ are odd since $p\equiv5\pmod8$. Thus $T$ is an odd multiple of $p(p+1)/2$. In $\Z[\sqrt2]$ we have
+\[
+ U^{(p+1)/2}=(1+\sqrt2)^{p+1}
+ \equiv(1-\sqrt2)(1+\sqrt2)=-1\pmod p,
+\]
+since $(\sqrt2)^p=2^{(p-1)/2}\sqrt2\equiv-\sqrt2\pmod p$. Raising to the
+$p$th power lifts this congruence to $-1$ modulo $p^2$ by the
+binomial theorem. The remaining quotient is odd, so
+$U^T\equiv-1\pmod{Q^2}$ by the Chinese remainder theorem.
+As $U$ has norm one and $2j=T-1$, we get
+\[
+ 4(a+2)=U^{2j}+U^{-2j}+6
+ \equiv -U^{-1}-U+6=0\pmod{Q^2}.
+\]
+Since $Q$ is odd, $Q^2\mid a+2$.
+
+Put $r=(a+2)/Q^2$, $E=\prod_{i=3}^{k-1}(a+i)$, $d=(rE)^2$ and
+$N=ad$. The first three terms are
+\[
+ 2^3(y_jrE)^2,\qquad (x_jrE)^2,\qquad r^3(QE)^2.
+\]
+For $3\le i<k$ the term is $(a+i)^3(rE/(a+i))^2$. Thus every term
+is powerful, regardless of any common factors.
+
+Finally $\log a=T\log U+O(1)$ and
+\[
+ \frac{d^s}{N^{s-1}}=\frac{d}{a^{2k-4}}
+ =Q^{-4}\prod_{i=2}^{k-1}(1+i/a)^2\sim Q^{-4}.
+\]
+Hence $\log N=s\log a-4\log Q+o(1)\sim sT\log U$, since
+$\log Q\le\log T$.
+Lemma~\ref{lem:size} gives $\log T\sim\log Q$, so
+$\log\log N\sim\log Q$. Taking logarithms of the last display
+proves the theorem.
+\end{proof}
+
+Thus $d=o(N^{1-1/s}(\log N)^{-\beta})$ for every fixed $\beta<4/s$
+along this one sequence. At $\beta=4/s$ the same calculation gives
+\[
+ \frac{d(\log N)^{4/s}}{N^{1-1/s}}\sim (sL\log U)^{4/s}\longrightarrow\infty.
+\]
+
+\section*{Lean formalization}
+In the namespace \texttt{PowerfulProgressions}, \texttt{spacing\_of\_abc}
+proves the equality in Theorem~\ref{thm:spacing} under $abc$ and shows
+that the infimum is attained. The lower bound is \texttt{lower\_of\_abc}.
+For \eqref{eq:marks}, \texttt{marked\_of\_abc} adapts the finite
+differences of Bajpai, Bennett, and Chan~\cite[\S4]{bbc} to derive the
+estimate directly from $abc$. The proof uses \texttt{radical\_block}
+for the divisibility behind Lemma~\ref{lem:rad} and
+\texttt{weighted\_spacing} for \eqref{eq:sharp} in logarithmic form.
+The limit following \eqref{eq:sharp} and Theorem~\ref{thm:construction}
+remain outside the formalization.
+
+\section*{Acknowledgment}
+OpenAI Astra and Sol agents assisted substantially with mathematical
+development, literature searches, Lean formalization, manuscript
+preparation and review. Claude Opus and Muse Wonder also assisted
+with review.
+
+\begin{thebibliography}{9}
+\bibitem{bbc} P. Bajpai, M. A. Bennett, and T. H. Chan,
+\href{https://doi.org/10.1142/S1793042124500027}{Arithmetic progressions in squarefull numbers},
+\emph{Int. J. Number Theory} \textbf{20} (2024), 19--45.
+Numbering follows the \href{https://personal.math.ubc.ca/~bennett/BaBeCh-IJNT-2023.pdf}{authors' manuscript}.
+\bibitem{chan} T. H. Chan,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf}{Arithmetic progressions among powerful numbers},
+\emph{J. Integer Seq.} \textbf{26} (2023), Article 23.1.1.
+\bibitem{hughes} S. Hughes,
+\href{https://www.erdosproblems.com/forum/thread/367\#post-6910}{Comment on Erd\H{o}s problem 367}, June 10, 2026,
+and \emph{PellLimsup.lean},
+\href{https://github.com/scottdhughes/erdos367/blob/6666c2f1bf7be45a2b91e70a24b1f1a2ab8b672b/Erdos367/PellLimsup.lean\#L404-L414}{lines~\mbox{404--414}} (least common multiple)
+and \href{https://github.com/scottdhughes/erdos367/blob/6666c2f1bf7be45a2b91e70a24b1f1a2ab8b672b/Erdos367/PellLimsup.lean\#L572-L623}{lines~\mbox{572--623}} (product of indices).
+\bibitem{kalmynin} A. Kalmynin,
+\href{https://mathoverflow.net/a/404135}{Answer to MathOverflow question 404131 on the least common multiple of shifted primes}, September 16, 2021.
+\bibitem{surroca} A. Surroca,
+\href{https://arxiv.org/abs/math/0408168}{Siegel's theorem and the $abc$ conjecture},
+arXiv:math/0408168 (2004).
+\bibitem{forum} W. van Doorn and T. Tao,
+Comments on Erd\H{o}s problem 367,
+\href{https://www.erdosproblems.com/forum/thread/367\#post-1766}{post 1766} and \href{https://www.erdosproblems.com/forum/thread/367\#post-1767}{post 1767}, November 20, 2025.
+\end{thebibliography}
+\end{document}

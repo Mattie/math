@@ -1,0 +1,13 @@
+name = "PowerfulProgressions"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "1f414401f69059aa7eead47b53ee40bd38455eeb"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
