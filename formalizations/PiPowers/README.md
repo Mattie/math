@@ -29,7 +29,7 @@ The proofs use [OpenAI’s December release][release]. OpenAI proved the general
 | [Specialization.lean](Specialization.lean) | Positive powers of π, π² and ζ(2) |
 | [ElementaryPeriods.lean](ElementaryPeriods.lean) | Nonzero integer powers of π, logarithms, affine logarithms and all even zeta values |
 
-The zeta statements use the real part of Mathlib’s complex Riemann zeta function. The proofs justify the identification with the real value. [Verification instructions](VERIFY.md)
+The zeta statements use the real part of Mathlib’s complex Riemann zeta function. The proofs justify the identification with the real value. Comparator matched all seven corollaries and the upstream theorem, and Lean’s kernel accepted both solutions. [Verification record](RESULTS.md) · [Reproduction instructions](VERIFY.md)
 
 OpenAI Astra assisted with the Lean formalization and this note.
 
