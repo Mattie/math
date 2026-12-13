@@ -1,0 +1,12 @@
+{
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_archive_sha256": "0376ac87487246b40dd077268c097e701f552e94c6d020d2373b50c7444fa22f",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "rust": "1.99.0",
+  "exporter": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "nanoda": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+  "nanoda_rec_field_fix": "8199c74c8166dc1fff1be3b4bd144cb725268628",
+  "comparator": "3927ad383f208ae977c340a91c48ac9b497d2097",
+  "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"
+}
