@@ -1,0 +1,391 @@
+name = "WronskianZeros"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Adjust"
+
+[[lean_lib]]
+name = "Analytic"
+
+[[lean_lib]]
+name = "ApplyRadius"
+
+[[lean_lib]]
+name = "ApplyThree"
+
+[[lean_lib]]
+name = "Approx"
+
+[[lean_lib]]
+name = "Attained"
+
+[[lean_lib]]
+name = "Augment"
+
+[[lean_lib]]
+name = "Avoid"
+
+[[lean_lib]]
+name = "BandTransfer"
+
+[[lean_lib]]
+name = "Boundary"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Bracket"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "CancelWr"
+
+[[lean_lib]]
+name = "CapLower"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "ChangeBasis"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Charged"
+
+[[lean_lib]]
+name = "ClearPower"
+
+[[lean_lib]]
+name = "Clip"
+
+[[lean_lib]]
+name = "CombineRadial"
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Continuity"
+
+[[lean_lib]]
+name = "Convergence"
+
+[[lean_lib]]
+name = "Crude"
+
+[[lean_lib]]
+name = "Decay"
+
+[[lean_lib]]
+name = "DerivativeNorm"
+
+[[lean_lib]]
+name = "Dilate"
+
+[[lean_lib]]
+name = "Disk"
+
+[[lean_lib]]
+name = "DiskDivide"
+
+[[lean_lib]]
+name = "DiskEval"
+
+[[lean_lib]]
+name = "DiskLimit"
+
+[[lean_lib]]
+name = "DiskStep"
+
+[[lean_lib]]
+name = "DiskTail"
+
+[[lean_lib]]
+name = "Endpoints"
+
+[[lean_lib]]
+name = "Eventual"
+
+[[lean_lib]]
+name = "Exceptional"
+
+[[lean_lib]]
+name = "FactorLog"
+
+[[lean_lib]]
+name = "FirstColumn"
+
+[[lean_lib]]
+name = "FirstUpper"
+
+[[lean_lib]]
+name = "Frame"
+
+[[lean_lib]]
+name = "Geometric"
+
+[[lean_lib]]
+name = "Good"
+
+[[lean_lib]]
+name = "Grow"
+
+[[lean_lib]]
+name = "HighTransfer"
+
+[[lean_lib]]
+name = "Improve"
+
+[[lean_lib]]
+name = "JetNorm"
+
+[[lean_lib]]
+name = "Large"
+
+[[lean_lib]]
+name = "LastPoly"
+
+[[lean_lib]]
+name = "LocalEstimate"
+
+[[lean_lib]]
+name = "Located"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "MaximumMinor"
+
+[[lean_lib]]
+name = "Member"
+
+[[lean_lib]]
+name = "Minor"
+
+[[lean_lib]]
+name = "MinorDecay"
+
+[[lean_lib]]
+name = "MinorNorm"
+
+[[lean_lib]]
+name = "Mix"
+
+[[lean_lib]]
+name = "Monomials"
+
+[[lean_lib]]
+name = "MoveBand"
+
+[[lean_lib]]
+name = "NormalThree"
+
+[[lean_lib]]
+name = "Normalize"
+
+[[lean_lib]]
+name = "Normalized"
+
+[[lean_lib]]
+name = "OffsetSize"
+
+[[lean_lib]]
+name = "Offsets"
+
+[[lean_lib]]
+name = "Pair"
+
+[[lean_lib]]
+name = "PairPeak"
+
+[[lean_lib]]
+name = "PairTransfer"
+
+[[lean_lib]]
+name = "Paper"
+
+[[lean_lib]]
+name = "Parameters"
+
+[[lean_lib]]
+name = "Peak"
+
+[[lean_lib]]
+name = "PeakRadius"
+
+[[lean_lib]]
+name = "PeakStable"
+
+[[lean_lib]]
+name = "Perturb"
+
+[[lean_lib]]
+name = "PickRadius"
+
+[[lean_lib]]
+name = "Pivot"
+
+[[lean_lib]]
+name = "PivotClose"
+
+[[lean_lib]]
+name = "PolyWr"
+
+[[lean_lib]]
+name = "Prepare"
+
+[[lean_lib]]
+name = "ProductLast"
+
+[[lean_lib]]
+name = "Radial"
+
+[[lean_lib]]
+name = "RadialLast"
+
+[[lean_lib]]
+name = "RadialLog"
+
+[[lean_lib]]
+name = "Radius"
+
+[[lean_lib]]
+name = "Rank"
+
+[[lean_lib]]
+name = "RankThree"
+
+[[lean_lib]]
+name = "Reduce"
+
+[[lean_lib]]
+name = "Region"
+
+[[lean_lib]]
+name = "Residual"
+
+[[lean_lib]]
+name = "Residue"
+
+[[lean_lib]]
+name = "RootCount"
+
+[[lean_lib]]
+name = "Rotate"
+
+[[lean_lib]]
+name = "RowExpansion"
+
+[[lean_lib]]
+name = "RowNorm"
+
+[[lean_lib]]
+name = "Saving"
+
+[[lean_lib]]
+name = "Scores"
+
+[[lean_lib]]
+name = "Second"
+
+[[lean_lib]]
+name = "Sequence"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "Shift"
+
+[[lean_lib]]
+name = "ShiftNorm"
+
+[[lean_lib]]
+name = "SlopeThree"
+
+[[lean_lib]]
+name = "SmallError"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Square"
+
+[[lean_lib]]
+name = "SquareAttained"
+
+[[lean_lib]]
+name = "SquareChoices"
+
+[[lean_lib]]
+name = "SquareLower"
+
+[[lean_lib]]
+name = "SquareNorm"
+
+[[lean_lib]]
+name = "SquareVal"
+
+[[lean_lib]]
+name = "SwapLow"
+
+[[lean_lib]]
+name = "Tails"
+
+[[lean_lib]]
+name = "Targets"
+
+[[lean_lib]]
+name = "TheoremOne"
+
+[[lean_lib]]
+name = "TheoremTwo"
+
+[[lean_lib]]
+name = "Tilt"
+
+[[lean_lib]]
+name = "TiltSelect"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Triple"
+
+[[lean_lib]]
+name = "TripleLower"
+
+[[lean_lib]]
+name = "Truncate"
+
+[[lean_lib]]
+name = "TwistLower"
+
+[[lean_lib]]
+name = "UnitsDisk"
+
+[[lean_lib]]
+name = "VandNorm"
+
+[[lean_lib]]
+name = "Wedge"
+
+[[lean_lib]]
+name = "Window"
+
+[[lean_lib]]
+name = "Witness"

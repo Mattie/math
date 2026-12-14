@@ -1,0 +1,26 @@
+name: Palomar Wronskian mechanical preflight
+
+on:
+  push:
+    branches: [release/palomar-wronskian]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palomar-wronskian-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-wronskian'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: wronskian001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-wronskian.json","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,0 +1,81 @@
+version: "v0.4"
+
+project:
+  name: "A sharp O(log log m) error term for counting p-adic Wronskian zeros"
+  description: >-
+    A member of an n-dimensional space of analytic functions has at least m
+    zeros on the closed unit disk. How few zeros can its space's Wronskian
+    have on a larger closed disk? We estimate the minimum using the p-adic
+    valuations of integers near m. In dimension at least three the upper
+    error has optimal order log log m. In dimension three we compute a
+    second term on an explicit sequence.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11S80"]
+
+sources:
+  - title: "A sharp O(log log m) error term for counting p-adic Wronskian zeros"
+    authors: ["Ryan Matthew Casper"]
+    id: "https://github.com/Mattie/math/blob/fd8600a7d8afa2426dec6159b376ba5cba745311/preprints/A-sharp-log-log-m-error-term-for-counting-p-adic-Wronskian-zeros-December-14-2026/paper.pdf"
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1 and 2, December 2026"
+    note: "PDF SHA-256 51fa4374c7885f460fa00b2950821ee3673b5397d316215f809a0771916b6b3a"
+
+related_formalizations:
+  - id: "https://github.com/Mattie/math/tree/f40f5ff0484dda0aeecc83bca299d11cbd34336a/formalizations/WronskianZeros"
+    relationship: builds-on
+    note: "Earlier Lean 4.34.1 companion. This version uses Lean 4.35.0 and explicit module interfaces."
+
+status:
+  scope: >-
+    The two declarations cover the minimum zero count, the valuation estimate
+    and its sharpness, and the bounded remainder on the rank-three sequence.
+    The prime, dimension and positive radius exponent are fixed before the
+    asymptotic quantifiers.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: paper_first, file: Solution.lean, comparator_config: comparator-wronskian.json}
+    - {declaration: paper_second, file: Solution.lean, comparator_config: comparator-wronskian.json}
+
+fidelity:
+  divergences: >-
+    The formal statement defines the count through factorization. Equivalence
+    with an alternative definition by analytic orders is outside the two targets.
+    The proof clears denominators and uses a polynomial coefficient estimate
+    in place of the Laurent coefficient argument. For Theorem 2 a weighted
+    maximum of minors replaces the integrated slope argument.
+
+alignment:
+  counts: >-
+    Paper.zeros uses a nonzero polynomial times a zero-free analytic factor.
+    The polynomial's multiset of roots is filtered by a weak radius inequality,
+    so boundary roots and multiplicities count. Paper.counts uses a linearly
+    independent family and the determinant of its ordinary derivatives.
+  first: >-
+    Paper.first takes the least attainable count k and the greatest score g.
+    The score already divides the valuation by the radius exponent. The
+    difference m - n + 1 - k is at least g minus a constant and at most g
+    plus a constant times log log m. For n at least three the excess is at
+    least a positive multiple of log log m infinitely often.
+  second: >-
+    Paper.second fixes n = 3 and sets b = p^j, e = ceil(2 alpha b) and
+    m = p^e + b. The difference m - 2 - k equals (e + 2j)/alpha - b
+    up to a bounded additive error.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Astra agents assisted substantially with mathematical development,
+        Lean formalization, manuscript preparation, packaging and review.
+        Gemini Neon, Muse Wonder and Claude Opus assisted with mathematical
+        analysis and review.
+
+review:
+  status: "unchecked"
+  notes: "No independent human review of the formalization is claimed."
