@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the following metadata."
+title: "The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2"
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+preferred-citation:
+  type: article
+  title: "The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
+  month: 12
+  repository-code: https://github.com/Mattie/math
