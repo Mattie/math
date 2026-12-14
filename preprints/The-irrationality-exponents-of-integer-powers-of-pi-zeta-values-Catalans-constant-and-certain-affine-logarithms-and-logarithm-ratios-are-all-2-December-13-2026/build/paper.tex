@@ -8,6 +8,7 @@
 \hypersetup{pdftitle={The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2},
   pdfauthor={Ryan Matthew Casper}}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem*{inputtheorem}{Curve-period theorem (OpenAI)}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
@@ -18,16 +19,17 @@
 $\zeta(2),\zeta(3),\ldots$, Catalan's constant, and certain affine\\
 logarithms and logarithm ratios are all 2}
 \author{Ryan Matthew Casper}
-\date{December 13, 2026}
+\date{December 13, 2026\enspace (revised December 14, 2026)}
 
 \begin{document}
 \maketitle
 \begin{abstract}
 From OpenAI's curve-period theorem we deduce that
 $\mu(\zeta(n))=2$ for every integer $n\ge 2$ and that
-$\mu(G)=2$ for Catalan's constant $G$. The same polylogarithm series
-at $1$, $i$ and $-i$ places these numbers in OpenAI's field of curve
-periods. For irrationality we use OpenAI's results on odd zeta values
+$\mu(G)=2$ for Catalan's constant $G$. We show that $\operatorname{Li}_s(\xi)$ belongs
+to the field of curve periods for every integer $s\ge2$ and algebraic
+$\xi$ with $0<|\xi|\le1$. We use $\xi=1$ for the zeta values and
+$\xi=\pm i$ for $G$. For irrationality we use OpenAI's results on odd zeta values
 and Catalan's constant. We also obtain exponent two for all
 nonzero integer powers of $\pi$, for $a\log x+b$ with real algebraic
 $a,b,x$ satisfying $a\ne0$, $x>0$, $x\ne1$, and for $\log x/\log y$
@@ -42,7 +44,8 @@ gives $\mu(\log 2)=\mu(\log 3)=2$. What about their quotient?
 Even $\log 2$ and $\log 4$ each have exponent two, and their quotient
 is rational. Both $\log 2$ and $\log 3$ belong to a field in which
 \emph{every} irrational real number has exponent two
-\cite{openai}. We can divide first and apply the theorem to the quotient.
+\cite{openai}. No positive power of $2$ equals a positive power of $3$,
+so $\log 2/\log 3$ is irrational. We can divide first and apply the theorem to the quotient.
 
 For an irrational real number $t$, let $\mu(t)$ be the supremum of the
 real $w$ for which infinitely many positive integers $q$ admit an integer
@@ -96,7 +99,7 @@ $0\le s\le1$, has algebraic endpoints $1$ and $e^z$. As in
 \]
 There is no algebraicity condition on the points between the endpoints.
 
-\begin{proof}[Proof of Theorem~\ref{main}]
+\begin{proof}[Proof of Theorem~\ref{main} for powers, logarithms and even zeta values]
 \emph{(i)} Taking $z=i\pi$ gives $i\pi\in F$, since $e^{i\pi}=-1$.
 Since $i\in\A\subset F$, we have $\pi\in F$, hence $\pi^n\in F$ for every integer $n$. If a positive
 power of $\pi$ were rational, $\pi$ would be algebraic, contrary to
@@ -114,7 +117,6 @@ quotient belongs to $F$ and is rational precisely when
  m\log x=n\log y,\quad\text{or equivalently}\quad x^m=y^n,
 \]
 for some positive integers $m,n$. This is excluded by hypothesis.
-For $x=2$ and $y=3$, the two powers have opposite parity.
 
 \emph{(iv), even arguments.} Euler's formula, with $B_j$ the Bernoulli numbers, gives
 \[
@@ -125,45 +127,64 @@ Thus $\zeta(2k)\in F$. The defining series is positive, so $r_k\ne0$.
 If $\zeta(2k)$ were rational, then $\pi^{2k}=\zeta(2k)/r_k$ would
 be rational, contradicting part~(i). For $k=1$ we have $\zeta(2)=\pi^2/6$.
 
+The curve-period theorem now gives exponent two in all these cases.
+\end{proof}
+
 \newpage
-For the remaining cases we use iterated integrals.
-For an integer $s\ge2$ and $\xi\in\{1,i,-i\}$ put
+\subsection*{A common integral for the remaining cases}
+
+The series for $\zeta(s)$ has coefficient $1$ at every positive integer.
+For $G$ we want the coefficients $1,0,-1,0,1,0,-1,0,\ldots$ instead.
+Both choices come from the powers of algebraic numbers. Once we have
+the two series in $F$, we need only the irrationality of each value
+separately. In particular, we can use a determinant argument for $G$
+without proving independence among Dirichlet $L$-values.
+
+\begin{proposition}\label{polylog}
+Let $s\ge2$ be an integer and let $\xi\in\A$ satisfy $0<|\xi|\le1$.
+Then
 \[
-  \operatorname{Li}_s(\xi)=\sum_{k=1}^{\infty}\frac{\xi^k}{k^s}.
+  \operatorname{Li}_s(\xi)=\sum_{k=1}^{\infty}\frac{\xi^k}{k^s}\in F.
 \]
-We claim that $\operatorname{Li}_s(\xi)\in F$. Here the endpoints
-require some care. The relevant differentials have poles at $0$ and
-$\xi^{-1}$, so a path starting at $0$ need not be a path in the
-punctured curve.
+\end{proposition}
 
-We use two results of OpenAI on iterated integrals with tangential
-endpoints \cite{paths}. Travel along the segment from $0$ to $1$, with
-endpoint directions $1$ and $-1$. The open segment avoids both poles.
-The traversal theorem places each regularized coefficient in $F$,
-since the poles, endpoints and directions are algebraic.
-
+\begin{proof}
 Write $a$ for the form $du/(u-a)$, with the outermost integral
-written first. The series formula identifies $\operatorname{Li}_s(\xi)$
-with the negative of the coefficient for the word
+written first. Consider the word
 \[
-  \underbrace{0,\ldots,0}_{s-1},\ \xi^{-1}.
+  \underbrace{0,\ldots,0}_{s-1},\ \xi^{-1}
 \]
-To see the sign, the negative of the innermost form is
-$\xi\,du/(1-\xi u)$. Integrating its geometric series from $0$ to
-$0<t<1$ gives $\sum_{k\ge1}(\xi t)^k/k$. Each subsequent integration
-against $du/u$ divides the $k$th term by $k$. Since $s\ge2$, the
-resulting series converges absolutely and uniformly on $[0,1]$.
-This gives the stated value at $1$ even when $\xi=1$ and both
-endpoints are poles.
+on the segment from $0$ to $1$. The first form has a pole at the
+starting point. The last has a pole at the other endpoint when $\xi=1$.
+Thus we cannot simply take this segment as a path in the punctured line.
 
+We use OpenAI's traversal theorem and series formula \cite{paths}.
+Since $|\xi^{-1}|\ge1$, neither pole lies on the open segment.
+At $0$ and $1$ take the inward tangent vectors $1$ and $-1$,
+respectively. The poles, endpoints and vectors are all algebraic,
+so the traversal theorem puts the regularized coefficient $C_s(\xi)$ in $F$.
+For this word $C_s(\xi)$ is also the ordinary limit of the iterated
+integral from $0$ to $t$ as $t\to1^-$. The innermost form is regular
+at $0$ and the outermost is regular at $1$, even when $\xi=1$.
+The series formula gives $-C_s(\xi)=\operatorname{Li}_s(\xi)$.
+
+To see the sign and the weight, the negative of the innermost form is
+$\xi\,du/(1-\xi u)$. For $0<t<1$ its integral from $0$ to $t$ is
+$\sum_{k\ge1}(\xi t)^k/k$. Each of the $s-1$ integrations against
+$du/u$ divides the $k$th term by $k$. The final series converges
+uniformly up to $t=1$ by comparison with $\sum_{k\ge1}k^{-s}$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
 \emph{(iv), odd arguments.} For $j\ge0$ the value
-$\zeta(2j+3)=\operatorname{Li}_{2j+3}(1)$ therefore belongs to $F$.
+$\zeta(2j+3)=\operatorname{Li}_{2j+3}(1)$ belongs to $F$ by Proposition~\ref{polylog}.
 OpenAI proves that $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically
 independent over $\A$ \cite{hoffman}. In particular, each of these
 zeta values is transcendental. They are real by their defining series.
 Every odd integer at least two is of the form $2j+3$.
 
-\emph{(v)} Subtracting two absolutely convergent series gives
+\emph{(v)} Apply Proposition~\ref{polylog} at $i$ and $-i$ with $s=2$.
+Subtracting the absolutely convergent series gives
 \[
  \frac{\operatorname{Li}_2(i)-\operatorname{Li}_2(-i)}{2i}
  =\sum_{k=1}^\infty \frac{i^k-(-i)^k}{2i\, k^2}
@@ -225,13 +246,23 @@ algebraic coefficients. Long's result allows several logarithms and includes par
 In part~(ii) we allow an algebraic constant term with one logarithm.
 
 \paragraph{Formalization.}
-The Lean statements give the exponent in each part of
-Theorem~\ref{main}. We prove irrationality in the course of applying
-the curve-period theorem. For the zeta values we use the real part
-of Mathlib's complex zeta function. At integers $n\ge2$ the complex
-series converges to the real sum. The formal proof for odd arguments
-also uses invariance under conjugation. The statement for $G$ uses
-the alternating series in part~(v).
+In Lean, our lemma \texttt{pathLi\_mem\_periodField} puts the negative
+straight-path coefficient in $F$. OpenAI's \texttt{hasSum\_pathLi}
+identifies it with the series when the number of initial zeros is
+$d=s-1>0$. For $G$ we reindex the difference by $m\mapsto2m+1$,
+prove that every omitted term vanishes and identify the complex sum
+with the image of the real alternating sum. For odd zeta values we
+use conjugation to show that Mathlib's complex value equals its real
+part viewed in $\mathbb C$. Thus the irrationality and membership
+proofs concern exactly the real numbers in the exponent statements.
+
+The proof uses 1,528 support modules. In porting them to Lean 4.35
+we changed 523 upstream files. For example, a proof that unfolded
+a private definition of a polynomial's coefficient list now uses a
+lemma about the list of a nonzero polynomial. We checked the twelve
+theorem statements with Comparator and replayed the exported proofs
+with the Lean kernel, \texttt{con-ron} and Nanoda. A separate clean
+build reproduced the statement and proof exports byte for byte.
 
 \paragraph{Acknowledgment.}
 OpenAI Astra and GPT-6 agents assisted substantially with the mathematics,
@@ -253,7 +284,7 @@ OpenAI, \emph{Arithmetic tensor geometry, periods and transcendence},
 Lean sources in \cite{openai}. See the
 \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Curves/Integrals/TraversePeriods.lean\#L87-L97}{traversal theorem},
 \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Curves/Integrals/LiStep.lean\#L31-L34}{straight-path coefficient}
-and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Dirichlet/Li.lean\#L127-L128}{polylogarithm series formula}.
+and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Dirichlet/Li.lean\#L127-L147}{polylogarithm series formula}.
 \bibitem{hoffman}
 OpenAI, Lean sources in \cite{openai},
 \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Defs.lean\#L96-L100}{algebraic independence of $\pi$ and the odd zeta values}
