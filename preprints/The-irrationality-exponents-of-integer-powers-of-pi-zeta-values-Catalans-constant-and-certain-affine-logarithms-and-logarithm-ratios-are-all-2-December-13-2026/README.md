@@ -1,4 +1,4 @@
-# The irrationality exponents of nonzero integer powers of π, certain logarithmic expressions, ζ(2), ζ(3), … and Catalan's constant are 2
+# The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2
 
 Ryan Matthew Casper · December 13, 2026
 
