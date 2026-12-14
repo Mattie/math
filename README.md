@@ -1,6 +1,6 @@
 # Irrationality exponents of curve periods
 
-[Paper, Theorem 1](https://github.com/Mattie/math/blob/db60fab2791875df389638087d116033dbb7d039/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf) · [Statements](Challenge.lean) · [Proof imports](Solution.lean) · [Comparison targets](comparator.json)
+[Paper, Theorem 1](https://github.com/Mattie/math/blob/45fc2fdf7059d7a950086df8a44d4e5bb0940c90/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf) · [Statements](Challenge.lean) · [Proof imports](Solution.lean) · [Comparison targets](comparator-periods.json)
 
 We apply [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md) to five families of real numbers. The twelve Lean statements include special cases.
 

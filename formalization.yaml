@@ -22,7 +22,7 @@ sources:
   - title: "The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2"
     authors: ["Ryan Matthew Casper"]
     type: paper
-    id: "https://github.com/Mattie/math/blob/db60fab2791875df389638087d116033dbb7d039/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf"
+    id: "https://github.com/Mattie/math/blob/45fc2fdf7059d7a950086df8a44d4e5bb0940c90/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf"
     relationship: formalizes
     location: "Theorem 1 (i)–(v), December 13, 2026, revised December 14, 2026"
     note: "The twelve declarations include the positive powers, π², ζ(2), unshifted logarithms and log 2 / log 3 as separate cases."
@@ -54,7 +54,7 @@ sources:
     type: paper
     relationship: background
     id: "https://github.com/long-mathematics/openai-math-extensions/blob/0448c874a1f6a455ab4712ce50b61bb6e064842c/papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex#L214-L227"
-    note: "Corollary 1.4 covers nonzero real linear forms in logarithms, including our affine case when the constant term vanishes."
+    note: "Corollary 1.4 and the last paragraph of §9.5 cover all of Theorem 1(ii). Apply the Möbius transformation g(t) = at + b to t = log x. We give a direct proof in affine_log_exponent."
 
 related_formalizations:
   - id: "https://github.com/Mattie/math/tree/49c5698e3ea9a198507417f51f64cccca1d51262/formalizations/PiPowers"
@@ -85,18 +85,18 @@ status:
     The solution modules contain proofs of all twelve.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
   main_results:
-    - {declaration: CurvePeriodReplay.pi_pow_exponent, file: Specialization.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.pi_squared_exponent, file: Specialization.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.zeta_two_exponent, file: Specialization.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.pi_zpow_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.affine_log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.zeta_even_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.log_ratio_exponent, file: LogRatio.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.log_two_div_log_three_exponent, file: LogRatio.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.zeta_exponent, file: Zeta.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.zeta_odd_exponent, file: Zeta.lean, comparator_config: comparator.json}
-    - {declaration: CurvePeriodReplay.catalan_exponent, file: CatalanPeriod.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.pi_pow_exponent, file: Specialization.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.pi_squared_exponent, file: Specialization.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.zeta_two_exponent, file: Specialization.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.pi_zpow_exponent, file: ElementaryPeriods.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.affine_log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.zeta_even_exponent, file: ElementaryPeriods.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.log_ratio_exponent, file: LogRatio.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.log_two_div_log_three_exponent, file: LogRatio.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.zeta_exponent, file: Zeta.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.zeta_odd_exponent, file: Zeta.lean, comparator_config: comparator-periods.json}
+    - {declaration: CurvePeriodReplay.catalan_exponent, file: CatalanPeriod.lean, comparator_config: comparator-periods.json}
 
 fidelity:
   divergences: >-
