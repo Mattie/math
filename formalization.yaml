@@ -1,0 +1,154 @@
+version: "v0.4"
+
+project:
+  name: "The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2"
+  description: >-
+    We specialize OpenAI’s curve-period approximation theorem to five families
+    of real numbers. Each nonzero integer power of π, each a log x + b with
+    real algebraic a, b, x and a ≠ 0, x > 0, x ≠ 1, and each ζ(n) for an
+    integer n ≥ 2 has irrationality exponent two. The same holds for
+    Catalan’s constant and for log x / log y
+    for real algebraic x, y > 1 with x^m ≠ y^n for all positive integers m, n.
+    In particular the exponent is two for π², ζ(2) and log 2 / log 3.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82"]
+
+sources:
+  - title: "The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    id: "https://github.com/Mattie/math/blob/db60fab2791875df389638087d116033dbb7d039/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf"
+    relationship: formalizes
+    location: "Theorem 1 (i)–(v), December 13, 2026, revised December 14, 2026"
+    note: "The twelve declarations include the positive powers, π², ζ(2), unshifted logarithms and log 2 / log 3 as separate cases."
+  - title: "Arithmetic tensor geometry, periods and transcendence"
+    authors: ["OpenAI"]
+    type: other
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md"
+    location: "Scope, paragraph on irrational real elements of the field of curve periods"
+    note: >-
+      The general exponent theorem supplies the entire approximation estimate.
+      OpenAI also proves membership for π and logarithms. We use field closure
+      together with OpenAI’s straight-path coefficients, Hoffman independence
+      and determinant proof of Catalan irrationality.
+  - title: "Irrationality of Catalan’s constant"
+    authors: ["OpenAI"]
+    type: other
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Catalan/Results/Conclusions.lean"
+    note: "The determinant argument supplies irrationality of the alternating series."
+  - title: "Euler’s formula for ζ(2k)"
+    type: other
+    relationship: background
+    id: "https://dlmf.nist.gov/25.6.E2"
+    note: "The Bernoulli number formula expresses ζ(2k) as a rational multiple of π^(2k)."
+
+  - title: "Conjugate fibres, certificate rigidity, and irrationality exponents"
+    authors: ["C. D. Long"]
+    type: paper
+    relationship: background
+    id: "https://github.com/long-mathematics/openai-math-extensions/blob/0448c874a1f6a455ab4712ce50b61bb6e064842c/papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex#L214-L227"
+    note: "Corollary 1.4 covers nonzero real linear forms in logarithms, including our affine case when the constant term vanishes."
+
+related_formalizations:
+  - id: "https://github.com/Mattie/math/tree/49c5698e3ea9a198507417f51f64cccca1d51262/formalizations/PiPowers"
+    relationship: builds-on
+    note: "The seven earlier cases are included here in Specialization and ElementaryPeriods. We add the general and numerical ratios, odd and general zeta values, and Catalan’s constant."
+  - id: "https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean"
+    relationship: builds-on
+    note: >-
+      OpenAI’s Apache-2.0 Lean development proves the approximation law,
+      membership and transcendence of π, logarithm membership, and the
+      Lindemann–Weierstrass input. We also use OpenAI’s path, Hoffman and Catalan theorems.
+      The underlying formalization remains OpenAI’s work.
+  - id: "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"
+    relationship: builds-on
+    note: "Mathlib supplies riemannZeta_two_mul_nat, riemannZeta_two, nonvanishing and elementary field and logarithm facts."
+
+status:
+  scope: >-
+    The Challenge gives twelve explicit consequences in the namespace
+    CurvePeriodReplay. For a real t we take the supremum in the extended
+    reals of the real w such that infinitely many natural q admit an integer m
+    with 0 < |t − m/q| < q^(−w). At infinity q is eventually positive.
+    The odd arguments are 2j+3 for j ≥ 0. Catalan’s constant is the sum of
+    (−1)^m/(2m+1)^2 over integers m ≥ 0.
+    No coprimality restriction is imposed. Logarithms are natural. Zeta
+    statements take the real part of Mathlib’s complex function.
+    The twelve deliberate Challenge holes are the statements for comparison.
+    The solution modules contain proofs of all twelve.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: CurvePeriodReplay.pi_pow_exponent, file: Specialization.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.pi_squared_exponent, file: Specialization.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.zeta_two_exponent, file: Specialization.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.pi_zpow_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.affine_log_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.zeta_even_exponent, file: ElementaryPeriods.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.log_ratio_exponent, file: LogRatio.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.log_two_div_log_three_exponent, file: LogRatio.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.zeta_exponent, file: Zeta.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.zeta_odd_exponent, file: Zeta.lean, comparator_config: comparator.json}
+    - {declaration: CurvePeriodReplay.catalan_exponent, file: CatalanPeriod.lean, comparator_config: comparator.json}
+
+fidelity:
+  divergences: >-
+    We compare only these specializations. The general curve-period theorem
+    is an imported proof. The cited OpenAI release targets Lean 4.34.1.
+    This project includes the required OpenAI sources under OAI and
+    PrimeNumberTheoremAnd, adapted to Lean 4.35.0. The nine Git dependencies
+    are Mathlib and its dependencies. We use real parts for zeta values
+    and the real alternating sum for Catalan’s constant. The exponent
+    statements do not separately assert irrationality.
+    Proposition 2 combines pathLi_mem_periodField and hasSum_pathLi.
+    It has no separate comparison target.
+    The paper deduces a uniform bound for |q log 2 − p log 3| from the
+    exponent statement. That deduction has no separate Lean target.
+
+alignment:
+  powers: >-
+    We prove the positive natural power case, its specialization π²,
+    and all nonzero integer powers. The field contains π, hence its
+    powers and their reciprocals. Transcendence of π gives irrationality.
+    The excluded exponent zero would give 1.
+  zeta: >-
+    We treat ζ(2) = π²/6 explicitly. For all positive k, Euler’s formula
+    supplies a rational coefficient and nonvanishing of ζ(2k) shows it is
+    nonzero. Multiplying π^(2k) by it preserves membership and irrationality.
+    For odd arguments we obtain field membership from straight paths at 1
+    and irrationality from Hoffman independence and reality. Parity gives
+    the combined result for all integers at least two.
+  catalan: >-
+    Subtracting the dilogarithms at i and −i and dividing by 2i gives the
+    real alternating series. OpenAI’s determinant theorem gives irrationality.
+  logarithms: >-
+    For algebraic x > 0 different from 1, log x belongs to the field since
+    exp(log x) is algebraic. Lindemann–Weierstrass rules out a nonzero
+    algebraic logarithm. We prove the result for log x itself and for every
+    algebraic affine transform with nonzero slope, since algebraicity of the
+    transform would imply algebraicity of log x.
+  ratios: >-
+    Knowing the two individual exponents does not determine the exponent of
+    their quotient. With both bases greater than 1 the logarithms are positive.
+    The field is closed under division. A rational quotient n/m with m,n
+    positive would give x^m = y^n after exponentiation. We exclude this
+    equality by hypothesis and separately by parity for bases 2 and 3.
+  production: >-
+    The source snapshot is distributed under Apache-2.0. See NOTICE for provenance.
+    The underlying results retain their authorship and licenses.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Astra and GPT-6 agents assisted with the mathematical development, Lean proofs, verification package, preprint and review. Claude Opus 5.5 assisted with straight paths and Lean. Muse Wonder Full 1.0 contributed to earlier review."
+
+review:
+  status: "unchecked"
+  notes: "No independent human review of this combined package is claimed."

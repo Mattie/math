@@ -1,0 +1,16 @@
+Period corollaries
+Original corollaries and packaging, Ryan Matthew Casper, 2026.
+
+This distribution includes source from OpenAI math, licensed under Apache-2.0.
+https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean
+
+Of 1,528 support modules, 1,517 come from lean/OAI. Ten files in
+PrimeNumberTheoremAnd come from new-file entries in OpenAI's
+lean/patches/PrimeNumberTheoremAnd-lean4341.patch for the
+PrimeNumberTheoremAnd project. PeriodLoop is a local compatibility helper.
+
+Changes in 523 upstream files include Lean 4.35 module visibility, imports,
+derivative and polynomial proofs, and other compatibility adjustments.
+Modified files carry adaptation comments. Original notices are retained.
+Mathlib and its dependencies retain their respective licences and credits.
+The accompanying paper is distributed separately.

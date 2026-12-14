@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CurvePeriodReplay.pi_pow_exponent",
+    "CurvePeriodReplay.pi_squared_exponent",
+    "CurvePeriodReplay.zeta_two_exponent",
+    "CurvePeriodReplay.pi_zpow_exponent",
+    "CurvePeriodReplay.log_exponent",
+    "CurvePeriodReplay.affine_log_exponent",
+    "CurvePeriodReplay.zeta_even_exponent",
+    "CurvePeriodReplay.log_ratio_exponent",
+    "CurvePeriodReplay.log_two_div_log_three_exponent",
+    "CurvePeriodReplay.zeta_exponent",
+    "CurvePeriodReplay.zeta_odd_exponent",
+    "CurvePeriodReplay.catalan_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
