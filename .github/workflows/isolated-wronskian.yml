@@ -1,0 +1,50 @@
+name: Isolated Wronskian verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/wronskian-hosted]
+    paths:
+      - '.github/workflows/isolated-wronskian.yml'
+      - 'verification/isolated-wronskian/**'
+      - 'formalizations/WronskianZeros/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isolated-wronskian-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the frozen candidate
+        run: python3 -I -B verification/isolated-wronskian/verify.py
+      - name: Prepare the verification runner
+        run: |
+          set -euo pipefail
+          bash verification/publication/prepare-independent-runner.sh
+          sudo install -d -o "$(id -u)" -g "$(id -g)" -m 0755 /opt/hostedtoolcache
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.25.12'
+          cache: false
+      - name: Build and compare both frozen declarations
+        run: |
+          set -euo pipefail
+          python3 -I -B verification/isolated-wronskian/verify.py \
+            --run "$RUNNER_TEMP/isolated-wronskian"
+      - name: Retain verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: isolated-wronskian-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/isolated-wronskian/evidence/
+          if-no-files-found: warn
+          retention-days: 90

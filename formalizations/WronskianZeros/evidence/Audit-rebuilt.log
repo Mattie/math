@@ -1,0 +1,98 @@
+'paper_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'paper_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.theorem_one : ∀ (p n : ℕ) [inst : Fact (Nat.Prime p)] (α : ℝ), Multiplicity.theoremOne p n α
+'Multiplicity.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.theorem_two : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (α : ℝ), Multiplicity.theoremTwo p α
+'Multiplicity.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.geometric_one : ∀ (p n : ℕ) [inst : Fact (Nat.Prime p)] (α : ℝ),
+  2 ≤ n →
+    0 < α →
+      (∃ C,
+          0 < C ∧
+            ∀ᶠ (m : ℕ) in Filter.atTop,
+              ∃ k g,
+                IsLeast (Multiplicity.geometricCounts p n α m) k ∧
+                  IsGreatest (Multiplicity.scores p α m) g ∧
+                    g - C ≤ Multiplicity.saving n m k ∧ Multiplicity.saving n m k ≤ g + C * Real.log (Real.log ↑m)) ∧
+        (3 ≤ n →
+          ∃ c,
+            0 < c ∧
+              ∃ᶠ (m : ℕ) in Filter.atTop,
+                ∃ k g,
+                  IsLeast (Multiplicity.geometricCounts p n α m) k ∧
+                    IsGreatest (Multiplicity.scores p α m) g ∧
+                      g + c * Real.log (Real.log ↑m) ≤ Multiplicity.saving n m k)
+'Multiplicity.geometric_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.geometric_two : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (α : ℝ),
+  0 < α →
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (j : ℕ) in Filter.atTop,
+          have b := p ^ j;
+          have e := ⌈2 * α * ↑b⌉₊;
+          have m := p ^ e + b;
+          ∃ k,
+            IsLeast (Multiplicity.geometricCounts p 3 α m) k ∧
+              |Multiplicity.saving 3 m k - ((↑e + 2 * ↑j) / α - ↑b)| ≤ C
+'Multiplicity.geometric_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.geometric_counts : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)] (n : ℕ) {α : ℝ},
+  0 < α → ∀ (m : ℕ), Multiplicity.geometricCounts p n α m = Multiplicity.attainable p n α m
+'Multiplicity.geometric_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Multiplicity.polynomial_reduction : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)] (n : ℕ) (α : ℝ) (m : ℕ),
+  Multiplicity.attainable p n α m = Multiplicity.polynomialCounts p n α m
+'Multiplicity.polynomial_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Multiplicity.HasZeros.{u_1} : {K : Type u_1} → [NormedField K] → PowerSeries K → ℝ → ℕ → Prop :=
+fun {K} [NormedField K] f r k =>
+  ∃ P,
+    P ≠ 0 ∧
+      (Multiset.filter (fun z => ‖z‖ ≤ r) P.roots).card = k ∧
+        ∃ V, Multiplicity.ConvergesOn V r ∧ (∀ (z : K), ‖z‖ ≤ r → Multiplicity.value V z ≠ 0) ∧ f = ↑P * V
+def Multiplicity.value.{u_1} : {K : Type u_1} → [NormedField K] → PowerSeries K → K → K :=
+fun {K} [NormedField K] f z => ∑' (i : ℕ), (PowerSeries.coeff i) f * z ^ i
+def Multiplicity.ConvergesOn.{u_1} : {K : Type u_1} → [NormedField K] → PowerSeries K → ℝ → Prop :=
+fun {K} [NormedField K] f r => Filter.Tendsto (Multiplicity.weight f r) Filter.atTop (nhds 0)
+def Multiplicity.weight.{u_1} : {K : Type u_1} → [NormedField K] → PowerSeries K → ℝ → ℕ → ℝ :=
+fun {K} [NormedField K] f r i => ‖(PowerSeries.coeff i) f‖ * r ^ i
+def Multiplicity.geometricCounts : (p : ℕ) → [Fact (Nat.Prime p)] → ℕ → ℝ → ℕ → Set ℕ :=
+fun p [Fact (Nat.Prime p)] n α m =>
+  {k |
+    ∃ F,
+      LinearIndependent ℂ_[p] F ∧
+        (∀ (i : Fin n), Multiplicity.ConvergesOn (F i) (↑p ^ α)) ∧
+          Multiplicity.HasZeros (Multiplicity.wr F) (↑p ^ α) k ∧
+            ∃ f ∈ Submodule.span ℂ_[p] (Set.range F), ∃ t ≥ m, Multiplicity.HasZeros f 1 t}
+def Multiplicity.scores : ℕ → ℝ → ℕ → Set ℝ :=
+fun p α m => (fun h => ↑(padicValNat p h) / α - |↑h - ↑m|) '' Set.Ici 1
+def Multiplicity.saving : ℕ → ℕ → ℕ → ℝ :=
+fun n m k => ↑m - ↑n + 1 - ↑k
+def Multiplicity.wr.{u_1} : {K : Type u_1} → [Field K] → {n : ℕ} → (Fin n → PowerSeries K) → PowerSeries K :=
+fun {K} [Field K] {n} F => (Matrix.of fun i j => (fun f => PowerSeries.derivative f)^[↑i] (F j)).det
+def Multiplicity.theoremOne : (p : ℕ) → [Fact (Nat.Prime p)] → ℕ → ℝ → Prop :=
+fun p [Fact (Nat.Prime p)] n α => 2 ≤ n → 0 < α → Multiplicity.estimate p n α ∧ (3 ≤ n → Multiplicity.sharp p n α)
+def Multiplicity.theoremTwo : (p : ℕ) → [Fact (Nat.Prime p)] → ℝ → Prop :=
+fun p [Fact (Nat.Prime p)] α =>
+  0 < α →
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (j : ℕ) in Filter.atTop,
+          have b := p ^ j;
+          have e := ⌈2 * α * ↑b⌉₊;
+          have m := p ^ e + b;
+          ∃ k, IsLeast (Multiplicity.attainable p 3 α m) k ∧ |Multiplicity.saving 3 m k - ((↑e + 2 * ↑j) / α - ↑b)| ≤ C
+def Multiplicity.estimate : (p : ℕ) → [Fact (Nat.Prime p)] → ℕ → ℝ → Prop :=
+fun p [Fact (Nat.Prime p)] n α =>
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (m : ℕ) in Filter.atTop,
+        ∃ k g,
+          IsLeast (Multiplicity.attainable p n α m) k ∧
+            IsGreatest (Multiplicity.scores p α m) g ∧
+              g - C ≤ Multiplicity.saving n m k ∧ Multiplicity.saving n m k ≤ g + C * Real.log (Real.log ↑m)
+def Multiplicity.sharp : (p : ℕ) → [Fact (Nat.Prime p)] → ℕ → ℝ → Prop :=
+fun p [Fact (Nat.Prime p)] n α =>
+  ∃ c,
+    0 < c ∧
+      ∃ᶠ (m : ℕ) in Filter.atTop,
+        ∃ k g,
+          IsLeast (Multiplicity.attainable p n α m) k ∧
+            IsGreatest (Multiplicity.scores p α m) g ∧ g + c * Real.log (Real.log ↑m) ≤ Multiplicity.saving n m k
