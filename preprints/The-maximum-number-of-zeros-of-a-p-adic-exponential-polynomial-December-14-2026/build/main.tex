@@ -1,0 +1,1221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\vp}{\varpi}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdfauthor={Ryan Matthew Casper}}
+\newcommand{\disk}{\mathcal D}
+\newcommand{\cost}{\operatorname{wt}}
+\newcommand{\ls}{\log_p^*}
+\hypersetup{pdftitle={The maximum number of zeros of a p-adic exponential polynomial}}
+\title{The maximum number of zeros\\
+of a \texorpdfstring{$p$}{p}-adic exponential polynomial}
+\author{Ryan Matthew Casper}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 1987, van der Poorten and Rumely gave an upper bound for the number
+of zeros of a $p$-adic exponential polynomial on its full disk of
+convergence, leaving a gap between their bound and their examples.
+We close this gap for nonzero exponential polynomials of order at
+most $n$ with frequencies in $\Q_p$ when $3\le n\le p$.
+We allow polynomial multipliers over $\C_p$ and count zeros in $\C_p$
+with multiplicity. Writing $T_j=j(j+1)/2$ and $T_{b+1}\le n<T_{b+2}$,
+the maximum is $bp$, with one more zero when $n=T_{b+2}-1$.
+If the frequencies may be
+chosen in $\C_p$, the maximum is $p^{n-2}$ for every $n\ge2$.
+We determine the least extension degree that suffices to attain it.
+For a fixed finite extension $K$ of residue cardinality $q$ and
+ramification index $e$, we obtain the upper bound
+$q(n+e\log_p n-\frac{e}{p-1}\ls n)+O_K(1)$, attained to within a
+bounded error infinitely often. Here $\ls$ counts iterated logarithms.
+The proofs use the digit sums of the orders of differentiation.
+For the last term we use a recurrence to bound the gaps between
+nonzero digits. For polynomials with at most $n\le p$ terms we also
+determine how the maximum number of zeros near~1 changes as the
+disk grows.
+A Lean formalization proves the split and unrestricted maxima on the
+open disk, the least extension degree, and the fixed-field bounds
+including the iterated logarithmic correction.
+\end{abstract}
+
+\section{How many zeros can an exponential polynomial have?}
+
+For example, take $p=11$ and allow order ten. The function
+\[
+                         (\exp x-1-x)^3
+\]
+has 33 zeros on the disk $v(x)>1/10$. The four polynomial coefficients
+of $1,\exp x,\exp(2x),\exp(3x)$ have degrees $3,2,1,0$, so the order
+is indeed ten. The bound of van der Poorten and Rumely
+\cite[Corollary~1]{VR} allows 88 zeros. Their example in \S6 gives 22.
+We will show that 33 is the most we can get with frequencies in $\Q_{11}$.
+If we can choose the frequencies in a finite extension, the answer
+can be as large as $11^8$.
+
+Throughout, $v(p)=1$, $v(0)=+\infty$, and $|x|=p^{-v(x)}$ on the
+completed algebraic closure $\C_p$ of $\Q_p$. Write
+\[
+ F(x)=\sum_{i=1}^l P_i(x)\exp(\lambda_i x),\qquad
+ \operatorname{ord} F=\sum_{i=1}^l(1+\deg P_i),
+\]
+where $l\ge1$, the $\lambda_i$ are distinct and $0\ne P_i\in\C_p[x]$.
+We use $\operatorname{ord} F$ only for this order. We count every
+zero with its analytic multiplicity, including a zero at the origin.
+
+For a subfield $K\subseteq\C_p$ containing $\Q_p$, let $Z_K(n)$ be the
+largest number of zeros of a nonzero $F$ on
+\[
+                \disk=\{x\in\C_p:v(x)>1/(p-1)\}
+\]
+when $\operatorname{ord} F\le n$ and $\lambda_i\in\OO_K$.
+If one frequency is a unit, $\disk$ is the full disk of convergence
+\cite[Theorem~1]{VR}. Indeed, we can isolate a nonzero constant
+times its exponential by applying
+a polynomial in $d/dx$ to $F$. This cannot decrease the radius of
+convergence. Given any nonzero list of frequencies in $K$, scaling
+the variable by the inverse of a frequency of largest absolute value
+puts the full disk in this form. The polynomial case contributes at most
+$n-1$ zeros. The examples attaining our maxima can all be taken with a
+unit frequency.
+
+\begin{theorem}\label{t:split}
+We have $Z_{\Q_p}(2)=1$. For $3\le n\le p$ let $T_j=j(j+1)/2$ and choose
+$b$ by $T_{b+1}\le n<T_{b+2}$. Then
+\begin{equation}\label{eq:split}
+       Z_{\Q_p}(n)=bp+\ind{n+1=T_{b+2}}.
+\end{equation}
+The same maximum holds on each closed disk $v(x)\ge\rho$ with
+$1/(p-1)<\rho\le1/(p-2)$ in this range of $n$.
+\end{theorem}
+
+The successive values from order three start with
+$p,p,p+1,2p,2p,2p,2p+1,3p$, as far as the prime permits.
+Thus the maximum is $p\sqrt{2n}+O(p)$ in this range.
+Van der Poorten and Rumely \cite[pp.~13--15]{VR} give the upper bound
+$(n-2)p$ and, for $p>n$, an example with
+$(\lfloor\sqrt n\rfloor-1)p$ zeros. The corollary states the upper
+bound through $n=p$. Their field of definition includes the polynomial
+coefficients. The intrinsic estimate in their Theorem~3 depends only on
+the normalized frequencies and the order. In the split case the residue
+degree is one and each frequency agrees with its Teichm\"uller
+representative modulo $p$. Since the definition on p.~8 of \cite{VR}
+caps the proximity parameter at one, we get $\varepsilon=1$ and
+$F=1$ in their notation. A common translation by a small element of $\Q_p$
+avoids zero frequencies without changing any counts. The same comparison
+therefore holds with arbitrary multipliers. Formula \eqref{eq:split}
+agrees with the upper bound for $n=3$ and improves it for every
+$4\le n\le p$.
+
+\begin{theorem}\label{t:universal}
+For every prime $p$ and $n\ge2$,
+\[
+        Z_{\C_p}(n)=p^{n-2}.
+\]
+The least degree $[K:\Q_p]$ of a finite extension with
+$Z_K(n)=p^{n-2}$ is
+\begin{equation}\label{eq:degree}
+                      \max(1,n-2-\ind{p=2}).
+\end{equation}
+An unramified extension of that degree suffices.
+\end{theorem}
+
+The answer for large orders depends quite differently on a \emph{fixed}
+field. Write $q=p^f$ for its residue cardinality and $e$ for its absolute
+ramification index. Define $\ls x$ for $x>0$ to be the least $i\ge0$ with
+$x\le L_i$, where $L_0=1$ and $L_{i+1}=p^{L_i}$.
+
+\begin{theorem}\label{t:fixed}
+For every finite $K/\Q_p$ and $n\ge2$,
+\begin{equation}\label{eq:upper}
+             Z_K(n)<q\big(n-1+e\ceil{\log_p n}\big).
+\end{equation}
+More precisely, as $n\to\infty$,
+\begin{equation}\label{eq:third}
+    Z_K(n)/q\le n+e\log_p n-\frac e{p-1}\ls n+O_K(1),
+\end{equation}
+and equality to within $O_K(1)$ holds for infinitely many $n$.
+In particular,
+\begin{equation}\label{eq:limsup}
+       \limsup_{n\to\infty}\frac{Z_K(n)/q-n}{\log_p n}=e .
+\end{equation}
+\end{theorem}
+
+Theorem~3 of \cite{VR} gives $O_K(n^2)$ on inserting the general
+digit-sum bound. Indeed their parameter $\varepsilon$ is at least
+$1/e$, and $F\le 2\log_p n+O_K(1)$. The upper bound in
+\eqref{eq:third} holds uniformly in $n$. The matching construction
+picks orders just below powers of $p$. It leaves open the size of
+the downward deviations between those orders.
+
+For $K=\Q_p$ there is a closer comparison. By passing to $Y=\exp x$
+on closed subdisks and letting their valuation radii decrease to
+$1/(p-1)$, we can deduce \eqref{eq:upper} from Lenstra's bound for
+the zeros of a sparse polynomial near~1 \cite{Lenstra}.
+How much do we gain from the last
+term in \eqref{eq:third}? In Section~\ref{s:sparse} we give orders
+at which Lenstra's explicit cutoff exceeds the true maximum by
+an unbounded amount.
+
+The common starting point is the recurrence for $F^{(j)}(0)$ and the
+Newton polygon, as in \cite{VR}. For bounds on smaller disks see also
+van der Poorten \cite{V} and Robba \cite{Robba}. In
+Section~\ref{s:digits} we build a
+multiple of the characteristic polynomial whose coefficients respect
+the base-$p$ digits of the index. This gives an upper bound independent
+of the field. A triangular array of moments in Section~\ref{s:split}
+explains the triangular numbers in \eqref{eq:split}. For the degree
+question in Section~\ref{s:degree} we keep track of the rank of the
+reduced frequencies. Over a fixed field (Sections~\ref{s:bound}
+and~\ref{s:third})
+we replace each frequency $\lambda$ by $(\lambda^q-\lambda)/\vp$,
+where $\vp$ is a uniformizer. The new recurrence detects the base-$p$
+digits responsible for the last term in \eqref{eq:third}.
+Section~\ref{s:algorithm} gives a finite computation for a prescribed
+disk. In Section~\ref{s:sparse} we use it to count zeros of sparse
+polynomials near~1, including the jump when we add the boundary
+of the disk in Theorem~\ref{t:near-one}.
+
+\section{Digits in the Newton polygon}\label{s:digits}
+
+We start with the recurrence as in \cite[\S2]{VR}.
+Use one factor $X-\lambda_i$ for each of the $1+\deg P_i$
+coefficients available at $\lambda_i$. Pad the list with zero roots
+to obtain a monic polynomial $g$ of degree $n$. Then
+$g(d/dx)F=0$, so
+\[
+              A_j=F^{(j)}(0)=\Lambda(X^j),\qquad j\ge0,
+\]
+for a linear functional $\Lambda$ on $\C_p[X]/g$. Conversely, every
+functional occurs. In the factor for a root $\lambda$ of multiplicity
+$d$, taking the coefficient of $(X-\lambda)^h$, $0\le h<d$, gives
+$\binom jh\lambda^{j-h}$ for $j\ge h$ and zero otherwise.
+These are the derivatives at zero of $x^h\exp(\lambda x)/h!$.
+The Chinese remainder theorem gives the assertion, including
+$\lambda=0$. We normalize so that
+\begin{equation}\label{eq:normal}
+                 \max_{0\le j<n}|A_j|=1.
+\end{equation}
+The monic recurrence makes all $A_j$ integral.
+
+Write $s(j)$ for the sum of the digits of $j$ to base $p$.
+For $\rho>1/(p-1)$ put $\delta=(p-1)\rho-1$. By Legendre's formula
+the valuation of the $j$th Taylor term at radius $p^{-\rho}$ is
+\begin{equation}\label{eq:criterion}
+       v(A_j)+c_\delta(j),\qquad
+       c_\delta(j)=\rho j-v(j!)=\frac{s(j)+\delta j}{p-1}.
+\end{equation}
+By the Newton polygon theorem, as in \cite[\S3]{VR}, the number
+of zeros on $v(x)\ge\rho$ is the \emph{last} index minimizing
+\eqref{eq:criterion}. The minimum is attained since
+$c_\delta(j)\to\infty$. This rule applies to real
+$\rho$, by the usual polygon description or by approximation from
+below. Once we have a uniform bound on these indices, the number on
+$\disk$ is the \emph{first} minimizing index for $\delta=0$.
+Indeed the counts increase to the full count as $\delta\downarrow0$,
+and a bounded integer count stabilizes. Its index still minimizes
+at the limit. An earlier tie would have beaten it for every positive
+$\delta$.
+
+\subsection{Polynomials with controlled coefficients}
+
+For a polynomial $B=\sum_j b_jX^j$ put
+\[
+           \cost(B)=\max_{b_j\ne0}\{s(j)-(p-1)v(b_j)\},
+           \qquad \cost(0)=-\infty .
+\]
+Subadditivity of $s$ gives $\cost(BC)\le\cost(B)+\cost(C)$.
+The weight of a sum is at most the larger weight.
+
+\begin{lemma}\label{l:top}
+Suppose $m$ gives the zero count by \eqref{eq:criterion}, with the
+tie convention above. For each monic polynomial $B$ of degree $m$
+and weight at most $s(m)$,
+\[
+                           v(\Lambda(B))=v(A_m).
+\]
+In particular $g$ cannot divide $B$.
+\end{lemma}
+\begin{proof}
+For $j<m$ we have
+\[
+ v(b_j A_j)\ge v(A_j)+\frac{s(j)-s(m)}{p-1}>v(A_m).
+\]
+The strict inequality follows from $\delta(m-j)>0$ on a closed
+subdisk and from the first-index convention on $\disk$.
+\end{proof}
+
+\begin{lemma}\label{l:capacity}
+Given $a+1$ integral elements of $\C_p$, repetitions allowed, there
+is a monic integral polynomial of degree $p^a$ and weight at most one
+divisible by the product of their linear factors.
+\end{lemma}
+\begin{proof}
+Start with $H=X-\lambda_0$. To add $\lambda$ replace $H$ by
+\[
+                        H^p-H(\lambda)^{p-1}H .
+\]
+The second factor in $H(H^{p-1}-H(\lambda)^{p-1})$ adds the required
+root even if $H$ already vanishes there. If $\cost(H)\le1$, a pure
+term in $H^p$ has weight at most one by $s(pj)=s(j)$ and integrality.
+Every mixed term picks up a multinomial coefficient divisible by $p$.
+Thus its weight is at most $p-(p-1)=1$. The multiple of $H$ also has
+weight at most one.
+\end{proof}
+
+\begin{proposition}\label{p:digits}
+If $m=\sum_{a\ge0}m_a p^a$, with $0\le m_a<p$, is the number of zeros on a closed
+subdisk as above or on $\disk$, then
+\[
+                \sum_{a\ge0}(a+1)m_a\le n-1,\qquad m\le p^{n-2}
+                \quad(n\ge2).
+\]
+\end{proposition}
+\begin{proof}
+First use a closed subdisk. Take $m_a$ copies of the construction
+of Lemma~\ref{l:capacity} for each $a$. If the left side were at least
+$n$, we could distribute the $n$ roots of $g$ among the lists, filling
+unused positions with zeros. The product would have degree $m$ and
+weight at most $\sum m_a=s(m)$, contradicting Lemma~\ref{l:top}.
+For $r,t\ge1$ we have $p^{r-1}+p^{t-1}\le p^{r+t-1}$. Repeatedly
+combining summands gives the second bound. We may now pass to $\disk$
+as explained after \eqref{eq:criterion}.
+\end{proof}
+
+To attain the bound, put $m=p^{n-2}$. Take $0$ and $n-1$ integral
+lifts of an $\F_p$-basis of $\F_{p^{n-1}}$ in the corresponding
+unramified extension. Use only constant multipliers.
+The matrix of the rows
+\begin{equation}\label{eq:moore}
+                     0,\quad 1,\quad p,\quad\ldots,\quad p^{n-2}
+\end{equation}
+of derivatives is invertible modulo $p$. Expanding along the zero
+frequency leaves a Moore matrix. A dependence would give a nonzero
+additive polynomial of degree at most $p^{n-2}$ vanishing on $p^{n-1}$
+elements. Prescribe zero on all but the last row and one there.
+The solution is integral. Every earlier positive row with a nonzero
+derivative has digit sum at least two. Every later row has digit sum
+at least one. Thus $m$ is the first minimum at $\delta=0$, and is
+also the last minimum for $0<\delta\le1/m$. This proves the first
+assertion of Theorem~\ref{t:universal}. In particular, order two gives
+at most one zero, attained by $x\exp x$.
+
+\section{The triangular numbers for split frequencies}\label{s:split}
+
+We prove Theorem~\ref{t:split}. Let $3\le n\le p$ and $m$ be the
+count on $\disk$. We need only treat $m\ge n$. Comparing with a unit
+among the initial derivatives gives
+\begin{equation}\label{eq:costsmall}
+           (p-1)v(A_m)+s(m)<n-1 .
+\end{equation}
+In particular $v(A_m)<1$. Reduce the normalized functional and
+recurrence modulo the ideal of elements of valuation strictly greater
+than $v(A_m)$ in $\OO_{\C_p}$. The quotient ring $S$ has characteristic
+$p$. Here $A_m\ne0$, while
+\begin{equation}\label{eq:smaller}
+ A_j=0 \quad\text{if }\ s(j)<s(m)
+        \quad\text{or if }\ s(j)=s(m),\ j<m.
+\end{equation}
+This reduction allows the coefficients of the multipliers to have
+arbitrary valuations.
+
+In $S[X]$ the reduced characteristic polynomial is
+$\bar g=\prod_{u\in\F_p}(X-u)^{d_u}$ with $\sum d_u=n$.
+Since $d_u\le p$, we have $X^{p^2}=X^p$ modulo $\bar g$.
+A digit at any position $i\ge2$ in $m$ would allow us to replace one
+factor $X^{p^i}$ by $X^p$ without increasing the digit sum.
+The resulting earlier row contradicts \eqref{eq:smaller}. Write
+\[
+             m=Bp+A,\qquad B\ge1,\quad A\ge0,\quad s=A+B\le n-2 .
+\]
+Here and below $A<p$ is the units digit. We will prove
+\begin{equation}\label{eq:triangle}
+                   n\ge T_{s+1}-T_A=T_{B+1}+(B+1)A .
+\end{equation}
+
+Write $w_{u,h}$ for the weight of the coefficient of $(X-u)^h$ in
+the reduced functional, $0\le h<d_u$. The Chinese remainder theorem
+still applies over $S$ since distinct residues differ by units. Put
+\[
+             S_h(j)=\sum_{d_u>h} w_{u,h}u^j,\qquad
+             r_h=\#\{u:d_u>h\}.
+\]
+For $0\le d\le t\le s$, expanding $X^d$ at $u$ and using $X^p=u$ in
+this factor gives
+\begin{equation}\label{eq:pascal}
+      A_{(t-d)p+d}=\sum_{h=0}^d\binom dh S_h(t-h)\quad\text{in }S .
+\end{equation}
+For each $t<s$ all these derivatives vanish. The triangular system
+with diagonal entries one gives
+\[
+                    S_h(j)=0 \quad (0\le j<s-h).
+\]
+At $t=s$, the $B$ rows with $d=A+1,\dots,s$ vanish and the row $d=A$
+does not. Hence at least $B+1$ of the $S_h(s-h)$ are nonzero.
+Indeed any $B$ columns on the vanishing rows give an invertible matrix.
+With $d=s-i$ use
+\[
+                \binom{s-i}h=\binom sh\binom{s-h}i\big/\binom si .
+\]
+Up to units this is evaluation of the polynomials $\binom Xi$,
+$0\le i<B$, at distinct elements $s-h$ of $\F_p$. Its determinant
+is a unit by the Vandermonde formula.
+
+For every $h$ with $S_h(s-h)\ne0$, the preceding vanishing moments
+and another Vandermonde determinant force $r_h\ge s-h+1$.
+Mark $B+1$ such positions among $0,\dots,s$. The row lengths $r_h$
+are nonincreasing. If a run of $g$ unmarked positions starts at $h$,
+their lengths are at least $s-h-g+1$, using the next mark or zero
+at the end. Compared with $s+1,s,\dots,1$ we can lose at most
+$g,g-1,\dots,1$ at these positions. There are $A$ unmarked positions
+in all. Since $\sum T_g\le T_A$,
+$n=\sum r_h\ge T_{s+1}-T_A$, as claimed.
+
+It follows that $B\le b$. If $B=b$, the extra cost $(b+1)A$ permits
+$A=1$ only at $n=T_{b+2}-1$, and $A\ge2$ is impossible. This proves
+the upper bound. For equality put $a=\ind{n+1=T_{b+2}}$ and use
+\begin{equation}\label{eq:shortexample}
+                         x^a(\exp x-1-x)^b .
+\end{equation}
+The degree at frequency $u$ is $a+b-u$ for $0\le u\le b$,
+so the order is $T_{b+1}+(b+1)a$. In $\exp x-1-x$ the first
+nonzero row of digit sum one is $p$. It gives $p$ zeros on $\disk$.
+On $v(x)\ge\rho$ with $1/(p-1)<\rho\le1/(p-2)$ we have
+$p\rho-1\le2\rho$, and every row after $p$ has strictly larger cost.
+Thus this factor still gives $p$ zeros, including the endpoint.
+Multiplicities add in \eqref{eq:shortexample}, proving the theorem.
+
+\section{The least extension degree}\label{s:degree}
+
+Let $n\ge2$. Let $K$ now be a finite extension of $\Q_p$, with
+uniformizer $\vp$, $v(\vp)=1/e$, and residue field $k$ of size $q=p^f$.
+We first settle the question for a specified multiset of $n$ frequencies
+in $\OO_K$. Allow all solutions of the corresponding recurrence.
+Translation of the frequencies by the same integral element multiplies
+$F$ on $\disk$ by a nonvanishing exponential. We may therefore take one
+frequency to be zero. Let
+\[
+ r=\dim_{\F_p}\langle\bar\lambda_i\rangle,\qquad
+ h=\text{largest multiplicity of a residue},\qquad
+ s_0=\ceil{\log_p h}.
+\]
+Before translation, $r$ is the affine rank of the residues over $\F_p$.
+
+\begin{lemma}\label{l:tri}
+In the monic quotient over $\OO_K$ for $c$ integral roots
+$\alpha_1,\dots,\alpha_c$, suppose $B\in\OO_K[X]$ takes values in
+$\vp\OO_K$ at all these roots. Then the coefficients of the remainder
+of $B^l$ have valuation at least $\max(0,l-c+1)/e$.
+\end{lemma}
+\begin{proof}
+Use the basis $\prod_{i=1}^j(X-\alpha_i)$ for $0\le j<c$.
+Multiplication by $X$ is triangular with diagonal $\alpha_i$.
+For multiplication by $B$ the diagonal entries are in $\vp\OO_K$.
+In a path of length $l$ through the matrix, at most $c-1$ steps
+can be strictly off the diagonal. Apply the resulting estimate to
+the vector $1$. The basis change is integral in both directions.
+\end{proof}
+
+Factors corresponding to different residues are comaximal over
+$\OO_K$. Thus we can apply the lemma in each factor separately and
+use the smallest of the resulting bounds in the full quotient.
+We will also use that $B$ has weight at most one whenever $B$ is an
+integral linear combination of powers $X^{p^i}$. All the polynomials
+$B^{p^a}$ then have weight at most one, by Lemma~\ref{l:capacity}'s
+multinomial argument.
+
+\begin{proposition}\label{p:rank}
+Put $M=p^{n-2}$, $a=n-2-r$ and $d=n-1-r-s_0$. Then $d\ge0$.
+If $d=0$, the given multiset admits $M$ zeros on $\disk$.
+If $d>0$ and it admits $M$ zeros, then
+\begin{equation}\label{eq:obstruct}
+           e>(p-1)\frac{p^a-h+1}{a+1-s_0}.
+\end{equation}
+In particular for unramified $K$ the criterion is exactly
+$r+s_0=n-1$.
+\end{proposition}
+\begin{proof}
+Write $t=r+s_0$. In $k[X]/\bar g$ the elements
+\[
+                   1,\quad X,\quad X^p,\quad\dots,\quad X^{p^{t-1}}
+\]
+are linearly independent.
+In the factor with the largest multiplicity, write $X=u+Y$
+with $Y^h=0$. The first $s_0$ powers of Frobenius have distinct
+nonzero nilpotent parts $Y^{p^i}$. All subsequent powers are constant
+in each factor. Evaluation at zero separates $1$, and on $r$
+independent residues the next $r$ powers give an invertible Moore
+matrix. This proves $d\ge0$. When $d=0$ lift this basis integrally,
+and give the functional value one on its last member and zero on
+the others. The argument following \eqref{eq:moore} applies.
+
+Suppose $d\ge1$. Starting with these rows, adjoin a row obtained by
+multiplying one of the chosen monomials by $X$ whenever the span is
+proper. Such a row exists since an $X$-stable subspace containing $1$
+is the whole quotient. After $d$ additions we have an integral basis
+on lifting, with all indices $j$ satisfying
+\[
+                s(j)\le 1+d,\qquad j\le p^{t-1}+d<p^{t-1+d}=M .
+\]
+Here $t\ge1$. Equality in the strict comparison would require
+$p=2$ and $t=d=1$, hence $n=3$. A triple, a pair and a singleton,
+or three distinct residues in characteristic two all have $t=2$
+at that order. By \eqref{eq:normal} some basis value is a unit.
+For $M$ to be the first minimum we must have
+\begin{equation}\label{eq:strict-d}
+                        (p-1)v(A_M)<d .
+\end{equation}
+
+Let $V$ lift the monic polynomial whose roots are the elements of the
+$\F_p$-span of the residues. It has a lift of weight one and degree
+$p^r$. Indeed the polynomial of the span over $k$ is additive.
+Starting with $X$, adjoining a basis element $u$ replaces the polynomial
+$H$ by $H^p-H(u)^{p-1}H$, which vanishes on the enlarged span.
+Lift just its coefficients at powers of $p$.
+Now $a\ge s_0$ and $p^a\ge h$. The polynomial $V^{p^a}$ has degree
+$M$ and weight one. Lemmas~\ref{l:top} and \ref{l:tri} give
+\[
+                \frac{p^a-h+1}{e}\le v(A_M)<\frac d{p-1}.
+\]
+This proves \eqref{eq:obstruct}. Since $p^a-h+1\ge p^a-p^{s_0}+1
+\ge a-s_0+1=d$, the inequality is impossible for $e=1$.
+\end{proof}
+
+\begin{proof}[Proof of the degree assertion in Theorem~\ref{t:universal}]
+Put $a=n-2-r$ as in Proposition~\ref{p:rank}. We have $r\le f$ and
+$h\le n-r=a+2$ since at least $r+1$ residues are present.
+If $d=0$, then $a=s_0-1$ may be as small as $-1$. For $a\ge1$ we
+would need $p^a<h\le a+2$, possible only at $p=2$, $a=1$.
+This proves $f\ge n-2-\ind{p=2}$ in this case.
+
+Suppose $d>0$. If $a=0$ then $f\ge n-2$ already. For odd $p$
+and $a\ge1$ we have
+\[
+           (p-1)(p^a-h+1)\ge 2(3^a-a-1)\ge a(a+1)
+\]
+by induction on $a$. Thus \eqref{eq:obstruct} gives $e>a$.
+For $p=2$ we need only $e\ge a$. This is immediate at $a=1$, and
+at $a=2$ the unramified case has already been excluded. For $a\ge3$,
+\[
+                 h\le1+s_0(a-1),\qquad 2^a\ge a^2-1.
+\]
+For the first inequality use $h\le2^{s_0}$ if $s_0\le1$ and
+$h\le a+2$ otherwise. The second follows by induction.
+Hence $2^a-h+1\ge(a-1)(a+1-s_0)$ and \eqref{eq:obstruct} gives $e>a-1$.
+In all cases $[K:\Q_p]=ef\ge e+f-1$ yields the required lower bound.
+
+For equality use the unramified field of degree
+$n-2-\ind{p=2}$ whenever this is positive. Lift a basis of its residue
+field and add two copies of zero for odd $p$, three for $p=2$.
+This gives $r+s_0=n-1$. The remaining cases are $n=2$ and
+$(p,n)=(2,3)$, for which $x^{n-1}\exp x$ suffices.
+\end{proof}
+
+\section{A fixed field at arbitrary order}\label{s:bound}
+
+In this section and the next one $K$ is fixed. Write
+\[
+       D=\max_{0\le j<n}s(j),\qquad
+       k_0=\max\bigl(1,\ceil{e(D-1)/(p-1)}\bigr).
+\]
+For $n\ge2$ we have $1\le D\le(p-1)\ceil{\log_p n}$.
+
+\begin{proposition}\label{p:block}
+The count $m$ on $\disk$ or a smaller closed disk satisfies
+\[
+                         m<q(n-1+k_0).
+\]
+If $m\ge n$ and the largest residue class has size $R$, then
+\begin{equation}\label{eq:large-class}
+                \floor{m/q}\le R-1+e v(A_m)<R-1+k_0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+When $m\ge n$, comparing with an initial unit gives
+\[
+            (p-1)v(A_m)+s(m)<D,\qquad e v(A_m)<k_0.
+\]
+Write $m=qd+r$, $0\le r<q$. We use the polynomial
+\begin{equation}\label{eq:G}
+                          G=X^r(X^q-X)^d .
+\end{equation}
+Its weight is at most $s(m)$. In fact, the term indexed by $i$ in
+the binomial expansion has exponent $r+qi+d-i$, and
+\[
+ s(r+qi+d-i)\le s(r)+s(i)+s(d-i)=s(m)+(p-1)v\binom di .
+\]
+Thus $v(\Lambda(G))=v(A_m)$ by Lemma~\ref{l:top}. As $X^q-X$ is
+zero on the residue field, Lemma~\ref{l:tri} applied separately in
+each class gives $v(\Lambda(G))\ge(d-R+1)/e$. This proves
+\eqref{eq:large-class}. If $m<n$, the first bound is automatic.
+\end{proof}
+
+This gives \eqref{eq:upper}. To see how closely we can approach it
+we need only $f$ units, a single frequency of positive valuation, and
+a polynomial. For a positive integer $t$ put
+\[
+               F_0(t)=\max_{1\le h\le t}
+               \left(\frac he+\frac{s(h-1)}{p-1}\right).
+\]
+
+\begin{lemma}\label{l:strip}
+Suppose $L=p^a$, $1\le t<L$, and $a>F_0(t)+1/(p-1)$. Then
+\[
+                         Z_K(L-t+f+1)\ge qL.
+\]
+\end{lemma}
+\begin{proof}
+Take $\lambda_1,\ldots,\lambda_f$ lifting a basis of the residue field
+over $\F_p$. A Moore matrix as in \eqref{eq:moore} gives $c_i\in\OO_K$
+such that
+\[
+ B_j=\sum_{i=1}^f c_i\lambda_i^j,\qquad
+ B_L=1,\qquad B_{p^iL}=0\quad(1\le i<f).
+\]
+Also $B_{qL}\equiv1\bmod\vp$. From the function
+\[
+               \sum_{i=1}^f c_i\exp(\lambda_i x)-\vp^{-L}\exp(\vp x)
+\]
+subtract its Taylor polynomial through degree $L-t-1$. Here we
+use the derivatives before the normalization \eqref{eq:normal}.
+The first $L-t$ vanish. For $j\ge L-t$ we have
+$A_j=B_j-\vp^{j-L}$, so $A_L=0$. For $1\le h\le t$,
+\[
+ v(A_{L-h})+\frac{s(L-h)}{p-1}
+       =-\frac he+a-\frac{s(h-1)}{p-1}>\frac1{p-1}.
+\]
+Above $L$ the derivatives are integral. Between $L$ and $qL$ the
+only indices of digit sum one are the $p^i L$ with $1\le i<f$, and
+the derivatives there have positive valuation. The derivative at $qL$
+is a unit. This gives first minimum $qL$, as required.
+\end{proof}
+
+Taking $t=e(a-\ceil{\log_p(ea+1)}-2)$ for large $a$ already
+gives \eqref{eq:limsup}. We next choose the orders more sparsely.
+Choose a positive integer $A$ with $p^A\ge e(1+A)$. Take
+$t_0\ge e(1+A)$ so large that $p^{\floor{t/e}}>t$ for every
+$t\ge t_0$. Set $b_j=\floor{t_j/e}$ and take
+\[
+                  t_{j+1}=p^{b_j}+t_j .
+\]
+Then $t_j<p^{b_j}$. In the definition of $F_0(t_{j+1})$ the first
+block, $h\le p^{b_j}$, has maximum $p^{b_j}/e+b_j$.
+In the remaining block $s(h-1)=1+s(h-p^{b_j}-1)$.
+Its maximum is strictly larger. Hence
+\begin{equation}\label{eq:thin}
+  F_0(t_j)-t_j/e=F_0(t_0)-t_0/e+j/(p-1).
+\end{equation}
+Inductively $t_j\ge e(L_j+A)$ for the towers defining $\ls$.
+Indeed $b_j\ge L_j+A$ gives $p^{b_j}\ge eL_{j+1}$.
+Thus $j\le\ls t_j$.
+With $a=\floor{F_0(t_j)+1/(p-1)}+1$ and $n=p^a-t_j+f+1$,
+we have $t_j<n\le p^a$ for large $j$.
+Lemma~\ref{l:strip} and \eqref{eq:thin} give
+\begin{equation}\label{eq:lowthird}
+  Z_K(n)/q-n\ge t_j-f-1
+            \ge e\log_p n-\frac e{p-1}\ls n-O_K(1).
+\end{equation}
+It remains to show that even an arbitrary set of frequencies cannot
+improve this estimate by an unbounded amount.
+
+\section{Why an iterated logarithm occurs}\label{s:third}
+
+Write $m=qd+r$ as in \eqref{eq:G}. We would like to use a recurrence
+at index $d$ in place of the original one at $m$. Taking every
+$q$th term would replace each unit frequency by another unit.
+Applying \eqref{eq:G} at \emph{every} index $qj+r$ first puts all
+frequencies in the maximal ideal. We can then divide them by $\vp$.
+
+\subsection{Changing the frequencies}
+
+Put $Y=X^q-X$ and set
+\[
+ B_j=\Lambda(X^r Y^j),\qquad a_j=\vp^{-j}B_j,\qquad
+ z_i=(\lambda_i^q-\lambda_i)/\vp\in\OO_K.
+\]
+Here and below the list $\lambda_1,\ldots,\lambda_n$ includes
+repetitions. The characteristic polynomial
+\[
+                         G(Z)=\prod_{i=1}^n(Z-z_i)
+\]
+annihilates the sequence $(a_j)$. Indeed $G(Y/\vp)$ is divisible
+by $g(X)$, one linear factor at a time, even for repeated roots.
+
+On $\disk$ the index $d$ is the first minimum of $v(B_j)+s(j)/(p-1)$.
+To see this, the same binomial calculation as in \eqref{eq:G}
+bounds the weight of $X^rY^j$ by $s(r)+s(j)$. By comparing each
+monomial with the minimum at $m$ we get
+\[
+ v(B_j)+\frac{s(j)}{p-1}\ge v(A_m)+\frac{s(d)}{p-1}.
+\]
+The inequality is strict if $j<d$, and equality holds for $j=d$
+by Lemma~\ref{l:top}. In particular $a_d\ne0$.
+
+Suppose $d\ge n$ and put
+\[
+              t=d-n+1,\qquad b=\ceil{\log_p d}.
+\]
+For $1\le h\le d$, complementing $d-h$ in $p^b-1$ gives
+\[
+          s(d-h)+1+s(h-1)\le(p-1)b+s(d).
+\]
+Indeed, adding $d$ to that complement gives $p^b+h-1$.
+Consequently
+\begin{equation}\label{eq:back}
+ \frac{|a_d|}{|a_{d-h}|}\le|\vp|^k
+ \quad\Longrightarrow\quad
+ (p-1)(h+k)+e\,s(h-1)\le(p-1)eb
+\end{equation}
+for $k\ge0$ and $a_{d-h}\ne0$. This follows by inserting
+$v(B_j)=j/e+v(a_j)$ in the strict comparison above.
+
+\subsection{A large term in each progression}
+
+For each power $P$ of $p$ we need a term at least as large as $a_d$
+whose index is congruent to $d$ modulo $P$. The recurrence gives one
+early in the sequence. How early depends on the precision needed to
+detect $a_d$.
+
+\begin{lemma}\label{l:progression}
+Let $(a_j)$ satisfy a monic recurrence of degree $n$ with roots in
+$\OO_K$. Suppose $w$ is a positive integer with
+$|\vp|^w|a_j|<|a_d|$ for every $j$. For each $P=p^i$, $i\ge0$,
+there is a $j$ such that
+\[
+   0\le j\le d,\quad j\equiv d\pmod P,\quad
+   j<n+qwP,\quad |a_j|\ge|a_d|.
+\]
+\end{lemma}
+\begin{proof}
+We construct a monic polynomial $D(Z^P)$ of degree at most $n+qwP$
+divisible by the characteristic polynomial modulo $\vp^w$.
+For each residue class with $c>0$ roots take a lift $\alpha$ of
+the residue and divide the roots into $\ell=\ceil{c/P}$ blocks of
+size at most $P$. If $G_i$ is the product of the factors in block $i$,
+then each $G_i$ divides $V=Z^P-\alpha^P$ modulo $\vp$.
+
+It follows that $G_1\cdots G_\ell$ divides $V^{\ell+w-1}$ modulo
+$\vp^w$. In fact, write $V=G_1U+\vp R$ and multiply by
+$V^{\ell+w-2}$. In the first summand use the assertion for the
+remaining $\ell-1$ blocks. In the second use it for the original
+blocks at precision $w-1$. This induction starts with no blocks
+or precision zero. The degree used for this class is
+$P(\ell+w-1)<c+wP$. Multiplication over the classes proves the claim.
+
+Choose the least $j$ in the indicated congruence class with
+$|a_j|\ge|a_d|$. If $j\ge\deg D(Z^P)$, multiply $D(Z^P)$ by a
+power of $Z$ to make its degree $j$ and apply $Z^i\mapsto a_i$.
+All terms below the monic term have absolute value less than
+$|a_d|$. Yet the recurrence and the error bound give absolute
+value less than $|a_d|$ for the whole expression, a contradiction.
+\end{proof}
+
+\subsection{The precision and the digits}
+
+Let $H$ be the largest $h\in[0,d]$ with $|a_{d-h}|\ge|a_d|$.
+Since the recurrence has integral coefficients, some term among
+the first $n$ has absolute value at least $|a_d|$. Thus $H\ge t$.
+Put
+\begin{equation}\label{eq:budget}
+       x=H-1,\qquad W=(p-1)(eb-t)-e\,s(x).
+\end{equation}
+By \eqref{eq:back} at $h=H$, $0\le H-t\le W$.
+In particular, if $s(x)$ is large, the first term of absolute value
+at least $|a_d|$ must be close to index $n-1$.
+
+We can take $w=(e+1)(W+1)$ in Lemma~\ref{l:progression}.
+It suffices to check the first $n$ terms. A failure there gives
+$t\le h\le H$ satisfying \eqref{eq:back} with $k=w$. But
+$s(x)\le s(h-1)+s(H-h)\le s(h-1)+W$, so
+$(p-1)w\le(e+1)W$, which is impossible.
+The point of using $W$ here is that the required precision can
+be bounded even when $eb-t$ is large.
+
+Suppose the digit of $x$ at position $r$ is nonzero. We claim that
+\begin{equation}\label{eq:gap}
+             r\ll_K (S+W+1)^2,\qquad S=1+(x\bmod p^r).
+\end{equation}
+Let $P$ be the least power of $p$ greater than $S$, so $P\le pS$.
+With $h=d-j$, Lemma~\ref{l:progression} gives
+\[
+        P\mid h,\qquad 0\le H-h\le L:=W+qwP,\qquad
+        |a_{d-h}|\ge |a_d| .
+\]
+If $P>p^r$ or $L\ge p^r$, the assertion follows immediately.
+Otherwise write $x=up^r+S-1$ with $u\ge1$. Since $S<P$ and
+$P\mid p^r$, the multiple $h$ is at most $up^r$.
+Write $h=up^r-i$ with $0\le i\le L<p^r$. Thus $h>0$, and
+\[
+ s(h-1)=s(u-1)+(p-1)r-s(i)
+       \ge s(x)-s(S-1)-1+(p-1)r-s(i).
+\]
+Combining \eqref{eq:back} at $k=0$ with \eqref{eq:budget} gives
+\[
+             e(p-1)r\le W+(p-1)L+e(S+L).
+\]
+This proves \eqref{eq:gap}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{t:fixed}]
+Build $x$ from zero by adding $s(x)$ powers of $p$, in increasing
+order with repetitions. Write $Y$ for the partial sum plus $W+2$.
+By \eqref{eq:gap}, each addition increases $Y$ by at most
+$p^{C_K Y^2}$ with $C_K$ fixed. Choose an integer $A$ large enough
+that $A(Y+p^{C_K Y^2})^2\le p^{A Y^2}$ for all $Y\ge1$.
+Each step then increases $\ls(AY^2)$ by at most one. Hence
+\[
+ e\,\ls t\le e\,\ls H\le e\,s(x)+e\,\ls\big(A(W+2)^2\big)
+       \le e\,s(x)+W+O_K(1).
+\]
+The last inequality uses $\ls z\le 1+\ceil{\log_p z}$ for $z\ge1$.
+By \eqref{eq:budget} we have proved
+\[
+                    t\le eb-\frac e{p-1}\ls t+O_K(1).
+\]
+We may suppose $d\ge n$ and $t\ge(e/2)\log_p n$, since otherwise
+\eqref{eq:third} follows directly for large $n$. By \eqref{eq:upper}
+we have $d=n+O_K(\log n)$, so $b=\log_p n+O_K(1)$ and
+$\ls t=\ls n+O_K(1)$. For the latter, $t$ lies between
+$\log_p\log_p n$ and $n$ for large $n$. Since $m/q<n+t$,
+this proves \eqref{eq:third}. The matching subsequence was given
+in \eqref{eq:lowthird}.
+\end{proof}
+
+\section{Finite computation on a prescribed disk}\label{s:algorithm}
+
+For a given nonzero polynomial $G$ with algebraic coefficients, Henriksson
+\cite[Lemma~8]{Henriksson} gives a finite procedure to count the
+zeros of $G(x,\exp x)$ on $\disk$ away from the origin. Here we fix a list of
+frequencies and ask which counts occur as the multipliers vary.
+We include the origin as before.
+
+Let $K/\Q_p$ be finite and $n\ge1$. Write $Z_K(n,\rho)$ for
+the maximum on $v(x)\ge\rho$,
+$\rho>1/(p-1)$. For the open disk use $\delta=0$ with the first-index
+tie rule. In both cases call the index selected by
+\eqref{eq:criterion} the leading index.
+
+\begin{proposition}\label{p:precision}
+Fix a list of $n$ frequencies in $\OO_K$, repetitions allowed.
+The set of counts for all nonzero solutions of its recurrence has
+exactly $n$ members. It is determined by the characteristic polynomial
+over $\OO_K/\vp^{k_0}$, the valuation scale $1/e$, and the costs
+$c_\delta(j)$ for $0\le j<q(n-1+k_0)$. Each count is attained with
+multipliers in $K$.
+\end{proposition}
+\begin{proof}
+Write $H=q(n-1+k_0)$ and form the $H$ by $n$ matrix whose $j$th
+row consists of the coefficients of $X^j\bmod g$ in the monomial basis,
+starting with $j=0$. Its first $n$ rows form the identity. A vector
+of initial derivatives yields the moments by matrix multiplication.
+By Proposition~\ref{p:block} the matrix includes the leading index.
+
+Choose a column, record its leading index, and use it to eliminate
+the other entries in that row. Continue on the remaining columns.
+The resulting $n$ columns have distinct leading indices.
+In any nonzero linear combination over $\C_p$ compare the least costs
+of the columns after scaling by their coefficients. Among the columns
+of smallest cost choose the one with the preferred leading index.
+At that index every other scaled column has strictly greater cost,
+so this term survives addition. No preferred tie can occur elsewhere.
+Thus these $n$ indices are all the possible counts, and elimination
+over $K$ attains each of them.
+
+If we change $g$ modulo higher powers while keeping its reduction
+modulo $\vp^{k_0}$ fixed, each normalized moment of index $j\ge n$
+changes by an element of valuation at least $k_0/e$. The initial
+moments do not change. For the later indices an error costs at least
+\[
+       k_0/e+c_\delta(j)\ge(D+\delta j)/(p-1),
+\]
+which loses to an initial unit, also in the case of a tie on the
+open disk. Thus all counts are preserved.
+\end{proof}
+
+Here is one way to carry out the elimination at the stated precision.
+We keep the matrix congruent modulo $\vp^{k_0}$ to the result of
+invertible integral column operations on the original matrix.
+Put $B=(1+\delta n)/(p-1)$ and $C=(D+\delta(n-1))/(p-1)$.
+First record and remove the identity rows and corresponding columns
+of cost below $B$, including equality on the open disk. These indices
+lead their columns because all later rows have cost at least $B$.
+The removed rows stay exactly zero on the surviving columns.
+In the remaining matrix an error divisible by $\vp^{k_0}$ in any row
+has cost at least $B+k_0/e\ge C+\delta/(p-1)$. Equality with $C$
+can occur only in a later row on the open disk, where an initial unit
+is preferred.
+
+Choose an entry of globally least cost with the prescribed tie rule,
+treating zeros modulo $\vp^{k_0}$ as having infinite cost. In its row,
+if $a$ is the pivot and $b$ is another entry, then $v(b)\ge v(a)$.
+Solve $az=b\bmod\vp^{k_0}$ and subtract $z$ times the pivot column.
+Any solution suffices. Lift $z$ to $\OO_K$ and perform that same
+column operation on the original integral matrix at this step.
+The residual entry $b-az$ vanishes modulo $\vp^{k_0}$, so setting
+it to zero costs only the allowed error. This comparison uses the
+chosen lift throughout and requires no exact division by $a$. Integral
+column operations preserve independence modulo $\vp$ on the initial
+rows, so each combination with a unit coefficient still has an initial
+unit. This justifies the same reasoning at each later step.
+
+To compute the maximum over all frequency lists we can enumerate the
+possible characteristic polynomials in the truncated ring. For each
+residue $u$ choose a lift $\tilde u$ and put $Y=X-\tilde u$.
+The product for a class of size $c$ has coefficient divisible by
+$\vp^i$ at $Y^{c-i}$. It therefore takes at most
+$q^{k_0(k_0-1)/2}$ values for fixed $c$. Starting with $1$, append one
+linear factor at a time, retaining each distinct product just once.
+With all $q$ classes and all choices of their sizes, the number of
+states is at most
+\[
+                   (n+1)^q q^{q k_0(k_0-1)/2}.
+\]
+Each state has at most $q^{k_0}$ candidate factors to try.
+Even a search through all possible modular quotients at a pivot
+takes at most $q^{k_0}$ trials. Since $k_0=O_K(1+\log n)$ and the
+matrix dimensions grow at most linearly in $n$ for fixed $K$, the
+computation uses $\exp(O_K(\log^2 n))$ ring operations and comparisons
+of costs. We assume exact comparisons for a prescribed real radius.
+For rational $\rho$ one can use rational
+arithmetic in the comparisons.
+
+In particular the maxima can be attained with $n$ distinct frequencies.
+Lift the original list to distinct representatives of its classes
+modulo $\vp^{k_0}$. We may prescribe one of them to be a unit after
+translating the list if necessary. For $K=\Q_p$ use nonnegative integer
+representatives. Exact elimination then takes place over $\Q$ and gives
+rational multipliers. Any zero multipliers can be changed to sufficiently
+small nonzero ones since strict dominance over the perturbation is
+needed on only finitely many rows.
+
+\subsection{A test in the residue field}
+
+For $n\le p$ and $K$ unramified we have $k_0=1$. We will need
+the following simpler test for a fixed list in $\Z_p$.
+Put $R_j=X^j\bmod\bar g$ over $\F_p$. For $n\le m<p^2$,
+the count $m$ occurs precisely when
+\begin{equation}\label{eq:row}
+ \begin{gathered}
+ c_\delta(m)\le (n-1)\rho,\qquad
+ R_m\notin\operatorname{span}_{\F_p}\{R_j:0\le j<p^2,\ j\prec m\}.
+ \end{gathered}
+\end{equation}
+Here $\rho=(1+\delta)/(p-1)$ and $j\prec m$ means smaller cost or
+equal cost with preferred index. On the open disk the span condition
+forces strict inequality in the cost bound. In case of equality all
+$n$ initial rows would precede $m$, and they span the quotient.
+For the necessity use the quotient
+$S$ of Section~\ref{s:split}. The same comparison with an initial unit
+gives $v(A_m)<1$ and all the competing rows vanish in $S$.
+As before, any index at least $p^2$ can be reduced to a smaller one
+of no larger digit sum via $X^{p^2}=X^p$. The cost strictly decreases
+for $\delta>0$. At $\delta=0$ the earlier index is preferred.
+Thus no leading index is lost by the cutoff.
+
+For sufficiency prescribe $1$ on $R_m$ and $0$ on the specified
+competitors using an $\F_p$-linear functional. Lift the first $n$
+values to integers, lifting zeros to zero. Competitors of index
+$j\ge n$ have derivatives divisible by $p$, also beyond the cutoff
+by the same reduction. This suffices since
+\[
+ c_\delta(m)-c_\delta(j)
+     \le\frac{n-1+\delta(n-1)-1-\delta j}{p-1}<1\qquad(j\ge n).
+\]
+The initial competitors vanish exactly. The largest count is at least
+$n-1$ by setting all but the last initial derivative to zero.
+
+\section{Polynomials with few terms near 1}\label{s:sparse}
+
+Let $D_n(r)$ be the largest number of zeros on $v(Y-1)\ge r>0$ of
+a nonzero polynomial over $\C_p$ with at most $n$ terms.
+For $n\ge2$, Lenstra \cite[Theorem~3 and \S3]{Lenstra} gives an
+explicit bound for these counts with his $k=n-1$. In the notation of
+Rojas \cite[Theorem~2]{Rojas} for one equation in one variable this
+is $C_p(n,1,(r))$. Multiplying by a monomial has no effect here,
+and a sufficiently small additional term preserves the count.
+We count geometric zeros on the disk, including those outside the
+field of the coefficients.
+
+\subsection{Lenstra's cutoff at the open disk}
+
+Put $r_0=1/(p-1)$. For every $n\ge2$ and real $r>r_0$ we have
+\begin{equation}\label{eq:transfer}
+                  D_n(r)=Z_{\Q_p}(n,r).
+\end{equation}
+Indeed $Y=\exp x$ identifies $v(x)\ge r$ with $v(Y-1)\ge r$,
+with inverse $x=\log Y$, preserving multiplicities. Substituting
+$Y=\exp x$ gives one inequality. For the reverse inequality we
+could use the distinct nonnegative integer frequencies of
+Section~\ref{s:algorithm}. The following approximation gives us
+the comparison with Lenstra independently of that computation.
+
+For $F$ as in Section~1 with $\lambda_i\in\Z_p$, choose nonnegative
+integers $a_i\equiv\lambda_i\bmod p^L$ and form
+\[
+ Q_L(Y)=\sum_i Y^{a_i}P_i\left(\frac{Y^{p^L}-1}{p^L}\right).
+\]
+The $i$th summand uses only the exponents $a_i+jp^L$ for
+$0\le j\le\deg P_i$, so $Q_L$ has at most $n$ terms.
+In the Gauss norm $\|\sum b_jx^j\|_r=\max_j|b_j|p^{-rj}$,
+$\exp((a_i-\lambda_i)x)$ tends to 1 and $(\exp(p^Lx)-1)/p^L$
+tends to $x$. Indeed the terms of degree $j\ge2$ in the latter
+series have weighted valuation at least $r+(j-1)(L+r-r_0)$.
+Thus for large $L$,
+\[
+           \|Q_L(\exp x)-F(x)\|_r<\|F\|_r .
+\]
+In particular $Q_L$ is nonzero and the indices attaining the norm
+are unchanged. By the Newton polygon rule of Section~\ref{s:digits}
+the last such index counts the zeros on the closed disk with
+multiplicity. For rational $r$ this is the Weierstrass degree after
+scaling to the unit disk. At irrational $r$ the maximum is unique
+and persists for all sufficiently close rational radii, since the
+series converges on a larger disk. Squeezing between two such disks
+gives the same count. This proves
+\eqref{eq:transfer}.
+
+Write $k=n-1$. Lenstra's $C(p,k,r)$ \cite[pp.~281--282]{Lenstra}
+is the largest integer $m\ge0$ satisfying
+\[
+ mr-V_k(m)\le\max_{0\le i\le k}\{ir-v(i!)\},\qquad
+ V_k(m)=\sum_{\ell\ge1}\min\{k,\floor{m/p^\ell}\}.
+\]
+Indeed, if $j$ summands reach the cap $k$, the remaining sum is
+$v(\floor{m/p^j}!)$ by Legendre's formula. This gives Lenstra's
+$\ord_p d_k(m)=jk+v(\floor{m/p^j}!)$.
+Put $E(m)=m-(p-1)V_k(m)$ and $H=\max_{0\le i\le k}s(i)$,
+the digit bound $D$ of Section~\ref{s:bound}.
+
+\begin{proposition}\label{p:lenstra}
+The cutoff is constant for $r$ sufficiently close to $r_0$ from above.
+Its limiting value is
+\[
+ B_p(n)=\max\bigl(\{k\}\cup\{m>k:E(m)<H\}\bigr).
+\]
+We have
+\[
+ Z_{\Q_p}(n)\le B_p(n)<p\bigl(k+\ceil{\log_p n}\bigr).
+\]
+For each fixed $p$ the difference $B_p(n)-Z_{\Q_p}(n)$ is unbounded.
+\end{proposition}
+\begin{proof}
+With $\delta=(p-1)r-1>0$ the test becomes
+\[
+ E(m)+\delta m\le\max_{0\le i\le k}\{s(i)+\delta i\}.
+\]
+Every $m\le k$ passes since $V_k(m)=v(m!)$ there. For $m>k$
+we need $E(m)\le H-\delta(m-k)<H$. Conversely, if $E(m)<H$,
+choose $i_*$ with $s(i_*)=H$. Then $m>k$ passes whenever
+$0<\delta\le(H-E(m))/(m-i_*)$.
+
+Write $m=pu+a$, $0\le a<p$. If $u\ge k$, keeping only the first
+cap in $V_k(m)$ gives
+\[
+ V_k(m)\le k+v(u!),\qquad E(m)\ge(p-1)(u-k)+a+s(u).
+\]
+Since $H\le(p-1)\ceil{\log_p n}$, we obtain
+$C(p,k,r)\le p(k+\ceil{\log_p n})-1$ for every $r>r_0$.
+Only finitely many indices can pass, so the formula for $B_p(n)$
+and stabilization follow. Every finite collection of zeros of a
+given $F$ on $\disk$ lies in a single disk $v(x)\ge r$ with $r>r_0$
+rational and close enough to $r_0$ for the cutoff to have stabilized.
+By \eqref{eq:transfer} and Lenstra's theorem their total multiplicity
+is at most $B_p(n)$.
+
+To see how large the cutoff can be, take
+\[
+ t=p^j,\qquad h=t+3,\qquad k=p^h,\qquad n=k+1,\qquad
+ m=p(k+t),\qquad j\ge1.
+\]
+Now $H=s(k-1)=(p-1)h$. Since $k+t<pk$, all caps after the first
+are inactive. Using $s(k+t)=2$ we get
+\[
+ E(m)=(p-1)t+2,\qquad H-E(m)=3p-5\ge1 .
+\]
+Thus $B_p(n)\ge p(k+h-3)$. Since $\log_p n=h+o(1)$,
+\eqref{eq:third} with $q=p$ and $e=1$ gives
+\[
+ B_p(n)-Z_{\Q_p}(n)\ge\frac{p}{p-1}\ls n-O_p(1).
+\]
+The right side tends to infinity along these orders.
+\end{proof}
+
+\subsection{The maximum on larger disks}
+
+\begin{theorem}\label{t:near-one}
+Suppose $1\le n\le p$. Let $P$ be the smallest power of $p$,
+including $1$, with $\rho=Pr>1/(p-1)$. Then
+\[
+                          D_n(r)=P Z_{\Q_p}(n,\rho) .
+\]
+Here $Z_{\Q_p}(1,\rho)=0$. In particular for $3\le n\le p$
+and each power $Q$ of $p$, including $1$, the maximum on
+$v(Y-1)>1/(Q(p-1))$ equals $Q(bp+\ind{n+1=T_{b+2}})$.
+On the closed disk obtained by replacing $>$ by $\ge$ it equals
+$pQ(n-1)$.
+\end{theorem}
+\begin{proof}
+For a series on $v(Z)\ge r$ let $\|\cdot\|_r$ denote its Gauss norm
+and $I_r$ the last index attaining that norm. The change $Y=\exp x$
+for $v(x)\ge\rho$ has inverse $x=\log Y$. The linear terms dominate
+in the two changes between $x$ and $Y-1$, so the norm and last
+index are preserved. Thus \eqref{eq:transfer} gives the case $P=1$
+for $n\ge2$. The case $n=1$ is immediate for every $P$.
+
+Suppose $P>1$. Write $Z=Y-1$, $W=(1+Z)^P-1$. At valuation radius
+$r$ the polynomial $W$ has norm $p^{-\rho}$ and last index $P$.
+Indeed at every step $(1+Z)^p-1$ the input valuation radius is
+at most $1/(p-1)$, so the term of degree $p$ wins even at equality.
+The nonzero summands in $\sum_{d=0}^{P-1} Z^d G_d(W)$ have norms
+$p^{-dr}\|G_d\|_\rho$ and last indices $d+P I_\rho(G_d)$.
+The indices are distinct modulo $P$, so the largest of them among
+terms of maximal norm survives. Substituting $Y^P$ for $Y$ in
+a realizing polynomial gives the lower bound.
+
+For the upper bound write the polynomial as
+\[
+ \sum_{u=0}^{P-1} Y^u f_u(Y^P)
+   =\sum_{d=0}^{P-1}Z^d G_d(W),\qquad
+             G_d(W)=\sum_u\binom ud f_u(1+W).
+\]
+Put $m=Z_{\Q_p}(n,\rho)$, which is at least $n-1$.
+Every $G_d(Y-1)$ has at most $n$ terms. To exceed $Pm$ some term
+of maximal norm must have $d>0$ and $I_\rho(G_d)=m$.
+Writing $H=\|G_d\|_\rho$, we have
+\[
+                 \|G_i\|_\rho\le p^{(i-d)r}H,\qquad
+                 \|G_0\|_\rho<H.
+\]
+We will save the terms in a largest class without losing any zeros.
+Write $l$ for the size of that class. If we can then
+realize the same count using at most $l$ distinct frequencies,
+multiplication by $x$ will add a zero within our original order.
+
+Choose a largest class $f_{u_*}$ with $l$ terms. Subtracting
+$\binom{u_*}dG_0$ from $G_d$ preserves its norm and last index and
+eliminates this class. Thus $k=n-l\ge1$ and $Z_{\Q_p}(k,\rho)=m$.
+Since $m\ge n-1\ge k$, we must have $k\ge3$.
+
+The inverse binomial matrix is integral. Hence every $f_u(1+W)$
+has norm at most $p^{(P-1-d)r}H<p^\rho H$.
+The first $l$ derivatives at zero of $f_u(\exp x)$ have absolute
+value at most $p^{(l-1)\rho}\|f_u(1+W)\|_\rho$. Since $f_u$ has at
+most $l$ terms, the derivative sequence satisfies a monic integral
+recurrence of order at most $l$. The bound therefore holds for every
+derivative. The derivative of order $m$
+of $G_d(\exp x-1)$ has absolute value $p^{c_\delta(m)}H$, so
+\[
+                           c_\delta(m)<l\rho .
+\]
+
+Put $h_0=\lfloor c_\delta(m)/\rho\rfloor<l$. By Theorem~\ref{t:split}
+and containment, $m<p^2$. Take an annihilator and a functional
+realizing the row test \eqref{eq:row} at order $k$.
+Every index relevant to the test, including $m$, has the form $Bp+A$
+with $0\le A,B<p$ and
+\[
+              c_\delta(Bp+A)=\rho(A+B)+\delta B\le c_\delta(m).
+\]
+Thus $A+B\le h_0<l\le p$. By \eqref{eq:pascal} only moments $S_h(j)$
+with $h+j\le h_0$ matter. Retain the $h_0+1$ residues of largest
+multiplicity, or all if there are fewer. If we drop an active residue
+at level $h$, its multiplicity exceeds $h$, so all $h_0+1$ retained
+residues are active at that level. In this case solve a Vandermonde
+system on the retained residues to reproduce
+$S_h(0),\dots,S_h(h_0-h)$. The levels have independent weights.
+Restore the order to $k$ if necessary by increasing a retained
+multiplicity and giving the extra positions weight zero. This keeps
+the moments unchanged and every multiplicity at most $k\le p$.
+
+Use the sufficiency of \eqref{eq:row} with a single integral lift for
+each retained residue. This realizes $m$ with at most $h_0+1\le l$
+frequencies. Multiplication by $x$ adds one zero at a cost of at most
+$l$ in the order, contradicting the definition of $m$.
+
+Finally, let $r$ decrease to $1/(Q(p-1))$ from above and apply
+Theorem~\ref{t:split}. This gives the open count by exhaustion,
+with equality already on a smaller closed disk. At the threshold
+itself $P=pQ$ and $\rho=p/(p-1)$. For $j\ge n$,
+$c_\delta(j)=j+s(j)/(p-1)>(n-1)p/(p-1)$ since $n\le p$.
+Thus the maximum there is $n-1$ before multiplication by $P$.
+\end{proof}
+
+\section*{Formalization}
+
+The Lean developments use analytic multiplicity on $\disk$.
+The declarations in \texttt{Expo.PadicDisk} are
+\texttt{split\_two} and \texttt{split\_maximum} for the open-disk
+part of Theorem~\ref{t:split}, \texttt{unrestricted\_maximum}
+and \texttt{minimum\_degree} for the maximum and least degree in
+Theorem~\ref{t:universal}, \texttt{fixed\_envelope} for
+\eqref{eq:upper} and \eqref{eq:limsup}, and \texttt{third\_term}
+for the upper bound in \eqref{eq:third} and the matching subsequence.
+In the last statement
+$\floor{Z_K(n)/q}$ and $\ceil{\log_p n}$ replace the corresponding
+real quantities at a cost of at most $1+e$ in the error bound.
+
+Repeated frequencies may be collected and unused slots dropped.
+The statements allow finite sets of zeros with assigned multiplicities
+bounded by the analytic orders. A greatest total is therefore exactly
+the maximum counted with multiplicity. The formal proofs use power and
+binomial moment interpolation for the split lower bound and a polynomial
+remainder argument for the least degree. The statement of
+\texttt{minimum\_degree} specifies only the least degree.
+The witnessing extension is unramified by the full residue orbit
+in the construction and the degree formula.
+The criterion for a specified multiset in Proposition~\ref{p:rank},
+the closed-disk results, the computation in Section~\ref{s:algorithm}
+and the results of Section~\ref{s:sparse} are proved in the text
+and lie outside these six declarations.
+
+\paragraph{Acknowledgment.}
+OpenAI Astra agents assisted substantially with the mathematical
+development, Lean formalization, manuscript preparation, and review.
+Gemini assisted with the literature search and manuscript review.
+
+\begin{thebibliography}{9}
+\bibitem{Henriksson} A. Henriksson,
+\href{https://zenodo.org/records/25138081}{Algebraic relations among
+roots on the exponential graph}, preprint, version~1, 2026.
+\bibitem{Lenstra} H.\ W. Lenstra, Jr.,
+\href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1999b/art.pdf}{On the factorization of lacunary polynomials},
+in \emph{Number Theory in Progress}, vol.~1, de Gruyter, Berlin, 1999,
+277--291.
+\bibitem{V} A.\ J. van der Poorten, Zeros of $p$-adic exponential
+polynomials, \emph{Indag. Math.} \textbf{38} (1976), 46--49.
+\bibitem{VR} A.\ J. van der Poorten and R.\ S. Rumely,
+\href{https://doi.org/10.1112/jlms/s2-36.1.1}{Zeros of $p$-adic
+exponential polynomials II}, \emph{J. London Math. Soc.} (2)
+\textbf{36} (1987), 1--15.
+\bibitem{Robba} P. Robba,
+\href{https://www.numdam.org/item/GAU_1976-1977__4__A8_0/}{Nombre de z\'eros des fonctions exponentielles-polyn\^omes},
+\emph{Groupe d'\'etude d'analyse ultram\'etrique} \textbf{4}
+(1976--1977), exp.~9, 1--3.
+\bibitem{Rojas} J.\ M. Rojas,
+\href{https://doi.org/10.1353/ajm.2004.0005}{Arithmetic multivariate
+Descartes' rule}, \emph{Amer. J. Math.} \textbf{126} (2004), 1--30.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+version: v0.4
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11S80
+review:
+  status: unchecked
+  notes: No independent human review of the formalization is claimed.
+project:
+  name: The maximum number of zeros of a p-adic exponential polynomial (third)
+  description: The iterated logarithm correction to the fixed-field upper bound and a matching
+    subsequence.
+  authors:
+  - Ryan Matthew Casper
+  responsible_maintainers:
+  - Ryan Matthew Casper
+  license: MIT
+sources:
+- title: The maximum number of zeros of a p-adic exponential polynomial
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.3, equation (1.4)
+  note: PDF SHA-256 70c279f93e7ec8bac9df4c3113c7aec56279c4882f2eed88b1da85f2727f6f6e
+status:
+  scope: The iterated logarithm correction to the fixed-field upper bound and a matching subsequence.
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Expo.PadicDisk.third_term
+    file: Solution.lean
+    comparator_config: comparator.json
+fidelity:
+  divergences: The quotient is rounded down and the logarithm rounded up. This changes the bounded
+    error by at most 1 + e.
+alignment:
+  counts: Finite sets of zeros carry weights bounded by analytic order on the open disk v(x)
+    > 1/(p-1). The function must be nonzero there. The order budget counts polynomial coefficient
+    slots.
+  result: The iterated logarithm correction to the fixed-field upper bound and a matching subsequence.
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Astra agents assisted with mathematical development, Lean formalization,
+      writing and verification. Gemini assisted with literature search and manuscript review.
