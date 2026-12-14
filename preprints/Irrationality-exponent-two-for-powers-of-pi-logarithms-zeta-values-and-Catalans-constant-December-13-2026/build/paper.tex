@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{13516C}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Irrationality exponent two for powers of π, logarithms, zeta values and Catalan's constant},
+  pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{inputtheorem}{Curve-period theorem (OpenAI)}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\overline{\Q}}
+\newcommand{\casper}[3]{R.~M.~Casper, \href{https://github.com/Mattie/math/blob/340a6788e1fa269bc760bf4d71867e47897f578b/preprints/#1/paper.pdf}{\emph{#2}}, preprint, #3.}
+\setlength{\emergencystretch}{1em}
+\title{Irrationality exponent two for powers of $\pi$,\\
+logarithms, zeta values and Catalan's constant}
+\author{Ryan Matthew Casper}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+From OpenAI's curve-period theorem we deduce that
+$\mu(\zeta(n))=2$ for every integer $n\ge 2$ and that
+$\mu(G)=2$ for Catalan's constant $G$. The same polylogarithm series
+at $1$, $i$ and $-i$ places these numbers in OpenAI's field of curve
+periods. For irrationality we use OpenAI's results on odd zeta values
+and Catalan's constant. We also obtain exponent two for all
+nonzero integer powers of $\pi$, for $a\log x+b$ with real algebraic
+$a,b,x$ satisfying $a\ne0$, $x>0$, $x\ne1$, and for $\log x/\log y$
+with multiplicatively independent real algebraic $x,y>1$.
+We formalize these corollaries in Lean.
+\end{abstract}
+
+\section{The exponents}
+
+Our earlier theorem on rational logarithms \cite[Theorem~1.1]{ratlog}
+gives $\mu(\log 2)=\mu(\log 3)=2$. What about their quotient?
+Even $\log 2$ and $\log 4$ each have exponent two, and their quotient
+is rational. Both $\log 2$ and $\log 3$ belong to a field in which
+\emph{every} irrational real number has exponent two
+\cite{openai}. We can divide first and apply the theorem to the quotient.
+
+For an irrational real number $t$, let $\mu(t)$ be the supremum of the
+real $w$ for which infinitely many positive integers $q$ admit an integer
+$p$ with
+\[
+  0<\left|t-\frac pq\right|<q^{-w}.
+\]
+We need not require $p/q$ to be in lowest terms. For $w>0$, reducing the
+fraction only weakens the upper bound, and a fixed fraction can satisfy
+the inequality for only finitely many $q$. All logarithms are natural.
+
+\begin{theorem}\label{main}
+Each of the following real numbers is irrational and has irrationality
+exponent two.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item $\pi^n$ for every nonzero integer $n$.
+\item $a\log x+b$ for real algebraic $a,b,x$ with $a\ne0$, $x>0$ and $x\ne1$.
+\item $\log x/\log y$ for real algebraic $x,y>1$ such that $x^m\ne y^n$
+for all positive integers $m,n$.
+\item $\zeta(n)$ for every integer $n\ge2$.
+\item Catalan's constant $G=\displaystyle\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m+1)^2}$.
+\end{enumerate}
+\end{theorem}
+
+In particular,
+\[
+ \mu(\pi^2)=\mu(\pi^3)=\mu(\pi^5)=\mu(\zeta(3))=\mu(G)
+ =\mu\!\left(\frac{\log 2}{\log 3}\right)=2.
+\]
+
+\section{Proof of Theorem~\ref{main}}
+
+We use OpenAI's field of curve periods $F$ \cite{openai}.
+On each smooth affine curve over $\A$, take a piecewise $C^1$ path
+between two algebraic points. Adjoin to $\A$ the values of all iterated
+integrals of regular algebraic one-forms along all such paths. The resulting
+field $F$ satisfies the following theorem.
+
+\begin{inputtheorem}
+If $t\in F\cap\R$ and $t\notin\Q$, then $\mu(t)=2$.
+\end{inputtheorem}
+
+For the first three parts a single differential suffices. On the punctured affine line,
+$du/u$ is regular. If $e^z$ is algebraic, the path $\gamma(s)=e^{sz}$,
+$0\le s\le1$, has algebraic endpoints $1$ and $e^z$. As in
+\cite{openai}, we have
+\[
+  \int_\gamma \frac{du}{u}=\int_0^1 \frac{z e^{sz}}{e^{sz}}\,ds=z,
+  \qquad\text{so } z\in F.
+\]
+There is no algebraicity condition on the points between the endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{(i)} Taking $z=i\pi$ gives $i\pi\in F$, since $e^{i\pi}=-1$.
+Since $i\in\A\subset F$, we have $\pi\in F$, hence $\pi^n\in F$ for every integer $n$. If a positive
+power of $\pi$ were rational, $\pi$ would be algebraic, contrary to
+Lindemann's theorem. A rational negative power would have a rational
+reciprocal.
+
+\emph{(ii)} Take $z=\log x$. Then $e^z=x$ is algebraic, so $\log x\in F$.
+Since $x\ne1$, we have $z\ne0$. The Hermite--Lindemann theorem then implies that $z$ is transcendental. Now $a\log x+b$ belongs to $F$. If its value were
+algebraic, subtracting $b$ and dividing by $a$ would make $\log x$
+algebraic as well.
+
+\emph{(iii)} Both logarithms belong to $F$ and are positive. Their
+quotient belongs to $F$ and is rational precisely when
+\[
+ m\log x=n\log y,\quad\text{or equivalently}\quad x^m=y^n,
+\]
+for some positive integers $m,n$. This is excluded by hypothesis.
+For $x=2$ and $y=3$, the two powers have opposite parity.
+
+\emph{(iv), even arguments.} Euler's formula, with $B_j$ the Bernoulli numbers, gives
+\[
+ \zeta(2k)=r_k\pi^{2k},\qquad
+ r_k=\frac{(-1)^{k+1}2^{2k-1}B_{2k}}{(2k)!}\in\Q.
+\]
+Thus $\zeta(2k)\in F$. The defining series is positive, so $r_k\ne0$.
+If $\zeta(2k)$ were rational, then $\pi^{2k}=\zeta(2k)/r_k$ would
+be rational, contradicting part~(i). For $k=1$ we have $\zeta(2)=\pi^2/6$.
+
+\newpage
+For the remaining cases we use iterated integrals.
+For an integer $s\ge2$ and $\xi\in\{1,i,-i\}$ put
+\[
+  \operatorname{Li}_s(\xi)=\sum_{k=1}^{\infty}\frac{\xi^k}{k^s}.
+\]
+We claim that $\operatorname{Li}_s(\xi)\in F$. Here the endpoints
+require some care. The relevant differentials have poles at $0$ and
+$\xi^{-1}$, so a path starting at $0$ need not be a path in the
+punctured curve.
+
+We use two results of OpenAI on iterated integrals with tangential
+endpoints \cite{paths}. Travel along the segment from $0$ to $1$, with
+endpoint directions $1$ and $-1$. The open segment avoids both poles.
+The traversal theorem places each regularized coefficient in $F$,
+since the poles, endpoints and directions are algebraic.
+
+Write $a$ for the form $du/(u-a)$, with the outermost integral
+written first. The series formula identifies $\operatorname{Li}_s(\xi)$
+with the negative of the coefficient for the word
+\[
+  \underbrace{0,\ldots,0}_{s-1},\ \xi^{-1}.
+\]
+To see the sign, the negative of the innermost form is
+$\xi\,du/(1-\xi u)$. Integrating its geometric series from $0$ to
+$0<t<1$ gives $\sum_{k\ge1}(\xi t)^k/k$. Each subsequent integration
+against $du/u$ divides the $k$th term by $k$. Since $s\ge2$, the
+resulting series converges absolutely and uniformly on $[0,1]$.
+This gives the stated value at $1$ even when $\xi=1$ and both
+endpoints are poles.
+
+\emph{(iv), odd arguments.} For $j\ge0$ the value
+$\zeta(2j+3)=\operatorname{Li}_{2j+3}(1)$ therefore belongs to $F$.
+OpenAI proves that $\pi,\zeta(3),\zeta(5),\ldots$ are algebraically
+independent over $\A$ \cite{hoffman}. In particular, each of these
+zeta values is transcendental. They are real by their defining series.
+Every odd integer at least two is of the form $2j+3$.
+
+\emph{(v)} Subtracting two absolutely convergent series gives
+\[
+ \frac{\operatorname{Li}_2(i)-\operatorname{Li}_2(-i)}{2i}
+ =\sum_{k=1}^\infty \frac{i^k-(-i)^k}{2i\, k^2}
+ =\sum_{m=0}^\infty\frac{(-1)^m}{(2m+1)^2}=G.
+\]
+The even terms vanish and $i^{2m+1}=i(-1)^m$. Since $i\in F$,
+we obtain $G\in F$. For irrationality we use OpenAI's determinant
+proof that this alternating sum is irrational \cite{catalan}.
+
+In each case we have an irrational real element of $F$, so the
+curve-period theorem gives the assertion.
+\end{proof}
+
+For example, for every $\varepsilon>0$ and all sufficiently large
+positive integers $q$, part~(iii) gives
+\[
+  |q\log 2-p\log 3|\ \ge\ (\log 3)\,q^{-1-\varepsilon}
+  \qquad (p\in\mathbb Z).
+\]
+Indeed, multiply the eventual lower bound for the error in approximating
+$\log 2/\log 3$ by $q\log 3$.
+
+\newpage
+\section{Earlier bounds and related results}
+
+For $n=1$, part~(i) gives OpenAI's result $\mu(\pi)=2$ \cite{oaipi}.
+In our exposition \cite{pi} we replaced OpenAI's interpolation step with an argument using global generation.
+For $n=2$ our earlier upper bound was $\mu(\pi^2)<4.589897$
+\cite[Theorem~1]{square}. We obtained it by removing further common prime
+factors from the linear forms in $1$ and $\zeta(2)$ of Leibtag et al.\ \cite{lbk}.
+Here, once we have
+$\pi\in F$, the identity $\zeta(2)=\pi^2/6$ gives $\zeta(2)\in F$ as well.
+
+Part~(ii) with $a=1$, $b=0$ gives $\mu(\log x)=2$.
+For quadratic $x$ this improves our upper bound of four
+\cite{quadratic}. We also had an upper bound of four for
+\[
+ \log 2+\sqrt2,\quad \sqrt2\log 2,\quad
+ \frac{\log(3+2\sqrt2)}{\sqrt2}+\sqrt3,\quad \log(3/2)+\sqrt2
+\]
+by \cite[Theorems~A--C]{affine} and \cite[Theorem~1.1]{denom},
+and six for $\log 2+\sqrt[3]{2}$ by \cite[Theorem~1.1]{cubic}.
+All five exponents are two.
+
+The third example illustrates the effect of the shift. We already knew
+that
+\[
+  \mu\!\left(\frac{\log(3+2\sqrt2)}{\sqrt2}\right)=2
+\]
+by \cite{normalized}. Since $(3+2\sqrt2)(3-2\sqrt2)=1$, this is also
+an instance of our norm-one theorem \cite[Theorem~1]{periods}.
+Adding $\sqrt3$ left us with the upper bound four.
+In the present proof $\sqrt3$ already belongs to $F$, and the shifted
+value is still transcendental.
+
+Long \cite[Corollary~1.4]{long} applies the curve-period theorem to
+nonzero real linear forms in logarithms of algebraic numbers with
+algebraic coefficients. Long's result allows several logarithms and includes part~(ii) when $b=0$.
+In part~(ii) we allow an algebraic constant term with one logarithm.
+
+\paragraph{Formalization.}
+The Lean statements give the exponent in each part of
+Theorem~\ref{main}. We prove irrationality in the course of applying
+the curve-period theorem. For the zeta values we use the real part
+of Mathlib's complex zeta function. At integers $n\ge2$ the complex
+series converges to the real sum. The formal proof for odd arguments
+also uses invariance under conjugation. The statement for $G$ uses
+the alternating series in part~(v).
+
+\paragraph{Acknowledgment.}
+OpenAI Astra and GPT-6 agents assisted substantially with the mathematics,
+Lean proofs, manuscript and review. Claude Opus 5.5 assisted with the
+straight-path argument and Lean formalization. Claude Opus 5.5, GPT-6.3
+Astra and Muse Wonder Full 1.0 contributed to review of earlier drafts
+or proof steps.
+
+\newpage
+\begin{thebibliography}{99}
+\small
+\bibitem{openai}
+OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md}{\emph{Arithmetic tensor geometry, periods and transcendence}},
+Lean formalization, December 2026.
+See \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean\#L19-L64}{\texttt{CurvePeriods.irrationality\_exponent}}
+and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Curves/PeriodBasic.lean\#L194-L203}{\texttt{Curves.log\_mem\_periodField}}.
+\bibitem{paths}
+OpenAI, \emph{Arithmetic tensor geometry, periods and transcendence},
+Lean sources in \cite{openai}. See the
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Curves/Integrals/TraversePeriods.lean\#L87-L97}{traversal theorem},
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Curves/Integrals/LiStep.lean\#L31-L34}{straight-path coefficient}
+and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Dirichlet/Li.lean\#L127-L128}{polylogarithm series formula}.
+\bibitem{hoffman}
+OpenAI, Lean sources in \cite{openai},
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Defs.lean\#L96-L100}{algebraic independence of $\pi$ and the odd zeta values}
+and \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Proofs/HoffmanBasis.lean\#L58-L61}{proof}.
+\bibitem{catalan}
+OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Catalan/Results/Conclusions.lean\#L11-L13}{\emph{Irrationality of Catalan's constant}},
+Lean proof by the determinant method, 2026.
+\bibitem{oaipi}
+OpenAI, \href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026}{\emph{The irrationality exponent of $\pi$ is 2}}, preprint, September 2026.
+\bibitem{lbk}
+E.~Leibtag, H.~Barkan, R.~Kalisch, S.~Weinbaum, M.~Shalyt and I.~Kaminer,
+\href{https://arxiv.org/abs/2610.27799v1}{\emph{New directions in irrationality}}, arXiv:2610.27799v1, 2026.
+\bibitem{long}
+C.~D.~Long, \href{https://github.com/long-mathematics/openai-math-extensions/blob/0448c874a1f6a455ab4712ce50b61bb6e064842c/papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex\#L214-L227}{\emph{Conjugate fibres, certificate rigidity, and irrationality exponents}},
+preprint, December 12, 2026.
+\bibitem{cubic}
+\casper{The-irrationality-exponent-of-log-2-plus-cuberoot2-is-at-most-6-October-12-2026}{The irrationality exponent of $\log 2+\sqrt[3]{2}$ is at most six}{October 13, 2026}
+\bibitem{denom}
+\casper{The-irrationality-exponent-of-log-3-over-2-plus-sqrt2-is-at-most-4-October-12-2026}{The irrationality exponent of $\log(3/2)+\sqrt2$ is at most four}{October 12, 2026}
+\bibitem{normalized}
+\casper{The-irrationality-exponent-of-log-3-plus-2-sqrt2-over-sqrt2-is-2-October-7-2026}{The irrationality exponent of $\log(3+2\sqrt2)/\sqrt2$ is $2$}{October 7, 2026}
+\bibitem{square}
+\casper{The-irrationality-exponent-of-pi-squared-is-less-than-4.589897-November-25-2026}{The irrationality exponent of $\pi^2$ is less than 4.589897}{November 25, 2026}
+\bibitem{pi}
+\casper{The-irrationality-exponent-of-pi-through-a-two-case-determinant-argument-October-11-2026}{The irrationality exponent of $\pi$ through a two-case determinant argument}{October 11, 2026, revised November 26, 2026}
+\bibitem{quadratic}
+\casper{The-irrationality-exponent-of-positive-quadratic-logarithms-is-at-most-4-October-8-2026}{The irrationality exponent of positive quadratic logarithms is at most 4}{October 8, 2026}
+\bibitem{ratlog}
+\casper{The-irrationality-exponent-of-positive-rational-logarithms-is-2-October-7-2026}{The irrationality exponent of positive rational logarithms is $2$}{October 7, 2026}
+\bibitem{periods}
+\casper{The-irrationality-exponent-of-real-and-imaginary-quadratic-periods-is-2-October-9-2026}{The irrationality exponent of real and imaginary quadratic periods is 2}{October 9, 2026}
+\bibitem{affine}
+\casper{The-irrationality-exponents-of-log-2-plus-sqrt2-and-sqrt2-log-2-are-at-most-4-October-11-2026}{The irrationality exponents of $\log(2)+\sqrt2$ and $\sqrt2\log(2)$ are at most $4$}{October 11, 2026}
+\end{thebibliography}
+\end{document}

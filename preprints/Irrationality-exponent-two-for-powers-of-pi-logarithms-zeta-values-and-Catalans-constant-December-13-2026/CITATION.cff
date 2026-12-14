@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the following metadata."
+title: "Irrationality exponent two for powers of π, logarithms, zeta values and Catalan's constant"
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+preferred-citation:
+  type: article
+  title: "Irrationality exponent two for powers of π, logarithms, zeta values and Catalan's constant"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
+  month: 12
+  repository-code: https://github.com/Mattie/math
