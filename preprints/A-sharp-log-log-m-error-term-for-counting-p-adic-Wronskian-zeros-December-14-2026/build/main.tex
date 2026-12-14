@@ -1,0 +1,656 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.985in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{A sharp \texorpdfstring{\(O(\log\log m)\)}{O(log log m)} error term for counting
+\texorpdfstring{\(p\)}{p}-adic Wronskian zeros}
+\author{Ryan Matthew Casper}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+By Rolle's theorem, if a nonconstant real polynomial has \(m\) zeros in
+an interval, counted with multiplicity, its derivative has at least
+\(m-1\) there. Over \(\mathbf C_p\) the shortfall can be arbitrarily
+large even if we enlarge the disk by a fixed factor. Since
+\(W(1,f)=f'\), we ask the same question for Wronskians.
+
+Fix a prime \(p\), an integer \(n\ge2\) and a real \(\alpha>0\).
+Consider \(n\)-dimensional spaces of analytic functions on the closed
+disk of radius \(p^\alpha\) about zero in \(\mathbf C_p\) with a nonzero
+member having at least \(m\) zeros on the closed unit disk.
+Counting multiplicities, we prove that the minimum number of Wronskian
+zeros on the larger disk is
+\[
+ m-n+1-\max_{h=1,2,\ldots}\big\{v_p(h)/\alpha-|h-m|\big\}+O(\log\log m).
+\]
+For every \(n\ge3\) the error has the best possible order. In dimension
+three we determine the second term up to bounded error along a sequence
+of offsets from powers of \(p\). The proof combines a Laurent coefficient
+estimate with the variation of the dominant Taylor minors as the radius changes.
+\end{abstract}
+
+\section{How many zeros are forced?}
+Take the functions \(1,x,\ldots,x^{n-2},x^m\). Their Wronskian is
+a constant times \(x^{m-n+1}\). We ask how much smaller the count can
+be if we know only that some member has at least \(m\) zeros on the
+unit disk. We allow the Wronskian a larger disk, fixed as \(m\) grows.
+
+Fix a prime \(p\), an integer \(n=l+1\ge2\) and a real \(\alpha>0\).
+Work over \(\mathbf C_p\), with \(|p|_p=p^{-1}\) and \(v_p(p)=1\).
+Write \(D_R=\{x:|x|_p\le R\}\), \(R=p^\alpha\). Analytic functions
+on \(D_R\) are power series \(\sum c_i x^i\) with \(|c_i|_p R^i\to0\).
+For a basis \(f_1,\ldots,f_n\) of a space \(E\) of such functions let
+\(W=\det(D^i f_k)_{0\le i<n,1\le k\le n}\), where \(D=d/dx\).
+A change of basis multiplies \(W\) by a nonzero constant.
+Let \(K(m)\) be the minimum number of zeros of \(W\) on \(D_R\)
+among these spaces with a nonzero member having at least \(m\)
+zeros on \(D_1\). Both counts include multiplicities. Put
+\[
+ d=d(m)=m-l-K(m),\qquad
+ G(m)=\max_{h=1,2,\ldots}\{v_p(h)-\alpha|h-m|\}.
+\]
+All implied constants may depend on \(p,n,\alpha\).
+\begin{theorem}
+As \(m\to\infty\),
+\[
+ G(m)/\alpha-O(1)\le d(m)\le G(m)/\alpha+O(\log\log m).\tag{1}
+\]
+For each \(n\ge3\), the error in the upper bound cannot be replaced
+by \(o(\log\log m)\).
+\end{theorem}
+The maximum is over positive integers. It exists by \(v_p(h)\le\log_p h\), and the choice
+\(h=m\) gives \(G(m)\ge0\). Every maximizer therefore satisfies
+\[
+ \alpha|h-m|\le v_p(h)\le\log_p h .
+\]
+For all large \(m\), an index \(h>2m\) would imply \(\alpha h/2<\log_p h\), impossible.
+Hence \(|h-m|\le\alpha^{-1}\log_p(2m)\).
+Thus only a short interval around \(m\) enters the answer.
+For \(m=p^e+u,\ |u|=O(e)\), the only index of valuation exceeding \(O(\log e)\) within
+\(O(e)\) of \(m\) is \(p^e\). Any maximizing index is within \(O(e)\), by the linear
+penalty. With the implied constant in the error now also allowed to depend on the bound
+for \(|u|/e\), we get
+\[
+ d=\max(0,e/\alpha-|u|)+O(\log e).
+\]
+
+The next theorem gives a more precise answer on one such sequence.
+\begin{theorem}
+Let \(n=3\). For positive integers \(j\) put \(b=p^j\),
+\(e=\lceil 2\alpha b\rceil\) and \(m=p^e+b\). Then
+\[
+ d(m)=\frac{e+2j}{\alpha}-b+O(1)\qquad(j\to\infty).
+\]
+\end{theorem}
+For example, when \(p=2\) and \(\alpha=3/2\), the answer is
+\(2^j+4j/3+O(1)\). The construction in Section~2 with the two low
+monomials \(1,x^{2^j}\) gives only half of the correction \(4j/3\).
+
+\paragraph{Why look below \(m\)?}
+In dimension two suppose first that the space contains a function
+\(g\) with no zeros on \(D_R\). Division by \(g\) gives the basis
+\(1,f\), where \(f\) has at least \(m\) zeros on \(D_1\). The original
+Wronskian is a constant times \(g^2f'\). If \(t\) is the last index attaining the Gauss
+norm of \(f\) at radius one and \(i-1\) that of \(f'\) at \(R\), then \(t\ge m\) by the
+disk count in Section~2. When \(i<m\), comparison of the coefficients gives
+\[
+ \alpha(t-i)<v_p(t)-v_p(i).
+\]
+Indeed \(|f_i|_p\le |f_t|_p\) and
+\(|tf_t|R^{t-1}<|if_i|R^{i-1}\), where subscripts denote coefficients.
+Conversely \(x^i+x^t\) realizes each pair satisfying this strict
+inequality. Thus in this class the greatest saving is the maximum
+of zero and the admissible \(m-i\).
+
+This comparison occurs in several forms. Stoll's correction
+\(\delta(v,i-1)\) in the Chabauty method uses the corresponding
+non-strict comparison for a discretely valued field \cite[\S6]{Stoll}.
+Katz, Rabinoff and Zureick-Brown use a logarithmic bound for zeros
+of a primitive on a smaller open disk
+\cite[Definition 4.3 and Corollary 4.13]{KRZB}.
+Graham uses the strict inequality with \(\alpha=1/2\) after clearing
+a denominator in a problem on circuit systems \cite[Appendix B]{Graham}.
+
+At \(m=p^e+1\) the restricted saving is bounded. For
+\(t=p^e+u\), \(1\le u<p^e\), use \(v_p(t)=v_p(u)\le\log_p u\)
+in \(m-i\le v_p(t)/\alpha-(t-m)\). For \(t\ge2p^e\) the linear
+penalty dominates \(\log_p(t)/\alpha\).
+Now take \(x\) and \(f=x^{m-D}+x^m+c\), with \(0<|c|_p<1\)
+and \(D\) the largest positive integer prime to \(p\) below \(e/\alpha\).
+For large \(e\), \(xf'-f\) has last maximizing index \(m-D\) at \(R\),
+since \(v_p(m-D-1)=0\) and \(\alpha D<e\).
+The saving is \(D-1=e/\alpha-O(1)\), even though the two polynomials
+have no common zero.
+
+\paragraph{Plan of the proof.}
+Section~2 constructs a space from a maximizing \(h\).
+In Sections~3 and 4 we estimate a determinant with one column supported
+near degree \(m\). A large valuation near \(m\) can enter the estimate
+only once. Section~5 reduces the analytic problem to this situation
+and accounts for the distance \(|m-h|\). In Section~6 we keep track
+of the two remaining columns on a short interval of radii to obtain
+the bounded error in Theorem~2.
+
+\section{Polynomial constructions}
+For a nonzero power
+series converging on \(D_\rho\), write
+\(\|f\|_\rho=\max_i |f_i|_p\rho^i\).
+For a nonzero series \(u=\sum u_i x^i\), let \(N_\rho(u)\) be its last maximizing index at
+radius \(\rho\). By the Newton polygon theorem this counts the zeros on the closed disk,
+including the boundary. Indeed, at value-group radii this follows from rescaling and
+Weierstrass preparation. At a radius outside the value group distinct terms cannot tie
+over \(\mathbf C_p\). The unique maximizing index persists on a short interval from below
+by decay of the weighted tail. Value-group radii increasing to the given radius then give
+the count, since no element has that boundary modulus. For \(0<r\le\rho\le s\) in the disk
+of convergence, \(N_\rho(u)\le N_s(u)\), because a larger index already maximizing at
+\(\rho<s\) would dominate the smaller one strictly at \(s\). Consequently
+\[
+ \|u\|_{\rho}\le (\rho/r)^{N_s(u)}\|u\|_r
+\]
+by evaluating a maximizing term at \(\rho\).
+For distinct nonnegative exponents \(i_1,\ldots,i_n\), the Wronskian
+of the monomials is \(x^{\sum i_k-\binom n2}\prod_{s<t}(i_t-i_s)\).
+Indeed the falling factorials in the determinant are monic of successive degrees.
+
+The monomial list \(0,\ldots,l-1,m\) gives \(d\ge0\). Choose \(h\) realizing \(G\), and
+suppose \(G\) exceeds a sufficiently large fixed constant. Set \(t=\max(m,h)\), \(b=t-h\),
+and take low degrees \(I=\{0,\ldots,l-1\}\) with the last replaced by \(b\) if \(b\ge l\).
+Thus \(b\in I\) and the sum increases by \(c=\max(0,b-l+1)\). Fix \(p^s>l\). Choose \(D\)
+maximal with
+\[
+ \alpha D<v_p(h)-l(s-1),\qquad r=t-D\not\equiv i\bmod p^s \quad(i\in I).
+\]
+Starting at the largest integer satisfying the strict inequality, at most \(l+1\)
+descending trials suffice. They give distinct residues modulo \(p^s\), and at most \(l\)
+are forbidden. Thus \(D=v_p(h)/\alpha-O(1)>0\) once \(G\) is sufficiently large, since
+\(v_p(h)\ge G\). Indeed \(D=O(\log m)\) and \(b=O(\log m)\) by the bound on the maximizer,
+so \(r\ge m-O(\log m)>\max I\) for large \(m\). Adjoin \(x^r+x^t\) to the low monomials.
+It has \(t\) unit-disk zeros. In the Wronskian the two Vandermonde factors have common low
+part, and the remaining products \(\prod_{i\in I}(t-i)\) and \(\prod_{i\in I}(r-i)\) have
+valuations at least \(v_p(h)\) and at most \(l(s-1)\), respectively. The lower term
+dominates strictly in the Gauss norm at \(R\). The count is \(r-l+c\), yielding \(d\ge
+D-(t-m)-c\ge G/\alpha-O(1)\).
+\paragraph{The order of the upper error.}
+Fix \(n\ge3\), let \(b=p^j\), \(e=\lceil 2\alpha b\rceil\), and \(m=p^e+b\). For all sufficiently large \(j\),
+\[
+ G(m)=e-\alpha b,\qquad
+ d-G(m)/\alpha\ge j/\alpha-O(1).
+\]
+Indeed any maximizing integer lies within \(O(e)\) of \(p^e\), and every such integer
+other than \(p^e\) has valuation \(O(\log e)\) by subtracting \(p^e\). The value at
+\(p^e\) is asymptotic to \(e/2\).
+
+Use \(I=\{0,\ldots,l-2,b\}\) in the preceding construction with \(t=m\). The factors
+\(m-0\) and \(m-b\) are distinct and have valuations \(j\) and \(e\). Thus we can replace
+the numerator \(v_p(h)\) in the inequality for \(\alpha D\) by \(e+j\), still avoiding the
+low residues. This gives
+\[
+ d\ge D-b+l-1\ge(e+j)/\alpha-b-O(1).
+\]
+As \(j=\log_p e+O(1)\), the upper error in (1) cannot be replaced by \(o(\log\log m)\) for
+these fixed parameters. This concerns the particular approximation by \(G/\alpha\). A
+formula retaining more than one valuation could be more accurate.
+\section{Taylor minors and rational functions}
+B\'ezivin compares generalized Wronskians of ordinary derivatives
+with the usual Wronskian \cite[Theorem 2.1]{Bez}. We need divided
+derivatives, with a loss polynomial in the largest row index.
+We include the argument since the size of this loss matters in Section~6.
+
+Use \(\partial=x\,d/dx\), \(a=\binom n2\), and \(V=\det(\partial^i f_j)_{0\le i<n}=x^a
+W\). The factor \(x^a\) follows by triangular row operations. Omit the subscript at radius
+one. If two nonzero series have last maximizing indices \(N_1,N_2\), the coefficient of
+\(x^{N_1+N_2}\) in their product contains exactly one summand of maximal weighted size.
+All higher coefficients have strictly smaller weighted size, so the last maximizing
+indices add. Thus the norm is multiplicative. On the fraction field put
+\(\|P/Q\|_\rho=\|P\|_\rho/\|Q\|_\rho\) for \(Q\ne0\). This is well-defined even when \(Q\)
+has zeros on the circle. The product rule then gives \(\|\partial U\|_\rho\le\|U\|_\rho\)
+for rational functions, since the estimate for series follows from \(|j|_p\le1\) and one
+can isolate \(Q\partial U\) in \(\partial(QU)\).
+
+\paragraph{Taylor minors.}
+
+For the induction we allow \(n=1\) as well. Let the columns converge on the closed disk of
+any real radius \(\rho>0\). If \(P_J\) is the determinant of the Taylor coefficient rows
+with distinct indices \(J\), and \(S=\sum J\), then
+\[
+ |P_J|\rho^S\le \|V\|_\rho(1+S)^{n(n-1)}. \tag{2}
+\]
+The proof gives the smaller exponent \(a\), which we will use for two columns.
+
+Write \(\Delta_j=D^j/j!\) for the divided ordinary derivative. For rational functions the
+multiplicative Gauss norm satisfies
+\(\rho^j\|\Delta_j u\|_\rho\le\|u\|_\rho\). This follows from integral binomial
+coefficients for polynomials. For \(u=P/Q\), isolate \(Q\Delta_j u\) in the product rule
+for \(\Delta_j(Qu)\) and induct on \(j\). Poles on the circle cause no problem for this
+quotient norm.
+
+For rational columns \(u_1,\ldots,u_n\), distinct nonnegative row indices \(J\) with
+maximum \(M\) and sum \(S\), we claim
+\[
+ \rho^S\|\det(\Delta_j u_i)_{j\in J}\|_\rho
+ \le (1+M)^a\rho^a\|W(u_1,\ldots,u_n)\|_\rho .
+\]
+The case \(n=1\) is the preceding inequality. Assume \(u_1\ne0\) and write \(u_i=u_1
+z_i\). Multilinearity in the rows and the divided product rule bound the left side by
+\(\|u_1\|_\rho^n\) times the largest analogous weighted determinant on the \(z_i\), with
+each row \(j\) replaced by some \(q\le j\). Repeated indices vanish. Since \(z_1=1\), a
+surviving determinant must contain row zero. Expand on the first column. Each remaining
+row uses
+\(\Delta_q z_i=q^{-1}\Delta_{q-1}(D z_i)\), costing at most \(\rho(1+M)\) with its radius
+weight. Apply induction to \(D z_2,\ldots,D z_n\). The ordinary Wronskian of these columns
+is \(W(u_1,\ldots,u_n)/u_1^n\) by the triangular product rule. As
+\(a=(n-1)+\binom{n-1}2\), this proves the claim.
+
+For polynomial columns, evaluation at zero is bounded by the Gauss norm and gives \(P_J\).
+Using \(\rho^a\|W\|_\rho=\|V\|_\rho\) proves (2). For series on a closed disk, truncate on
+that same disk. Every fixed divided derivative is continuous by the polynomial estimate,
+and the coefficient minors eventually stabilize. This uses no assumption on the value
+group of \(\rho\).
+
+\paragraph{Rational columns and the wedge norm.}
+
+A consequence for \(k\) rational columns \(A_i\) with numerator and denominator degrees at most \(B\ge2\) is
+\[
+ \|\det(\partial^j A_i)_{0\le j<k,\,1\le i\le k}\|\ \ge\ B^{-C}\ \|\bigwedge A_i\|. \tag{3}
+\]
+To define the wedge norm, take a common polynomial denominator \(Q\) scaled to Gauss norm
+one and use the maximum absolute value of the coefficient minors of the polynomials \(Q
+A_i\). Dependent columns give zero. Otherwise an invertible change of columns turning a
+full-size minor of largest norm into the identity makes every entry integral by Cramer's
+rule. These normalized columns have independent reductions, which remain independent after
+multiplication by any polynomial of norm one, since multiplication by its nonzero
+reduction is injective. Undoing the column change multiplies both maximal minor norms by
+the same factor. Thus multiplication by a common norm-one polynomial preserves the wedge
+norm. Two choices of denominator give the same answer by passing to their product.
+Clearing denominators multiplies the Euler determinant by the corresponding power of the
+common denominator by the product rule. Taking the product of the individual denominators
+gives polynomial columns of degree at most \(kB\), to which (2) applies. Constants \(C\)
+here and below depend only on the fixed parameters and can increase from line to line.
+
+For orthonormal columns \(g_i\) (unit norm with independent reductions) the norm of
+\(g_1\wedge\cdots\wedge g_l\wedge F\) is exactly the distance from \(F\) to their span.
+Clear denominators, choose a unit minor and kill those rows in \(F\). The residual norm
+equals the maximal minor norm. Indeed each residual entry is a minor divided by the pivot
+determinant, and expansion in this column gives the reverse inequality. This also proves
+existence of a closest combination without a compactness assumption. With arbitrary
+independent low columns \(L_i\), changing them to an orthonormal basis gives
+\[
+ \|(\bigwedge_i L_i)\wedge T\|=\|\bigwedge_i L_i\|\operatorname{dist}(T,\langle L_i\rangle).
+\]
+Moreover the Euler Wronskian norm is at most the wedge norm. After orthonormalization this
+follows from \(\|\partial U\|\le\|U\|\), and both sides transform by the same determinant.
+
+\section{A large valuation enters only once}
+Suppose the first \(l\) columns have small degree and all the terms
+of the last column have degree close to \(m\). Repeated differentiation
+could appear to cost the largest nearby valuation at every step.
+The constant Laurent coefficient will allow us to pay for it once.
+The second inequality below tells us which low column to use when
+we return to the inner disk.
+
+\begin{lemma}
+Let \(B\ge2\) be an integer. Take orthonormal polynomials \(g_1,\ldots,g_l\) of degree at
+most \(B\) and a norm-one Laurent polynomial \(A\) supported in \([-B,B]\). Write \(V_*\)
+for the Euler Wronskian of these low columns and \(x^m A\), and let \(\eta=\|V_*\|\),
+where \(m>C_0 B\) and \(C_0=2(8n)^n\). Choose an integer \(H\) maximizing \(v_p(H)\) on
+\([m-C_0 B,m+C_0 B]\). Put \(F=x^{m-H}A\), \(v=v_p(H)\). Then
+\[
+ \eta\ge |H|_p B^{-C},\qquad
+ \operatorname{dist}(F,\langle g_i\rangle)\le B^C\eta . \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+
+\emph{Successive elimination.} A preliminary bound \(\eta\ge p^{-lv} B^{-C}\) suffices
+when \(v=O(\log B)\). Divide every column by \(g_1\), expand along 1 and differentiate the
+others by \(\partial\). The new low columns \(\partial(g_i/g_1)\) for \(i>1\) have norms
+at most one. Their Euler Wronskian equals the old low Wronskian divided by \(g_1^l\). Thus
+their wedge norm is at least their Euler Wronskian norm, which equals the old Euler
+Wronskian norm and is at least \(B^{-C}\) by (3) for the old orthonormal family. When
+\(l=1\), both empty determinants are one. Orthonormalizing therefore costs at most \(B^C\)
+in the determinant. The transformed high column has norm at least \(p^{-v}\) times its old
+norm. In fact if \(U=P/Q\) is nonzero rational with last maximal numerator and denominator
+indices \(j,k\), then
+\[
+ \|\partial(x^m U)\|\ge |m+j-k|_p\|U\|.
+\]
+For every \(\rho\) in a sufficiently small interval \(1<\rho<1+\varepsilon\), the terms at
+\(j,k\) uniquely dominate in \(P,Q\). Factor each as that monomial times \(1+u\) with
+\(\|u\|_\rho<1\). Inverting the denominator unit by its geometric series gives a Laurent
+expansion on this annulus, with norm equal to the quotient norm. It has no poles there
+even if there are poles at radius one. Writing the two units as \(1+u,1+u'\), their ratio
+has the form \(1+w\) with \(\|w\|_\rho<1\). Its constant coefficient has norm one, so the
+coefficient at exponent \(m+j-k\) of \(x^m U\) realizes its norm at each such \(\rho\).
+Applying \(\partial\) multiplies that coefficient by \(m+j-k\). Letting
+\(\rho\downarrow1\) gives the inequality by continuity of the polynomial quotient norms.
+
+For later use, any finite list of rational functions admits the same construction on a
+common annulus by shrinking \(\varepsilon\). Uniqueness of Laurent coefficients makes the
+outer constant coefficient \(\lambda\) linear. It satisfies
+\[
+ |\lambda(U)|\le\lim_{\rho\downarrow1}\|U\|_\rho=\|U\|,\qquad
+ \lambda(\partial U)=0,\qquad \lambda(1)=1 .
+\]
+Only the outer expansion is used here.
+
+Repeat the column reduction until just the high column remains. Initially the rational
+factors after removing \(x^m\) from the high column have numerator and denominator degrees
+at most \(2B\). If the current bound is \(D\), division by a low column gives degrees at
+most \(2D\). Applying \(\partial\) or \(\partial+m\) to the resulting quotient gives
+degrees at most \(4D\) by using the squared denominator. Forming any linear combination of
+at most \(n\) such rational functions over a common product denominator gives degrees at
+most \(4nD\). In particular \(8nD\) per round suffices, including the intermediate
+division. There are at most \(n-1\) rounds, so \(|j-k|\le C_0B<m\) at every use of the
+derivative estimate. Thus \(m+j-k\) is positive and is in the interval defining \(H\). The
+high column loses at most a factor \(p^v\) per round. To track the determinant, let
+\(C_i\) be the matrix sending the reduced low columns to an orthonormal family in round
+\(i\), with determinant one for an empty family. Then \(|\det C_i|_p^{-1}\) equals the
+wedge norm before this change. Division by a norm-one column preserves the Wronskian norm,
+and expansion along 1 preserves it as well. Thus for the last remaining column \(Y\),
+\[
+ \eta=\|Y\|\prod_i|\det C_i|_p^{-1}.
+\]
+The high column is never reduced against the low span. Its norm and the lower bounds for
+these wedge factors therefore give the crude bound.
+
+\emph{Separating the large valuation.}
+For every \(v\), factor \(x^H\) out of the last column. It now uses \((\partial+H)^j F\).
+The untwisted determinant differs by at most \(|H|_p\), so (3) gives
+\[
+ \operatorname{dist}(F,\langle g_i\rangle)\le B^{C_1}\max(\eta,|H|_p).
+\]
+Suppose \(\eta<|H|_p\), the only case requiring work. For \(v\) greater than a
+sufficiently large constant times \(\log B\), the closest combination has norm one. Make
+that combination the first low column \(g\) by an integral change of basis of unit
+determinant in norm. Thus \(F/g=1+E\), \(\|E\|\le B^{C_1}|H|_p<1\).
+
+Divide through by \(g\) and expand along 1 again. The reduced low columns are
+\(L_i=\partial(g_i/g)\) for the remaining \(l-1\) columns. The reduced high column, after
+extracting \(x^H\), is
+\[
+ T=(\partial+H)(1+E),\qquad \|T\|\le B^{C_1}|H|_p.
+\]
+Now \(\lambda(L_i)=0\) and \(\lambda(T)=H(1+\lambda(E))\) has norm \(|H|_p\) since
+\(\|E\|<1\). Thus \(T\) has distance at least \(|H|_p\) from their span. Their wedge has
+norm at least \(B^{-C}\) as above, with the empty wedge interpreted as one. By (3) the
+untwisted reduced determinant has norm at least \(B^{-C_2}|H|_p\). Restoring the twist
+costs at most \(|H|_p\|T\|\le B^{C_1}|H|_p^2\), strictly smaller once \(v>(C_1+C_2)\log_p
+B\). Hence the original determinant has at least the same lower bound.
+
+All degree bounds used in defining \(C_1,C_2\) are \(O_n(B)\), since shifting by \(m-H\)
+adds at most \(C_0 B\) to either degree. The preliminary bound covers all smaller \(v\) by
+absorbing \(p^{(l-1)v}\) into a fixed power of \(B\). The distance estimate now gives (4)
+in both cases.
+\end{proof}
+\section{From an analytic space to a short interval of degrees}
+We now prove the upper bound of Theorem~1. We first move the
+unit radius to a circle just inside the outer boundary. At this
+scale the coefficient minors will force all but one column to have
+small tails already at degrees polynomial in \(\log m\).
+
+Write \(e=\lceil\log_p m\rceil,\ B=e^3\). Choose a rational \(y\) with
+\(1/e\le\alpha-y\le2/e\), and scale the variable so that the original disk of radius
+\(p^y\) becomes the unit disk. Denote the new inner radius by \(r=p^{-y}\), the new outer
+one by \(s=p^{\alpha-y}\). For large \(m\) we have \(y\ge\alpha/2\), so \(r<1<s\). A
+minimizing space exists because the set of counts is a nonempty set of nonnegative
+integers. The Wronskian of an independent family is nonzero by choosing a basis with
+distinct initial orders and using the resulting Vandermonde determinant in characteristic
+zero. The monomial example gives \(d\ge0\). In a minimizing space normalize the chosen
+member \(f\) to have norm one on the new unit disk. Then \(\|f\|_r\le r^m\), since the
+last maximizing index there is at least \(m\). Its unit norm is attained at some \(t\ge
+m\). Divide by that coefficient, so \(f_t=1\).
+
+Choose the remaining \(l\) columns in the kernel of coefficient \(t\), giving polynomials
+or series \(g_i\) of norm one with identity on a set of pivot rows. Such a basis is
+obtained by taking a largest coefficient minor of the kernel and inverting it. All columns
+together are orthonormal.
+
+Put \(w=\|V\|\). The last maximal index of \(V\) on radius \(s\) is \(k+a=m-l-d+a\), where \(k=K(m)\). Consequently
+\[
+ \|V\|_s\le (s/r)^{k+a}\|V\|_r\le (s/r)^{k+a}r^m,\qquad
+ w\le r^{m-k-a}=p^{-y(d+l-a)}. \tag{5}
+\]
+Here we used the preceding comparison at \(\rho=s\) and \(\rho=1\) with \(\|V\|_r\le
+r^m\), since Euler differentiation has norm at most one on each disk. In particular (2) on
+radius \(s\) gives
+\[
+ |P_J|\le (1+S)^{nl} p^{\alpha(a-l-d)-(\alpha-y)(S-m)}.
+\]
+For \(S\ge m+B\) this is at most \(p^{-e^2/2}\) for all sufficiently large \(m\), since
+the base-\(p\) logarithm of the bound at \(m+B\) is at most \(-e^2+O(e)\), and its
+derivative in \(S\) is at most \(nl/((1+m)\log p)-1/e<0\).
+
+It follows that each low column has coefficients of norm at most \(p^{-e^2/2}\) beyond
+degree \(B\). Indeed if \(I\) denotes the low pivot rows, the minor on \(I\cup\{t\}\) has
+norm one. Hence \(t+\sum I<m+B\) by the previous estimate. Since \(t\ge m\), we have both
+\(\sum I<B\) and \(m\le t<m+B\). In particular the truncated high column divided by
+\(x^m\) has Laurent norm one. For \(j>B\) with \(j\ne t\), replacing a low pivot \(i_0\)
+by row \(j\) gives index sum \(S=t+j+\sum I-i_0\ge t+j\ge m+j>m+B\). Expansion at row
+\(t\) reads off the desired low coefficient up to sign. Replacing \(t\) by any index above
+\(m+B\) shows the same bound for the tail of \(f\), after subtracting the low coefficients
+times its pivot entries. At indices below \(m-B\) we have \(|f_j|\le r^{m-j}\le p^{-y
+B}\le p^{-e^2/2}\) for large \(m\). Thus truncating the \(g_i\) to degrees through \(B\)
+and \(f\) to \([m-B,m+B]\) changes \(V\) in norm by at most \(p^{-e^2/2}\). The unit pivot
+minor survives. For a row equal to \(t\) the low coefficients already vanish by
+construction.
+\paragraph{The distance from the exceptional index.}
+Apply (4) to these truncations. Since \(v\le\log_p(m+C_0 B)=O(e)\), the truncation error
+is strictly smaller than the guaranteed norm. Thus \(w=\eta\) and for the original columns
+there is a combination \(g\) of the low columns with
+\[
+ w\ge p^{-v} B^{-C},\qquad \|x^{-H} f-g\|\le B^C w. \tag{6}
+\]
+To see the transfer for the second inequality, choose the closest combination of the
+truncated low columns by eliminating their unit pivot minor. Its coefficients are exactly
+the entries of the shifted truncated high column on \(I\), since the low pivot matrix is
+the identity. They have norms at most one. Restoring the discarded terms in both the high
+and the low columns therefore costs at most \(p^{-e^2/2}\), as multiplication by
+\(x^{-H}\) preserves the Laurent norm at radius one. Here the second norm is the Laurent
+coefficient norm at radius one. For the rest assume \(d\) larger than a sufficiently large
+constant times \(\log e\), since otherwise (1) already holds. By (5), \(B^C w<1\). Hence
+the combination \(g\) has unit norm and can replace one low basis column by a change of
+determinant of norm one.
+
+If \(H<m\), compare nonnegative coefficients of \(g\) in (6) at radius \(r\). They give
+\[
+ \|g\|_r\le\max(r^{m-H},B^C w).
+\]
+Indeed \(|f_{j+H}|r^j\le r^{m-H}\). Using \(g\) in (5) improves its second estimate to
+\[
+ w\le r^{m-k-a}\max(r^{m-H}, B^C w).
+\]
+If \(H\ge m\), choose an inner maximizing coefficient of \(f\) at an index \(j\ge m\). If
+\(j\ge H\) then \(\|f\|_r\le r^H\). Otherwise (6) at the negative index \(j-H\) gives
+\(|f_j|\le B^C w\), so \(\|f\|_r\le r^m B^C w\). This time we get the same bound with
+\(H-m\) in place of \(m-H\).
+
+In both cases \(r^{m-k-a} B^C<1\), so the term involving \(w\) on the right cannot suffice. Combining with (6) yields
+\[
+ y(d+|m-H|)\le v+O(\log e).
+\]
+In particular \(d+|m-H|=O(e)\). We may therefore replace \(y\) by \(\alpha\) at cost
+\(O(1)\). This gives \(\alpha d\le G(m)+O(\log e)\) and proves Theorem~1.
+
+\section{The second term in dimension three}
+Return to the notation of Theorem~2 and put \(H=p^e\).
+Section~2 used the degrees \(0,b\) to gain \(j/\alpha\) from the factor \(m\). To gain
+another \(j/\alpha\) we will lower the degree that dominates the first summand of \(V\)
+while keeping the norm of the low derivative fixed. We change the column
+\(x^b\) by adding one lower term. We choose the high column so that
+the same derivative occurs twice in the determinant.
+
+\paragraph{A construction with a squared derivative.}
+Choose \(c\) maximal with \(1\le c\le j/\alpha\) and \(p\nmid c\).
+Write \(u=b-c\). Choose \(A\in\mathbf C_p^\times\) such that
+\[
+ \delta=v_p(A)+\alpha c-j\in(1/4,3/4).
+\]
+This is possible by density of the rational valuations, and \(|A|_p<1\).
+Let \(D\) be maximal with \(D\equiv p\bmod p^2\) and \(\alpha D<e+j-2\).
+Set \(q=m-D\). For large \(j\) we have \(q>b\),
+\(v_p(q)=v_p(q-b)=1\) and \(p\nmid q-u\). Take
+\[
+ 1,\quad g=x^b+A x^u,\quad
+ f=x^q+\frac b{H+b}x^{H+b}+A\frac u{H+u}x^{H+u}.
+\]
+The two fractions are units, so \(N_1(f)=m\). Since
+\(\partial f=q x^q+x^H\partial g\), we obtain
+\[
+ V=q x^q(q\partial g-\partial^2g)+H x^H(\partial g)^2.
+\]
+At \(R\) the base-\(p\) logarithms of the weighted sizes of the two
+terms of \(\partial g\) are \(\alpha b-j\) and \(\alpha b-j-\delta\).
+The first summand of \(V\) peaks at \(q+u\) because \(1>\delta\).
+Its log norm exceeds that of the second by
+\(e+j-1-\delta-\alpha D>0\). Hence \(N_R(W)=q+u-3\), and
+\[
+ d\ge D-b+c+1=(e+2j)/\alpha-b+O(1).
+\]
+
+\paragraph{The two low columns.}
+The problem with applying Lemma~3 directly is the factor \(B^C\).
+Its logarithm is already of order \(j\). We will use this estimate
+only to locate the relevant columns. To recover the coefficient of
+\(j\) we will estimate their minors on a short interval of radii.
+
+ It suffices to treat polynomial spaces. Truncation on the original closed outer disk preserves the last maximizing indices of the witnessing member on the inner disk and of the Wronskian on the outer disk once the errors are smaller than the respective norms. This follows from Gauss convergence, continuity of each fixed derivative and the ultrametric inequality. Choose a minimizing space and take \(d\ge b-O(1)\) by the construction.
+
+Use the normalization in Section~5 with \(y\) rational and
+\(1/(e+1)\le\alpha-y\le 2/(e+1)\). Here \(e\) denotes \(\lceil2\alpha b\rceil\), so that
+the parameter \(\lceil\log_p m\rceil\) used in Section~5 is \(e+1\). In particular
+\(r^{2b}\asymp p^{-e}\). Use \(f\) for the normalized high member, and \(g,h\) for the two
+orthonormal low columns after the change in (6). In the polynomial-size window there, the
+unique largest valuation is \(e\) at \(H\). Write \(w=\|V\|_1\). Then
+\[
+ w\ge p^{-e} b^{-C},\quad \|x^{-H}f-g\|_1\le b^C w,\quad
+ \|f\|_r\le r^m,\quad N_s(V)=m+1-d .
+\]
+By Theorem~1, \(d=O(b)\). The case \(H<m\) of Section~5 gives \(w\le r^{d-1+b}\ll p^{-e}\), since \(d\ge b-O(1)\).
+
+From now on subscripts on \(g,h\) denote coefficients. For \(z\in[0,1/b]\) put
+\(\rho=p^{-z}\). Write \(P_\rho=\max_{i<k}|g_i h_k-g_k h_i|\rho^{i+k}\),
+\(G_\rho=\|g\|_\rho\), and \(M=g\partial h-h\partial g\). Use the same notation at \(r\).
+Expansion in coefficient minors with integral Euler multipliers gives
+\[
+ \|V\|_\rho\le(\rho/r)^{m+1-d}\|V\|_r
+ \le(\rho/r)^{m+1-d}\|f\|_r P_r. \tag{7}
+\]
+At \(\rho=1\) this yields \(P_r\ge w r^{1-d}\ge r^b b^{-C}\) after adjusting constants.
+Indeed \(p^{-e}r^{1-d-b}\gg1\) since \(d\ge b-O(1)\) and \(r^{2b}\asymp p^{-e}\). Before
+any further basis change, \(G_\rho,P_\rho,\|h\|_r\le1\) by normalization and
+\(r<\rho\le1\).
+
+\paragraph{Comparing the two smaller radii.}
+
+Put \(F=x^{-H}f\). Uniformly \(\|F-g\|_\rho\le b^C p^{-e}\). Indeed exponents at least
+\(-2b\) cost a factor at most \(p^2\) relative to radius one. At exponent \(-a\) with
+\(a>2b\) use \(|f_{H-a}|\le r^{b+a}\), so the weighted contribution is at most
+\(r^b(r/\rho)^{2b}\ll p^{-e}\). Since \(N_r(f)\ge m\),
+\[
+ \|f\|_r\le(r/\rho)^m\rho^H\|F\|_\rho,\qquad
+ \|g\|_r\le (r/\rho)^b\|F\|_\rho+b^Cp^{-e}.
+\]
+For the second estimate use \(\|F\|_r=r^{-H}\|f\|_r\le(r/\rho)^b\|F\|_\rho\). Compare only
+nonnegative coefficients of \(F\) with \(g\) at \(r\), where the error on those
+coefficients is bounded by the unit-radius error. Since \(P_r\le\|g\|_r\) and \(P_r\ge r^b
+b^{-C}\), we get \(G_\rho=\|F\|_\rho\ge b^{-C}\) and \(\|g\|_r\ll(r/\rho)^b G_\rho\).
+
+Subtract a multiple of \(g\) from \(h\) to kill its coefficient at a maximizing row of
+\(g\) at \(\rho\). The new norm is exactly \(P_\rho/G_\rho\) by expansion of the minors.
+This change preserves \(M,V,P\), and can be made separately at each radius. The adjusted
+column \(\tilde h\) is a polynomial, so \(P_r\le\|g\|_r\|\tilde h\|_r\le\|g\|_r
+P_\rho/G_\rho\). Hence
+\[
+ P_r\ll(r/\rho)^b P_\rho,\qquad
+ A(z):=P_\rho r^b/P_r\gg1,\qquad P_\rho\ge b^{-C}. \tag{8}
+\]
+Here \(\rho^b\ge1/p\). The constants in (8) are independent of \(j,z\).
+
+\paragraph{Integration by parts on the annulus.}
+
+Choose a maximizing pair for \(P_\rho\), of sum \(S\). Then
+\[
+ P_\rho\le S\|M\|_\rho. \tag{9}
+\]
+Indeed use the divided derivative rows of orders \(i,k\) with \(i+k=S\). Their determinant
+at zero is the coefficient minor. Factoring \(g\) from the columns by the divided product
+rule leaves rows on \(1,h/g\), one row necessarily of order zero. For a positive surviving
+order \(a\le S\), the norm of the divided derivative of \(h/g\) weighted by \(\rho^a\) is
+at most \(a\rho\|(h/g)'\|_\rho\) by the quotient Gauss estimate and \(|1/a|_p\le a\).
+Multiplication by \(G_\rho^2\) proves (9).
+
+Before the radius-dependent subtraction from \(h\), Section~5 bounds the low coefficients
+above degree \((e+1)^3\) by \(p^{-(e+1)^2/2}\). Since the other coefficients have norm at
+most one and \(P_\rho\ge b^{-C}\), both maximizing indices are at most \((e+1)^3\). The
+subtraction preserves the minors, so \(S\ll b^3\) uniformly.
+
+At this radius use the adjusted \(h\). Set \(U=h/g,\ L=\partial U=M/g^2,\
+T=(\partial+H)(F/g)\). Thus \(\|U\|_\rho=P_\rho/G_\rho^2\), \(\|L\|_\rho\ge b^{-C}\), and
+\(\|T\|_\rho\le b^Cp^{-e}\). Let \(Z=T/L\). The exact identity from dividing all columns
+by \(g\) and expanding along 1 is, up to sign,
+\[
+ V=x^H g^3 L^2(\partial Z+HZ).
+\]
+Use the outer constant Laurent coefficient \(\lambda\) just above \(\rho\), as in
+Section~4. It kills Euler derivatives and has norm at most one by continuity from above.
+Since \(F/g\) differs from 1 by norm less than one,
+\[
+ p^{-e}=|\lambda(T)|=|\lambda(Z\partial U)|=|\lambda(U\partial Z)|
+ \le \|U\|_\rho\|\partial Z\|_\rho.
+\]
+Since \(\|U\|_\rho\le b^C\), the last inequality gives \(\|\partial Z\|_\rho\ge
+p^{-e}b^{-C}\). The extra term \(HZ\) has norm at most \(b^Cp^{-2e}\), strictly smaller
+than the resulting lower bound. Consequently
+\[
+ \|V\|_\rho\ge \rho^H p^{-e}G_\rho\|M\|_\rho^2/P_\rho
+ \ge \rho^H p^{-e}G_\rho P_\rho/S^2. \tag{10}
+\]
+
+\paragraph{Integrating the slope.}
+
+Using only \(S\ll b^3\) in (10) would cost too much.
+A large value of \(S\) also makes the minor norm decrease rapidly
+as \(z\) increases. We use both facts at the same time.
+
+Combine (7) with the improved bound for \(\|f\|_r\) and (10). Cancelling \(\rho^H G_\rho\) gives
+\[
+ A(z)\le p^e r^b(r/\rho)^{d-1} S^2\ll p^{e-\alpha(b+d)}S^2 .
+\]
+The constant is uniform since \(d=O(b)\). Put \(Q=p^{(\alpha(b+d)-e)/2}\). Thus \(S\ge c_0
+Q\sqrt{A(z)}\) for some constant \(c_0>0\). The continuous positive function \(A\) is
+piecewise exponential with logarithmic derivative \(-S\log p\) away from finitely many
+ties between distinct sums \(S\). Group minors with the same sum first, since they give
+the same slope throughout. Therefore
+\[
+ (A^{-1/2})'\ge (\log p)c_0 Q/2 .
+\]
+Integrate from 0 to \(1/b\). Since \(A(1/b)\gg1\) by (8), we obtain \(Q\ll b\). This is
+exactly \(\alpha(b+d)\le e+2j+O(1)\), which proves Theorem~2.
+
+\paragraph{Acknowledgments.}
+OpenAI Astra agents assisted substantially with mathematical development,
+manuscript preparation and review. Gemini Neon, Muse Wonder and Claude
+Opus assisted with mathematical analysis and review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{Bez} J.-P. B\'ezivin,
+\href{https://doi.org/10.4064/aa158-1-4}{Wronskien et \'equations
+diff\'erentielles \(p\)-adiques}, Acta Arith. \textbf{158} (2013), 61--78.
+\bibitem{Graham} P. Graham,
+\href{https://hexagonmath.org/pdf/2612.00108v3}{A quasilinear bound for
+positive roots of \(p\)-adic circuit systems}, Hexagon 2612.00108v3 (2026).
+\bibitem{KRZB} E. Katz, J. Rabinoff and D. Zureick-Brown,
+\href{https://arxiv.org/abs/1504.00694}{Uniform bounds for the number
+of rational points on curves of small Mordell--Weil rank},
+arXiv:1504.00694v3 (2017).
+\bibitem{Stoll} M. Stoll,
+\href{https://arxiv.org/abs/math/0603557}{Independence of rational
+points on twists of a given curve}, Compos. Math. \textbf{142} (2006), 1201--1214.
+\end{thebibliography}
+\end{document}

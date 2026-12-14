@@ -1,0 +1,49 @@
+{
+  "reports": {
+    "Multiplicity.theorem_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Multiplicity.theorem_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Multiplicity.geometric_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Multiplicity.geometric_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Multiplicity.geometric_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Multiplicity.polynomial_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "paper_first": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "paper_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "controls": {
+    "valid": "accepted",
+    "admitted": "Unexpected axioms for validation_control: sorryAx",
+    "forbidden": "Unexpected axioms for validation_control: forbidden_proof"
+  }
+}

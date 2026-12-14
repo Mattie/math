@@ -1,0 +1,9 @@
+{
+  "checker": "nano",
+  "binary_sha256": "424f6f6c47d94792b3b946339f9ba3f02c1fcbd499055982a85453af3baeb617",
+  "export_sha256": "88cd066eb02f5689e6eb38fc2088cf3cbfe7e0ad224e99f2cb77a72ede8ee1e8",
+  "positive_sha256": "27f3cede3d4a16074bee8588a0969ebcdec5ad2d8af5af1ec8fc5e30143b71ad",
+  "negative_sha256": "bd6be27b1f8e01147117e42dbb5b4c007ee2dec5c2f72b4f56187419896e45d7",
+  "negative_exit": 101,
+  "proof_exit": 0
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite the preprint with its date and the repository revision."
+title: "A sharp O(log log m) error term for counting p-adic Wronskian zeros"
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+version: "0.1.0"
+repository-code: https://github.com/Mattie/math
+preferred-citation:
+  type: article
+  title: "A sharp O(log log m) error term for counting p-adic Wronskian zeros"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
+  month: 12

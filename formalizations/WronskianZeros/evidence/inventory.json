@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "scope": "Identity, target body inventory and structured axiom names only",
+  "export_sha256": "88cd066eb02f5689e6eb38fc2088cf3cbfe7e0ad224e99f2cb77a72ede8ee1e8",
+  "bytes": 276855486,
+  "declaration_records": 39853,
+  "targets": {
+    "Multiplicity.polynomial_reduction": {
+      "kind": "thm",
+      "type": 3947256,
+      "value": 3949779
+    },
+    "Multiplicity.theorem_one": {
+      "kind": "thm",
+      "type": 4618202,
+      "value": 4618217
+    },
+    "Multiplicity.theorem_two": {
+      "kind": "thm",
+      "type": 4781261,
+      "value": 4781273
+    },
+    "Multiplicity.geometric_counts": {
+      "kind": "thm",
+      "type": 4877532,
+      "value": 4879277
+    },
+    "Multiplicity.geometric_one": {
+      "kind": "thm",
+      "type": 4879335,
+      "value": 4879543
+    },
+    "Multiplicity.geometric_two": {
+      "kind": "thm",
+      "type": 4879574,
+      "value": 4879696
+    },
+    "paper_first": {
+      "kind": "thm",
+      "type": 4880209,
+      "value": 4880222
+    },
+    "paper_second": {
+      "kind": "thm",
+      "type": 4880275,
+      "value": 4880284
+    }
+  },
+  "structured_axiom_names": [
+    [
+      "propext"
+    ],
+    [
+      "Quot",
+      "sound"
+    ],
+    [
+      "Classical",
+      "choice"
+    ]
+  ]
+}

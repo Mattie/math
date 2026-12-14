@@ -1,0 +1,185 @@
+✔ [2696/2821] Built Disk (8.0s)
+✔ [2697/2821] Built Shift (9.6s)
+ℹ [2698/2821] Built Boundary (9.0s)
+info: Boundary.lean:27:0: 'Multiplicity.binomial_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2699/2821] Built Bounds (10s)
+✔ [2700/2821] Built RowExpansion (10s)
+✔ [2701/2821] Built JetNorm (11s)
+✔ [2702/2821] Built Targets (11s)
+✔ [2703/2821] Built Convergence (10s)
+✔ [2704/2821] Built FirstColumn (11s)
+ℹ [2705/2821] Built Minor (12s)
+info: Minor.lean:34:0: 'Multiplicity.ConvergesOn.exists_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:35:0: 'Multiplicity.Last.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:36:0: 'Multiplicity.Last.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:37:0: 'Multiplicity.Last.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:38:0: 'Multiplicity.wr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:39:0: 'Multiplicity.inverse_norm_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Minor.lean:40:0: 'Multiplicity.minor_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2706/2821] Built Scores (12s)
+✔ [2707/2821] Built LastPoly (11s)
+✔ [2708/2821] Built Approx (12s)
+✔ [2709/2821] Built RowNorm (12s)
+✔ [2710/2821] Built Perturb (10s)
+✔ [2711/2821] Built Witness (12s)
+ℹ [2712/2821] Built Pair (25s)
+info: Pair.lean:126:0: 'Multiplicity.pair_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2713/2821] Built Reduce (13s)
+ℹ [2714/2821] Built ProductLast (10s)
+info: ProductLast.lean:46:0: 'Multiplicity.Last.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2715/2821] Built Square (12s)
+ℹ [2716/2821] Built PairTransfer (12s)
+info: PairTransfer.lean:75:0: 'Multiplicity.analytic_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2717/2821] Built Good (13s)
+ℹ [2718/2821] Built RootCount (12s)
+info: RootCount.lean:53:0: 'Multiplicity.polynomial_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2719/2821] Built Rank (12s)
+info: Rank.lean:60:0: 'Multiplicity.poly_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2720/2821] Built PolyWr (11s)
+info: PolyWr.lean:47:0: 'Multiplicity.initial_wr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PolyWr.lean:48:0: 'Multiplicity.polynomial_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2721/2821] Built DiskLimit (41s)
+✔ [2722/2821] Built DiskEval (41s)
+ℹ [2723/2821] Built Analytic (11s)
+info: Analytic.lean:45:0: 'Multiplicity.taylor_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2724/2821] Built CancelWr (12s)
+info: CancelWr.lean:41:0: 'Multiplicity.init_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2725/2821] Built Peak (12s)
+ℹ [2726/2821] Built Monomials (12s)
+info: Monomials.lean:65:0: 'Multiplicity.wr_monomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2727/2821] Built Truncate (10s)
+info: Truncate.lean:67:0: 'Multiplicity.polynomial_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2728/2821] Built Attained (10s)
+info: Attained.lean:75:0: 'Multiplicity.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Attained.lean:76:0: 'Multiplicity.two_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2729/2821] Built DiskTail (11s)
+✔ [2730/2821] Built DiskDivide (11s)
+✔ [2731/2821] Built SquareNorm (12s)
+✔ [2732/2821] Built VandNorm (12s)
+✔ [2733/2821] Built DiskStep (11s)
+✔ [2734/2821] Built Avoid (12s)
+✔ [2735/2821] Built SquareVal (12s)
+ℹ [2736/2821] Built Prepare (13s)
+info: Prepare.lean:55:0: 'Multiplicity.disk_prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2737/2821] Built ClearPower (13s)
+✔ [2738/2821] Built SquareChoices (14s)
+ℹ [2739/2821] Built SquareAttained (15s)
+info: SquareAttained.lean:51:0: 'Multiplicity.square_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2740/2821] Built Saving (15s)
+✔ [2741/2821] Built UnitsDisk (12s)
+ℹ [2742/2821] Built PairPeak (12s)
+info: PairPeak.lean:24:0: 'Multiplicity.peak_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2743/2821] Built Lower (12s)
+info: Lower.lean:54:0: 'Multiplicity.lower_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2744/2821] Built Geometric (12s)
+info: Geometric.lean:33:0: 'Multiplicity.HasZeros.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Geometric.lean:34:0: 'Multiplicity.Last.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2745/2821] Built Window (13s)
+✔ [2746/2821] Built Offsets (14s)
+ℹ [2747/2821] Built Bridge (13s)
+info: Bridge.lean:41:0: 'Multiplicity.geometric_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2748/2821] Built Augment (13s)
+✔ [2749/2821] Built OffsetSize (13s)
+ℹ [2750/2821] Built Wedge (12s)
+info: Wedge.lean:53:0: 'Multiplicity.initial_le_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2751/2821] Built Crude (12s)
+info: Crude.lean:41:0: 'Multiplicity.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2752/2821] Built Sharp (13s)
+info: Sharp.lean:57:0: 'Multiplicity.sharp_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2753/2821] Built SquareLower (14s)
+✔ [2754/2821] Built Residual (13s)
+ℹ [2755/2821] Built Second (13s)
+info: Second.lean:39:0: 'Multiplicity.second_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2756/2821] Built Residue (12s)
+info: Residue.lean:59:0: 'Multiplicity.residue_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2757/2821] Built Endpoints (11s)
+info: Endpoints.lean:52:0: 'Multiplicity.theoremOne_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Endpoints.lean:53:0: 'Multiplicity.theoremTwo_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2758/2821] Built Common (11s)
+ℹ [2759/2821] Built TwistLower (12s)
+info: TwistLower.lean:44:0: 'Multiplicity.twist_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2760/2821] Built DerivativeNorm (13s)
+✔ [2761/2821] Built Continuity (10s)
+ℹ [2762/2821] Built ShiftNorm (10s)
+info: ShiftNorm.lean:37:0: 'Multiplicity.shifted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2763/2821] Built Bracket (9.8s)
+ℹ [2764/2821] Built Large (10s)
+info: Large.lean:56:0: 'Multiplicity.large_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2765/2821] Built MinorNorm (10s)
+✔ [2766/2821] Built ChangeBasis (10s)
+✔ [2767/2821] Built Radial (10s)
+✔ [2768/2821] Built RadialLast (10s)
+✔ [2769/2821] Built PivotClose (10s)
+✔ [2770/2821] Built SwapLow (10s)
+ℹ [2771/2821] Built PeakRadius (10s)
+info: PeakRadius.lean:49:0: 'Multiplicity.peak_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2772/2821] Built PeakStable (10s)
+ℹ [2773/2821] Built Exceptional (13s)
+info: Exceptional.lean:78:0: 'Multiplicity.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2774/2821] Built MoveBand (9.8s)
+ℹ [2775/2821] Built LocalEstimate (10s)
+info: LocalEstimate.lean:63:0: 'Multiplicity.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2776/2821] Built Clip (9.7s)
+✔ [2777/2821] Built Transfer (9.6s)
+ℹ [2778/2821] Built Located (12s)
+info: Located.lean:47:0: 'Multiplicity.located' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2779/2821] Built Pivot (9.4s)
+✔ [2780/2821] Built Tails (9.7s)
+✔ [2781/2821] Built Mix (9.0s)
+ℹ [2782/2821] Built MinorDecay (9.5s)
+info: MinorDecay.lean:53:0: 'Multiplicity.minor_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2783/2821] Built Charge (9.4s)
+✔ [2784/2821] Built CombineRadial (9.6s)
+ℹ [2785/2821] Built Charged (9.8s)
+info: Charged.lean:31:0: 'Multiplicity.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2786/2821] Built Normalized (9.6s)
+info: Normalized.lean:49:0: 'Multiplicity.normal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2787/2821] Built Triple (10s)
+✔ [2788/2821] Built MaximumMinor (10s)
+✔ [2789/2821] Built Decay (11s)
+✔ [2790/2821] Built Tilt (10s)
+ℹ [2791/2821] Built TripleLower (10s)
+info: TripleLower.lean:35:0: 'Multiplicity.triple_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2792/2821] Built Frame (10s)
+✔ [2793/2821] Built HighTransfer (11s)
+✔ [2794/2821] Built Member (11s)
+✔ [2795/2821] Built Dilate (11s)
+✔ [2796/2821] Built TiltSelect (13s)
+ℹ [2797/2821] Built Normalize (10s)
+info: Normalize.lean:51:0: 'Multiplicity.polynomial_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2798/2821] Built Adjust (10s)
+✔ [2799/2821] Built Radius (10s)
+✔ [2800/2821] Built BandTransfer (11s)
+ℹ [2801/2821] Built CapLower (12s)
+info: CapLower.lean:38:0: 'Multiplicity.cap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2802/2821] Built PickRadius (12s)
+✔ [2803/2821] Built FactorLog (10s)
+✔ [2804/2821] Built RadialLog (10s)
+✔ [2805/2821] Built Region (10s)
+✔ [2806/2821] Built Grow (9.0s)
+✔ [2807/2821] Built Improve (11s)
+✔ [2808/2821] Built Parameters (11s)
+ℹ [2809/2821] Built RankThree (11s)
+info: RankThree.lean:69:0: 'Multiplicity.rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2810/2821] Built ApplyRadius (10s)
+info: ApplyRadius.lean:36:0: 'Multiplicity.ready_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2811/2821] Built Rotate (10s)
+✔ [2812/2821] Built SlopeThree (11s)
+✔ [2813/2821] Built FirstUpper (10s)
+ℹ [2814/2821] Built NormalThree (10s)
+info: NormalThree.lean:42:0: 'Multiplicity.normal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2815/2821] Built SmallError (10s)
+ℹ [2816/2821] Built TheoremOne (9.3s)
+info: TheoremOne.lean:28:0: 'Multiplicity.geometric_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoremOne.lean:29:0: 'Multiplicity.upper_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoremOne.lean:30:0: 'Multiplicity.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2817/2821] Built Sequence (10s)
+✔ [2818/2821] Built Eventual (11s)
+ℹ [2819/2821] Built ApplyThree (11s)
+info: ApplyThree.lean:66:0: 'Multiplicity.apply_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2820/2821] Built TheoremTwo (10s)
+info: TheoremTwo.lean:71:0: 'Multiplicity.second_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoremTwo.lean:72:0: 'Multiplicity.theorem_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TheoremTwo.lean:73:0: 'Multiplicity.geometric_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2821 jobs).
+Exit 0 in 00:09:51.6817966
