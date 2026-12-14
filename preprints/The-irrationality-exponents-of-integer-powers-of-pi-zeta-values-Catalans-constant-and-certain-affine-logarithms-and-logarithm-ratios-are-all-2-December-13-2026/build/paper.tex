@@ -240,10 +240,14 @@ Adding $\sqrt3$ left us with the upper bound four.
 In the present proof $\sqrt3$ already belongs to $F$, and the shifted
 value is still transcendental.
 
-Long \cite[Corollary~1.4]{long} applies the curve-period theorem to
-nonzero real linear forms in logarithms of algebraic numbers with
-algebraic coefficients. Long's result allows several logarithms and includes part~(ii) when $b=0$.
-In part~(ii) we allow an algebraic constant term with one logarithm.
+Long \cite[Corollary~1.4]{long} proves that every nonzero real value
+of a linear form in logarithms of algebraic numbers with algebraic
+coefficients has exponent two. At the end of \S9.5 he shows that the
+same holds after applying any M\"obius transformation with real
+algebraic coefficients. Taking $g(t)=at+b$ and $t=\log x$ gives
+all of part~(ii), including the constant term, since the determinant
+is $a\ne0$. We give a direct proof for this family and formalize
+it in Lean as \texttt{affine\_log\_exponent}.
 
 \paragraph{Formalization.}
 In Lean, our lemma \texttt{pathLi\_mem\_periodField} puts the negative
@@ -299,7 +303,7 @@ E.~Leibtag, H.~Barkan, R.~Kalisch, S.~Weinbaum, M.~Shalyt and I.~Kaminer,
 \href{https://arxiv.org/abs/2610.27799v1}{\emph{New directions in irrationality}}, arXiv:2610.27799v1, 2026.
 \bibitem{long}
 C.~D.~Long, \href{https://github.com/long-mathematics/openai-math-extensions/blob/0448c874a1f6a455ab4712ce50b61bb6e064842c/papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex\#L214-L227}{\emph{Conjugate fibres, certificate rigidity, and irrationality exponents}},
-preprint, December 12, 2026.
+preprint, December 12, 2026. See also the \href{https://github.com/long-mathematics/openai-math-extensions/blob/0448c874a1f6a455ab4712ce50b61bb6e064842c/papers/04-conjugate-fibres-rigidity/conjugate-fibres-rigidity.tex\#L2116-L2120}{last paragraph of \S9.5}.
 \bibitem{cubic}
 \casper{The-irrationality-exponent-of-log-2-plus-cuberoot2-is-at-most-6-October-12-2026}{The irrationality exponent of $\log 2+\sqrt[3]{2}$ is at most six}{October 13, 2026}
 \bibitem{denom}
