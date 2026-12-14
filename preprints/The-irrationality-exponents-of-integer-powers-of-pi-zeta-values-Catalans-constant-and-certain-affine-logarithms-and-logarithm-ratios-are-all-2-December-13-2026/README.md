@@ -1,6 +1,6 @@
 # The irrationality exponents of integer powers of π, ζ(2), ζ(3), …, Catalan’s constant, and certain affine logarithms and logarithm ratios are all 2
 
-Ryan Matthew Casper · December 13, 2026
+Ryan Matthew Casper · December 13, 2026 · Revised December 14, 2026
 
 [Read the paper](paper.pdf) · [LaTeX source](build/paper.tex) · [Citation](CITATION.cff)
 
@@ -14,14 +14,16 @@ We apply [OpenAI’s curve-period theorem](https://github.com/openai/math/blob/2
 - ζ(n) for every integer n ≥ 2, and
 - Catalan’s constant.
 
-The paper gives the proof, compares earlier bounds and identifies the imported results used in the Lean formalization.
+Proposition 2 puts Liₛ(ξ) in the field of curve periods for every integer s ≥ 2 and algebraic ξ with 0 < |ξ| ≤ 1. Taking ξ = 1 gives the zeta values. Subtracting the two dilogarithm series at i and −i isolates the odd terms that give Catalan’s constant.
+
+The [verification note](VERIFY.md) describes the Lean proofs, the port to Lean 4.35 and the independent checks of the twelve theorem statements and their proofs.
 
 ## Rebuild
 
 With Tectonic 0.15.0 and its bundle cached, run the following from this directory in a POSIX shell.
 
 ```sh
-SOURCE_DATE_EPOCH=1797120000 tectonic --only-cached --outdir . build/paper.tex
+SOURCE_DATE_EPOCH=1797206400 tectonic --only-cached --outdir . build/paper.tex
 ```
 
 The [manifest](package-manifest.json) records SHA-256 hashes of the distributed files.
