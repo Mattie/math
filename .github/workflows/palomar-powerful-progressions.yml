@@ -1,0 +1,19 @@
+name: Palomar full preflight for powerful progressions under abc
+on:
+  push:
+    branches: [release/palomar-powerful-progressions]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-powerful-progressions'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ppb454f10287
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"preprints/Under-abc-the-spacing-exponent-for-k-term-arithmetic-progressions-of-powerful-numbers-is-2k-4-over-2k-3-December-12-2026/lean","comparator_config_path":"preprints/Under-abc-the-spacing-exponent-for-k-term-arithmetic-progressions-of-powerful-numbers-is-2k-4-over-2k-3-December-12-2026/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

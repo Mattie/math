@@ -1,0 +1,131 @@
+version: v0.4
+project:
+  name: Sharp spacing of powerful progressions under classical abc
+  description: For every k ≥ 4, assume classical abc over the rationals. The least
+    real exponent θ for which arbitrarily large first terms N admit a k-term arithmetic
+    progression of powerful positive integers with positive step d ≤ C N^θ is (2k−4)/(2k−3).
+    The constant C is uniform in N. A Pell construction attains this exponent unconditionally.
+  authors:
+  - Ryan Matthew Casper
+  responsible_maintainers:
+  - Ryan Matthew Casper
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B25
+sources:
+- title: Under abc, the spacing exponent for k-term arithmetic progressions of powerful
+    numbers is (2k-4)/(2k-3) for k ≥ 4
+  authors:
+  - Ryan Matthew Casper
+  type: preprint
+  relationship: formalizes
+  location: Theorem 1, Lemma 3 and equations (1) and (2). https://github.com/Mattie/math/blob/e5402b5bb84224208157801f88ead8f93c6219ce/preprints/Under-abc-the-spacing-exponent-for-k-term-arithmetic-progressions-of-powerful-numbers-is-2k-4-over-2k-3-December-12-2026/paper.pdf
+  note: PDF SHA-256 dfdd8226a415b9e2225ae6ab4856469bbf1ae9ece194b20e567d078146092457
+- title: Arithmetic progressions in squarefull numbers
+  authors:
+  - Prajeet Bajpai
+  - Michael A. Bennett
+  - Tsz Ho Chan
+  type: paper
+  relationship: adapts
+  id: https://doi.org/10.1142/S1793042124500027
+  note: Section 4 supplies the finite difference argument. Proposition 6.1 and Theorem
+    6.2 give the comparison range and the prior upper bound.
+  location: Sections 4 and 6, numbered as in https://personal.math.ubc.ca/~bennett/BaBeCh-IJNT-2023.pdf
+- title: Arithmetic progressions among powerful numbers
+  authors:
+  - Tsz Ho Chan
+  type: paper
+  relationship: background
+  location: Theorem 8 and the spacing exponent convention. https://cs.uwaterloo.ca/journals/JIS/VOL26/Chan/chan33.pdf
+related_formalizations: []
+status:
+  scope: Sharp power exponent under ClassicalABC, with an unconditional Pell upper
+    construction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: PowerfulProgressions.radical_block
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.weighted_spacing
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.spacing_lower
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.spacing_upper
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.spacing_exact
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.marked_of_abc
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.lower_of_abc
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: PowerfulProgressions.spacing_of_abc
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Astra and Sol agents assisted with mathematics, literature
+      search, Lean formalization, writing and review. Claude Opus and Muse Wonder
+      assisted with review.
+fidelity:
+  divergences: Lean derives the marked bound from classical abc by finite differences.
+    The manuscript invokes Surroca. The sequence limit and logarithmic improvement
+    are outside this formalization. The formal conclusion IsLeast includes attainment.
+    The radical lemma proves divisibility. The abc assumption is an explicit argument
+    to the conditional results.
+review:
+  status: unchecked
+  notes: No independent human review of the formalization is claimed.
+alignment:
+  namespace: PowerfulProgressions
+  statements:
+  - source: Lemma 3, radical divisibility
+    lean: PowerfulProgressions.radical_block
+    module: Solution
+    status: proved
+  - source: Equation (2) in logs under MarkedBound
+    lean: PowerfulProgressions.weighted_spacing
+    module: Solution
+    status: proved
+  - source: Theorem 1 lower bound under MarkedBound
+    lean: PowerfulProgressions.spacing_lower
+    module: Solution
+    status: proved
+  - source: Unconditional power upper bound
+    lean: PowerfulProgressions.spacing_upper
+    module: Solution
+    status: proved
+  - source: Theorem 1 equality under MarkedBound
+    lean: PowerfulProgressions.spacing_exact
+    module: Solution
+    status: proved
+  - source: Equation (1) from classical abc
+    lean: PowerfulProgressions.marked_of_abc
+    module: Solution
+    status: proved
+  - source: Theorem 1 lower bound under abc
+    lean: PowerfulProgressions.lower_of_abc
+    module: Solution
+    status: proved
+  - source: Theorem 1 equality under abc
+    lean: PowerfulProgressions.spacing_of_abc
+    module: Solution
+    status: proved
+  definitions: Block tests every prime divisor at each of the k offsets. Admissible
+    fixes a positive constant before the threshold for N. MarkedBound fixes the error
+    constant before choosing coprime positive a and b with b ≤ a.
