@@ -4,7 +4,10 @@
   "theorem_names": [
     "Expo.PadicDisk.split_maximum",
     "Expo.PadicDisk.split_two",
-    "Expo.PadicDisk.unrestricted_maximum"
+    "Expo.PadicDisk.unrestricted_maximum",
+    "Expo.PadicDisk.minimum_degree",
+    "Expo.PadicDisk.fixed_envelope",
+    "Expo.PadicDisk.third_term"
   ],
   "permitted_axioms": [
     "propext",

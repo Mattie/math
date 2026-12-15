@@ -4,7 +4,7 @@ Ryan Matthew Casper · December 14, 2026
 
 How many zeros can an exponential polynomial of order ten have on the disk $v_{11}(x)>1/10$? With frequencies in $\mathbf Z_{11}$ the answer is 33. The function $(\exp x-1-x)^3$ attains it. Allowing integral frequencies in a finite extension raises the maximum to $11^8$.
 
-[Paper (PDF)](paper.pdf) · [LaTeX source](build/main.tex) · [Lean proofs](../../formalizations/Expo/README.md) · [Verification](VERIFY.md) · [Citation](CITATION.cff)
+[Paper (PDF)](paper.pdf) · [LaTeX source](build/main.tex) · [Lean proofs](lean/README.md) · [Verification](VERIFY.md) · [Citation](CITATION.cff)
 
 For a prime $p$, write
 
@@ -34,4 +34,4 @@ From this directory run `tectonic --untrusted --outdir . build/main.tex`. Tecton
 
 OpenAI Astra agents assisted with the mathematics, Lean formalization, manuscript preparation and review. Gemini assisted with the literature search and manuscript review.
 
-Copyright © 2026 Ryan Matthew Casper. The [MIT license](../../formalizations/Expo/LICENSE) covers the Lean companion. No additional license is granted for the manuscript.
+Copyright © 2026 Ryan Matthew Casper. The [MIT license](lean/LICENSE) covers the Lean companion. No additional license is granted for the manuscript.

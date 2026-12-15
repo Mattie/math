@@ -1,4 +1,4 @@
-name = "FixedEnvelope"
+name = "ExponentialZeros"
 defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
@@ -26,6 +26,33 @@ name = "Capacity"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "DegreeAnchor"
+
+[[lean_lib]]
+name = "DegreeArithmetic"
+
+[[lean_lib]]
+name = "DegreeCompression"
+
+[[lean_lib]]
+name = "DegreeNecessary"
+
+[[lean_lib]]
+name = "DegreeOrbit"
+
+[[lean_lib]]
+name = "DegreeRank"
+
+[[lean_lib]]
+name = "DegreeRemainder"
+
+[[lean_lib]]
+name = "DegreeWitness"
+
+[[lean_lib]]
+name = "Dilation"
 
 [[lean_lib]]
 name = "Endpoint"
@@ -91,6 +118,12 @@ name = "Ordinary"
 name = "Padic"
 
 [[lean_lib]]
+name = "Progression"
+
+[[lean_lib]]
+name = "ProgressionPoly"
+
+[[lean_lib]]
 name = "Recurrence"
 
 [[lean_lib]]
@@ -115,6 +148,33 @@ name = "SplitDigits"
 name = "Strassmann"
 
 [[lean_lib]]
+name = "ThinTower"
+
+[[lean_lib]]
+name = "ThirdDigits"
+
+[[lean_lib]]
+name = "ThirdExample"
+
+[[lean_lib]]
+name = "ThirdGap"
+
+[[lean_lib]]
+name = "ThirdPeak"
+
+[[lean_lib]]
+name = "ThirdScale"
+
+[[lean_lib]]
+name = "ThirdTower"
+
+[[lean_lib]]
+name = "ThirdUpper"
+
+[[lean_lib]]
+name = "TowerIndex"
+
+[[lean_lib]]
 name = "Triangle"
 
 [[lean_lib]]
@@ -125,4 +185,3 @@ name = "Weighted"
 
 [[lean_lib]]
 name = "Winner"
-
