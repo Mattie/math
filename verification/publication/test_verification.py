@@ -1,6 +1,7 @@
 """Regression checks for publication verification, without Lean or network access."""
 from pathlib import Path
 import importlib.util
+import json
 import subprocess
 import tempfile
 import unittest
@@ -8,7 +9,11 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGES = sorted((ROOT/'preprints').iterdir())
 # Papers may instead link to an existing proof package in formalizations/.
-PROOF_PACKAGES = [p for p in PACKAGES if (p/'lean/lean-toolchain').is_file()]
+LEAN_PACKAGES = [p for p in PACKAGES if (p/'lean/lean-toolchain').is_file()]
+COMPARATOR_PACKAGES = [p for p in LEAN_PACKAGES if (p/'lean/comparator.json').is_file()]
+# Require a helper unless Comparator supplies the policy. Check both when present.
+PROOF_PACKAGES = [p for p in LEAN_PACKAGES
+                  if p not in COMPARATOR_PACKAGES or (p/'scripts/check-axioms.py').is_file()]
 
 def load(path):
     spec=importlib.util.spec_from_file_location(path.stem,path)
@@ -20,6 +25,13 @@ upstream = load(Path(__file__).with_name('check-upstream.py'))
 assets = load(Path(__file__).with_name('check-release-assets.py'))
 
 class VerificationTests(unittest.TestCase):
+    def test_comparator_axioms(self):
+        for package in COMPARATOR_PACKAGES:
+            with self.subTest(package=package.name):
+                config = json.loads((package/'lean/comparator.json').read_bytes())
+                self.assertIsInstance(config['permitted_axioms'], list)
+                self.assertLessEqual(set(config['permitted_axioms']), audit.ALLOWED)
+
     def test_helpers_identical(self):
         contents=[(p/'scripts/check-axioms.py').read_bytes() for p in PROOF_PACKAGES]
         self.assertTrue(contents, 'No publication packages found')
