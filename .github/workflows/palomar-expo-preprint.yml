@@ -1,0 +1,19 @@
+name: Palomar full preflight for six exponential polynomial theorems
+on:
+  push:
+    branches: [release/palomar-expo-preprint]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-expo-preprint'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ep22d123b76c
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"preprints/The-maximum-number-of-zeros-of-a-p-adic-exponential-polynomial-December-14-2026/lean","comparator_config_path":"preprints/The-maximum-number-of-zeros-of-a-p-adic-exponential-polynomial-December-14-2026/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
