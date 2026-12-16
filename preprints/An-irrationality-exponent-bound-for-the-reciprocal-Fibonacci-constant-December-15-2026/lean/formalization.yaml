@@ -28,6 +28,7 @@ sources:
   - Ryan Matthew Casper
   type: paper
   relationship: formalizes
+  id: https://github.com/Mattie/math/blob/61ba531dede80d7834ca55a64f24ebd9632db9c1/preprints/An-irrationality-exponent-bound-for-the-reciprocal-Fibonacci-constant-December-15-2026/paper.pdf
   location: Theorem 1 and Appendix A in ../paper.pdf
 - title: Irrationality measures for the series of reciprocals from recurrence sequences
   authors:
@@ -51,6 +52,7 @@ sources:
   - Ryan Matthew Casper
   type: paper
   relationship: background
+  id: https://github.com/Mattie/math/blob/b268792fdca834536dd190a8f1d89efadbf9af03/preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026/paper.pdf
   location: Sections 2 and 4, residue counts and cyclotomic denominator bounds.
 related_formalizations:
 - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000040&version=1
