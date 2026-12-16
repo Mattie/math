@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: The irrationality exponent of the reciprocal Fibonacci constant is less than 2.761839125
+  description: >
+    Matala-aho and Prévost bounded the irrationality exponent of the reciprocal
+    Fibonacci constant by 2.8734127396… in 2002. We prove that the exponent of
+    the sum of the reciprocals of the positive-index Fibonacci numbers is less
+    than 2.761839125, using rational interpolation and a finite
+    Fibonacci-factorial certificate. The Lean proof establishes irrationality,
+    the exponent bound, and the eventual approximation inequality.
+    Every rational approximation with sufficiently large positive integer
+    denominator q has error greater than q to the power −2.761839125, with
+    a single denominator cutoff valid for every integer numerator.
+  authors:
+  - Ryan Matthew Casper
+  responsible_maintainers:
+  - Ryan Matthew Casper
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J82
+  - 11B39
+sources:
+- title: The irrationality exponent of the reciprocal Fibonacci constant is less than 2.761839125
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: formalizes
+  location: Theorem 1 and Appendix A in ../paper.pdf
+- title: Irrationality measures for the series of reciprocals from recurrence sequences
+  authors:
+  - Tapani Matala-aho
+  - Marc Prévost
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1006/jnth.2002.2795
+  location: Theorem 1 and p. 291, specialized to the classical Fibonacci sequence at t=1.
+- title: New irrationality measures for q-logarithms
+  authors:
+  - Tapani Matala-aho
+  - Keijo Väänänen
+  - Wadim Zudilin
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1090/S0025-5718-05-01812-0
+  location: Section 3, floor-sum denominator savings.
+- title: A wider irrationality range for rational-base Lambert series
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: background
+  location: Sections 2 and 4, residue counts and cyclotomic denominator bounds.
+related_formalizations:
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000040&version=1
+  relationship: other
+  note: Qualitative irrationality for Erdős problem 267. Consulted for the series representation.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013&version=1
+  relationship: other
+  note: Qualitative irrationality for Erdős problem 267. Consulted for the shift and normalization.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000039&version=1
+  relationship: other
+  note: Will Cook’s simple-pole interpolation and quadratic rate criterion for a different Lambert series informed the choice of approach.
+- id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
+  relationship: other
+  note: Reference for the convention using unbounded denominators in the exponent.
+- id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+  relationship: builds-on
+  note: Pinned software dependency providing Lagrange interpolation, Fibonacci facts, and analysis.
+status:
+  scope: The two conclusions of Theorem 1 for the full reciprocal Fibonacci sum.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: ReciprocalFibonacci.exponent_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ReciprocalFibonacci.all_numerators
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Sol and Astra models assisted substantially with mathematical development, Lean formalization, manuscript preparation, and review.
+  - method: agent
+    tool_setup: Gemini 4 Neon assisted with the historical literature audit.
+fidelity:
+  divergences: >
+    Lean states the exponent using unbounded natural denominators and an
+    extended-real supremum. For irrational reals the convention agrees with
+    the ordinary exponent in Theorem 1. Lean uses interval tests for the
+    certificate. The paper also gives a pointwise arithmetic check.
+review:
+  status: agent-reviewed
+  notes: Independent OpenAI Astra agents reviewed the manuscript and Lean specification.
+alignment:
+  namespace: ReciprocalFibonacci
+  statements:
+  - source: Theorem 1, irrationality and the strict exponent bound
+    lean: ReciprocalFibonacci.exponent_bound
+    module: Solution
+    status: proved
+  - source: Theorem 1, eventual lower bound for every numerator
+    lean: ReciprocalFibonacci.all_numerators
+    module: Solution
+    status: proved
