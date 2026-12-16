@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ordexp}{\mu}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\DeclareMathOperator{\lcm}{lcm}
+\title{The irrationality exponent of the reciprocal\\ Fibonacci constant is less than \texorpdfstring{\(2.761839125\)}{2.761839125}}
+\author{Ryan Matthew Casper}
+\date{December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In 2002, Matala-aho and Pr\'evost obtained an upper bound of about
+\(2.8734\) for the irrationality exponent of the reciprocal Fibonacci constant.
+We prove that the exponent of \(\sum_{j\ge1}1/F_j\) is less than \(2.761839125\).
+Interpolating at rational points built from consecutive Fibonacci numbers
+makes a block of initial terms in the remainder vanish. A finite list of
+floor inequalities certifies that a quotient of Fibonacci factorials
+clears the denominators while preserving enough decay.
+A Lean formalization proves the exponent bound and the eventual lower
+bound for rational approximation error, uniformly over all integer numerators.
+\end{abstract}
+
+\section{Introduction}
+Let \(F_0=0,\ F_1=1\), and \(F_{j+2}=F_{j+1}+F_j\). Write
+\(\xi=\sum_{j=1}^{\infty}1/F_j\). For an irrational real number \(x\), its
+irrationality exponent \(\ordexp(x)\) is the supremum of the real \(w\) such
+that \(|x-p/q|<q^{-w}\) for infinitely many reduced fractions \(p/q\) with
+\(q>0\).
+
+\begin{theorem}\label{thm:main}
+The number \(\xi\) is irrational and \(\ordexp(\xi)<2.761839125\).
+Moreover, for all sufficiently large positive integers \(q\) and every
+\(p\in\mathbb Z\),
+\[
+  \left|\xi-\frac pq\right|>q^{-2.761839125}.
+\]
+\end{theorem}
+
+Andr\'e-Jeannin proved irrationality in 1989 \cite{andre}.
+Pr\'evost later used Pad\'e approximation to prove irrationality for a family of reciprocal recurrence series \cite{prevost}.
+Matala-aho and Pr\'evost used diagonal Pad\'e approximants to Heine
+series to obtain
+\(\mu(\xi)\le 2\pi^2/(\pi^2-3)=2.8734127396\ldots\)
+\cite[Theorem~1 and p.~291]{map}. Their bound applies to the full
+series by taking \(r=s=t=1\) in their notation. Our bound lowers this
+upper estimate by more than \(0.11157\).
+
+We choose the interpolation polynomial so that the first \(6n\) terms
+of the remainder vanish. The terms that survive are positive, giving
+both an upper and a lower bound for the remainder. To make the linear
+forms integral, we factor the Fibonacci factorials using the increments
+in \(\operatorname{lcm}(F_1,\ldots,F_d)\) as \(d\) grows. The exponents in
+the resulting products are floor sums.
+The use of floor sums to obtain savings in related approximation
+problems appears, for example, in Matala-aho, V\"a\"an\"anen and
+Zudilin \cite[Section~3]{mvz}. In our previous work on rational-base
+Lambert series \cite[Sections~2 and 4]{casperlambert}, residue counts
+bound the multiplicities of cyclotomic factors. Here the floor sums
+count the multiplicities of least-common-multiple increments in
+Fibonacci factorials. Cook's treatment of Erd\H{o}s problem
+1049 gives a related simple-pole interpolation and a quantitative
+criterion for quadratic growth rates \cite{cook}. In our argument, the
+multiplier cancels when we divide the absolute value of the coefficient
+of \(\xi\) by the positive remainder.
+
+\section{Rational interpolation}\label{sec:interpolation}
+Throughout the proof \(n\) is a positive multiple of \(4\).
+Put \(F_b!=\prod_{j=1}^b F_j\), with \(F_0!=1\), and define
+\[
+  \Delta(i,j)=F_{i+1}F_j-F_i F_{j+1},\quad
+  H_j=F_j+F_{j+1},\quad t_j=F_{j+1}/H_j .
+\]
+The recurrence gives \(\Delta(i+1,j+1)=-\Delta(i,j)\), hence
+\(\Delta(i,j)=(-1)^i F_{j-i}\) when \(j\ge i\). Antisymmetry gives
+the values for \(i>j\). In particular, the \(t_j\) are distinct since
+\(H_i H_j(t_i-t_j)=\Delta(i,j)\).
+
+Let \(D_i(t)=F_{i+1}(1-t)-F_i t\) and \(U(t)=t^2-t(1-t)-(1-t)^2\).
+Then \(H_jD_i(t_j)=\Delta(i,j)\) and \(H_j^2U(t_j)=(-1)^j\).
+For the second identity, the quadratic expression
+\(F_{j+1}^2-F_jF_{j+1}-F_j^2\) starts at \(1\) and changes sign
+under each recurrence step. Put
+\[
+  N(j)=(-1)^{jn/2}\prod_{i=8n+1}^{14n}\Delta(i,j),\qquad
+  w_k=\frac{F_{7n}!}{F_{6n}!}
+      \frac{(-1)^k N(k)}{\displaystyle\prod_{\substack{0\le i\le 7n\\i\ne k}}\Delta(i,k)}
+  \quad (0\le k\le 7n).
+\]
+The polynomial \(U(t)^{n/2}\prod_{i=8n+1}^{14n}D_i(t)\) has degree
+at most \(7n\). Its value at \(t_j\) is \(N(j)/H_j^{7n}\). Applying
+Lagrange interpolation at \(t_0,\ldots,t_{7n}\), we obtain for \(m>8n\)
+\begin{equation}\label{eq:kernel}
+  K_n(m):=\sum_{k=0}^{7n}\frac{w_k}{F_{m-k}}
+   =\frac{F_{7n}!}{F_{6n}!}\frac{N(m)}{\displaystyle\prod_{i=0}^{7n}\Delta(i,m)} .
+\end{equation}
+Indeed, the Lagrange factor at node \(k\), evaluated at \(t_m\), is
+\((H_k/H_m)^{7n}\prod_{i\ne k}\Delta(i,m)/\Delta(i,k)\). After cancelling
+the powers of \(H\), the remaining factor \(1/\Delta(k,m)\) equals
+\((-1)^k/F_{m-k}\).
+
+The right side of \eqref{eq:kernel} is zero for \(8n<m\le14n\).
+For \(m>14n\) its sign is
+\((-1)^{mn/2+T_{14n}-T_{8n}-T_{7n}}\), where \(T_b=b(b+1)/2\).
+The exponent is even because \(4\mid n\). Taking absolute values
+in the definition of \(w_k\) gives
+\begin{equation}\label{eq:weights}
+  |w_k|=\frac{F_{14n-k}!F_{7n}!}
+   {F_{6n}!F_{8n-k}!F_k!F_{7n-k}!}.
+\end{equation}
+Define
+\[
+  Q_n=\sum_{k=0}^{7n}w_k,\qquad
+  P_n=\sum_{k=0}^{7n}w_k\sum_{j=1}^{8n-k}\frac1{F_j},\qquad
+  R_n=Q_n\xi-P_n .
+\]
+The bounds \(\phi^{j-2}\le F_j\le \phi^{j-1}\) for \(j\ge1\), where
+\(\phi=(1+\sqrt5)/2\), follow by induction from \(\phi^2=\phi+1\)
+and the cases \(j=1,2\). Thus the series is absolutely convergent.
+Shifting each tail by \(k\) and using the zero interval gives
+\begin{equation}\label{eq:tail}
+  R_n=\sum_{t\ge0}K_n(14n+1+t)>0 .
+\end{equation}
+
+\section{The sizes of the forms}\label{sec:rates}
+For each Fibonacci factor with index \(j\), replacing
+\(\log_\phi F_j\) by \(j\) incurs an error between \(1\) and \(2\).
+For \(m=14n+1+t\), the index sum of the numerator of
+\eqref{eq:kernel} minus the index sum of the denominator is
+\[
+  2T_{7n}-T_{6n}-T_{14n}+T_{8n}-(n+1)m
+  =-49n^2-14n-1-(n+1)t .
+\]
+There are \(13n\) numerator factors and \(13n+1\) denominator factors.
+It follows that
+\[
+  -49n^2-27n-(n+1)t
+  \le \log_\phi K_n(14n+1+t)
+  \le -49n^2-n+1-(n+1)t .
+\]
+Using the first term for the lower bound in \eqref{eq:tail}, and
+\(\sum_{t\ge0}\phi^{-t}=\phi^2\) for the upper bound, we get
+\begin{equation}\label{eq:rates}
+  \phi^{-49n^2-27n}\le R_n\le \phi^{-49n^2-n+3}.
+\end{equation}
+For \eqref{eq:weights} the difference of the index sums is
+\(48n^2+nk-k^2\), and each side has \(13n-k\) factors.
+The error in this difference is at most \(13n-k\) in the
+upper direction. Completing the square in \(k\) gives, in particular,
+\begin{equation}\label{eq:qrate}
+  |Q_n|\le (7n+1)\phi^{193n^2/4+21n}.
+\end{equation}
+
+\section{Clearing denominators with a finite certificate}\label{sec:certificate}
+Write \(L_d=\lcm(F_1,\ldots,F_d)\), with \(L_0=1\), and \(V_d=L_d/L_{d-1}\).
+The Fibonacci sequence satisfies \(\gcd(F_i,F_j)=F_{\gcd(i,j)}\).
+This follows by the Euclidean algorithm from the addition formula
+\(F_{a+b}=F_aF_{b+1}+F_{a-1}F_b\) for \(a\ge1\), together with
+\(\gcd(F_a,F_{a-1})=1\). For each prime power dividing a Fibonacci
+number, let \(d\) be the least positive index at which it divides \(F_d\).
+The gcd identity implies that the prime power divides \(F_m\) exactly
+when \(d\mid m\). Its contribution to the prime valuation of \(L_j\)
+first occurs at \(j=d\). Comparing all prime valuations yields
+\begin{equation}\label{eq:lcm}
+  F_m=\prod_{d\mid m}V_d,\qquad
+  F_b!=\prod_{d\ge1}V_d^{\floor{b/d}}\quad (m\ge1,\ b\ge0).
+\end{equation}
+
+Let \(P,M\) be two finite lists of integers at least \(21\), allowing
+repetition. Set
+\[
+ D_n=\frac{\prod_{a\in P}F_{\floor{168n/a}}!}
+           {\prod_{b\in M}F_{\floor{168n/b}}!},\qquad
+ f_L(u)=\sum_{j\in L}\floor{u/j}.
+\]
+Here \(P\) is a list and \(P_n\) is the rational coefficient from
+Section~\ref{sec:interpolation}. For \(u=\floor{168n/d}\) the
+contribution of \(D_n\) at \(V_d\) in \eqref{eq:lcm} is
+\(f_P(u)-f_M(u)\). From \eqref{eq:weights} the contribution of \(|w_k|\)
+at \(V_d\) is nonnegative. Indeed,
+\(14n-k=6n+(8n-k)\) and \(7n=k+(7n-k)\), and floors are
+superadditive. Also, \(14n-k=7n+(7n-k)\) and
+\(8n=k+(8n-k)\) imply that this contribution is at least
+\(2\floor{7n/d}-\floor{6n/d}-\floor{8n/d}\). Thus we can use
+\[
+ g(u)=\max\{0,\ 2\floor{u/24}-\floor{u/28}-\floor{u/21}\}.
+\]
+If the two lists satisfy
+\begin{equation}\label{eq:coverage}
+   f_M(u)+1\le f_P(u)+g(u)\qquad (u\in\mathbb Z,\ u\ge21),
+\end{equation}
+then \(D_nw_k\) is an integer multiple of \(L_{8n}\).
+For \(d\le8n\), \eqref{eq:coverage} gives at least one copy of \(V_d\).
+For \(d>8n\), \(D_n\) contributes zero, and the weight contributes a
+nonnegative number of copies. Consequently \(D_nQ_n,D_nP_n\in\mathbb Z\).
+
+The certificate consists of the lists in Appendix~\ref{app:data}.
+Let \(\delta=\sum_{a\in P}1/a-\sum_{b\in M}1/b\). Exact rational
+arithmetic gives \(\delta\cdot51680>|P|=78\), so for \(u\ge51680\),
+\(f_P(u)-f_M(u)\ge\delta u-|P|>0\). This proves
+\eqref{eq:coverage} in the tail. The remaining \(51659\) values
+can be evaluated directly as in Appendix~\ref{app:data}. In Lean,
+the finite check instead covers them by \(670\) intervals. For each
+interval \([\ell,b]\), either \(f_M(b)+1\le f_P(\ell)\), or
+\[
+  f_M(b)+1+\floor{b/21}+\floor{b/28}
+      \le f_P(\ell)+2\floor{\ell/24}.
+\]
+Each yields \eqref{eq:coverage} throughout the interval by monotonicity. Starting at \(\ell=21\), take the largest \(b<51680\) that satisfies either test, then continue at \(b+1\). This gives \(670\) intervals.
+
+\section{From the forms to the exponent}\label{sec:transfer}
+Let
+\[
+ C=14112\left(\sum_{a\in P}a^{-2}-\sum_{b\in M}b^{-2}\right).
+\]
+The factorial estimate from Section~\ref{sec:rates} gives
+\(\log_\phi D_n\le Cn^2+20|M|n\). To see this, for \(x=168n/j\)
+and \(m=\floor{x}\), the upper estimate is
+\(\log_\phi F_m!\le m(m-1)/2\le x^2/2\). The lower estimate is
+\(\log_\phi F_m!\ge m(m-3)/2\ge x^2/2-5x/2\), using
+\(x^2-m^2\le 2x\). Each denominator factor has \(x\le8n\).
+
+Put \(n=4r\), \(A_r=D_n Q_n\), \(B_r=D_n P_n\), and
+\(E_r=A_r\xi-B_r\). Define \(a=16(49-C)\) and \(b=80|M|+8\).
+The certificate gives \(C<49\), hence \(a>0\). Equations
+\eqref{eq:rates} and \eqref{eq:qrate} give
+\begin{equation}\label{eq:scaled}
+  0<E_r\le\phi^{-ar^2+br+3},\qquad
+  |A_r|\le E_r\phi^{1556r^2+2200r}.
+\end{equation}
+In the second estimate the quotient \(|A_r|/E_r=|Q_n|/R_n\)
+removes \(D_n\). The factor \(28r+1\) can be absorbed since
+\(\phi^{2008r}\ge (1+1/2)^{2008r}\ge 1+1004r\).
+
+Fix \(w>1556/a\) and set \(t=\log_\phi q\). Choose the least
+positive integer \(r\) such that \(t<ar^2-br-8\). Then
+\(qE_r<\phi^{-5}<1/2\). As \(q\) grows, \(r\) grows, and minimality
+gives \(t\ge a(r-1)^2-b(r-1)-8\) once \(r>1\). Because \(wa>1556\),
+it follows that \(wt>1556r^2+2200r\) for all sufficiently large \(q\).
+For every \(p\in\mathbb Z\),
+\[
+  E_r\le |A_r|\left|\xi-\frac pq\right|.
+\]
+If \(A_rp-qB_r=0\), this holds with equality. Otherwise the nonzero
+integer \(A_rp-qB_r\) has absolute value at least \(1\), and the
+triangle inequality gives
+\(1\le q(E_r+|A_r||\xi-p/q|)\). Since \(2qE_r<1\), this proves the
+displayed inequality. Dividing by \(E_r>0\) and applying
+\eqref{eq:scaled} yields
+\[
+  \left|\xi-\frac pq\right|>q^{-w}.
+\]
+Allowing all integers \(p\) and all sufficiently large \(q\) rules
+out a rational value of \(\xi\) by taking multiples of its
+denominator. Since the inequality holds for every \(w>1556/a\),
+we have \(\ordexp(\xi)\le1556/a\). Exact arithmetic on the certificate gives
+\[
+  \frac{1556}{16(49-C)}=2.761839124179\ldots<2.761839125.
+\]
+Taking \(w=2.761839125\) also gives the asserted bound for every
+numerator. This proves Theorem~\ref{thm:main}.
+
+\section*{Formalization and acknowledgments}
+The accompanying Lean development proves both conclusions of
+Theorem~\ref{thm:main}. It verifies the finite comparisons and the
+cost in rational arithmetic. The development uses Mathlib's Lagrange
+interpolation and Fibonacci theory. Two Lean formalizations of
+Erd\H{o}s problem 267 helped identify useful normalizations of the
+series \cite{niedzielski,erdos267}. OpenAI's curve-period development
+provided a reference for the formulation using infinitely many denominators
+\cite{periods}. OpenAI Sol and Astra models assisted substantially with
+mathematical development, Lean formalization, manuscript preparation, and
+review. Gemini 4 Neon assisted with the historical comparison.
+
+\appendix
+\section{The factorial certificate}\label{app:data}
+The following Python code uses integers and exact rational arithmetic
+to check \eqref{eq:coverage} below the cutoff and to verify the
+bounds on \(\delta\), \(C\), and the exponent.
+\begin{verbatim}
+from fractions import Fraction as Q
+
+P = (
+    21, 28, 126, 126, 224, 294, 315, 336, 420, 441, 462,
+    462, 560, 560, 693, 700, 714, 756, 798, 798, 819, 896,
+    966, 1050, 1071, 1134, 1155, 1197, 1232, 1232, 1302, 1344, 1428,
+    1449, 1470, 1540, 1540, 1617, 1722, 1764, 1764, 1785, 1806, 1806,
+    1827, 1904, 1904, 1953, 1974, 1995, 2240, 2240, 2331, 2380, 2380,
+    2436, 2478, 2478, 2499, 2576, 2576, 2583, 2625, 2646, 2646, 2709,
+    2730, 2772, 2772, 2793, 2814, 2814, 2982, 3220, 3360, 3360, 4592,
+    4599,
+)
+M = (
+    24, 42, 63, 112, 140, 231, 252, 308, 357, 378, 399,
+    448, 476, 525, 588, 630, 644, 672, 735, 812, 861, 882,
+    882, 882, 903, 1029, 1120, 1120, 1148, 1239, 1316, 1365, 1386,
+    1386, 1386, 1407, 1484, 1533, 1596, 1638, 1652, 1680, 1680, 1743,
+    1792, 1869, 1911, 1988, 2037, 2100, 2142, 2205, 2247, 2268, 2310,
+    2324, 2373, 2394, 2394, 2394, 2415, 2464, 2464, 2492, 2604, 2688,
+    2751, 2800, 2800, 2828, 2877, 2898, 2898, 2898,
+)
+
+assert len(P) == 78 and len(M) == 74
+assert min(P + M) >= 21
+
+def floor_sum(L, u):
+    return sum(u // j for j in L)
+
+for u in range(21, 51680):
+    g = max(0, 2*(u // 24) - u // 28 - u // 21)
+    assert floor_sum(M, u) + 1 <= floor_sum(P, u) + g
+
+delta = sum(Q(1, j) for j in P) - sum(Q(1, j) for j in M)
+assert 51680 * delta > len(P)
+C = 14112 * (sum(Q(1, j*j) for j in P)
+             - sum(Q(1, j*j) for j in M))
+assert C < 49
+assert Q(1556) / (16 * (49-C)) < Q(2761839125, 10**9)
+\end{verbatim}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{andre}
+R.~Andr\'e-Jeannin,
+Irrationalit\'e de la somme des inverses de certaines suites r\'ecurrentes,
+\emph{C.~R. Acad. Sci. Paris S\'er. I Math.} \textbf{308} (1989), 539--541.
+
+\bibitem{prevost}
+M.~Pr\'evost,
+On the irrationality of \(\sum t^n/(A\alpha^n+B\beta^n)\),
+\emph{J.~Number Theory} \textbf{73} (1998), 139--161. \href{https://doi.org/10.1006/jnth.1998.2304}{doi:10.1006/jnth.1998.2304}.
+
+\bibitem{map}
+T.~Matala-aho and M.~Pr\'evost,
+Irrationality measures for the series of reciprocals from recurrence sequences,
+\emph{J.~Number Theory} \textbf{96} (2002), 275--292.
+\href{https://doi.org/10.1006/jnth.2002.2795}{doi:10.1006/jnth.2002.2795}.
+
+\bibitem{mvz}
+T.~Matala-aho, K.~V\"a\"an\"anen and W.~Zudilin,
+New irrationality measures for \(q\)-logarithms,
+\emph{Math. Comp.} \textbf{75} (2006), 879--889.
+\href{https://doi.org/10.1090/S0025-5718-05-01812-0}{doi:10.1090/S0025-5718-05-01812-0}.
+
+\bibitem{casperlambert}
+R.~M.~Casper, \emph{A wider irrationality range for rational-base Lambert series},
+preprint, December 3, 2026.
+
+\bibitem{cook}
+W.~Cook, A rational-base region for Erd\H{o}s problem 1049.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-10-22-000039\&version=1}{Palomar entry PALOMAR-2026-10-22-000039}, 2026.
+
+\bibitem{niedzielski}
+S.~Niedzielski, Analytic and sieve number theory formalization.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013\&version=1}{Palomar entry PALOMAR-2026-12-15-000013}, 2026.
+
+\bibitem{erdos267}
+znhjsnb, A formalization of irrationality for Erd\H{o}s problem 267.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000040\&version=1}{Palomar entry PALOMAR-2026-12-14-000040}, 2026.
+
+\bibitem{periods}
+OpenAI, \emph{CurvePeriods.ApproximationAndSubspace}, Lean development, 2026.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean}{Source}.
+\end{thebibliography}
+\end{document}
+

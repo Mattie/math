@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript."
+title: "The irrationality exponent of the reciprocal Fibonacci constant is less than 2.761839125"
+type: article
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+license: MIT
+
