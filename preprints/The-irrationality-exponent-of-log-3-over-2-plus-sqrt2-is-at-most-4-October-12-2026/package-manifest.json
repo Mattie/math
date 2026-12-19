@@ -18,10 +18,6 @@
       "sha256": "3aeb5bfeaa588a4aae2800202604625af0b795505df493b38c167b6c01d2c63e",
       "bytes": 5333
     },
-    "README.md": {
-      "sha256": "798dd565d4ad6decd2bf14c668e70867a70b867c8a06d3e22eb18a4ec6741e4b",
-      "bytes": 9031
-    },
     "formalizations/AffineDenominators/DenominatorAffine/Arithmetic.lean": {
       "sha256": "242914827725f43a656faaf7867b7660716b7d3f5b11daf8f31e3db7d97df73f",
       "bytes": 1516
