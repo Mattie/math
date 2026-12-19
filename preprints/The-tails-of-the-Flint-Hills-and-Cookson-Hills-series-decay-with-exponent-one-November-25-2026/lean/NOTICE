@@ -1,0 +1,32 @@
+Original corollaries, proofs and packaging by Ryan Matthew Casper, 2026.
+The MIT license in LICENSE applies to original contributions.
+
+This distribution incorporates Lean sources from OpenAI math, Apache-2.0.
+https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean
+The included license is third-party/OpenAI/LICENSE.
+
+The project includes 950 modules from lean/OAI. The local PeriodLoop
+helper is separate.
+
+Of these upstream modules, 172 have been adapted for Lean and
+Mathlib 4.37.0, including inherited changes to imports, visibility,
+polynomial and derivative proofs. Changes also include updates to
+algebra maps, matrix operations, valuations and topology. The affected
+files carry adaptation notices. See third-party/OpenAI/CHANGES.txt.
+
+The exponent definitions in Challenge.lean and the selected definitions
+and lemmas in SmallDivisors/Approximation.lean and SmallDivisors/Spacing.lean
+are adapted under Apache-2.0 from the following sources in
+lean/OAI/NumberTheory/PiExponent at the same revision.
+
+    Statement.lean
+    Approximation/Exponent.lean
+    Analysis/FlintHills.lean
+    Analysis/DyadicSpacing.lean
+    Analysis/FiniteSpacing.lean
+
+OpenAI's curve-period approximation theorem supplies the estimate used
+for the powers of π. The rational-shift argument and the two tail proofs
+are original contributions.
+
+Mathlib and its dependencies retain their own licenses and credits.

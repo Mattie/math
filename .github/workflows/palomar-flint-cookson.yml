@@ -1,0 +1,19 @@
+name: Palomar full preflight for Flint Hills and Cookson Hills tails
+on:
+  push:
+    branches: [release/palomar-flint-cookson]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-flint-cookson'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@376657d4d8127a301358b3f10bbcf535307ef954
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 376657d4d8127a301358b3f10bbcf535307ef954
+      request_id: fh5d9421804d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/lean","comparator_config_path":"preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

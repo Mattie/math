@@ -1,0 +1,87 @@
+version: "v0.4"
+
+project:
+  name: "The tails of the Flint Hills and Cookson Hills series decay with exponent one"
+  description: >-
+    For irrational α of irrationality exponent two and every rational β,
+    the tail from N of n^(-s) |sin(π(nα − β))|^(-t) has exponent
+    max(1,t) − s whenever t > 0 and s > max(1,t). Taking α = 1/π,
+    s = 3 and t = 2 gives exponent −1 for Flint Hills at β = 0 and
+    Cookson Hills at β = 1/2. Each bound includes the cutoff N ≥ 1.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82"]
+
+sources:
+  - title: "The tails of the Flint Hills and Cookson Hills series decay with exponent one"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: formalizes
+    location: "Theorem 1 and Corollary 2, November 25, 2026. https://github.com/Mattie/math/blob/ed78fe95c726511b5b4f581e40cea9bd7495d8e7/preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/paper.pdf"
+    note: "PDF SHA-256 6667d384b3186761658ef034114752fe1a2d2fa12cc42b18d6d740a5df11b56e"
+  - title: "Arithmetic tensor geometry, periods and transcendence"
+    authors: ["OpenAI"]
+    type: other
+    relationship: adapts
+    id: "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md"
+    note: "The approximation theorem for irrational real curve periods supplies the exponent for 1/π."
+  - title: "The irrationality exponent of pi is 2"
+    authors: ["OpenAI"]
+    type: preprint
+    relationship: adapts
+    id: "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026"
+    note: "We retain the reduced-denominator definition and use the approximation and spacing lemmas."
+
+related_formalizations:
+  - id: "https://github.com/Mattie/math/tree/ed78fe95c726511b5b4f581e40cea9bd7495d8e7/formalizations/FlintCooksonHills"
+    relationship: builds-on
+    note: "Earlier Lean proof of these tail bounds. The present port uses the period theorem at power −1."
+  - id: "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/PiExponent/Statement.lean"
+    relationship: builds-on
+    note: "Source of the reduced-fraction exponent definitions in Challenge and SmallDivisors.Approximation."
+  - id: "https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean"
+    relationship: builds-on
+    note: "See NOTICE for the selected OpenAI sources and compatibility changes."
+  - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    relationship: builds-on
+
+status:
+  scope: >-
+    Each conclusion includes convergence from index one and two inequalities
+    for every integer cutoff N ≥ 1. For each ε > 0 both constants are positive
+    and uniform in N. The tail includes n = N. Both named results are unconditional.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: SmallDivisors.sine_hasTwoSidedTail_of_irrationalityExponent_eq_two, file: SmallDivisors/Tail.lean, comparator_config: comparator.json}
+    - {declaration: SmallDivisors.flint_hills_tail, file: SmallDivisors/Tail.lean, comparator_config: comparator.json}
+    - {declaration: SmallDivisors.cookson_hills_tail, file: SmallDivisors/Tail.lean, comparator_config: comparator.json}
+
+fidelity:
+  divergences: >-
+    The formalization spells out the two inequalities implicit in the
+    asymptotic exponent. The two corollaries use the period theorem at power
+    −1, which gives the required approximation bound for 1/π directly.
+
+alignment:
+  general: >-
+    TailExponent converts the hypothesis on reduced fractions to a power
+    lower bound on distance to the nearest integer. TailUpper and TailLower
+    estimate the distance series. TailTransfer compares it with the sine series.
+  corollaries: >-
+    PiPowers specializes the curve-period theorem. Frequent excludes
+    arbitrarily large denominators for every exponent above two. PiFrequency
+    supplies the uniform bound. Phase zero gives sine and phase 1/2 gives
+    negative cosine, whose square is the same as the square of cosine.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Astra and GPT-6 agents assisted with the mathematics, Lean proofs, port and verification."
+
+review:
+  status: "unchecked"
+  notes: "No independent human review is claimed."
