@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
+  description: >-
+    Read a binary word of length m low end first as a base-nine integer P.
+    At an interior cut in the cubic term of normalized powers of four, prescribe
+    the coefficient 8P with a small signed remainder. Ask whether all rows can
+    use only the digits 0 and 1 below the cut and for n more columns.
+    Every word works for seven rows and n positive. For eight rows at n ≥ 2m + 10,
+    three pattern types and their complements are forbidden in the word padded
+    by three zeros at each end. No bound on factor length suffices. For nine
+    rows at n ≥ 2m + 12, four length-five factors suffice. Both width bounds
+    are sharp, for m ≥ 2 and m ≥ 4 respectively.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT", "cs.FL"]
+  msc2020: ["11A63", "68Q45"]
+sources:
+  - title: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: formalizes
+    location: "Theorem 1 and the corollary on powers, ../paper.pdf, December 20, 2026."
+  - title: "Exact counts of ternary digit arrays in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: background
+    location: "Theorem 2 and Lemma 4, December 20, 2026."
+    note: "The interior criterion and realization are proved in the included Lean sources."
+  - title: "Intersections of multiplicative translates of 3-adic Cantor sets"
+    authors: ["William Abram", "Jeffrey C. Lagarias"]
+    type: paper
+    relationship: background
+    id: "https://arxiv.org/abs/1308.3133"
+    location: "Theorem 3.1 and Algorithm A, carry graphs for fixed multipliers."
+  - title: "Ternary expansions of powers of 2"
+    authors: ["Jeffrey C. Lagarias"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/jlms/jdn080"
+    location: "Section 3, the full period of powers of four."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    relationship: builds-on
+    note: "Finite sums, modular arithmetic, prime selection and finite fields."
+status:
+  scope: >-
+    There are J+1 rows U_j = (4^(e·3^j) − 1)/3^(a+j) with e positive and a = 1 + v₃(e).
+    The cut at 2a − 1 + p satisfies p+n ≤ a. With x equal to U_0 modulo 3^a,
+    require 8x³ ≡ 3^p·8P + S modulo 3^(p+n), where 3^(2J) |S| ≤ 3^p.
+    The exponent and low residue are existential. No condition is imposed on
+    digits above the interval.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: Erdos406Runs.Intervals.Paired.sevenRows, file: Classification.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Paired.eight, file: Classification.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Paired.nine, file: Classification.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Paired.sharpEight, file: Sharp.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Paired.sharpNine, file: Sharp.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Paired.unbounded, file: Sharp.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: >-
+    The seven-row statement represents a word by a function on the integers
+    that vanishes outside the word. The other statements use lists. The
+    unboundedness theorem tests each length at its threshold width. The
+    selected occurrence statements require existence of a power. The stronger
+    uniform construction in the paper uses the accompanying realization theorem.
+alignment:
+  general: >-
+    The three row counts specialize the classification to actual powers.
+    The predicate somewhere tests consecutive factors, and repeatBlock gives
+    the arbitrary number of repetitions in the eight-row obstruction.
+    Sharpness uses the passing words one column short and their zero extensions.
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Astra agents assisted substantially with mathematical development, Lean formalization, manuscript preparation and review."
+review:
+  status: "unchecked"
+  notes: "No human peer review is claimed."

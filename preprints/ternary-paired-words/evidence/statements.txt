@@ -1,0 +1,149 @@
+def Erdos406Runs.Intervals.CleanTo : ℕ → ℤ → Prop :=
+fun n z => Erdos406Runs.Witness.Word n (z % 3 ^ n)
+def Erdos406Runs.Intervals.Pattern : ℤ → ℤ → ℤ → ℕ → ℤ :=
+fun w y c j => w + Erdos406Runs.Witness.aa j * y + Erdos406Runs.Witness.cc j * c
+def Erdos406Runs.Intervals.Works : ℕ → ℕ → ℤ → Prop :=
+fun J n c => ∃ w y, ∀ j ≤ J, Erdos406Runs.Intervals.CleanTo n (Erdos406Runs.Intervals.Pattern w y c j)
+def Erdos406Runs.Intervals.Occurs : ℕ → ℕ → ℤ → Prop :=
+fun J n c =>
+  ∃ a p x e,
+    1 ≤ a ∧
+      p + n ≤ a ∧
+        Erdos406Runs.Intervals.AtPower a e x ∧
+          Erdos406Runs.Restart.Cut x.toNat (2 * J) p n c ∧
+            ∀ j ≤ J,
+              Erdos406Runs.Intervals.CleanTo (Erdos406Runs.Restart.height a + p + n) (Erdos406Runs.Witness.actual a e j)
+def Erdos406Runs.Intervals.AtPower : ℕ → ℕ → ℤ → Prop :=
+fun a e x => 0 < e ∧ Erdos406Runs.Witness.Layer a e ∧ Erdos406Runs.Witness.actual a e 0 % 3 ^ a = x
+def Erdos406Runs.Intervals.Paired.value : Erdos406Runs.Intervals.Paired.Bits → ℕ → ℤ :=
+fun f m => ∑ i ∈ Finset.range m, 9 ^ i * Erdos406Runs.Intervals.Paired.digit (f ↑i)
+def Erdos406Runs.Intervals.Paired.Padded : Erdos406Runs.Intervals.Paired.Bits → ℕ → Prop :=
+fun f m => ∀ (i : ℤ), i < 0 ∨ ↑m ≤ i → f i = false
+def Erdos406Runs.Intervals.Paired.coefficient : List Bool → ℤ :=
+fun x => List.brecOn x Erdos406Runs.Intervals.Paired.coefficient._f
+def Erdos406Runs.Intervals.Paired.forbidden7 : List Bool → Prop :=
+fun w =>
+  Erdos406Runs.Intervals.Paired.bit false
+      (Erdos406Runs.Intervals.Paired.bit false
+        (Erdos406Runs.Intervals.Paired.bit true
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false Erdos406Runs.Intervals.Paired.anyTail))))))
+      w ∨
+    Erdos406Runs.Intervals.Paired.bit false
+        (Erdos406Runs.Intervals.Paired.bit false
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit true
+                (Erdos406Runs.Intervals.Paired.bit true
+                  (Erdos406Runs.Intervals.Paired.bit false
+                    (Erdos406Runs.Intervals.Paired.bit false Erdos406Runs.Intervals.Paired.anyTail)))))))
+        w ∨
+      Erdos406Runs.Intervals.Paired.bit true
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit false
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false
+                  (Erdos406Runs.Intervals.Paired.bit true
+                    (Erdos406Runs.Intervals.Paired.bit true Erdos406Runs.Intervals.Paired.anyTail))))))
+          w ∨
+        Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false
+                  (Erdos406Runs.Intervals.Paired.bit false
+                    (Erdos406Runs.Intervals.Paired.bit false
+                      (Erdos406Runs.Intervals.Paired.bit true
+                        (Erdos406Runs.Intervals.Paired.bit true Erdos406Runs.Intervals.Paired.anyTail)))))))
+            w ∨
+          Erdos406Runs.Intervals.Paired.bit false
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false
+                  (Erdos406Runs.Intervals.Paired.bit true
+                    (Erdos406Runs.Intervals.Paired.bit true (Erdos406Runs.Intervals.Paired.loopTail false)))))
+              w ∨
+            Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit true
+                (Erdos406Runs.Intervals.Paired.bit true
+                  (Erdos406Runs.Intervals.Paired.bit false
+                    (Erdos406Runs.Intervals.Paired.bit false (Erdos406Runs.Intervals.Paired.loopTail true)))))
+              w
+def Erdos406Runs.Intervals.Paired.forbidden8 : List Bool → Prop :=
+fun w =>
+  Erdos406Runs.Intervals.Paired.bit false
+      (Erdos406Runs.Intervals.Paired.bit false
+        (Erdos406Runs.Intervals.Paired.bit false
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true Erdos406Runs.Intervals.Paired.anyTail))))
+      w ∨
+    Erdos406Runs.Intervals.Paired.bit false
+        (Erdos406Runs.Intervals.Paired.bit false
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit true Erdos406Runs.Intervals.Paired.anyTail))))
+        w ∨
+      Erdos406Runs.Intervals.Paired.bit true
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit true
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false Erdos406Runs.Intervals.Paired.anyTail))))
+          w ∨
+        Erdos406Runs.Intervals.Paired.bit true
+          (Erdos406Runs.Intervals.Paired.bit true
+            (Erdos406Runs.Intervals.Paired.bit false
+              (Erdos406Runs.Intervals.Paired.bit false
+                (Erdos406Runs.Intervals.Paired.bit false Erdos406Runs.Intervals.Paired.anyTail))))
+          w
+def Erdos406Runs.Intervals.Paired.loopTail : Bool → Erdos406Runs.Intervals.Paired.Test :=
+fun b w => ∃ n, Erdos406Runs.Intervals.Paired.repeatBlock b n w
+def Erdos406Runs.Intervals.Paired.somewhere : Erdos406Runs.Intervals.Paired.Test → Erdos406Runs.Intervals.Paired.Test :=
+fun P x => List.brecOn x (Erdos406Runs.Intervals.Paired.somewhere._f P)
+def Erdos406Runs.Intervals.Paired.paddedWord : List Bool → List Bool :=
+fun w => [false, false, false] ++ w ++ [false, false, false]
+structure Erdos406Runs.Witness.Word (n : ℕ) (w : ℤ) : Prop
+number of parameters: 2
+fields:
+  Erdos406Runs.Witness.Word.nonneg : 0 ≤ w
+  Erdos406Runs.Witness.Word.lt : w < 3 ^ n
+  Erdos406Runs.Witness.Word.clean : ∀ i < n, Erdos406Runs.Witness.bit w i ≤ 1
+constructor:
+  Erdos406Runs.Witness.Word.mk {n : ℕ} {w : ℤ} (nonneg : 0 ≤ w) (lt : w < 3 ^ n)
+    (clean : ∀ i < n, Erdos406Runs.Witness.bit w i ≤ 1) : Erdos406Runs.Witness.Word n w
+def Erdos406Runs.Witness.aa : ℕ → ℤ :=
+fun j => ↑(Erdos406Runs.FirstZeroLow.A j)
+def Erdos406Runs.Witness.cc : ℕ → ℤ :=
+fun j => Erdos406Runs.Restart.curve j
+def Erdos406Runs.Witness.actual : ℕ → ℕ → ℕ → ℤ :=
+fun a e j => ↑((4 ^ (e * 3 ^ j) - 1) / 3 ^ (a + j))
+def Erdos406Runs.Witness.Layer : ℕ → ℕ → Prop :=
+fun a e => 3 ^ (a - 1) ∣ e ∧ ¬3 ^ a ∣ e
+def Erdos406Runs.Restart.height : ℕ → ℕ :=
+fun a => a + (a - 1)
+def Erdos406Runs.Restart.Cut : ℕ → ℕ → ℕ → ℕ → ℤ → Prop :=
+fun x J v l c => ∃ S q, 8 * ↑x ^ 3 = 3 ^ v * c + S + 3 ^ (v + l) * q ∧ -3 ^ v ≤ 3 ^ J * S ∧ 3 ^ J * S ≤ 3 ^ v
+Erdos406Runs.Intervals.Paired.sevenRows {m n : ℕ} {f : Erdos406Runs.Intervals.Paired.Bits}
+  (hf : Erdos406Runs.Intervals.Paired.Padded f m) (hn : 0 < n) :
+  Erdos406Runs.Intervals.Occurs 6 n (8 * Erdos406Runs.Intervals.Paired.value f m)
+Erdos406Runs.Intervals.Paired.eight (w : List Bool) {n : ℕ} (hn : 2 * w.length + 10 ≤ n) :
+  Erdos406Runs.Intervals.Occurs 7 n (Erdos406Runs.Intervals.Paired.coefficient w) ↔
+    ¬Erdos406Runs.Intervals.Paired.somewhere Erdos406Runs.Intervals.Paired.forbidden7
+        (Erdos406Runs.Intervals.Paired.paddedWord w)
+Erdos406Runs.Intervals.Paired.nine (w : List Bool) {n : ℕ} (hn : 2 * w.length + 12 ≤ n) :
+  Erdos406Runs.Intervals.Occurs 8 n (Erdos406Runs.Intervals.Paired.coefficient w) ↔
+    ¬Erdos406Runs.Intervals.Paired.somewhere Erdos406Runs.Intervals.Paired.forbidden8
+        (Erdos406Runs.Intervals.Paired.paddedWord w)
+Erdos406Runs.Intervals.Paired.sharpEight (m : ℕ) (hm : 2 ≤ m) :
+  ∃ w,
+    w.length = m ∧
+      Erdos406Runs.Intervals.Occurs 7 (2 * m + 9) (Erdos406Runs.Intervals.Paired.coefficient w) ∧
+        ¬Erdos406Runs.Intervals.Occurs 7 (2 * m + 10) (Erdos406Runs.Intervals.Paired.coefficient w)
+Erdos406Runs.Intervals.Paired.sharpNine (m : ℕ) (hm : 4 ≤ m) :
+  ∃ w,
+    w.length = m ∧
+      Erdos406Runs.Intervals.Occurs 8 (2 * m + 11) (Erdos406Runs.Intervals.Paired.coefficient w) ∧
+        ¬Erdos406Runs.Intervals.Occurs 8 (2 * m + 12) (Erdos406Runs.Intervals.Paired.coefficient w)
+Erdos406Runs.Intervals.Paired.unbounded (k : ℕ) (F : List Bool → Prop) (bound : ∀ (x : List Bool), F x → x.length ≤ k) :
+  ¬∀ (w : List Bool),
+      Erdos406Runs.Intervals.Occurs 7 (2 * w.length + 10) (Erdos406Runs.Intervals.Paired.coefficient w) ↔
+        ∀ (x : List Bool), F x → ¬x <:+: Erdos406Runs.Intervals.Paired.paddedWord w

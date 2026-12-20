@@ -1,0 +1,19 @@
+name = "TernaryPairedWords"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+fixedToolchain = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Arithmetic", "Carry", "CarryWords", "Certificate", "Classification", "Closure7", "Closure8", "Copies", "Correct", "Digits", "FirstZeroLift", "FirstZeroLow", "FirstZeroPowers", "Forbidden", "Fourth", "GrowWord", "IntervalData", "IntervalLift", "Language", "LowCube", "MarkCluster", "MarkData", "MarkGroups", "MarkPairs", "MarkPlan", "MarkTriples", "Normalize", "PairFormula", "Prescribe", "RestartCarry", "RestartPowers", "RestartRows", "Scatter", "SevenWords", "Sharp", "Solution", "SquareWords", "TargetDigits", "ToRows", "TripleWords", "TupleSum", "Tuples", "Universal", "Words"]

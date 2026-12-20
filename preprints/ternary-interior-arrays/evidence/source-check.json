@@ -1,0 +1,257 @@
+{
+  "version": "Lean (version 4.37.0, x86_64-w64-windows-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "toolchain": "leanprover/lean4:v4.37.0",
+  "imports": [
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.Ring.Int",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Finset.Sum",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Int.ModEq",
+    "Mathlib.NumberTheory.Bertrand",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "policy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "sourceScan": "no flagged proof tokens found by the comment-stripping screen",
+  "controls": {
+    "auditGood": "accepted",
+    "auditHole": "forbidden axioms ['sorryAx']",
+    "auditForeign": "forbidden axioms ['auditForeign']"
+  },
+  "axiomAudit": {
+    "Erdos406Runs.Intervals.rectangles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.allArrays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.readThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.distinguish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.fixedCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.allCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos406Runs.Intervals.construct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "start": "2026-12-20T20:23:41.698138+00:00",
+  "end": "2026-12-20T20:48:33.764873+00:00",
+  "exit": 0,
+  "roots": [
+    "Solution"
+  ],
+  "endpoints": [
+    "Erdos406Runs.Intervals.rectangles",
+    "Erdos406Runs.Intervals.allArrays",
+    "Erdos406Runs.Intervals.readThree",
+    "Erdos406Runs.Intervals.distinguish",
+    "Erdos406Runs.Intervals.fixedCount",
+    "Erdos406Runs.Intervals.allCount",
+    "Erdos406Runs.Intervals.criterion",
+    "Erdos406Runs.Intervals.construct"
+  ],
+  "checkouts": {
+    "mathlib": {
+      "revision": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "trackedClean": true,
+      "library": true
+    },
+    "plausible": {
+      "revision": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "trackedClean": true,
+      "library": true
+    },
+    "LeanSearchClient": {
+      "revision": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "trackedClean": true,
+      "library": true
+    },
+    "importGraph": {
+      "revision": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "trackedClean": true,
+      "library": true
+    },
+    "proofwidgets": {
+      "revision": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+      "trackedClean": true,
+      "library": true
+    },
+    "aesop": {
+      "revision": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "trackedClean": true,
+      "library": true
+    },
+    "Qq": {
+      "revision": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "trackedClean": true,
+      "library": true
+    },
+    "batteries": {
+      "revision": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "trackedClean": true,
+      "library": true
+    },
+    "Cli": {
+      "revision": "34f029c3662d55f9d83b8231c636030769aaa555",
+      "trackedClean": true,
+      "library": false
+    }
+  },
+  "directImports": {
+    "Mathlib.Algebra.BigOperators.Ring.Finset": {
+      "source": "70538049941778a8a98076c1fe8b25451a2b4f513ab0ec8939e83c8ad48493af",
+      "object": "ae38d1a400031bae87bd890f6db65e7bd3fde51ed4ddf4c15ae2cf8e753b1184"
+    },
+    "Mathlib.Algebra.Field.ZMod": {
+      "source": "264fc8c90cb23af16f23cb8cfb9cf5cf3ca99dcaf30202886ef0f0b0ff07097d",
+      "object": "a33dea96789c023aa7fbcee49559f3709f77c0fb86a8114c5374cc98b5becbe1"
+    },
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset": {
+      "source": "392247bba212ce94faed9dfb6ff3752a8833f59e2443108e73ccb6616b8402ce",
+      "object": "1791addb835dc9ca6928b4436a8b5f2cbf16f69786e4e7cb11afa1e31042aeac"
+    },
+    "Mathlib.Algebra.Order.Ring.Int": {
+      "source": "550cfdab7323bb736ce5fcd36fba49d2d9b6c8fffaf35a4866c6843684617af5",
+      "object": "4cbf7a24b3a3959c4aa4d494e2a9c862fc5028af4523e14b9e7c13438581a923"
+    },
+    "Mathlib.Data.Finset.Max": {
+      "source": "e81ff221598678820ca75dcde087cfae9a2a5a25afde9ee3280d56fcb6d155d5",
+      "object": "bf5ef952b15622b15fc2c748494191201a160296c864d6aa78eebc46e2c6df86"
+    },
+    "Mathlib.Data.Finset.Prod": {
+      "source": "c3df22808e87973445184ba4983d96a217187410a4bae1769888929a6ec4b97c",
+      "object": "dbb69bb335124296698ebe16e9a94511811be915e3d0d22281bee2881c803f86"
+    },
+    "Mathlib.Data.Finset.Sum": {
+      "source": "9591770b2ab82c49a62fed71d5ee2e6e790312da89744dccbc512d6fe5ceb654",
+      "object": "080766bfb1d2b257ffa2de9a9d3c5776803ab10a75ba437b3b439f5ca0f7623d"
+    },
+    "Mathlib.Data.Fintype.BigOperators": {
+      "source": "31fa6b77fab29cbd8b8ca8682199898634a7ccc9dd21b3649bbde1c825fdee59",
+      "object": "74d1f3245787e7a9e1420fe0e4412e29855a62c77d8e820b3ea456ab6bf91857"
+    },
+    "Mathlib.Data.Int.ModEq": {
+      "source": "3712a091ed7125c98adfaeba003694b5cf2be56227591fd7449c6a7ecead859a",
+      "object": "b14c52064a6a7f183c02d30d2ef15dd389728444a27e2d4e942f066f438e175b"
+    },
+    "Mathlib.NumberTheory.Bertrand": {
+      "source": "1d9b6d24d593ae96d3191739d40c6dc40dd58eaf7760aebb17ae6470f6b4efd8",
+      "object": "ec4b84d6b28e4d99ea02804817a96b8e89639df0b59429e7df92bbea79b93735"
+    },
+    "Mathlib.SetTheory.Cardinal.Finite": {
+      "source": "3b222e29da8728e2392846a38053aff6bfd5316339ddfadacf82e78fff534d73",
+      "object": "0af664f7ee4d6b36bd78be48c470be02077d2d4d28f49a928d20549b38451ec2"
+    },
+    "Mathlib.Tactic.IntervalCases": {
+      "source": "6e0fe37eb8d6e43cd5014f6fafb0e46072a8d76104f53b8661d43e46d476bf68",
+      "object": "e44b2ba1645a1df8ea2e029a7d0e2b309cc3c380043a470446319d1f7a0a8f5b"
+    },
+    "Mathlib.Tactic.Linarith": {
+      "source": "6017b392d8c8314c5b772f6ac3b790499005b6eddd40b2235e5530ed01760141",
+      "object": "a6b89ed938bc03e5d8a771e83d48a395e678828699a1afc611834b91178949c7"
+    },
+    "Mathlib.Tactic.LinearCombination": {
+      "source": "d6ce1eafccc51d599e4be69be56df399b3d26828e6ead10d46f61fa08ea81543",
+      "object": "ba30589e729c20e77ba5bb1e5e33d4542039a3d5e8bc6cf97fbb52d75001c1ab"
+    },
+    "Mathlib.Tactic.NormNum": {
+      "source": "d863b7993c3c95dcc3daace61c93a09c8c48c42612c7566e4a2c8450d74ec249",
+      "object": "df00b5b28e65f38f05305518a1aebfffe0dba2b146ac2fa73ef0d0a105575cb4"
+    },
+    "Mathlib.Tactic.Positivity": {
+      "source": "a7ad130d0615583aff7acc8fe8a7d854dc5d28ac78a7e8cfcf924ef2b915f83d",
+      "object": "4cc033b5514dd15e0e82ad2f11061cfa9ef864f43808a3e3f6085af4cc178ce8"
+    },
+    "Mathlib.Tactic.Ring": {
+      "source": "05630c40b26094f475edef3fa05dd977b26072263199f0ebe0f2fd3c6c7b0580",
+      "object": "62dc8590f7131340d4247c9d6a8d2a01133a2a50bcdd2f1b4fb556c7ed1151c1"
+    }
+  },
+  "manifestSha256": "8517be70f97c45d055af48b8fec6dad889064cfc97a8f42a2ab37a5f0b31278e",
+  "sources": {
+    "Copies.lean": "3c99747a9e5d0c7e1ac11b10236e9dac406c2bb624b5df313a5c717d022469a1",
+    "Digits.lean": "eb477c7c46662fb9e35847324e267e86123df538a71ddd5c661ec55f6fa8e61a",
+    "FirstZeroLift.lean": "9220ce1e3fe567cb46a9a2f834ee9a87e7159649372004439055ba48f7c0ed33",
+    "FirstZeroLow.lean": "43169dd2c34914078ad426b0b38fa06c02bbed031084fa227bd25a2d4e451ca3",
+    "FirstZeroPowers.lean": "cbf25ebc88d54d3013f36bdbc5001b102d20699b3143077e1c20dd702cddc84b",
+    "Fourth.lean": "05ac5443682a1b2e58c7716ea19445dd8c173cbb0fd6dfffde408067aa197844",
+    "GrowWord.lean": "78bdf0d65b1dbbe20ad3824f55f4718e28f383c85a3ff4ebfc15943c77c99ef7",
+    "Guard.lean": "5bee7d05a2d7f4564be61d14ef8be7e44526a8387a284b6e9de373966d75aef6",
+    "IntervalData.lean": "2732dd215c64e1b776a847d00191dfddcf8ab098e5b7ca58dbde2bc5788cee41",
+    "IntervalLift.lean": "bcc5d1a4b450c4d728ccb64c5df636f2fb425146cc0e8f92c7eb986d6e7fd1ef",
+    "LowCube.lean": "b6f1c88a74c1b86ece3e12a129760586115c556039d95d06425a2bf48a416a08",
+    "MarkCluster.lean": "f8ab439b776e97dc39d9efdd9ae3cb7d0821e2d1af21375c8fa938406a234246",
+    "MarkData.lean": "f1ca61b45ee8695f2885688544b28eb1b5fbc131750708d9e781b156ba1465b4",
+    "MarkGroups.lean": "e08d60e0613edb4d8973b6407b2fe0136c48e99d4067be6cd96db32af2fe2611",
+    "MarkPairs.lean": "9debc3b4a46e0fdad02dd91c5c3413154d841cfee3450c68a3df5c47060bec61",
+    "MarkPlan.lean": "fba0b6470404dd73fbce0323b9315bdf27c6313126541e0358469b5dc325527d",
+    "MarkTriples.lean": "17e3542c9ac0528856a89f3dc4f06212463af11f9abe8a1fd0bc476976fa8e1c",
+    "NoWrap.lean": "1f56b8f7fe61c38481ba093b4f75cc5f3649ae04411fd2dddc031dffbdb0f97e",
+    "PairFormula.lean": "4bfd34d674acb8072fed3188ef8ad8d388ae94a8f8fcac9be569d9e3600d5bff",
+    "Prescribe.lean": "bad34c4e5d1f29a7f9992c8096961999b2376c2e4de1afbb5c1c4ca1882c5332",
+    "RectangleBijection.lean": "4666bbc2a5dd773d60dd7bc0641dedb183e739e026733ab7196687ba92a5c5a8",
+    "RectangleCode.lean": "d94e473ef081748ba16b8f4c8f7578949eaa002c9a9abdc05bd5d79db4907077",
+    "RectangleCount.lean": "dde40c87fd3f84bb5e9766671f3d687f6afc1e670b5fabf8e623bb687ff64c0e",
+    "Rectangles.lean": "4f4b344a2e63ec15168ff2a28bff696cefff3e25ff8c9cb9e436c2712e9ae3d9",
+    "Remainders.lean": "6f10a3ce6d6e95b5b98b58219061588bd24b10579658a4bcd037cb007c1b9c6d",
+    "RestartCarry.lean": "1d219a32628cd7eba7548df033e2b8d8742134ffe20f5e44c6114a00051adae3",
+    "RestartPowers.lean": "5a5529d02a49c969c1b4fdfffa5a7f4c483fce769c8eb5f2597a13206271b725",
+    "RestartRows.lean": "4e19c87fae8a9fb2e81346c5795e453f4ea2008794d9a9abadd08e1f62787002",
+    "Scatter.lean": "8c5df4c75f69e490485a55fcd1b889efe2b1d7d868371bce0182f0e0ce17f040",
+    "SevenWords.lean": "6e4a34557e9406056545e5a9a99e04de94c30fb23831940edf46441b68b11307",
+    "Solution.lean": "d0047c04eed77043546bef021c0cafe9820c10aaba3658bbf6aebb38ed764663",
+    "SquareWords.lean": "b0acd9ab4accd9f4259779332e526a8bc456378fb4ee37397f707cdbd272a08f",
+    "TargetDigits.lean": "6e77925ce8e2ad2b0369d576a64cc26dc9856d29196ece1934be214079e44066",
+    "TripleWords.lean": "ef1ef3233b31c9cbd71602f40de98a7593f6c145e47e7803d99edde86394e279",
+    "Tuples.lean": "1787c5238201531f769a8673053acdc403f7f9fdfff88b8ca9930530cf1853ab",
+    "TupleSum.lean": "ab1a62b6bbbefbacbb492cbb906c564a2cf3655b0272976ac2b2324e6361ffa6",
+    "Universal.lean": "e882a9acd9b8cd395aae96392c0ee8195a77f5c5c4b56a9e32446080f6068210",
+    "VisibleRule.lean": "f17f9ca909b11eeac389b9ad88222c343847d9bc2fb72fb762a0f7d576462174",
+    "Words.lean": "4835e15a59c3ce162e5f4f434fa656766e0f6ff22f038fd55be55faa7e81d8fc"
+  },
+  "specSha256": "71d2806b24930bc218347eb7cee4e2892375f05d4c61c76f72e4dce40410010f",
+  "checks": 46,
+  "compilerSha256": "3344f1fc9044e6aee31dc5c87ff70db0d342542979be41623f8266f5e4dea2b2",
+  "toolchainSha256": "85cc7eba2de46c988de5aba7bc70bc86fd66c3afd28092d3fa4c64f332a2bc5f",
+  "verifierSha256": "8ff156419350732d279dea53322b01e75bee02853c4f369739142ff111904f8a",
+  "statementsSha256": "4ec9370223b55f7f84861e3f45ca1bad5e8cde348ce342ba54d8044de42da6e1"
+}

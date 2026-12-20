@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,69,115}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Sharp width bounds for paired ternary coefficients in a chain of powers of four},
+ pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cc}[1]{\mathtt{#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pass}{\operatorname{pass}}
+\setlength{\emergencystretch}{1.2em}
+\title{Sharp width bounds for paired ternary coefficients\\in a chain of powers of four}
+\author{Ryan Matthew Casper}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s conjectured that every power of two greater than 256
+contains a 2 in its ternary expansion. We study the simultaneous
+omission of 2 in initial ternary segments of a power of four and
+its successive cubes. At an interior cut we impose a small signed
+remainder condition. When the width \(n\) is at least the number
+of cubings, our earlier work reduces the problem to a system
+of congruences in two unknowns. We solve this system for
+seven, eight and nine powers when the cubic coefficient modulo
+\(3^n\) is prescribed by a word of \(m\) ternary pairs
+\(\cc{00}\) or \(\cc{22}\). For seven powers every word is
+admissible at every positive width \(n\). For eight powers and
+\(n\ge2m+10\) we give an explicit family of forbidden factors
+and prove that no family of bounded lengths suffices. For nine powers and \(n\ge2m+12\) four factors
+of length five suffice. We test the binary word of pairs with
+three zeros at each end. The two width bounds are sharp for
+\(m\ge2\) and \(m\ge4\), respectively. We compare the simultaneous
+carries with partial matches of the forbidden factors.
+A Lean formalization proves the three criteria, both sharpness
+results and the unboundedness of the forbidden lengths at eight rows.
+\end{abstract}
+
+\section{Introduction and main result}
+
+In the problem of Erd\H{o}s \cite{Erdos,Lagarias} the restriction
+on the digit 2 applies to the entire expansion. We impose it on
+the first digits, starting at the units place, of each of
+\(4^e,4^{3e},\ldots,4^{3^Je}\). For \(n\ge J\ge3\), our earlier
+criterion \cite[Theorem 2]{arrays} reduces the existence of such
+segments under the remainder condition in Section~\ref{powers}
+to a system of digit restrictions in two unknowns. We determine which coefficients with
+ternary digits in pairs \(\cc{00}\) or \(\cc{22}\) allow all
+\(J+1\) rows to omit 2.
+
+Let \(f=f_0\cdots f_{m-1}\) be a binary word, with the least
+significant letter first. Put
+\[
+ P=P(f)=\sum_{i=0}^{m-1}9^i f_i,\qquad
+ A_j=\frac{3^j-1}{2},\qquad C_j=\frac{A_j(A_j-1)}4 .
+\]
+Since \(A_j\) is 0 or 1 modulo 4, \(C_j\) is integral.
+The letter \(f_i\) gives the pair of digits \(2f_i,2f_i\) in
+positions \(2i,2i+1\) of \(8P\). Call an integer \emph{clean at
+width \(n\)} if its least nonnegative residue modulo \(3^n\)
+uses only 0 and 1. We say that \(f\) is \emph{admissible} at
+width \(n\) for \(J+1\) rows if there are integers \(w,y\) such that
+\begin{equation}\label{rows}
+          w+A_jy+8C_jP\qquad(0\le j\le J)
+\end{equation}
+are all clean at width \(n\). The pairs occur in the coefficient
+\(8P\), whereas the restriction on the digit 2 applies to the
+rows. Under the remainder condition in Section~\ref{powers}, every
+admissible word at the widths below occurs for arbitrarily large
+exponents \(e\). The higher digits are unrestricted.
+
+\newpage
+\begin{theorem}\label{main}
+For seven rows every word is admissible at every positive width.
+For eight or nine rows let \(n\ge 2m+2J-4\). Then \(f\) is
+admissible if and only if \(\cc{000}f\cc{000}\) contains none of the following
+factors for its row count, nor their bitwise complements.
+\[
+\begin{array}{cl}
+\toprule
+\text{Rows}&\text{Forbidden factors up to complementation}\\
+\midrule
+8 & \cc{0011100},\quad\cc{00111100},\quad
+       \cc{00011}(\cc{0011})^h\cc{000}\quad(h\ge0)\\
+9 & \cc{00011},\quad\cc{00111}\\
+\bottomrule
+\end{array}
+\]
+The width bound is sharp for every \(m\ge2\) at eight rows and
+every \(m\ge4\) at nine. At eight rows no bound on the length of
+the forbidden factors will suffice.
+\end{theorem}
+
+A factor is a consecutive subword. For example, the word
+\(\cc{11}\) is inadmissible for eight rows at width 14.
+The three zeros at each end give the forbidden factor with
+\(h=0\). More generally, \(\cc{11}(\cc{0011})^h\) is
+inadmissible at the stated widths for every \(h\ge0\), although
+prefixing \(\cc{100}\) or appending \(\cc{001}\) makes it
+admissible at all sufficiently large widths. We use these two
+extensions to prove the assertion about unbounded length.
+
+For nine rows the condition has a simple description in terms
+of runs. Whenever adjacent runs in the padded word both have
+length at least two, each must have length exactly two. Any
+excess gives one of the four forbidden factors. In either
+classification three zeros at each end suffice, since none of
+the factors begins or ends with more than three zeros.
+
+Abram and Lagarias \cite[Theorem 3.1 and Algorithm A]{AL}
+construct digit graphs for fixed multipliers in the 3-adic
+Cantor set. In \eqref{rows} the coefficient varies with \(f\)
+and the same \(w,y\) must serve all rows. We use the first two
+rows to determine the possible carries in the remaining rows.
+
+\section{An integer construction for seven rows}
+
+Extend \(f_i\) by zero to all integers \(i\) outside \([0,m)\).
+For \(a,b,c,d=f_i,f_{i-1},f_{i-2},f_{i-3}\), respectively, set
+\[
+  g_{2i}=(a\land c)\lor(b\land d),\qquad
+  g_{2i+1}=(a\mathbin{\mathrm{xor}}c)\lor(a\land b\land c\land d).
+\]
+Write \(G=\sum_{t\ge0}3^tg_t\) and take \(y=4P-G\). Since
+\(A_{j+1}-A_j=3^j\) and \(C_{j+1}-C_j=3^j A_j\), the difference
+from row \(j\) to row \(j+1\) is
+\[
+ 3^j(y+8A_jP)=4\cdot9^jP-3^jG
+    =\sum_{t\ge0}3^t\big(f_{\fl{t/2}-j}-g_{t-j}\big).
+\]
+The factor \(4=1+3\) repeats each bit of \(P\) in two
+consecutive ternary positions.
+
+For fixed \(t\), the nonzero terms among the six differences
+\(f_{\fl{t/2}-j}-g_{t-j}\), \(0\le j\le5\), alternate in sign.
+Translation of the indices reduces the verification to \(t=0,1\).
+The following calculation covers both parities.
+\begin{verbatim}
+for each of the 128 choices for f[0], f[-1], ..., f[-6]:
+    for t in [0,1]:
+        last = 0
+        for j in [0,1,2,3,4,5]:
+            r = f[-j] - g[t-j]
+            if r != 0:
+                assert r != last
+                last = r
+\end{verbatim}
+The least subscript in \(g_{t-j}\) is
+\(\fl{(t-j)/2}-3\ge-6\), so these are all the cases.
+We choose the digit of \(w\) in column \(t\) to be 1 if the
+first nonzero change is negative, and 0 otherwise. Alternation
+keeps each entry in \(\{0,1\}\). Only finitely many columns
+have a nonzero change, so the construction gives seven clean
+integers before reduction modulo \(3^n\).
+
+\section{An exact carry test}
+
+The first two rows of \eqref{rows} are \(w\) and \(v=w+y\).
+We use \(w,v\) as the independent variables. Choosing their
+digits \(u,v'\in\{0,1\}\) in one column fixes the signed digit
+\(v'-u\) of the common slope \(y\). Thus each column requires
+only four choices, independently of the number of rows.
+
+For \(2\le j\le J\) start a signed carry \(t_j\) at zero. With
+\(c\) the current ternary digit of \(8P\), divide
+\begin{equation}\label{step}
+  t_j+u+A_j(v'-u)+C_j c=3t'_j+r_j,\qquad 0\le r_j<3 .
+\end{equation}
+Discard the choice if any \(r_j=2\). Keep every other vector \(t'\).
+
+\begin{lemma}\label{carry}
+After \(n\) digits the set of vectors is nonempty if and only if
+\eqref{rows} is possible at width \(n\).
+\end{lemma}
+\begin{proof}
+After \(i\) digits write \(w_i,v_i,c_i\) for the integers formed
+from the digits read so far, and \(R_{j,i}\) for the digits emitted
+in row \(j\). Starting with all four integers zero, \eqref{step}
+gives by induction
+\[
+      w_i+A_j(v_i-w_i)+C_jc_i=R_{j,i}+3^it_j .
+\]
+Any surviving path gives the required residues, with \(y=v_n-w_n\).
+Conversely, given a solution, use the first \(n\) digits of its first
+two rows. The displayed identity forces the emitted digits to agree
+with the solution in every other row. None of these choices can be
+discarded. The carry at the far end is unrestricted since we are
+taking residues.
+\end{proof}
+
+The use of the first two rows also simplifies the terminal condition.
+A difference between
+consecutive rows has a factor \(3^j\), so its digits start \(j\)
+places late and fewer of them are visible as \(j\) increases.
+Equation~\eqref{step} reads the rows in the same column throughout,
+including the last column.
+
+\section{Equivalence of the carry and factor tests}\label{checks}
+
+One letter \(b\) applies \eqref{step} twice with \(c=2b\), each time
+taking the union over the four digit choices. Denote this operation
+on a set \(S\) of carry vectors by \(D_b(S)\). A zero letter thus
+allows two further columns, even when we have read all the pairs.
+
+The infinite family at eight rows requires only finitely many
+partial matches. After \(\cc{00011}\), each copy of \(\cc{0011}\)
+leaves the same possible continuations. We therefore record
+\(\cc{000110011}\) as \(\cc{00011}\), and similarly for the
+complement.
+
+Let \(q\) be the set of active proper prefixes of the fixed
+forbidden words and, at eight rows, of the terminal word
+\(\cc{00011000}\) and the loop \(\cc{000110011}\). We include
+the complements throughout. Initially only the empty prefix is
+active. We extend each active prefix by the next bit. A completed
+fixed or terminal word gives permanent failure. Otherwise we
+replace a completed loop by its first five bits, retain all other
+extensions that are proper prefixes and add the empty prefix
+to account for overlapping matches. Write \(F_b(q)\) for this
+update and \(\pass(q)\) for the condition that three further zeros
+cause no failure.
+
+The three zeros at each end test for forbidden factors. On the
+carry side the \(m\) letters account for \(2m\) columns, so
+\(J-2\) further zero pairs give width \(2m+2J-4\).
+We form the closure of the initial pair \((S,q)\) under the two
+maps \((D_b,F_b)\), \(b=0,1\). Initially \(S\) consists of the
+zero vector and \(q\) is obtained by reading three zeros from
+the empty match. The calculation verifies two identities at
+each reachable pair.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{verbatim}
+seen = {initial pair}
+todo = [initial pair]
+while todo is nonempty:
+    remove (S,q) from todo
+    T = S
+    repeat J-2 times: T = D_0(T)
+    assert (T is nonempty) == pass(q)
+    assert pass(F_0(q)) == pass(q)
+    for b in [0,1]:
+        p = (D_b(S), F_b(q))
+        if p not in seen: add p to seen and to todo
+\end{verbatim}
+\end{minipage}
+\par\smallskip
+The middle column of the table counts
+individual carry vectors in the union of the sets at letter
+boundaries.
+\[
+ \begin{array}{ccc}
+ \toprule
+ J&\text{Carry vectors}&\text{Ordered pairs}\\
+ \midrule
+ 7&1930&236\\
+ 8&4602&258\\
+ \bottomrule
+ \end{array}
+\]
+For the computation with nonnegative integers we store \(t_j+A_j\) in place of \(t_j\). Add
+\(u+(2-u+v')A_j+C_jc\) to this stored value. Division by three
+gives the same remainder and the new stored value \(t'_j+A_j\).
+
+By induction on \(m\), the pair reached after reading \(f\) belongs
+to this finite closure. The first check and Lemma~\ref{carry} give
+the claimed equivalence at \(n=2m+2J-4\). Appending any number of
+zero letters leaves \(P\) unchanged, and by the second check it
+leaves the verdict unchanged. Thus we have the same answer at
+every larger width of the same parity. Cleanliness persists on
+truncation, which settles the odd widths between them as well.
+
+\section{Sharpness and forbidden factors}
+
+The following words are admissible one column below the bounds
+in Theorem~\ref{main} and inadmissible at the bounds.
+\[
+\begin{array}{crrrr}
+\toprule
+ J & f & n & w & y\\
+\midrule
+ 7 & \cc{11}   & 13 & 9558 & -779\\
+ 8 & \cc{1011} & 19 & 7164639 & -196529\\
+\bottomrule
+\end{array}
+\]
+For the positive assertion substitute \(P=10\) and \(P=811\), respectively,
+in \eqref{rows} and divide each residue repeatedly by 3. All
+remainders are 0 or 1. The first padded word fails the \(h=0\)
+test and the second contains \(\cc{11000}\). Prepending \(k\)
+zeros multiplies \(P\) by \(9^k\). Multiplying \(w,y\) by the same
+factor supplies the witnesses at width \(n+2k\). The offending
+factors are still present. This proves sharpness for the asserted
+ranges of \(m\).
+
+For eight rows let \(B_h=\cc{11}(\cc{0011})^h\). The padded
+word is itself forbidden, whereas the two extensions
+\[
+                \cc{100}B_h,\qquad B_h\cc{001}
+\]
+are admissible. Indeed, all their internal runs have length at most
+two, and the singleton 1 at one end separates the adjacent pair
+from the padding. No factor with three ones occurs. Every run of three or more
+zeros lies at an end, and the long family requires three zeros
+at both ends of its string of pairs.
+Every factor of the padded \(B_h\) of length at most \(|B_h|+5\)
+misses at least one of the six padding bits. If it misses a left
+bit, it occurs in the padded \(\cc{100}B_h\), and if it misses a
+right bit, it occurs in the padded \(B_h\cc{001}\). Given any
+proposed bound, choose \(h\) large enough and use a common width
+large enough for all three words. No forbidden factor of that
+bounded length can distinguish \(B_h\) from both admissible extensions.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Realization by powers of four}\label{powers}
+
+For a positive exponent \(e\), put
+\[
+ a=1+v_3(e),\qquad U_j=\frac{4^{e3^j}-1}{3^{a+j}},
+ \qquad x=U_0\bmod 3^a .
+\]
+The normalization removes the units digit and the zeros that
+follow it. The quantities \(U_j\) are integers by lifting the
+exponent. Number positions from zero. We prescribe the coefficient
+at a cut \(p\ge0\) by requiring
+\begin{equation}\label{cut}
+  8x^3=S+3^p(8P)+3^{p+n}z,\qquad
+  3^{2J}|S|\le 3^p,\qquad p+n\le a,
+  \qquad S,z\in\Z .
+\end{equation}
+The interval in \(U_j\) starts at \(2a-1+p\).
+
+\begin{corollary}
+At the widths of Theorem~\ref{main}, \(f\) is admissible if
+and only if there are \(e,p\) satisfying \eqref{cut} for which every
+\(U_j\), \(0\le j\le J\), is clean at width \(2a-1+p+n\).
+For fixed \(J,n\) a common \(a,p\) works for all admissible words.
+The first residue \(x\) can depend on the coefficient. For each
+admissible word the exponent can be taken arbitrarily large.
+\end{corollary}
+\begin{proof}
+Apply our interior realization theorem \cite[Theorem 2 and
+Lemma 4 with \(\ell=0\)]{arrays} with coefficient \(8P\). It supplies
+a common \(a,p\), and for each coefficient one \(x\) giving every
+prescription \eqref{rows} in the indicated interval, with all
+preceding digits clean. For \(n\ge J\) the converse gives some
+clean prescription whenever the powers are clean to the stated
+width. For seven rows and \(n<J\), the construction alone suffices
+since every word is admissible.
+\end{proof}
+
+The corollary concerns the first \(2a-1+p+n\) digits of each
+\(U_j\). The digits above this interval are unrestricted.
+
+\paragraph{Acknowledgment.}
+OpenAI Astra agents assisted substantially with mathematical
+development, Lean formalization, manuscript preparation, and review.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AL}
+W.~Abram and J.~C.~Lagarias,
+\emph{Intersections of multiplicative translates of 3-adic Cantor sets},
+\href{https://arxiv.org/abs/1308.3133}{arXiv:1308.3133} (2013).
+\bibitem{arrays}
+R.~M.~Casper, \emph{Exact counts of ternary digit arrays in a chain of powers of four},
+preprint (2026).
+\bibitem{Erdos}
+P.~Erd\H{o}s and R.~L.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique \textbf{28},
+Universit\'e de Gen\`eve, Geneva, 1980.
+\bibitem{Lagarias}
+J.~C.~Lagarias, \emph{Ternary expansions of powers of 2},
+J.~Lond.~Math.~Soc. (2) \textbf{79} (2009), 562--588.
+\href{https://doi.org/10.1112/jlms/jdn080}{doi:10.1112/jlms/jdn080}.
+\end{thebibliography}
+\end{document}

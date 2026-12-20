@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos406Runs.Intervals.rectangles",
+    "Erdos406Runs.Intervals.allArrays",
+    "Erdos406Runs.Intervals.readThree",
+    "Erdos406Runs.Intervals.distinguish",
+    "Erdos406Runs.Intervals.fixedCount",
+    "Erdos406Runs.Intervals.allCount",
+    "Erdos406Runs.Intervals.criterion",
+    "Erdos406Runs.Intervals.construct"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

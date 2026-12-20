@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: "Exact counts of ternary digit arrays in a chain of powers of four"
+  description: >-
+    After removing the units digit and subsequent low zeros from powers of four
+    related by J successive cubings, read n ternary digits in each row.
+    At a cut inside the cubic term with a small signed remainder, require all
+    earlier digits to be zero or one. For J ≥ 3 and n ≥ 1 the arrays are
+    characterized by an adjacent pair of residues for the adjusted differences.
+    There are 3^(2n)(2^J − 1) arrays per coefficient and 3^(3n−1)(2^J − 1)
+    in all. Three rows determine the coefficient modulo 3^(n−1).
+    One valuation and cut suffice, with one low residue chosen per coefficient.
+    For n ≥ J ≥ 3 a two-parameter condition characterizes the existence of an
+    array containing no digit 2.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B13"]
+sources:
+  - title: "Exact counts of ternary digit arrays in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: preprint
+    relationship: formalizes
+    location: "Theorems 1 and 2 and Lemma 4 in ../paper.pdf, December 20, 2026."
+  - title: "Ternary expansions of powers of 2"
+    authors: ["Jeffrey C. Lagarias"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/jlms/jdn080"
+    location: "Section 3, period argument."
+  - title: "Repunit Coordinates for the Erdős Ternary-Digit Problem"
+    authors: ["Michael A. Idowu"]
+    type: preprint
+    relationship: background
+    id: "https://arxiv.org/abs/2610.03789"
+    location: "Theorem 4.3, exponent classes for prescribed suffixes."
+  - title: "Construction of B_h[g] sets in product of groups"
+    authors: ["D. Ruiz", "C. Trujillo"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.15446/recolma.v50n2.62208"
+    note: "Power sums in a finite field distinguish four-term sums of marks."
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    relationship: builds-on
+    note: "Prime selection, finite fields, modular arithmetic and finite cardinalities."
+status:
+  scope: >-
+    The input powers have exponent e times 3^j with e positive and 0 ≤ j ≤ J.
+    For a = 1 + v₃(e), a cut at 2a − 1 + p requires p + n ≤ a and
+    8x³ ≡ S + 3^p c modulo 3^(p+n), with 3^(2J) |S| ≤ 3^p and x the first
+    normalized row modulo 3^a. Existence ranges over x, while realization fixes
+    x after choosing c. No conclusion concerns the entire ternary expansion.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: Erdos406Runs.Intervals.rectangles, file: Rectangles.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.allArrays, file: Rectangles.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.readThree, file: Rectangles.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.distinguish, file: Rectangles.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.fixedCount, file: RectangleCount.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.allCount, file: RectangleCount.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.criterion, file: Universal.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.construct, file: Universal.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: >-
+    The recurrence uses integer representatives, with the actual counted rows
+    in Fin (3^n). The coefficient functions are defined by differences.
+    The clean criterion in Lean compares adjacent rows at increasing positions.
+    The paper instead deduces necessity from the visible recurrence.
+alignment:
+  general: >-
+    Rectangles and RectangleCount give Theorem 1. Universal gives Theorem 2 and
+    Lemma 4. The realization direction also works for fewer than three cubings,
+    and readThree needs only two transitions once the recurrence is assumed.
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI Astra agents assisted substantially with mathematical development, Lean formalization, manuscript preparation and review."
+review:
+  status: "unchecked"
+  notes: "No human peer review is claimed."

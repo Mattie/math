@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos406Runs.Intervals.Paired.sevenRows",
+    "Erdos406Runs.Intervals.Paired.eight",
+    "Erdos406Runs.Intervals.Paired.nine",
+    "Erdos406Runs.Intervals.Paired.sharpEight",
+    "Erdos406Runs.Intervals.Paired.sharpNine",
+    "Erdos406Runs.Intervals.Paired.unbounded"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

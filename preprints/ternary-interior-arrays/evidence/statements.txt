@@ -1,0 +1,107 @@
+def Erdos406Runs.Intervals.CleanTo : ℕ → ℤ → Prop :=
+fun n z => Erdos406Runs.Witness.Word n (z % 3 ^ n)
+def Erdos406Runs.Intervals.Visible : ℕ → ℕ → ℤ → ℤ → Prop :=
+fun h n z w => Erdos406Runs.Intervals.CleanTo h z ∧ z / 3 ^ h ≡ w [ZMOD 3 ^ n]
+def Erdos406Runs.Intervals.AtPower : ℕ → ℕ → ℤ → Prop :=
+fun a e x => 0 < e ∧ Erdos406Runs.Witness.Layer a e ∧ Erdos406Runs.Witness.actual a e 0 % 3 ^ a = x
+def Erdos406Runs.Intervals.Pattern : ℤ → ℤ → ℤ → ℕ → ℤ :=
+fun w y c j => w + Erdos406Runs.Witness.aa j * y + Erdos406Runs.Witness.cc j * c
+def Erdos406Runs.Intervals.Realizes : ℕ → ℕ → ℕ → ℕ → ℤ → ℤ → Prop :=
+fun a p J n x c =>
+  ∀ (w y : ℤ) (limit depth : ℕ),
+    ∃ e > limit,
+      Erdos406Runs.Intervals.AtPower a e x ∧
+        (Erdos406Runs.Intervals.CleanTo n w →
+            Erdos406Runs.Intervals.CleanTo depth (Erdos406Runs.Witness.actual a e 0)) ∧
+          ∀ j ≤ J,
+            Erdos406Runs.Intervals.Visible (Erdos406Runs.Restart.height a + p) n (Erdos406Runs.Witness.actual a e j)
+              (Erdos406Runs.Intervals.Pattern w y c j)
+def Erdos406Runs.Intervals.First : ℕ → ℤ → Prop :=
+fun a x => 20 ≤ a ∧ Erdos406Runs.Witness.Word a x ∧ x % 3 = 1 ∧ ∃ t, a = 3 * t + 2 ∧ 3 ^ t ≤ x ∧ x < 3 ^ (t + 1)
+def Erdos406Runs.Intervals.Interior : ℕ → ℕ → ℕ → ℕ → ℤ → ℤ → Prop :=
+fun a p J n x c => Erdos406Runs.Intervals.First a x ∧ p + n ≤ a ∧ Erdos406Runs.Restart.Cut x.toNat (2 * J) p n c
+def Erdos406Runs.Intervals.Works : ℕ → ℕ → ℤ → Prop :=
+fun J n c => ∃ w y, ∀ j ≤ J, Erdos406Runs.Intervals.CleanTo n (Erdos406Runs.Intervals.Pattern w y c j)
+def Erdos406Runs.Intervals.Occurs : ℕ → ℕ → ℤ → Prop :=
+fun J n c =>
+  ∃ a p x e,
+    1 ≤ a ∧
+      p + n ≤ a ∧
+        Erdos406Runs.Intervals.AtPower a e x ∧
+          Erdos406Runs.Restart.Cut x.toNat (2 * J) p n c ∧
+            ∀ j ≤ J,
+              Erdos406Runs.Intervals.CleanTo (Erdos406Runs.Restart.height a + p + n) (Erdos406Runs.Witness.actual a e j)
+def Erdos406Runs.Intervals.Shape : ℕ → ℕ → ℤ → (ℕ → ℤ) → Prop :=
+fun J n c W =>
+  ∃ d b, ∀ j < J, (0 ≤ b j ∧ b j ≤ 1) ∧ W (j + 1) - 3 * W j ≡ d + b j + Erdos406Runs.Intervals.slope j * c [ZMOD 3 ^ n]
+def Erdos406Runs.Intervals.HasArray : ℕ → ℕ → ℤ → (ℕ → ℤ) → Prop :=
+fun J n c W =>
+  ∃ a p x e,
+    1 ≤ a ∧
+      p + n ≤ a ∧
+        Erdos406Runs.Intervals.AtPower a e x ∧
+          Erdos406Runs.Restart.Cut x.toNat (2 * J) p n c ∧
+            ∀ j ≤ J,
+              Erdos406Runs.Intervals.Visible (Erdos406Runs.Restart.height a + p) n (Erdos406Runs.Witness.actual a e j)
+                (W j)
+@[reducible] def Erdos406Runs.Intervals.Fixed : ℕ → ℕ → ℤ → Type :=
+fun J n c => { w // Erdos406Runs.Intervals.HasArray J n c (Erdos406Runs.Intervals.row w) }
+@[reducible] def Erdos406Runs.Intervals.All : ℕ → ℕ → Type :=
+fun J n => { w // ∃ c, Erdos406Runs.Intervals.HasArray J n c (Erdos406Runs.Intervals.row w) }
+def Erdos406Runs.Intervals.row : {J n : ℕ} → Erdos406Runs.Intervals.ArrayWords J n → ℕ → ℤ :=
+fun {J n} W j => if h : j < J + 1 then ↑↑(W ⟨j, h⟩) else 0
+structure Erdos406Runs.Witness.Word (n : ℕ) (w : ℤ) : Prop
+number of parameters: 2
+fields:
+  Erdos406Runs.Witness.Word.nonneg : 0 ≤ w
+  Erdos406Runs.Witness.Word.lt : w < 3 ^ n
+  Erdos406Runs.Witness.Word.clean : ∀ i < n, Erdos406Runs.Witness.bit w i ≤ 1
+constructor:
+  Erdos406Runs.Witness.Word.mk {n : ℕ} {w : ℤ} (nonneg : 0 ≤ w) (lt : w < 3 ^ n)
+    (clean : ∀ i < n, Erdos406Runs.Witness.bit w i ≤ 1) : Erdos406Runs.Witness.Word n w
+def Erdos406Runs.Witness.aa : ℕ → ℤ :=
+fun j => ↑(Erdos406Runs.FirstZeroLow.A j)
+def Erdos406Runs.Witness.cc : ℕ → ℤ :=
+fun j => Erdos406Runs.Restart.curve j
+def Erdos406Runs.Witness.actual : ℕ → ℕ → ℕ → ℤ :=
+fun a e j => ↑((4 ^ (e * 3 ^ j) - 1) / 3 ^ (a + j))
+def Erdos406Runs.Witness.Layer : ℕ → ℕ → Prop :=
+fun a e => 3 ^ (a - 1) ∣ e ∧ ¬3 ^ a ∣ e
+def Erdos406Runs.Restart.height : ℕ → ℕ :=
+fun a => a + (a - 1)
+def Erdos406Runs.Restart.Cut : ℕ → ℕ → ℕ → ℕ → ℤ → Prop :=
+fun x J v l c => ∃ S q, 8 * ↑x ^ 3 = 3 ^ v * c + S + 3 ^ (v + l) * q ∧ -3 ^ v ≤ 3 ^ J * S ∧ 3 ^ J * S ≤ 3 ^ v
+Erdos406Runs.Intervals.rectangles {J n : ℕ} {c : ℤ} {W : ℕ → ℤ} (hj : 3 ≤ J) (hn : 0 < n) :
+  Erdos406Runs.Intervals.HasArray J n c W ↔ Erdos406Runs.Intervals.Shape J n c W
+Erdos406Runs.Intervals.allArrays {n : ℕ} (hn : 0 < n) (J : ℕ) :
+  ∃ a p,
+    a ≤ 9900 * (n + 3 * J + 6) * (208 * n) ^ 4 + 2 ∧
+      ∀ (c : ℤ),
+        ∃ x,
+          Erdos406Runs.Intervals.Interior a p J n x c ∧
+            ∀ (W : ℕ → ℤ),
+              Erdos406Runs.Intervals.Shape J n c W →
+                ∀ (N : ℕ),
+                  ∃ e > N,
+                    Erdos406Runs.Intervals.AtPower a e x ∧
+                      ∀ j ≤ J,
+                        Erdos406Runs.Intervals.Visible (Erdos406Runs.Restart.height a + p) n
+                          (Erdos406Runs.Witness.actual a e j) (W j)
+Erdos406Runs.Intervals.readThree {J n : ℕ} {c c' : ℤ} {W V : ℕ → ℤ} (hj : 2 ≤ J) (hn : 0 < n)
+  (h : Erdos406Runs.Intervals.Shape J n c W) (k : Erdos406Runs.Intervals.Shape J n c' V)
+  (eq : ∀ j ≤ 2, W j ≡ V j [ZMOD 3 ^ n]) : c ≡ c' [ZMOD 3 ^ (n - 1)]
+Erdos406Runs.Intervals.distinguish {J n : ℕ} {c c' : ℤ} {W : ℕ → ℤ} (hj : 3 ≤ J) (hn : 0 < n)
+  (h : Erdos406Runs.Intervals.HasArray J n c W) : Erdos406Runs.Intervals.HasArray J n c' W ↔ c ≡ c' [ZMOD 3 ^ (n - 1)]
+Erdos406Runs.Intervals.fixedCount {J n : ℕ} (hj : 3 ≤ J) (hn : 0 < n) (c : ℤ) :
+  Nat.card (Erdos406Runs.Intervals.Fixed J n c) = 3 ^ (2 * n) * (2 ^ J - 1)
+Erdos406Runs.Intervals.allCount {J n : ℕ} (hj : 3 ≤ J) (hn : 0 < n) :
+  Nat.card (Erdos406Runs.Intervals.All J n) = 3 ^ (3 * n - 1) * (2 ^ J - 1)
+Erdos406Runs.Intervals.criterion {J n : ℕ} {c : ℤ} (hj : 3 ≤ J) (hn : J ≤ n) :
+  Erdos406Runs.Intervals.Occurs J n c ↔ Erdos406Runs.Intervals.Works J n c
+Erdos406Runs.Intervals.construct {n : ℕ} (hn : 0 < n) (J l : ℕ) :
+  ∃ a p,
+    a ≤ 9900 * Erdos406Runs.Intervals.span J (l + n) * (208 * n) ^ 4 + 2 ∧
+      ∀ (c : ℤ),
+        ∃ x,
+          Erdos406Runs.Intervals.Interior a p J (l + n) x (3 ^ l * c) ∧
+            Erdos406Runs.Intervals.Realizes a p J (l + n) x (3 ^ l * c)

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint."
+title: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
+type: software
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+license: MIT
+preferred-citation:
+  type: article
+  title: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  year: 2026
+  month: 12
+  notes: "Preprint, December 20, 2026."
+

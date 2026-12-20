@@ -1,0 +1,5 @@
+Seven rows: all 256 columns pass
+8 rows: 11 works at width 13 and fails the padded test
+8 rows: 1930 carries, 236 pairs, both checks pass
+9 rows: 1011 works at width 19 and fails the padded test
+9 rows: 4602 carries, 258 pairs, both checks pass

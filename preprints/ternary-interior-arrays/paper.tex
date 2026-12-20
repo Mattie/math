@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{22,69,115}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Exact counts of ternary digit arrays in a chain of powers of four},pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\res}[2]{[#1]_{#2}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]
+\title{Exact counts of ternary digit arrays in a chain of powers of four}
+\author{Ryan Matthew Casper}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Erd\H{o}s conjectured that every power of two greater than 256
+contains a 2 in its ternary expansion. We count arrays of \(n\)
+aligned ternary columns in \(4^e,4^{3e},\ldots,4^{3^Je}\) after
+removing the units digit and the zeros immediately above it in
+each row. We require the lower columns to omit 2 and impose a
+small remainder condition at an interior cut in the cubic term.
+For \(J\ge3\) and \(n\ge1\) we obtain exactly \(3^{2n}(2^J-1)\)
+arrays for each prescribed cubic coefficient \(c\) and
+\(3^{3n-1}(2^J-1)\) in all. The first three rows determine
+\(c\) modulo \(3^{n-1}\). We construct the coefficient by
+prescribing equal sums of triples of digit positions. For
+\(n\ge J\ge3\) we also characterize the coefficients admitting
+an array with no 2. A Lean formalization proves the realization
+theorem, both counts and the criterion.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Every finite ternary word with units digit 1 occurs as a suffix of
+infinitely many powers of four. Indeed, 4 has order \(3^{k-1}\)
+modulo \(3^k\) for \(k\ge1\). Prescribing digits in a power and its
+successive cubes imposes additional restrictions. We determine
+these restrictions at the interior cuts specified below when all
+digits below the block omit 2.
+
+The question of Erd\H{o}s concerns the entire ternary expansion
+of a single power of two \cite{EG,Lagarias}. We consider the
+powers \(4^{e3^j}\) for \(0\le j\le J\), aligning the rows after
+removing the units digit and the zeros immediately above it.
+For a positive integer \(e\), put \(a=1+v_3(e)\), and write
+\[
+ U_j=\frac{4^{e3^j}-1}{3^{a+j}},\qquad x=\res{U_0}{a},
+ \qquad \res{z}{m}=z\bmod 3^m\in[0,3^m).
+\]
+Since \(v_3(4^e-1)=a\),
+each \(U_j\) is a unit at 3. We number the columns of the \(U_j\)
+from zero at the units digit. A word is \emph{clean} if its digits
+are 0 or 1. Thus cleanliness below column \(h\) means that
+\(\res{U_j}{h}\) is clean, and says nothing about column \(h\).
+
+The terms of degrees two and three in the cubing expansion start at
+columns \(a\) and \(2a-1\), respectively. We work at a cut
+\(h=2a-1+p\), where \(p\ge0\) and \(p+n\le a\). We require
+\begin{equation}\label{cut}
+ 8x^3=S+3^pc+3^{p+n}z_*,\qquad 3^{2J}|S|\le3^p
+ \qquad(S,z_*\in\Z).
+\end{equation}
+We read \(c\) modulo \(3^n\). The bound on \(S\) separates the
+contribution of \(c\) from the carry into the interval. The last
+column is \(h+n-1\le3a-2\). We say that an array \(W=(W_0,\ldots,W_J)\) of
+\(n\)-digit words \emph{occurs for \(c\)} if there are \(e,p\) as
+above satisfying \eqref{cut} such that every row is clean below \(h\)
+and
+\[
+ W_j=\res{\fl{U_j/3^h}}{n}\qquad(0\le j\le J).
+\]
+Leading zeros count as digits. The words \(W_j\) may contain 2.
+
+\begin{theorem}\label{arrays}
+Let \(J\ge3\) and \(n\ge1\). Put \(D_j=3(9^j-1)/8\).
+An array occurs for \(c\) if and only if some \(d\in\Z\) and
+\(b_0,\ldots,b_{J-1}\in\{0,1\}\) satisfy
+\begin{equation}\label{rule}
+ W_{j+1}-3W_j\equiv d+b_j+D_jc\pmod {3^n}\qquad(0\le j<J).
+\end{equation}
+The counts for one \(c\) and for the union over all \(c\) are
+respectively
+\[
+             3^{2n}(2^J-1)\qquad\text{and}\qquad
+             3^{3n-1}(2^J-1).
+\]
+The first three words determine \(c\bmod 3^{n-1}\). Two coefficients
+give the same arrays if they agree to that precision, and disjoint
+sets of arrays otherwise.
+
+One choice of \(a,p\) works for all coefficients, with
+\(a\le9900(n+3J+6)(208n)^4+2\).
+For each coefficient we can fix one \(x\) and realize every array
+in \eqref{rule} with arbitrarily large exponents.
+\end{theorem}
+
+For \(J=3\) and \(n=1\), precisely 63 of the 81 arrays occur.
+In this case \(W_1,W_2,W_3\) lie in a single pair of consecutive
+residues modulo 3. The 18 excluded arrays use all three residues
+in these positions. The count is independent of \(c\), and at
+width one the set of arrays is also independent of \(c\).
+
+For five isolated ones below a run of ones we obtained the
+consecutive pair rule and the first count under the hypotheses
+of \cite[Theorem 2, part 2]{pattern}. Here the differences
+\(W_{j+1}-3W_j-D_jc\) lie in a consecutive pair for every prescribed
+\(c\). We also count the union over \(c\).
+
+For the existence of a clean array we can eliminate the \(J\)
+bits in \eqref{rule}. Put
+\[
+ q_j=3^j,\qquad A_j=(q_j-1)/2,\qquad C_j=A_j(A_j-1)/4.
+\]
+The last expression is integral since \(A_j\) is 0 or 1 modulo 4.
+
+\begin{theorem}\label{clean}
+Let \(n\ge J\ge3\). There exists a clean array occurring for \(c\) if and only if
+there are integers \(w,y\) for which the words
+\begin{equation}\label{pattern}
+             \res{w+A_jy+C_jc}{n}\qquad(0\le j\le J)
+\end{equation}
+are all clean.
+\end{theorem}
+
+Thus for each \(c\) we can vary only the higher digits of \(U_0\)
+to realize every admissible array.
+
+The period argument of Lagarias~\cite[\S3]{Lagarias}, also given
+in repunit coordinates by Idowu~\cite[Theorem 4.3]{Idowu}, reduces
+the construction to prescribing a single residue. The main
+difficulty is to keep the lower digits of all its successive cubes
+free of 2. In our earlier constructions \cite{witness,corners} we
+separated sums of digit positions to prevent carries. Here we
+use two triples with the same sum for each digit 2 in the
+least nonnegative solution of \(8P\equiv c\bmod 3^n\).
+
+\section{The recurrence for successive powers}
+
+Put \(B_j=A_j(q_j-2)=A_j+8C_j\). Starting with \(U_0=U\),
+the normalized cubing rule gives
+\[
+ U_{j+1}=U_j+3^{a+j}U_j^2+3^{2a+2j-1}U_j^3 .
+\]
+It follows by induction that
+\begin{equation}\label{exp}
+ U_j\equiv U+3^a A_j U^2+3^{2a-1}B_j U^3\pmod {3^{3a-1}}.
+\end{equation}
+Indeed the increments of the two coefficients are \(q_j\) and
+\(6q_j A_j+q_j^2\), respectively. All further terms vanish at
+the stated precision, including when \(a=1\).
+
+Write \(P_0=3^h\). Since \(A_{j+1}-3A_j=1\) and
+\(C_{j+1}-3C_j=D_j\), subtracting the case \(j=0\) gives
+\begin{equation}\label{shift}
+ U_{j+1}-3U_j\equiv U_1-3U_0+D_j(3^{2a-1}S+P_0c)
+                         \pmod {P_0\,3^n}.
+\end{equation}
+We used \(U^3\equiv x^3\bmod 3^a\) and \(p+n\le a\).
+
+Let \(r_j=\res{U_j}{h}/P_0\), and put
+\(b_j=\fl{3r_j}\), \(v_j=3r_j-b_j\), \(E_j=r_{j+1}-v_j\).
+The digits below the cut are clean, so \(b_j\in\{0,1\}\) and
+\(0\le r_j,v_j<1/2\). Reducing \eqref{shift} modulo \(P_0\) shows
+that \(E_j\) represents \(E_0+D_j S/3^p\) modulo 1 in
+\((-1/2,1/2)\).
+
+We adapt the carry argument of \cite[\S4.1]{pattern} to the
+signed remainder \(S\).
+\begin{lemma}\label{nowrap}
+For \(0\le j<J\) we have \(E_j=E_0+D_j S/3^p\).
+\end{lemma}
+\begin{proof}
+The corrections \(D_jS/3^p\) have one sign and are nondecreasing
+in absolute value. Each has absolute value less than \(1/24\) by \eqref{cut}.
+Suppose \(S\ge0\) and \(E_0+D_jS/3^p>1/2\) for some \(j\).
+Then \(E_0>11/24\), so \(r_1>11/24\), \(v_1>9/24\) and
+\(E_1<3/24\). Consequently we must already have subtracted 1
+at the first correction. This gives \(E_1<-11/24\), so
+\(r_2<1/24\) and \(E_2>-3/24\). But the second correction must
+also require subtracting 1, giving \(E_2<-11/24\).
+
+If \(S<0\) and \(E_0+D_jS/3^p<-1/2\), then \(E_0<-11/24\),
+\(r_1<1/24\) and \(E_1>-3/24\). Hence 1 was added at the
+first correction, giving \(E_1>11/24\). Now \(r_2>11/24\)
+and \(E_2<3/24\), whereas adding 1 again gives \(E_2>11/24\).
+Both arguments use \(J\ge3\).
+\end{proof}
+
+Substitute \(r_{j+1}-3r_j=E_j-b_j\) in \eqref{shift} and divide
+by \(P_0\). We obtain \eqref{rule} with
+\(d=W_1-3W_0-b_0\). This proves necessity in Theorem~\ref{arrays}.
+
+\subsection*{Reduction to two parameters}
+We proved necessity in Theorem~\ref{clean} under the weaker
+bound \(3^J|S|\le3^p\) in \cite[Lemma 2]{corners}. Here we deduce
+it from \eqref{rule}.
+Suppose all the \(W_j\) are clean and \(n\ge J\).
+Put \(w=W_0,\ y=W_1-W_0\) and let \(T_j\) be the words
+in \eqref{pattern}. Their recurrence has \(b_0\) in place of every
+\(b_j\) in \eqref{rule}. Thus
+\[
+ T_j-W_j\equiv F_j=\sum_{i=0}^{j-1}3^{j-1-i}(b_0-b_i)
+                  \pmod {3^n}.
+\]
+For \(j\ge1\), \(|F_j|\le(3^{j-1}-1)/2\) since the first term
+vanishes. Also \(T_j\equiv T_{j-1}\bmod 3^{j-1}\) since the
+increments of \(A_{j-1},C_{j-1}\) are \(3^{j-1}\) and
+\(3^{j-1}A_{j-1}\).
+
+We have \(T_0=W_0\). Suppose inductively that \(T_{j-1}\) is clean. The low \(j-1\) digits of
+\(T_{j-1}\) and \(W_j\) therefore represent integers between
+0 and \((3^{j-1}-1)/2\). Their difference is congruent to \(F_j\)
+modulo \(3^{j-1}\), so it equals \(F_j\). Adding \(F_j\) to
+\(W_j\) simply replaces these low digits by those of \(T_{j-1}\).
+This proves cleanliness of \(T_j\) and necessity in Theorem~\ref{clean}.
+
+\section{Prescribing the coefficient}
+
+We give the construction with room for \(\ell\) extra digits below
+the desired interval. We will use \(\ell=0\) for Theorem~\ref{clean}
+and \(\ell=J\) for Theorem~\ref{arrays}.
+\begin{lemma}\label{construct}
+Let \(n\ge1,\ J,\ell\ge0\), \(N=n+\ell\) and \(c'=3^\ell c\).
+There are \(a,p_0\) independent of \(c\) with \(p_0+N\le a\) and
+\[
+                    a\le9900(N+2J+6)(208n)^4+2
+\]
+such that for each \(c\) one clean \(x\) satisfies \eqref{cut}
+at \(p_0,N,c'\) and realizes all the words
+\(\res{w+A_j y+C_j c'}{N}\) simultaneously in rows \(0\le j\le J\)
+for every choice of \(w,y\). More precisely, for each choice there are
+arbitrarily large \(e\) with \(1+v_3(e)=a,\ \res{U_0}{a}=x\) and
+these words at \(2a-1+p_0\), with all earlier digits clean.
+If \(\res{w}{N}\) is clean we may also require row zero to be clean
+below any prescribed finite column.
+\end{lemma}
+
+The proof has three parts. We prescribe the coefficient \(c'\)
+by means of triples of digit positions in \(x\). These triples
+also contribute \(3P'\) to the coefficient of \(A_j\), where
+\(8P'\equiv c'\bmod 3^N\). We adjust this coefficient to \(y\)
+by writing \((y-3P')/2\) modulo \(3^N\) as a sum of two clean
+words and arranging for both to contribute at the same position.
+Finally we insert \(w\) directly in the cubic block.
+
+\subsection*{Separation of the digit positions}
+Choose \(0\le P<3^n\) with \(8P\equiv c\bmod 3^n\), and write
+\(P'=3^\ell P=\sum_{i=1}^m3^{d_i}\) by listing each position
+as often as its ternary digit. Thus \(m\le2n,\ 0\le d_i<N\).
+We construct \(m\) triples \((u_i,u_i,v_i)\) with
+\(2u_i+v_i=M+d_i\). Each digit 2 of \(P'\) thus requires two
+distinct triples with the same sum.
+
+Put \(L=N+2J+6,\ H=3L\). By Bertrand's postulate choose a prime
+\(2n+24<\lambda\le 2(2n+24)\). Take
+\[
+ t_i=\sum_{\nu=1}^4(4\lambda)^{\nu-1}(i^\nu\bmod\lambda)
+       \quad(0\le i\le2n),\qquad G=H(4\lambda)^4 .
+\]
+These are the power sum marks for a \(B_4\) set
+\cite[Theorem 2.1]{RT}. Four summands give no carry in base \(4\lambda\).
+Newton's identities in the prime field recover the multiset of
+indices from its four power sums. Padding with \(t_0=0\) gives
+uniqueness for shorter sums of any one length as well.
+
+Set \(M=100G,\ s=55G,\ t=75G,\ p_0=M+1\), and let
+\[
+ u_i=Ht_i,\quad v_i=M-2u_i+d_i\quad(1\le i\le m),\quad
+ E=\{0,u_1,\dots,u_m\},\quad I=E\cup\{s,t,v_1,\dots,v_m\}.
+\]
+We have \(0<u_i<G\) and \(98G<v_i<100G\). The following table
+locates the sums of marks in units of \(G\). In the last row we
+keep only starts below \(M\).
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Sums & Locations divided by \(G\)\\
+\midrule
+Pairs & \([0,2),[55,56),[75,76),(98,101),\{110,130,150\},\)\\
+& \((153,155),(173,175),(196,200)\)\\
+Triples through \(M+N\) & \([0,3),[55,57),[75,77),(98,102)\)\\
+\(I+\{M-s,M-t\}\) & \([25,26),[45,46),\{80\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+We verify the separation within each group. For pairs with one
+\(v_i\) and one \(u\in E\), equality before adding the \(d_i\)
+would give \(u+2u_j=u'+2u_i\). Uniqueness forces \(i=j,\ u=u'\).
+For two \(v\)'s use uniqueness of \(u_i+u_j\). The unperturbed
+separations are at least \(H\) and \(2H\), respectively, and the
+losses are at most \(N-1\) and \(2(N-1)\). The other pair groups
+are translates of separated marks or sums in \(E\). Thus distinct
+unordered pairs are at least \(L\) apart, allowing repetitions
+within a pair.
+
+For triples it remains to consider \(u+u'+v_i\), \(u,u'\in E\).
+A coincidence before adding the offsets gives
+\[
+               u+u'+2u_j=\widetilde u+\widetilde u'+2u_i.
+\]
+For \(i\ne j\), uniqueness forces \(u=u'=u_i\) and
+\(\widetilde u=\widetilde u'=u_j\). For \(i=j\) the free pairs
+are equal. Exactly the prescribed triples fall in \([M,M+N]\).
+Indeed a positive unperturbed offset is at least \(H\) and the
+perturbation is nonnegative. A negative offset after perturbation
+is at most \(-H+(N-1)<-L\). Two marks outside \(E\) already sum
+to at least \(110G\). All lower triples are separated from each
+other and from \(M\) by at least \(L\).
+
+The two starts \(M-s,M-t\) miss every pair by at least \(L\).
+Their translates in the last row of the table are separated by
+at least \(L\) and miss every lower triple by at least \(L\).
+Of the translates starting at or above \(M\), exactly two start
+at \(M\). All others start above \(M+N\).
+
+\subsection*{The first two blocks}
+Put \(k=800G,\ r=300G+1,\ a=3(k+r)-1,\ K=3^k,\ R=A_r\).
+Then \(p_0+N\le a\) and \(a=3300G+2\) has the asserted bound since
+\(4\lambda\le208n\). Write
+\begin{align*}
+ b&=\sum_{i\in I}3^i,\qquad \beta=\sum_{i\in E}3^i,\qquad x=b+KR,\\
+ R_2&=\sum_{\substack{i,j\in I\\ i<j}}3^{i+j},\qquad
+ R_3=\sum_{\substack{i,j,l\in I\\i<j<l,\ i+j+l<M}}3^{i+j+l}.
+\end{align*}
+In particular \(x\equiv1\bmod3\), and its leading digit is at
+\(k+r-1=(a-2)/3\).
+
+In \(8b^3\) the prescribed triples contribute
+\(24\sum_i3^{M+d_i}=3^{p_0}8P'\).
+All higher terms vanish modulo \(3^{p_0+N}\), as do the terms of
+\(8x^3-8b^3\). The lower terms total less than
+\(48\sum_{i=0}^{M-L}3^i<72\cdot3^{M-L}<3^{p_0-2J}\).
+This proves \eqref{cut} for \(c'\) before we choose \(w,y\).
+
+Take \(0\le w<3^N\) and solve \(2D\equiv y-3P'\bmod 3^N\)
+with \(0\le D<3^N\). Split \(D=D_s+D_t\) digit by digit into
+two clean words, putting a 1 in both words wherever \(D\) has a 2.
+Set
+\[
+ L_1=3^{M-s}D_s+3^{M-t}D_t,\qquad
+ L_0=\beta L_1+3^{M-t+s}D_t .
+\]
+The last row of the table gives
+\(bL_1\equiv L_0+3^M D\bmod 3^{M+N}\).
+Choose
+\begin{align*}
+ Z&=R_2+L_1+K A_J b+K^2(R^2-1)/2,\\
+ z&=3R_3+3L_0+3^{p_0}w,\qquad
+ U=x+3^a Z+3^{2a-1}z .
+\end{align*}
+We first apply the cubing recurrence to \(1+3^aU\).
+By \eqref{exp} the
+block of \(a-1\) digits following \(x\) comes from
+\[
+ Z+A_jx^2
+ =R_2+A_jb^2+L_1
+ +K\big((A_J-A_j)b+3^rA_j b\big)
+ +K^2\big(q_j(R^2-1)/2+A_j\big).
+\]
+At a repeated mark the first two terms contribute \(A_j\), a run of
+\(j\) ones. At a pair of distinct marks they contribute \(1+2A_j=q_j\).
+The spacing leaves both words of \(L_1\) free. In the term with
+\(K\) each mark contributes runs in the relative intervals
+\([j,J)\) and \([r,r+j)\). These two groups are disjoint since
+all marks are below \(100G\). Finally, as \(r\) is odd,
+\[
+          (R^2-1)/2=(3^r+1)(3^r-3)/8
+                    =(3^r+1)\,3\sum_{i=0}^{(r-3)/2}9^i .
+\]
+Its two alternating words, shifted by \(j\), start after the run
+\(A_j\). The three groups of terms beginning at \(1,K,K^2\) fit
+separately since \(200G+N+J+1<k\), \(100G+r+J<k\), and
+\(2k+2r+J<a-1\). The whole block is clean and no carry leaves it.
+
+\subsection*{The cubic block}
+Substituting \(U\) in \eqref{exp} gives the cubic block
+\[
+              z+6A_j b(R_2+L_1)+B_j b^3
+                         \pmod {3^{p_0+N}} .
+\]
+Indeed \(K\) vanishes at this precision. Write \(q=q_j\).
+For a triple below \(M\) the coefficient in
+\(3R_3+6A_j bR_2+B_j b^3\) depends only on the number of
+distinct marks. In increasing order of that number the coefficients are
+\[
+ B_j,\qquad 3B_j+6A_j=3qA_j,\qquad
+             6B_j+18A_j+3=3q^2 .
+\]
+All are clean since \(B_0=0\) and \(B_j=1+3^{j+1}A_{j-1}\)
+for \(j>0\). They use at most \(2J+2\) places.
+The translated words from \(3L_0+6A_j bL_1\) below \(M\)
+are just \(3qL_0\) there, using at most \(N+J+1\) places
+per translate. The spacing by \(L\) keeps these words and the
+lower triples disjoint and below \(M\).
+
+Each prescribed triple contributes \(3qA_j\cdot3^{M+d_i}\).
+The two translates
+at \(M\) supply \(6A_jD\) there. Thus the word starting at
+\(p_0=M+1\) is congruent to
+\[
+ w+qA_jP'+2A_jD\equiv w+A_jy+C_j c'\pmod {3^N},
+\]
+since \(qA_j=3A_j+8C_j\). The contributions at \(M\) are
+divisible by \(3^{M+1}\), so the digit at \(M\) is zero.
+
+\subsection*{Realization by powers of four}
+Choose \(m_0\ge 2a-1+p_0+N\) as large as desired.
+The identity \(v_3(4^e-1)=1+v_3(e)\) follows by cubing and by
+the geometric sum for an exponent prime to 3. Thus 4 has order
+\(3^{a+m_0-1}\) modulo \(3^{a+m_0}\), the number of residues
+congruent to 1 modulo 3. There are arbitrarily large \(e\) with
+\(4^e\equiv1+3^aU\bmod 3^{a+m_0}\). These exponents have the
+required valuation since \(U\equiv1\bmod3\). Each cubing gains
+one digit of agreement, so the normalized rows agree to \(m_0\)
+places. If \(w\) is clean then \(U\) is clean even beyond the
+interval, where its digits are zero. This proves Lemma~\ref{construct}.
+With \(\ell=0\) we obtain the remaining implication of
+Theorem~\ref{clean}.
+
+\section{Realization and enumeration of the arrays}
+
+Apply Lemma~\ref{construct} with \(\ell=J\) and move the cut to
+\(p=p_0+J\). The term \(3^{p_0}c'\) is \(3^pc\), the same \(S\)
+still satisfies \eqref{cut}, and \(p+n=p_0+N\).
+Given \eqref{rule}, put
+\[
+ \gamma=\sum_{j=0}^{J-1}3^{J-1-j}b_j,\qquad
+ w=\gamma+3^JW_0,\qquad y=2\gamma+3^J(d+2W_0).
+\]
+The lemma gives, modulo \(3^{J+n}\),
+\[
+ 3^j\gamma+3^J\big(W_0+A_j(d+2W_0)+C_jc\big).
+\]
+The first \(J\) digits of this word are clean. After dropping them,
+the resulting words start at \(W_0\) and obey \eqref{rule}, since
+\[
+ \fl{3^{j+1}\gamma/3^J}-3\fl{3^j\gamma/3^J}=b_j .
+\]
+They are exactly the desired \(W_j\). The same \(x\) works for
+all choices of the array at this coefficient.
+
+To count the arrays, put \(m_1=3^n\) and
+\(\Delta_j=W_{j+1}-3W_j\).
+For fixed \(c\), the string of residues \(\Delta_j-D_jc\)
+is either constant or uses both members of a consecutive pair.
+There are \(m_1\) constant strings. Each nonconstant string identifies
+its pair and its orientation uniquely since \(m_1\ge3\).
+This gives \(m_1(2^J-2)\) more. With \(m_1\) choices for \(W_0\)
+we obtain the first count.
+
+Finally \(\Delta_1-\Delta_0\equiv b_1-b_0+3c\bmod 3^n\).
+Reduction modulo 3 determines the integer \(b_1-b_0\) in
+\(\{-1,0,1\}\). Subtracting it determines \(c\bmod 3^{n-1}\).
+Conversely every \(D_j\) is divisible by 3, so the most significant
+digit of the \(n\)-digit representative of \(c\) cannot affect \eqref{rule}. Multiplying the first count
+by \(3^{n-1}\) completes the proof of Theorem~\ref{arrays}.
+
+\paragraph{Formalization and acknowledgments.}
+The accompanying Lean formalization proves both theorems and
+Lemma~\ref{construct}. For the necessity in Theorem~\ref{clean}
+it compares consecutive rows at increasing cut positions directly.
+The argument here deduces the same conclusion from \eqref{rule}.
+OpenAI~Astra agents assisted substantially with mathematical
+development, Lean formalization, manuscript preparation, and review.
+
+\begin{thebibliography}{9}
+\bibitem{witness} R.~M.~Casper,
+\emph{A lower bound for locating a ternary 2 in seven powers of four},
+unpublished manuscript, 2026.
+\bibitem{pattern} R.~M.~Casper,
+\emph{How many ternary digits detect a 2 under repeated cubing?},
+unpublished manuscript, 2026.
+\bibitem{corners} R.~M.~Casper,
+\emph{Sharp bounds for ternary digit changes in a chain of powers of four},
+unpublished manuscript, 2026.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique \textbf{28},
+Universit\'e de Gen\`eve, Geneva, 1980.
+\bibitem{Idowu} M.~A.~Idowu,
+\emph{Repunit coordinates for the Erd\H{o}s ternary-digit problem},
+\href{https://arxiv.org/abs/2610.03789}{arXiv:2610.03789}, 2026.
+\bibitem{Lagarias} J.~C.~Lagarias, \emph{Ternary expansions of powers of 2},
+J.~Lond.~Math.~Soc. (2) \textbf{79} (2009), 562--588.
+\href{https://doi.org/10.1112/jlms/jdn080}{doi:10.1112/jlms/jdn080}.
+\bibitem{RT} D.~Ruiz and C.~Trujillo, \emph{Construction of \(B_h[g]\)
+sets in product of groups}, Rev.~Colombiana Mat. \textbf{50} (2016),
+165--174.
+\href{https://doi.org/10.15446/recolma.v50n2.62208}{doi:10.15446/recolma.v50n2.62208}.
+\end{thebibliography}
+\end{document}
