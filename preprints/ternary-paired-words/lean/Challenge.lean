@@ -16,32 +16,24 @@ digits below the cut and the following n columns to use only 0 and 1.
 
 set_option autoImplicit false
 
-namespace Erdos406Runs.FirstZeroLow
-
-def A (j : Nat) := (3 ^ j - 1) / 2
-
-end Erdos406Runs.FirstZeroLow
-
+-- The low digit and carry definitions use the power instance from Init.
+section
+attribute [local instance high] instPowNat
 namespace Erdos406Runs.Restart
-open Erdos406Runs.FirstZeroLow
-
-/-- The coefficient A(j) · (A(j) − 1) / 4, given by its successive differences. -/
-def curve : Nat → Int
-  | 0 => 0
-  | i+1 => curve i + 3^i*A i
 
 def height (a : Nat) := a+(a-1)
 
 /-- Signed remainder in the cubic term. The statements use J here equal to
 twice the number of cubings. -/
 def Cut (x J v l : Nat) (c : Int) : Prop :=
-  ∃ S q : Int, 8*(x:Int)^3 = 3^v*c + S + 3^(v+l)*q ∧
+  ∃ S q : Int, 8*(x:Int)^(3:Nat) = 3^v*c + S + 3^(v+l)*q ∧
     -(3:Int)^v ≤ 3^J*S ∧ 3^J*S ≤ 3^v
 
 end Erdos406Runs.Restart
+end
 
 namespace Erdos406Runs.Witness
-open Erdos406Runs.FirstZeroLow
+
 
 def bit (w : ℤ) (i : ℕ) : ℤ := w / 3^i % 3
 
@@ -50,8 +42,6 @@ structure Word (n : ℕ) (w : ℤ) : Prop where
   lt : w < 3^n
   clean : ∀ i < n, bit w i ≤ 1
 
-def aa (j : ℕ) : ℤ := A j
-def cc (j : ℕ) := Erdos406Runs.Restart.curve j
 def actual (a e j : ℕ) : ℤ := (((4^(e*3^j)-1) / 3^(a+j) : ℕ) : ℤ)
 def Layer (a e : ℕ) : Prop := 3^(a-1) ∣ e ∧ ¬ 3^a ∣ e
 
@@ -90,6 +80,8 @@ def paddedWord (w : List Bool) : List Bool :=
 /-- A test on the unread suffix. The bit operation consumes one letter. -/
 abbrev Test := List Bool → Prop
 
+-- Keep the pattern matchers separate from the coefficient recursion, as in Forbidden.
+set_option bootstrap.genMatcherCode false
 def bit (b : Bool) (P : Test) : Test
   | [] => False
   | a :: w => a = b ∧ P w

@@ -12,7 +12,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
-      request_id: '60b497a5fd03'
+      request_id: 'a32a63ea3ce3'
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"preprints/ternary-interior-arrays/lean","comparator_config_path":"preprints/ternary-interior-arrays/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

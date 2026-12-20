@@ -109,7 +109,7 @@
     "Cli": "34f029c3662d55f9d83b8231c636030769aaa555"
   },
   "project": {
-    "Challenge.lean": "c1eef9db8774ddad28488719b56d53e9442125c407580da007f658a19f23594d",
+    "Challenge.lean": "97370127f26c25de221c5e6cb62b70510f44323f4fc3cc0010be939550f232aa",
     "lakefile.toml": "96ba21cab9ea7aa1a92eb1757b5d7a514df7731736ea66c58839d3c8c6570005",
     "lake-manifest.json": "671ec8f45a303bb13d447f5da7ebae1cf4b4a728a72626742ed3aa6d648ea8cd",
     "comparator.json": "0011b40b845c2ee84305f9fd9f820e53e7d8386292604092cb15dac080f84897",

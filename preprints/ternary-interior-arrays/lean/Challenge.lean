@@ -17,6 +17,9 @@ The cut imposes p + n ≤ a and 8x³ = S + 3^p c modulo 3^(p+n), with
 
 set_option autoImplicit false
 
+-- The low digit and carry definitions use the power instance from Init.
+section
+attribute [local instance high] instPowNat
 namespace Erdos406Runs.FirstZeroLow
 
 def A (j : Nat) := (3 ^ j - 1) / 2
@@ -25,6 +28,14 @@ end Erdos406Runs.FirstZeroLow
 
 namespace Erdos406Runs.Restart
 open Erdos406Runs.FirstZeroLow
+
+-- Triangular selection used in the reduction to two parameters.
+-- The following recursion and curve share the same natural number matcher.
+abbrev Rows := Nat → Nat
+
+def selectRows (U : Rows) (p : Nat) : Rows
+  | 0 => U 0/3^p
+  | i+1 => selectRows U p i % 3^i + 3^i*(U (i+1)/3^(p+i))
 
 /-- The coefficient A(j) · (A(j) − 1) / 4, given by its successive differences. -/
 def curve : Nat → Int
@@ -36,10 +47,11 @@ def height (a : Nat) := a+(a-1)
 /-- Signed remainder in the cubic term. The statements use J here equal to
 twice the number of cubings. -/
 def Cut (x J v l : Nat) (c : Int) : Prop :=
-  ∃ S q : Int, 8*(x:Int)^3 = 3^v*c + S + 3^(v+l)*q ∧
+  ∃ S q : Int, 8*(x:Int)^(3:Nat) = 3^v*c + S + 3^(v+l)*q ∧
     -(3:Int)^v ≤ 3^J*S ∧ 3^J*S ≤ 3^v
 
 end Erdos406Runs.Restart
+end
 
 namespace Erdos406Runs.Witness
 open Erdos406Runs.FirstZeroLow
@@ -91,6 +103,8 @@ def Occurs (J n : ℕ) (c : ℤ) :=
   ∃ (a p : ℕ) (x : ℤ) (e : ℕ), 1 ≤ a ∧ p+n ≤ a ∧ AtPower a e x ∧
     Cut x.toNat (2*J) p n c ∧ ∀ j ≤ J, CleanTo (height a+p+n) (actual a e j)
 
+-- Compile the slope recursion with its own matcher, as in NoWrap.
+set_option bootstrap.genMatcherCode false in
 /-- The coefficient 3(9^j − 1)/8. -/
 def slope : ℕ → ℤ
   | 0 => 0

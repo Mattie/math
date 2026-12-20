@@ -46,3 +46,7 @@ All eight [Comparator targets](lean/comparator.json) are in `Erdos406Runs.Interv
 The paper obtains necessity in Theorem 2 by replacing low digits in the visible recurrence. The Lean proof in [IntervalLift](lean/IntervalLift.lean) instead uses [adjacent rows](lean/RestartRows.lean) at successively higher cuts. Both proofs concern existence of a clean array, which may differ from the originally observed one.
 
 The [formalization metadata](lean/formalization.yaml) identifies the comparison targets and mathematical sources. The comparison configuration is provided for a separate check. No registry decision or independent checker acceptance is asserted.
+
+### Scope of the local receipts
+
+The local receipts refer to the [original inventory](https://github.com/Mattie/math/blob/e02ca86c5be9479af686c7e1a5e63ed87d66af2d/preprints/ternary-interior-arrays/lean/spec.json). The proof sources, theorem statements and comparison targets are unchanged. The separate challenge now uses the same power instances and pattern matchers as the solution so that Lean's Comparator can compare the compiled definitions directly. The [current inventory](lean/spec.json) records the revised challenge hash.

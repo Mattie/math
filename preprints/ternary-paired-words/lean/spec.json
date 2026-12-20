@@ -110,7 +110,7 @@
     "Words.lean": "4835e15a59c3ce162e5f4f434fa656766e0f6ff22f038fd55be55faa7e81d8fc"
   },
   "project": {
-    "Challenge.lean": "69fd41ed42f183b69b539343235fcd12fe8aa729f13a327daf6115ee35a98d47",
+    "Challenge.lean": "253ac7d910fbe7c879be04b4a1e0c6237c8d6fe1c5b6c961c46869a3a2c7c783",
     "lakefile.toml": "4f80e8d28305a463cc794c6d489be0949225e0ea7bc2907dc31b4e319cfd1cd9",
     "lake-manifest.json": "8a923caad1a88c8e197db2dbb5a871349676c4014044484e1f50f739b2c77887",
     "comparator.json": "0b7b02f3dd4009e20cf74b10ae0cc245509646fa57c9372d3c6e14ee0479782e",

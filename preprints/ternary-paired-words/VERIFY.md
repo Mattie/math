@@ -43,3 +43,7 @@ The [auditor](scripts/verify.py) checks hashes in [spec.json](lean/spec.json), v
 A [separate Lake build](evidence/lake.json) compiled both Challenge and Solution from a separate copy with local package overrides. The [local source receipt](evidence/source-check.json) records the exact files, controls, toolchain, dependency identities and six axiom reports. The [elaborated statements](evidence/statements.txt) give the definitions and target types. The permitted axioms are `propext`, `Quot.sound` and `Classical.choice`. The audit reuses built dependencies. It does not establish an independent kernel replay, a comparator result or acceptance by Palomar.
 
 The supplied PDF was built from [paper.tex](paper.tex) using Tectonic 0.15.0. From the paper directory run `tectonic paper.tex`. PDF metadata and installed fonts can vary. The [checksums](SHA256SUMS) identify the supplied artifacts.
+
+### Scope of the local receipts
+
+The local receipts refer to the [original inventory](https://github.com/Mattie/math/blob/e02ca86c5be9479af686c7e1a5e63ed87d66af2d/preprints/ternary-paired-words/lean/spec.json). The proof sources, theorem statements and comparison targets are unchanged. The separate challenge now uses the same power instances and pattern matchers as the solution so that Lean's Comparator can compare the compiled definitions directly. The [current inventory](lean/spec.json) records the revised challenge hash.
