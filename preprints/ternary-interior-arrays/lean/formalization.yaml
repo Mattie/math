@@ -21,9 +21,40 @@ classification:
 sources:
   - title: "Exact counts of ternary digit arrays in a chain of powers of four"
     authors: ["Ryan Matthew Casper"]
-    type: preprint
+    type: paper
     relationship: formalizes
     location: "Theorems 1 and 2 and Lemma 4 in ../paper.pdf, December 20, 2026."
+  - title: "How many ternary digits detect a 2 under repeated cubing?"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: adapts
+    location: "Unpublished manuscript, December 20, 2026, Theorem 2, part 2 and Section 4.1."
+    note: >-
+      For five isolated ones below a run of ones, the earlier theorem gives
+      the adjacent-pair rule and the fixed-coefficient count under additional
+      hypotheses. We adapt its carry argument to a signed remainder and obtain
+      the rule for the adjusted differences at every prescribed coefficient.
+  - title: "Sharp bounds for ternary digit changes in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: adapts
+    location: "Unpublished manuscript, December 20, 2026, Lemma 2."
+    note: >-
+      Lemma 2 proves necessity in the clean-array criterion under the weaker
+      bound 3^J |S| ≤ 3^p. Here we derive necessity from the array recurrence
+      and prove sufficiency by realizing the prescribed coefficient.
+  - title: "A lower bound for locating a ternary 2 in seven powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: background
+    location: "Unpublished manuscript, December 20, 2026, Section 2, The marks."
+    note: "The earlier construction separates sums of digit positions to prevent carries."
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: book
+    relationship: background
+    location: "Monographies de L’Enseignement Mathématique 28, Geneva, 1980."
+    note: "Erdős’s question concerns the entire ternary expansion of a power of two."
   - title: "Ternary expansions of powers of 2"
     authors: ["Jeffrey C. Lagarias"]
     type: paper
@@ -32,7 +63,7 @@ sources:
     location: "Section 3, period argument."
   - title: "Repunit Coordinates for the Erdős Ternary-Digit Problem"
     authors: ["Michael A. Idowu"]
-    type: preprint
+    type: paper
     relationship: background
     id: "https://arxiv.org/abs/2610.03789"
     location: "Theorem 4.3, exponent classes for prescribed suffixes."

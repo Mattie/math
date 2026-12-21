@@ -7,12 +7,12 @@ permissions:
 jobs:
   preflight:
     if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-ternary'
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
-      request_id: 'd79a142dc43b'
+      pipeline_commit: 3b141ab0924673aa660985e7c1b3ac51442e5663
+      request_id: '98e7c7e50632'
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"preprints/ternary-paired-words/lean","comparator_config_path":"preprints/ternary-paired-words/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

@@ -20,15 +20,26 @@ classification:
 sources:
   - title: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
     authors: ["Ryan Matthew Casper"]
-    type: preprint
+    type: paper
     relationship: formalizes
     location: "Theorem 1 and the corollary on powers, ../paper.pdf, December 20, 2026."
   - title: "Exact counts of ternary digit arrays in a chain of powers of four"
     authors: ["Ryan Matthew Casper"]
-    type: preprint
-    relationship: background
+    type: paper
+    relationship: adapts
+    id: "https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-interior-arrays/paper.pdf"
     location: "Theorem 2 and Lemma 4, December 20, 2026."
-    note: "The interior criterion and realization are proved in the included Lean sources."
+    note: >-
+      We solve the two-parameter criterion of Theorem 2 for paired coefficients.
+      Lemma 4 realizes admissible words at arbitrarily large exponents and
+      supplies the seven-power construction even below the width required
+      for the converse.
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: book
+    relationship: background
+    location: "Monographies de L’Enseignement Mathématique 28, Geneva, 1980."
+    note: "Erdős’s question concerns the entire ternary expansion of a power of two."
   - title: "Intersections of multiplicative translates of 3-adic Cantor sets"
     authors: ["William Abram", "Jeffrey C. Lagarias"]
     type: paper
@@ -42,6 +53,12 @@ sources:
     id: "https://doi.org/10.1112/jlms/jdn080"
     location: "Section 3, the full period of powers of four."
 related_formalizations:
+  - id: "https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-interior-arrays/lean/Universal.lean"
+    relationship: builds-on
+    note: >-
+      The companion Lean development supplies criterion, universal and
+      realizeClean in Erdos406Runs.Intervals. This project includes identical
+      copies of Universal.lean and the 29 local modules it imports transitively.
   - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
     relationship: builds-on
     note: "Finite sums, modular arithmetic, prime selection and finite fields."
