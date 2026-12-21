@@ -9,7 +9,8 @@ power slack and the series parameters, and apply at every positive cutoff.
 
 - [Paper (PDF)](paper.pdf)
 - [Manuscript source](build/main.tex)
-- [Lean theorem and both examples](../../formalizations/FlintCooksonHills/SmallDivisors/Tail.lean)
+- [Lean proof](https://github.com/Mattie/math/tree/2d8ee5b1ae3575d900721c6b472e0fb4443fe46c/preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/lean) (_[Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000151)_)
+- [Original Lean theorem and both examples](../../formalizations/FlintCooksonHills/SmallDivisors/Tail.lean)
 - [Statement and proof map](VERIFY.md)
 
 To rebuild the paper with Tectonic, run this command from this directory.
