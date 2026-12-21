@@ -1,0 +1,19 @@
+name: Palomar preflight for simultaneous Fibonacci interpolation
+"on":
+  push:
+    branches: [release/palomar-simultaneous-fibonacci]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-simultaneous-fibonacci'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 3b141ab0924673aa660985e7c1b3ac51442e5663
+      request_id: fibdec212026
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"preprints/Simultaneous-interpolation-for-the-reciprocal-Fibonacci-constant-December-21-2026/lean","comparator_config_path":"preprints/Simultaneous-interpolation-for-the-reciprocal-Fibonacci-constant-December-21-2026/lean/comparator.json","formalization_metadata_path":"preprints/Simultaneous-interpolation-for-the-reciprocal-Fibonacci-constant-December-21-2026/lean/formalization.yaml","authorization_relationship":"I have approval from a responsible author or maintainer"}'

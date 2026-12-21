@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: The irrationality exponent of the reciprocal Fibonacci constant is less than 2.759639
+  description: >-
+    Let F₁ = F₂ = 1 and Fₙ₊₂ = Fₙ₊₁ + Fₙ. We prove that the sum ξ of
+    1/Fₙ over all n ≥ 1 is irrational and has irrationality exponent less
+    than 2.759639. For every sufficiently large positive integer q and every
+    integer p, the error |ξ − p/q| exceeds q^(−2.759639). Our previous
+    bound was 2.761839125. We use a single proposed rational approximation
+    at many even indices of a Fibonacci interpolation formula. We compare
+    the absolute norm of a determinant built from these equations with
+    the product of prime powers forced to divide that norm.
+  authors:
+  - Ryan Matthew Casper
+  responsible_maintainers:
+  - Ryan Matthew Casper
+  license: MIT
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J82
+  - 11B39
+sources:
+- title: The irrationality exponent of the reciprocal Fibonacci constant is less than 2.759639
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: formalizes
+  location: Theorem 1 in ../paper.pdf, with the argument in Sections 2–11.
+  note: The accompanying paper is included with this development. Its PDF has SHA-256 ed7c5d44cf61ccf02d615298c65fbc23238ebddb9fe0dc84a3b752275e30cca9.
+- title: The irrationality exponent of the reciprocal Fibonacci constant is less than 2.761839125
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: adapts
+  id: https://github.com/Mattie/math/blob/61ba531dede80d7834ca55a64f24ebd9632db9c1/preprints/An-irrationality-exponent-bound-for-the-reciprocal-Fibonacci-constant-December-15-2026/paper.pdf
+  location: Theorem 1 and Sections 2–4.
+  note: We extend the Fibonacci interpolation to two consecutive remainders and use the least-common-multiple increments in a simultaneous determinant.
+- title: Irrationality measures for the series of reciprocals from recurrence sequences
+  authors:
+  - Tapani Matala-aho
+  - Marc Prévost
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1006/jnth.2002.2795
+  location: Theorem 1 and page 291, for the classical Fibonacci sequence at t = 1.
+- title: Quantitative irrationality for sums of reciprocals of Fibonacci and Lucas numbers
+  authors:
+  - Tapani Matala-Aho
+  - Marc Prévost
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/s11139-006-6511-4
+  location: Theorem 1 and equations (23), (25), (41) and (77)–(79) for comparison at stride one.
+- title: A wider irrationality range for rational-base Lambert series
+  authors:
+  - Ryan Matthew Casper
+  type: paper
+  relationship: background
+  id: https://github.com/Mattie/math/blob/b268792fdca834536dd190a8f1d89efadbf9af03/preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026/paper.pdf
+  location: Sections 2 and 4 on factor multiplicities before specialization.
+related_formalizations:
+- id: https://github.com/Mattie/math/tree/027fe4eef62c0a1b2e86c59fbcd5fadde2acf424/preprints/An-irrationality-exponent-bound-for-the-reciprocal-Fibonacci-constant-December-15-2026/lean
+  relationship: builds-on
+  note: >
+    PALOMAR-2026-12-19-000078, version 1. The earlier project proved the
+    bound 2.761839125. We reuse its definitions of the sum and exponent,
+    parts of its interpolation and rate proofs, and its denominator
+    conventions. Seven modules come from its FibonacciBound directory.
+- id: https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Probability/SpanningForest/CauchyBinet.lean
+  relationship: adapts
+  note: We adapted the imports and module visibility of OpenAI's Cauchy–Binet proof. See CauchyBinet.lean and LICENSE-OAI.
+- id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean
+  relationship: other
+  note: The earlier project used this reference for the unbounded-denominator convention for the exponent.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000040&version=1
+  relationship: other
+  note: Qualitative irrationality for Erdős problem 267. The earlier project consulted this formulation of the series.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000013&version=1
+  relationship: other
+  note: Qualitative irrationality for Erdős problem 267. The earlier project consulted this normalization.
+- id: https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a
+  relationship: builds-on
+  note: Mathlib provides the Fibonacci sequence, interpolation, analysis, linear algebra and arithmetic libraries.
+status:
+  scope: Theorem 1 for the full sum, including both initial ones and the eventual estimate for all integer numerators.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - propext
+  - Quot.sound
+  main_results:
+  - declaration: ReciprocalFibonacci.exponent_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+  - declaration: ReciprocalFibonacci.all_numerators
+    file: Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    tool_setup: OpenAI Astra and Sol models assisted substantially with mathematical development, Lean formalization, manuscript preparation, and review.
+  - method: agent
+    tool_setup: Gemini 4 Neon assisted with historical literature research.
+fidelity:
+  divergences: >
+    Lean uses an extended-real supremum with unbounded natural denominators.
+    For an irrational real this agrees with the reduced-fraction convention.
+    The paper derives irrationality directly from its cleared rows. Lean
+    reuses an earlier single-form argument for irrationality. For the
+    divergent Taylor series Lean iterates finite polynomial truncations
+    where the paper uses the maximum principle. Both estimates apply
+    to the same determinant. Lean proves the negative margin needed in
+    Section 11. The exact rational check in check.py reproduces the
+    narrower interval printed there. Only the separate Challenge file
+    contains the two statement placeholders.
+review:
+  status: agent-reviewed
+  notes: Independent AI reviewers examined the manuscript, the statement and definition choices, and correspondence with the Lean proof. No human peer review is claimed.
+alignment:
+  namespace: ReciprocalFibonacci
+  statements:
+  - source: Theorem 1, irrationality and strict exponent bound
+    lean: ReciprocalFibonacci.exponent_bound
+    module: Solution
+    status: proved
+  - source: Theorem 1, eventual lower bound with one threshold for all integer numerators
+    lean: ReciprocalFibonacci.all_numerators
+    module: Solution
+    status: proved

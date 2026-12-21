@@ -1,0 +1,73 @@
+{
+  "builds": [
+    "Windows Lean",
+    "Linux isolated Challenge and Solution",
+    "Linux Lake with separately checked supplementary calculation"
+  ],
+  "comparison": {
+    "axioms": "success",
+    "default_kernel": "success",
+    "statements": "success",
+    "verdict": "accepted"
+  },
+  "export_agreement": "Byte-identical exports from the two Linux builds.",
+  "export_declarations": 72493,
+  "exports_sha256": {
+    "Challenge.ndjson": "d07a36967c6f5997ffedcebc619efee1d634843c4ec9bfd72d169776d2d2f8b5",
+    "Solution.ndjson": "8267d845912511accf7c72eba66709146f9b28ffadf757830174b0a404755ee7"
+  },
+  "input_sha256": {
+    "VERIFY.md": "d7421085198011b3d593fb6916fd871ce25e0ccf316dff6a8e9fcd121605764c",
+    "check.py": "3ee52194ac8916202bc604d07922f5918b7b5cfed0c822f8159eb82f5295d7a8",
+    "lean/formalization.yaml": "d1b70559b468da54ccbc72ff69d2db8fda70e994e6cf6db9cb7e51f7b6935cd2",
+    "paper.pdf": "ed7c5d44cf61ccf02d615298c65fbc23238ebddb9fe0dc84a3b752275e30cca9",
+    "paper.tex": "323b1849aa431148b78a75bc5a514ba731bd29d6e8cf147fb4de590c7831beee"
+  },
+  "lean": "4.37.0",
+  "lean_source_manifest_sha256": "f31fe102a8ac0d24625a57714ff04fb49bc42c8a498a8690a8a92debe867833c",
+  "mathlib": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+  "modules": 605,
+  "project_inputs": 610,
+  "replay": {
+    "con-ron": {
+      "control_admitted_and_forbidden": "refused",
+      "control_good": "accepted",
+      "control_ill_typed": "rejected",
+      "sha256": "fa034d5ceb8855dcac7cd3491039856d4706d19fc47a9231033c1e5d9a33bd86",
+      "solution": "con-ron: accepted 70262 declarations (--verified)"
+    },
+    "leanchecker": {
+      "control_admitted_and_forbidden": "accepted (no standalone axiom filter)",
+      "control_good": "accepted",
+      "control_ill_typed": "rejected",
+      "sha256": "6ac59530eeda119928eb40c3419ed5a3d56977483f900797986c921108fb32f1",
+      "solution": "Lean default kernel accepts the solution"
+    },
+    "nanoda_bin": {
+      "control_admitted_and_forbidden": "refused",
+      "control_good": "accepted",
+      "control_ill_typed": "assertion panic",
+      "sha256": "ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8",
+      "solution": "Checked 72493 declarations with no errors"
+    }
+  },
+  "scope": "Local verification of Theorem 1. Independent builds used pinned dependency caches. Hosted verification is separate.",
+  "theorems": {
+    "ReciprocalFibonacci.all_numerators": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_declarations": 71646
+    },
+    "ReciprocalFibonacci.exponent_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_declarations": 71642
+    }
+  }
+}
