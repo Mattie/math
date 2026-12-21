@@ -1,0 +1,2639 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\lgp}{\log_{\phi}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vect}[2]{\binom{#1}{#2}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\bound}{2.759639}
+\newcommand{\testexp}{2.759638997}
+\setlength{\emergencystretch}{1em}
+
+\hypersetup{pdftitle={The irrationality exponent of the reciprocal Fibonacci constant is less than 2.759639},pdfauthor={Ryan Matthew Casper}}
+\title{The irrationality exponent of the reciprocal\\ Fibonacci constant is less than \texorpdfstring{\(\bound\)}{\bound}}
+\author{Ryan Matthew Casper}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In our previous paper we proved that the irrationality exponent of
+the reciprocal Fibonacci constant \(\sum_{j\ge1}1/F_j\) is less
+than \(2.761839125\). We improve this bound to \(\bound\).
+We use one rational approximation to the sum at many even indices
+of a Fibonacci interpolation formula. Two consecutive remainders
+at each index give a pair of integers after clearing denominators.
+A recurrence for these pairs lets us impose simultaneous conditions
+on two polynomials. We show that the matrix of these conditions
+has a nonzero minor whose norm is divisible by large powers of
+primes. We gain extra powers when a product in the recurrence
+vanishes modulo a prime power although none of its factors
+vanishes. A sufficiently good approximation would make
+the norm too small to have all these divisors.
+A Lean formalization proves the exponent bound and the eventual
+lower bound for the error, uniformly over all integer numerators.
+\end{abstract}
+
+\section{Introduction}
+Let \(F_0=0,\ F_1=1\), and \(F_{j+2}=F_{j+1}+F_j\). Write
+\[
+   \xi=\sum_{j=1}^{\infty}\frac1{F_j}
+      =1+1+\frac12+\frac13+\frac15+\cdots .
+\]
+For irrational \(x\), let \(\mu(x)\) denote the supremum of the real
+numbers \(w\) for which \(\abs{x-a/b}<b^{-w}\) holds for infinitely
+many reduced fractions \(a/b\) with \(b>0\).
+
+\begin{theorem}\label{thm:main}
+The number \(\xi\) is irrational and \(\mu(\xi)<\bound\).
+Moreover, for all sufficiently large positive integers \(b\) and every
+\(a\in\ZZ\),
+\[
+                 \left|\xi-\frac ab\right|>b^{-\bound}.
+\]
+\end{theorem}
+
+Andr\'e-Jeannin proved irrationality in 1989 \cite{andre}.
+Pr\'evost treated a family of reciprocal recurrence series by Pad\'e
+approximation \cite{prevost}. Matala-aho and Pr\'evost obtained
+\[
+     \mu(\xi)\le\frac{2\pi^2}{\pi^2-3}=2.8734127396\ldots
+\]
+by taking \(r=s=t=1\) in their estimate for Heine series
+\cite[Theorem~1 and p.~291]{map}.
+The same bound follows by specializing the common multiple in
+their later paper on arithmetic progressions \cite{progressions}.
+We give the calculation after \eqref{eq:primary}.
+
+In our previous paper \cite[Theorem~1]{first} we obtained the
+bound \(2.761839125\). We chose the interpolation polynomial to
+make the first \(6m\) terms of a remainder vanish. After clearing
+denominators we had a small linear form in \(1\) and \(\xi\)
+for each \(m\).
+
+Suppose \(u/v\) is a particularly good approximation to \(\xi\).
+For any one of these forms we have
+\[
+      uQ-vP=v(Q\xi-P)-Q(v\xi-u).
+\]
+Increasing \(m\) improves our bound for \(Q\xi-P\), but
+\(Q\) itself grows rapidly and multiplies the other error,
+\(v\xi-u\). This limits what we can gain by choosing a single
+\(m\) to suit \(v\).
+
+The useful point here is that \(v\xi-u\) is the \emph{same}
+in every one of these equations. We take all the even \(m\)
+in a short interval and use the same fraction in each of them.
+For each \(m\) we keep two consecutive remainders. After clearing denominators we have
+two integers in place of \(uQ-vP\), and we can follow the pair
+from \(m\) to \(m+2\) by a \(2\times2\) matrix, up to a scalar
+(Lemmas~\ref{lem:rows} and~\ref{lem:step}).
+
+We ask for a row of two polynomials whose value at each
+sample annihilates the integer pair there. This gives one
+linear equation per sample. Where a matrix product has rank
+one, we can likewise annihilate both columns with one equation.
+Together with conditions at zero and infinity these equations
+give a rectangular matrix, with one column for each coefficient
+of the two polynomials. Proposition~\ref{prop:rank} gives full
+row rank. We select as many columns as there are equations
+to obtain a nonzero determinant \(\Delta\).
+
+Two features of this determinant are worth pointing out.
+First, the matrices can be singular at two different steps
+modulo a prime power. In the cases of Lemma~\ref{lem:pairs}
+the product from the first singular step through the second is
+the zero matrix modulo that power. In Section~\ref{sec:extra}
+we divide out the factors already counted in
+Section~\ref{sec:arith} and see what divisibility remains.
+
+Second, we estimate some rows by expanding at zero and others
+by expanding at infinity. The largest bounds in the two
+expansions occur on overlapping sets of columns. Each term of
+the determinant uses each column just once. In
+Section~\ref{sec:overlap} we compute the resulting saving.
+The two estimates for the absolute norm of \(\Delta\) then
+contradict each other.
+
+We work with the slightly smaller exponent \(\nu=\testexp\).
+We will rule out arbitrarily large \(b\) for which
+\(0<\abs{\xi-a/b}<b^{-\nu}\) for some integer \(a\).
+By irrationality this gives \(\abs{\xi-a/b}\ge b^{-\nu}\) for every
+\(a\) once \(b\) is large enough. Both conclusions of
+Theorem~\ref{thm:main} follow since \(\nu<\bound\).
+
+\section{Two consecutive remainders}\label{sec:rows}
+We need two properties of the pair. The second error should be small
+compared with the first, and the two forms should be independent.
+We obtain both by varying just the last index of the interpolation
+in \cite[Section~2]{first}. Put
+\[
+ \phi=\frac{1+\sqrt5}2,\quad K=\QQ(\sqrt5),\quad
+ \OO=\ZZ[\phi],\quad x=\phi^{-1},\quad q=-x^2,\quad
+ \tau=q^{-1}.
+\]
+Conjugation in \(K\) is denoted by a bar. All logarithms denoted by
+\(\lgp\) are to base \(\phi\). We write
+\(S_0=0,\ S_j=\sum_{i=1}^j1/F_i\), \(F_j!=\prod_{i=1}^jF_i\), and
+\(\genfrac{[}{]}{0pt}{}{j}{i}_F=F_j!/(F_i!F_{j-i}!)\). The empty product is \(1\).
+
+For integers \(a,h,t\ge0\) set \(c=a+2h,\ b=a+t,\ L=c+t\) and
+\begin{equation}\label{eq:row}
+ \begin{split}
+ w_k&=(-1)^{k(k+1)/2-hk}\genfrac{[}{]}{0pt}{}{a+L-k}{a}_F\genfrac{[}{]}{0pt}{}{c}{k}_F,\\
+ R(a,h,t)&=\sum_{k=0}^c w_k(1,S_{L-k}).
+ \end{split}
+\end{equation}
+In this section \(a,b,c\) are row indices. Starting in
+Section~\ref{sec:equations} they will denote fixed cutoffs.
+For positive even \(m\), let \(R_m=(Q_m,P_m)\) be the matrix
+with rows \(R(6m,m/2,m+i)\), \(i=0,1\), and columns \(Q_m,P_m\).
+The vector of errors is \(E_m=Q_m\xi-P_m\).
+
+\begin{lemma}\label{lem:rows}
+The determinant of \(R_m\) is nonzero. For all sufficiently
+large even \(m\),
+\[
+ \norm{Q_m}\le\phi^{193m^2/4+O(m)},\qquad
+ 0<\abs{E_{m,i}}\le\phi^{-49m^2+O(m)},\qquad
+ \abs{E_{m,1}/E_{m,0}}\ll\phi^{-7m}.
+\]
+Here and below the norm of a vector is the maximum of its absolute
+coordinates.
+\end{lemma}
+
+\begin{proof}
+We recall the interpolation in \cite[Section~2]{first} with the
+extra index \(t\). For \(i\le j\) put
+\(\Delta(i,j)=F_{i+1}F_j-F_iF_{j+1}=(-1)^i F_{j-i}\)
+and extend by antisymmetry. Then for \(N>L\),
+\begin{equation}\label{eq:mom}
+ \sum_{k=0}^{c}\frac{w_k}{F_{N-k}}=
+ \frac{F_c!}{F_a!}(-1)^{Nh}
+ \frac{\prod_{k=L+1}^{L+a}\Delta(k,N)}
+      {\prod_{k=0}^{c}\Delta(k,N)}.
+\end{equation}
+Indeed, at \(z_j=F_{j+1}/(F_j+F_{j+1})\), the polynomial
+\[
+ \bigl(z^2-z(1-z)-(1-z)^2\bigr)^h
+ \prod_{k=L+1}^{L+a}\bigl(F_{k+1}(1-z)-F_k z\bigr)
+\]
+takes the value \((-1)^{jh}\prod_{k=L+1}^{L+a}\Delta(k,j)/
+(F_j+F_{j+1})^c\). Put \(H_i=F_i+F_{i+1}\).
+Since \(z_j-z_i=-\Delta(i,j)/(H_iH_j)\), the nodes
+\(z_0,\ldots,z_c\) are distinct. The \(k\)-th Lagrange polynomial
+at \(z_N\) is
+\[
+ \left(\frac{H_k}{H_N}\right)^c
+ \prod_{\substack{0\le i\le c\\i\ne k}}
+             \frac{\Delta(i,N)}{\Delta(i,k)} .
+\]
+Multiply the interpolation formula by
+\(H_N^c F_c!/(F_a!\prod_{i=0}^c\Delta(i,N))\). On the \(k\)-th
+term the uncancelled factor in \(N\) is
+\(1/\Delta(k,N)=(-1)^k/F_{N-k}\). Substituting the two products
+of Fibonacci numbers at \(k\) gives \eqref{eq:mom}.
+
+The first \(a\) moments on the right vanish. The error in
+\eqref{eq:row} is the sum of the subsequent terms \(f_r(a,h,t)\)
+obtained by putting \(N=L+a+1+r\), \(r\ge0\). The shift of each
+tail by \(k\) is justified by \(F_j\ge\phi^{j-2}\) for \(j\ge1\).
+Cancellation gives
+\begin{equation}\label{eq:f}
+ \abs{f_0}=\frac{F_c!F_b!}{F_{L+a+1}!},\qquad
+ \frac{f_{r+1}}{f_r}=(-1)^h\frac{F_{a+r+1}F_{b+r+1}}
+                              {F_{r+1}F_{L+a+r+2}}.
+\end{equation}
+For the two rows under consideration this last ratio is
+\(O(\phi^{-m-1})\), uniformly in \(r\), by Binet's formula.
+The ratio of the two initial terms, second to first, is
+\((-1)^h F_{7m+1}/F_{14m+2}\). This proves the error estimates.
+For the first column the difference between the sums of the indices
+of the numerator and denominator factors in \(w_k\) is
+\(48m^2+mk-k^2+6mi\), at most \(193m^2/4+6m\).
+Replacing an index \(j\) by \(\lgp F_j\) costs at most \(2\) per
+factor. Summing the weights gives the stated bound.
+
+To check nonvanishing, suppress \(h\) and put
+\(R_{a,t}=R(a,h,t)\), \(\epsilon=(-1)^{a+h}\), and
+\(\epsilon'=(-1)^{L+h}\). The two row identities we use are
+\begin{align}
+ F_{a+1} R_{a+1,t}
+   &=F_{a+L+2}R_{a,t+1}-\epsilon F_{b+1}R_{a,t},\label{eq:a1}\\
+ F_{L+2} R_{a+1,t+1}
+   &=F_{a+L+3}R_{a+1,t}+\epsilon'F_{c+1}R_{a,t+1}.\label{eq:a2}
+\end{align}
+They follow by comparing coefficients of \(Z^{L+1-k}\) and
+\(Z^{L+2-k}\), respectively, in \(B_{a,t}(Z)=\sum_k w_k Z^{L-k}\)
+with the indicated changes of indices. In \eqref{eq:a2} the
+polynomial for \(R_{a+1,t}\) is multiplied by \(Z\). This does
+not change its image under \(Z^i\mapsto(1,S_i)\), by the first
+vanishing moment. In both comparisons cancel the common factorials
+and use
+\[
+ F_{s+d}F_{s+k}-F_{s+d+k}F_s=(-1)^s F_dF_k.
+\]
+The two identities express the new adjacent pair by an invertible
+matrix in the old pair. For \(a=0\) the difference of adjacent
+rows is \((0,\sum_k w_k/F_{L+1-k})\), with second entry nonzero
+by \eqref{eq:mom}. Their common first entry is also nonzero.
+Indeed the finite binomial identity gives
+\[
+ \sum_{k=0}^c (-1)^{k(k+1)/2-hk}\genfrac{[}{]}{0pt}{}{c}{k}_F Z^k
+   =\prod_{i=0}^{c-1}\bigl(1-(-1)^h\phi^{c-1}q^i Z\bigr).
+\]
+For \(c=2h\) none of the exponents \(c-1-2i\) is zero.
+Evaluate at \(Z=1\) and induct on \(a\).
+\end{proof}
+
+\section{The common multiplier}\label{sec:multiplier}
+We want one integer \(K_m\) to clear both rows of \(R_m\).
+Clearing the partial sums separately would lose the factors
+already supplied by the two Fibonacci binomial coefficients
+in \eqref{eq:row}. As in our work on Lambert series
+\cite[Sections~2 and~4]{casperlambert}, we first count the
+multiplicities. Here we use the successive increments of the
+Fibonacci least common multiple \cite[Section~4]{first}.
+Write \(V_d=\lcm(F_1,\ldots,F_d)/\lcm(F_1,\ldots,F_{d-1})\)
+with \(V_1=1\). A prime power first dividing a Fibonacci number
+at index \(d\) divides \(F_k\) exactly when \(d\mid k\).
+This follows from \(\gcd(F_i,F_j)=F_{\gcd(i,j)}\). Thus
+\[
+  F_k=\prod_{d\mid k} V_d,\qquad
+  F_k!=\prod_{d\le k} V_d^{\floor{k/d}}.
+\]
+Put
+\[
+ \delta_m(d)=2\floor{7m/d}-\floor{6m/d}-\floor{8m/d},\qquad
+ K_m=F_{8m+1}\prod_{\substack{d\le8m\\\delta_m(d)\le0}}V_d .
+\]
+Then \(K_mR_m\) is integral. In fact each binomial in
+\eqref{eq:row} contributes a nonnegative number of copies of
+\(V_d\). The two together contribute at least
+\(\floor{b/d}+\floor{c/d}-\floor{a/d}-\floor{L/d}\),
+by grouping \(a+L-k=b+(c-k)\) and \(L=k+(L-k)\).
+This is \(\delta_m(d)\) on row zero. On row one it changes by
+\({\bf1}_{d\mid 7m+1}-{\bf1}_{d\mid 8m+1}\).
+The additional factor \(F_{8m+1}\) covers the possible loss
+and the new last denominator.
+
+Let \(P_d^*\) be the product of the full prime powers in \(F_d\)
+whose primes first divide a Fibonacci number at \(d\).
+The \(P_d^*\) are pairwise coprime. With \(\rho=3/\pi^2\),
+\begin{equation}\label{eq:primary}
+ \sum_{d\le y}\lgp V_d\sim \rho y^2,\qquad
+ \sum_{d\le y}\lgp P_d^*\sim \rho y^2,\qquad
+ \sum_{\substack{d\le y\\d\equiv2\pmod4}}\lgp P_d^*\sim\rho y^2/6.
+\end{equation}
+To see this, M\"obius inversion gives
+\(\lgp V_d=\varphi(d)+O(\sum_{k\mid d}1)\), where
+\(\varphi\) is Euler's totient. Summing the identity
+\(\varphi(d)=\sum_{k\mid d}\mu_{\rm M}(k)d/k\) proves the first
+estimate. Suppose \(p\mid V_d\) and the first index \(s\) of
+\(p\) is less than \(d\). Then \(d=ks\) and
+\(\ord_p F_d>\ord_p F_s\). By the addition formula
+\[
+ 0\equiv F_{ks}/F_s\equiv k F_{s+1}^{k-1}\pmod p .
+\]
+Since \(p\nmid F_{s+1}\), we have \(p\mid k\), hence \(p\mid d\).
+For each \(p\le y\) its entire log contribution to the prefix
+least common multiple is at most
+\(\max_{i\le y}\lgp F_i=O(y)\), where \(i\ge1\). Chebyshev's bound gives a
+total loss \(o(y^2)\). Finally, if \(T(y)\) and \(T_e(y)\)
+are the total and even totient sums, then
+\(T_e(y)=T(y/2)+T_e(y/2)\). Hence \(T_e(y)\sim \rho y^2/3\),
+and \(T(y/2)-T_e(y/2)\sim\rho y^2/6\).
+
+This also gives the specialization of \cite{progressions}
+to \(a=b=1\). Taking \(k=d-1\) in \cite[(25)]{progressions} gives every cyclotomic
+factor of index \(2\le d\le n+1\). The single class modulo \(1\)
+has representative \(\ell=1\), outside the range \(1\le\ell\le a-1\)
+printed in (23). Including it gives \(M_F(1)=3/\pi^2\) by
+\eqref{eq:primary}. With \(G_F(1)=1/2\), the estimate in \cite[(77)--(79)]{progressions}
+gives \(2\pi^2/(\pi^2-3)\).
+
+The omitted factors in \(K_m\) have \(\delta_m(d)=1\).
+Writing \(m/d=j+s\), \(0\le s<1\), this says
+\(v/7\le s<\min(v/6,(v+1)/8)\) for some \(1\le v\le6\).
+Consequently
+\begin{align}
+ \lim_{m\to\infty}\frac{\lgp K_m}{m^2}
+ &=\rho\left(64-\sum_{v=1}^6
+  \left[\Psi(v/7)-\Psi\bigl(\min(v/6,(v+1)/8)\bigr)\right]\right)
+   \label{eq:K}\\
+ &<13.7819751873456019,\nonumber
+\end{align}
+where \(\Psi(u)=\sum_{k\ge0}(u+k)^{-2}\).
+The tail with \(j\ge J\) costs \(O(m^2/J^2)\) by
+\eqref{eq:primary}. For a rational check of the decimal, remove
+the first \(64\) terms of \(\Psi(u)\) and put \(t=u+64\).
+Use
+\[
+ \Psi(t)=\sum_{i=0}^{63}\frac{B(t,i+1)}{i+1}+\mathcal E,\qquad
+ 0\le\mathcal E\le B(t-1,65)/65,\quad
+ B(t,i+1)=\frac{i!}{t(t+1)\cdots(t+i)}.
+\]
+This follows by expanding \(-\log z\) in powers of \(1-z\)
+in the integral of \(z^{t-1}(-\log z)/(1-z)\) on \((0,1)\).
+The same check uses \(\pi^2=6\Psi(1)\).
+
+For a tested fraction \(u/v\), \(v>0\), write
+\[
+ Z_m=K_m R_m\binom{u}{-v}\in\ZZ^2,\qquad
+ H=62.0319751873456019,\quad E=97.25-H.
+\]
+In particular \(K_m\norm{Q_m}\le\phi^{Hm^2+o(m^2)}\)
+and \(K_m\norm{E_m}\le\phi^{-Em^2+o(m^2)}\).
+This already proves irrationality. If \(\xi=u/v\), the nonzero
+integer vector \(Z_m=vK_m E_m\) would tend to zero.
+For a good approximation the identity we will use instead is
+\[
+             Z_m=vK_m E_m-(v\xi-u)K_m Q_m .
+\]
+The second term is the one in which all the samples share the
+same small factor.
+
+\section{Moving the pair by two indices}\label{sec:step}
+We chose even indices so that moving from \(m\) to \(m+2\)
+amounts to multiplying the argument \(X_m\) by a fixed number
+\(\tau\). We now express the change in the two rows of \(R_m\)
+as a matrix evaluated at \(X_m\). Define
+\[
+ X_m=\tau^{m/2},\qquad
+ f_{k,t}(X)=\frac{\phi^t X^k-(-1)^t\phi^{-t}X^{-k}}{\sqrt5},
+ \qquad \ell_{k,t}(X)=\phi^t X^k+(-1)^t\phi^{-t}X^{-k}.
+\]
+For even \(m\) these specialize to \(F_{km+t}\) and the corresponding
+Lucas number, both multiplied by \((-1)^{km/2}\). Put
+\[
+ \mathcal P=\prod_{j=1}^{12}f_{6,j}\prod_{j=2}^{17}f_{8,j},\quad
+ \mathcal C=\prod_{j=1}^{14}f_{7,j},\quad
+ \gamma=X^{-6}(X^4-q)(X^4-q^3)(X^2+q)(X^2+q^2).
+\]
+\begin{lemma}\label{lem:step}
+There is a matrix \(T\) over \(\OO[X,X^{-1}]\) with
+\begin{equation}\label{eq:step}
+ T(X_m)R_m=\frac{5^7\mathcal P(X_m)}
+                   {\gamma(X_m)\mathcal C(X_m)}R_{m+2},
+ \qquad
+ \det T=5^{14}\ell_{1,1}\mathcal P/\gamma^2 .
+\end{equation}
+Put \(D(X)=X^{289}T(X)\). The four entries of \(D\) have
+exponents in
+\[
+ \mat{[13,565]&[6,572]\\{[7,571]}&[0,578]} .
+\]
+Both extreme coefficients of \(D_{22}\) are nonzero,
+\(\det D\) has order \(389\) and degree \(767\), and
+\(D_{11},D_{22}\) are relatively prime in \(K[X]\). Also
+\begin{equation}\label{eq:reciprocal}
+              \overline T(1/X)=q^7 T(X).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(R_j=R(a,h,t+j)\). In addition to
+\eqref{eq:a1} and \eqref{eq:a2}, we need the moves that increase
+\(t\) or \(h\). They are
+\begin{align}
+ F_{L+2}R_2&=(F_{a+L+2}+(-1)^{a+h}F_{t+1})R_1
+                 -(-1)^{a+h}F_{b+1}R_0,                    \label{eq:tmove}\\
+ R(a,h+1,t+j)&=R_{j+2}+(-1)^h L_{c+1}R_{j+1}+(-1)^{c+1}R_j .
+                                                               \label{eq:hmove}
+\end{align}
+Here \(L_j=\phi^j+(-1)^j\phi^{-j}\) is a Lucas number.
+For the first identity eliminate the row at \(a+1\) using the
+two earlier identities and use
+\[
+ F_{L+2}F_{b+2}+(-1)^{L-a}F_{c+1}F_{a+1}=F_{t+1}F_{a+L+3}.
+\]
+For the second, increasing \(h\) appends two outside factors to
+the finite product in Lemma~\ref{lem:rows}. Their product is
+\(1+(-1)^h L_{c+1} Z+(-1)^{c+1}Z^2\). At a fixed prefix index
+the other Fibonacci binomial is unchanged.
+
+The following calculation specifies \(T\) without listing its
+coefficients. Start with the identity matrix and multiply on the
+left, for \(j=1,\ldots,12\), by
+\[
+ \mat{-e y&l y\\-e z&l z+e f_{6,j}},\qquad
+ e=(-1)^{j-1},\quad y=f_{8,j+1},\quad z=f_{14,2j+1},\quad l=\ell_{7,j}.
+\]
+At \(X_m\) this is the \(a\)-move times
+\((-1)^{m/2}F_{6m+j}F_{8m+j+1}/F_{7m+j}\), since \(b=c\) and
+\(F_{2c+2}=F_{c+1}L_{c+1}\). Denote the two rows of the product
+by \(U_0,U_1\). For \(2\le j\le5\) compute
+\[
+ f_{8,12+j}U_j=(f_{14,24+j}+f_{1,j-1})U_{j-1}-f_{7,11+j}U_{j-2}.
+\]
+Set
+\[
+ B=\prod_{j=2}^5 f_{8,12+j}
+    \mat{U_4+\ell_{7,13}U_3-U_2\\U_5+\ell_{7,13}U_4-U_3},
+ \qquad T=\frac{5^7 B}{f_{7,13}f_{7,14}\gamma}.
+\]
+Equations \eqref{eq:tmove} and \eqref{eq:hmove} give the first
+identity in \eqref{eq:step}. We will also use the undivided
+matrix \(B\). Its scalar on the frame is
+\(\mathcal P/\prod_{j=1}^{12} f_{7,j}\).
+
+We clear the scalar denominators before multiplying the rows.
+This keeps the calculation in Laurent polynomials until the
+final division. Represent \(a+b\phi\) by \((a,b)\), with
+\((a,b)(c,d)=(ac+bd,ad+bc+bd)\). In the recurrence use
+\(V_j=U_j\prod_{i=2}^j f_{8,12+i}\), setting \(V_i=U_i\) for
+\(i=0,1\). Multiply the last term of the recurrence for \(V_j\)
+by \(f_{8,11+j}\) for \(j>2\), and by \(1\) for \(j=2\).
+Thus only scalar divisions remain before the following check.
+\begin{enumerate}
+\item Form \(5^7X^{309}B\) using \(V_j\), restoring the
+missing factors up to \(i=5\) on each row. Divide entrywise by
+\(X^{20}f_{7,13}f_{7,14}\gamma\), starting at the highest
+power. The four remainders vanish. The quotient is \(D\),
+with integral coefficient pairs and the displayed support.
+For each entry \(\sum_i d_iX^i\) the pairs also give
+\(\overline{d_{578-i}}=q^7 d_i\) for \(0\le i\le578\).
+This proves \eqref{eq:reciprocal}.
+\item Subtract \(5^{14}X^{578}\ell_{1,1}\mathcal P\) from
+\(\gamma^2(D_{11}D_{22}-D_{12}D_{21})\). All coefficients vanish.
+The extreme exponents of \(\det D\) follow from the product.
+\item Reduce the diagonal pair modulo \(71\) at \(\phi=9\).
+The degrees are \(565,578\) and the monic Euclidean gcd is \(1\).
+Thus the resultant is nonzero.
+\end{enumerate}
+In particular a fixed nonzero rational integer lies in
+the ideal of \(\OO[X]\) generated by the diagonal entries.
+The accompanying program \texttt{check.py} carries out these
+polynomial multiplications and divisions over the indicated rings.
+\end{proof}
+
+\section{The interpolation equations}\label{sec:equations}
+Suppose that the exceptional approximations in the introduction exist
+at arbitrarily large denominators \(v\). Then \(\xi\notin K\). Indeed,
+for \(\xi\) irrational in \(K\) we could clear a fixed denominator
+and use the norm of \(u-v\xi\) to get
+\(\abs{\xi-u/v}\gg v^{-2}\) when \(\abs{u/v-\xi}<1\).
+
+We choose the scale of \(m\) before choosing the interval of
+samples. At \(m=n+O(1)\) the two terms in the expression for
+\(Z_m\) at the end of Section~\ref{sec:multiplier} are bounded by
+\(v\phi^{-En^2}\) and \(v^{1-\nu}\phi^{Hn^2}\), apart from
+factors of size \(\phi^{o(n^2)}\). We will remove \(J=\floor{jn}\)
+Taylor coefficients from the part involving the first error.
+At these samples this gives a factor of order
+\(\abs{X_m}^{-J}=\phi^{-jn^2+O(n)}\).
+We choose the scale so that the second bound is smaller than
+the first by this factor to leading order. We take \(n\) to be the integer
+part of \(\sqrt{\nu\lgp v/(H+E+j)}\), so that
+\begin{equation}\label{eq:scale}
+   \lgp v=(H+E+j)n^2/\nu+O(n).
+\end{equation}
+The positive constants \(j,l,r_0\) and the eight cutoffs below will
+be specified in Section~\ref{sec:numbers}. Write
+\[
+ J=\floor{jn},\quad f=1-l,\quad g=1+r_0,\quad M=(l+r_0)/2,\quad
+ S=M(f+g)/2 .
+\]
+\begin{samepage}
+Our unknown is a row of polynomials \(A=(A_0,A_1)\) over \(K\),
+of degree at most \(N\). We use three kinds of equations.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Where imposed & Number & What the row annihilates\\
+\midrule
+Zero and infinity & \(2J\) & Two truncated series\\
+Roots of the moduli \(G\) & \(\sum_G\deg G\) & Images of rank-one products\\
+Even \(m\) in \([fn,gn]\) & \(Mn+O(1)\) & The vector \(Z_m\) at \(X_m\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{samepage}
+
+\subsection{Two Taylor expansions}
+The direction of \(E_m\) is given by the ratio of its two entries.
+We will see that the values of this ratio for all large even
+\(m\) come from a single power series evaluated at \(1/X_m\).
+This allows us to impose \(J\) conditions once and use them at
+every sample. Set
+\[
+ D_\infty(y)=y^{578}D(1/y)=
+    \mat{\alpha(y)&\beta(y)\\ \chi(y)&\delta(y)},\quad
+ a_0=-\chi/\delta,\quad b_0=\det D_\infty/\delta^2,\quad
+ c_0=\beta/\delta,\; L_*=389 .
+\]
+The three rational functions are regular at zero and have orders
+at least \(7,L_*,6\), respectively. There is a unique series
+\(W\in K[[y]]\) with zero constant term satisfying
+\begin{equation}\label{eq:jet}
+ W(y)=a_0(y)+\frac{b_0(y)W(qy)}{1-c_0(y)W(qy)} .
+\end{equation}
+This follows recursively, since each coefficient on the right uses
+only earlier coefficients of \(W\). Equivalently \(D_\infty(y)\)
+takes \((1,W(y))^t\) to a multiple of \((1,W(qy))^t\).
+In particular, with \(\overline W\) denoting coefficientwise
+conjugation, \(D(y)\) takes \((1,\overline W(y))^t\) to a multiple
+of \((1,\overline W(\tau y))^t\). This uses \(\overline q=\tau\)
+and \eqref{eq:reciprocal}.
+
+The series \(W\) converges near zero in the first embedding and
+\[
+                  W(X_m^{-1})=E_{m,1}/E_{m,0}
+\]
+for all sufficiently large even \(m\). In fact on a small closed
+disk where \(\abs{a_0},\abs{b_0},\abs{c_0}\le1/4\) the right
+side of \eqref{eq:jet} is a strict contraction on the unit ball of
+continuous functions holomorphic in the interior. The error ratios
+obey the same backward recursion by \eqref{eq:step} and tend to zero.
+At a fixed sufficiently large index, iterating from successively
+later indices makes the difference tend to zero. Thus the ratios
+agree with the analytic function on a tail.
+
+For some integer \(D_0>0\), the coefficients satisfy
+\begin{equation}\label{eq:coeff}
+ D_0^{k+1}W_k\in\OO,\qquad
+ \lgp\abs{W_k}\le O(k+1),\qquad
+ \lgp\abs{\overline W_k}\le k^2/L_*+O(k+1).
+\end{equation}
+For the last two estimates expand the fraction in \eqref{eq:jet}
+geometrically. A term is described by an ordered rooted tree.
+A leaf contributes a coefficient of \(a_0\). A vertex with
+\(s\ge1\) children contributes one coefficient of \(b_0\) and
+\(s-1\) coefficients of \(c_0\). The orders of all these factors
+are positive and sum to \(k\). For a rational function regular at
+zero, a fixed integer to the power \(i+1\) clears its coefficient
+of order \(i\), and both absolute values are at most exponential
+in \(i+1\). This follows by geometric expansion of the denominator.
+There are only exponentially many choices of the tree and the
+positive orders, by parenthesis encoding and compositions of \(k\).
+The remaining powers of \(q\) are units. At the other embedding
+the shift at a child of order \(i\) contributes \(2i\) to the log.
+If the child orders sum to \(t\), then \(t\le k-L_*\).
+Induction gives a total contribution at most
+\(2t+t^2/L_*\le k^2/L_*\), as required.
+
+Put \(A^\vee(y)=y^NA(1/y)\). The first \(2J\) equations are
+\begin{equation}\label{eq:taylor}
+ A^\vee_0+W A^\vee_1\equiv0\pmod {y^J},\qquad
+ A_0+\overline W A_1\equiv0\pmod {y^J}.
+\end{equation}
+
+\subsection{Remainders at the singular points}
+We also want conditions that will give divisibility at the samples.
+For this purpose we group the roots of the determinants of the
+successive matrices into sets defined over \(K\). One equation at
+each root will suffice. We give the lists first and then verify
+that the products have rank one at the indicated roots.
+Each line of Table~\ref{tab:moduli} has a slope \(k\), a sign
+\(\sigma\), a cutoff \(z_\lambda\) and a set of allowed positive
+integers \(r\). Take every \(r\) with \(s=r/k\le z_\lambda n\).
+Use \(Q=\tau\) in a positive line and \(Q=q\) in a negative line.
+In the table \([b,\epsilon]\) stands for
+\[
+                         X^{2k/b}-\epsilon Q^{r/b}.
+\]
+In every line of slope \(6\), when \(3\mid r\), divide this binomial
+by \(X^{2k/(3b)}-\epsilon Q^{r/(3b)}\).
+Call the resulting monic polynomial \(G\). Its constant term is a unit.
+The last column is the mean sum of the degrees per unit increase in
+\(s\), obtained by counting a full period of \(r\).
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccllr}
+\toprule
+\(\lambda\)&\(k\)&\(z_\lambda\)&allowed \(r\)&binomial&\(h_\lambda\)\\
+\midrule
+\(8^+\)&8&\(a\)&all&\([1,+]\) odd, \([2,-]\) even&96\\
+\(6^+_1\)&6&\(b\)&all&\([1,+]\) odd, \([2,-]\) even&48\\
+\(8^-\)&8&\(c\)&even&\([2,+]\) if \(4\nmid r\), \([4,-]\) otherwise&24\\
+\(6^-\)&6&\(e\)&\(4\mid r\)&\([4,+]\)&4\\
+\(1^+\)&1&\(U\)&all&\([1,+]\)&2\\
+\(1^-\)&1&\(V\)&all&\([1,+]\)&2\\
+\(2^+\)&2&\(z\)&\(r\equiv2\pmod4\)&\([2,-]\)&1\\
+\(6^+_2\)&6&\(I\)&even&\([2,+]\) if \(4\nmid r\), \([4,-]\) otherwise&12\\
+\bottomrule
+\end{tabular}
+\caption{The eight lists of remainders. Signs in brackets mean
+\(\epsilon=1,-1\), respectively.}\label{tab:moduli}
+\end{table}
+
+For \(H_s=\floor{s/2}+2\), use the products
+\begin{align*}
+ U_h^+(X)&=T(X/\tau)\cdots T(X/\tau^h),\\
+ U_h^-(X)&=\adj T(X)\cdots\adj T(\tau^{h-1}X).
+\end{align*}
+In each product a shorter product is a left factor of a longer one.
+At every root of \(G\), \(U_{H_s}^\sigma\) has rank one. We spell
+out the verification because some zeros of the determinant are double.
+
+Use all lines except \(1^-\), with \(Q=q\) throughout. Take
+\(t_0\le t<t_0+2k\), with \(t_0=2\) for \(k=8\) and \(t_0=1\)
+otherwise, subject to the allowed residues. Write \(G_{\lambda,t}^0\)
+for the resulting \(48\) polynomials. Factoring \eqref{eq:step}
+gives
+\[
+ \det D=X^{389}\phi^{231}(X^2-q)(X^2-q^2)
+                       \prod_{\lambda,t}G_{\lambda,t}^0 .
+\]
+One way to check this identity is to use
+\(f_{k,t}=\phi^t X^{-k}(X^{2k}-q^t)/\sqrt5\) and cancel
+\(\gamma^2\). For a check which also locates the singular steps, start with
+\(P_i=1\) for \(4\le i\le51\). For each of the seven lines and
+each allowed \(t\) in the indicated period, set
+\[
+              i=24t/k,\qquad P_i\gets P_i G_{\lambda,t}^0 .
+\]
+There are \(48\) multiplications. For each \(i\), division of
+\(X^{48}-q^i\) by the resulting \(P_i\) has zero remainder.
+The arithmetic check includes these divisions and the factorization.
+Since \(X^{48}-q^i\) is squarefree, the factors
+grouped in any one \(P_i\) have disjoint roots. The extra factors
+\(X^2-q\) and \(X^2-q^2\) in the determinant repeat precisely the
+slope-one factors in \(P_{24}\) and \(P_{48}\). Distinct indices
+give disjoint sets of roots. If \(Y^{48}=q^i\) then
+\((\tau^jY)^{48}=q^{i-48j}\). Thus even after a shift the
+root determines \(i\bmod48\), hence \(i\) in \([4,51]\).
+The two repeated factors give double zeros at a single step.
+
+At a positive root take \(t\equiv-r\pmod {2k}\)
+in the indicated range and shift the argument by
+\(\tau^{-(r+t)/(2k)}\). At a negative root take
+\(t\equiv r\pmod {2k}\) and shift by \(\tau^{(r-t)/(2k)}\).
+Both give a root in the displayed factorization, using \(1^+\)
+for \(1^-\). For instance \(6^+_1\) at \(r=3\) has
+\(G=(X^{12}-\tau^3)/(X^4-\tau)\). Putting \(Y=X/\tau\)
+gives \(Y^{12}=q^9\) and \(Y^4\ne q^3\) at its roots.
+The removed factor is therefore the removed factor at \(t=9\).
+In general the shifts preserve the binomial and its removed factor
+up to units. These positions occur in the prescribed products.
+Thus a root determines both the singular step and the factor
+at that step. Roots of opposite signs have log radii of opposite
+signs. Within one sign the step and factor determine the line
+and \(r\), proving disjointness. At the singular step the diagonal
+resultant excludes a zero matrix. These facts also hold in a
+longer product of the same sign at the given root.
+
+Choose an integer \(0\le t_G\le16\) so that
+\(B_G=U_{H_s}^\sigma(1,t_G)^t\) is nonzero at every root.
+Each root excludes at most one choice. Impose the \(\deg G\)
+coefficient equations
+\begin{equation}\label{eq:remainder}
+                              A B_G=0\bmod G .
+\end{equation}
+Since the column spans the image at every root, this is equivalent
+to \(A U_{H_s}^\sigma=0\bmod G\). For integral \(A\), monic division
+gives both divisibilities over \(\OO\).
+
+\subsection{The rational approximation}
+For each even \(m\) with \(fn\le m\le gn\) add the equation
+\begin{equation}\label{eq:tests}
+                            A(X_m) Z_m=0 .
+\end{equation}
+These points are disjoint from the preceding roots, since
+\(m\ge fn\) and all cutoffs are less than \(f\).
+Let \(\mathcal R\) be the exact number of scalar equations, and put
+\[
+ D_+=\sum_{\lambda+} h_\lambda z_\lambda,\quad
+ D_-=\sum_{\lambda-} h_\lambda z_\lambda,\quad
+ R=2j+D_++D_-+M .
+\]
+Here \(\lambda+\) denotes the positive lines and \(\lambda-\)
+the negative ones. Then \(\mathcal R=Rn+O(1)\).
+
+\subsection{Independence of the equations}
+There are \(2(N+1)\) coefficients at our disposal. We can take
+\(N\) within a constant of half the number of equations. This
+matters because we will pay for the degree \(N\) at every sample.
+\begin{proposition}\label{prop:rank}
+For all sufficiently large denominators in the assumed sequence,
+the \(\mathcal R\) equations are independent for
+\(N=\floor{(\mathcal R+578+2064)/2}\).
+\end{proposition}
+\begin{proof}
+A solution and its shift have many zeros in common in the
+following sense. At each sample for which the next sample is
+still in the interval, both rows kill the same nonzero column.
+Their determinant therefore vanishes there. The remainder and
+Taylor conditions give further zeros with multiplicity. We first
+have to show that the determinant does not vanish identically.
+
+For any nonzero polynomial row \(A\) the polynomial
+\[
+                 \mathcal D_A(X)=\det\mat{A(X)\\ A(\tau X)D(X)}
+\]
+is nonzero. Otherwise remove the common factor of the entries of
+\(A\) and use the matrix \(B\) of Lemma~\ref{lem:step}. By B\'ezout,
+\(A(\tau X)B(X)=\lambda(X)A(X)\) for a Laurent polynomial
+\(\lambda\) over \(K\). It is nonzero since \(B\) is invertible
+over \(K(X)\). For either embedding \(\sigma\)
+of \(K\) put \(e_m^\sigma=\sigma(A(X_m))E_m\).
+The primitive row cannot vanish at \(X_m\). Thus
+\(\sigma(A(X_m))R_m\) is a nonzero row over \(K\), by
+Lemma~\ref{lem:rows}. Its value at \((\xi,-1)^t\) is nonzero
+since \(\xi\notin K\). By the scalar formula for \(B\),
+\[
+ c_m e_{m+2}^\sigma=\sigma(\lambda(X_m))e_m^\sigma,\qquad
+ c_m=\frac{\mathcal P(X_m)}{\prod_{j=1}^{12} f_{7,j}(X_m)}
+        \in\QQ^\times,\qquad
+ \lgp\abs{c_m}=116m+O(1).
+\]
+With this primitive row fixed, start beyond the zeros of
+\(\lambda(X_m)\). A single positive integer \(D_A\) clears
+all its values since \(X_m\) is a unit. Hence
+\(\abs{N_{K/\QQ}\lambda(X_m)}\ge D_A^{-2}\).
+Taking the product over \(\sigma\) and iterating from a fixed
+even index yields
+\[
+        \lgp\prod_\sigma\abs{e_m^\sigma}\ge-58m^2-O_A(m).
+\]
+Here \(c_m\) occurs twice at each step and the sum of the even
+indices up to \(m-2\) is \(m^2/4+O(m)\). Each specialization
+of the fixed row \(A\) costs \(O_A(m)\) in the log.
+Lemma~\ref{lem:rows} therefore gives the upper bound
+\(-98m^2+O_A(m)\), a contradiction.
+
+Now let \(A\) satisfy all the equations at degree \(a'\).
+At a positive remainder root \(X\), the point \(\tau X\) occurs
+in the same line at \(r+2k\), if still in range. In a negative
+line the new index is \(r-2k\), provided it is positive.
+Here \(H_{s+2}=H_s+1\) and \(H_{s-2}=H_s-1\) whenever
+the respective shifts occur. The identities
+\begin{align*}
+ T(X)U_h^+(X)&=U_{h+1}^+(\tau X),\\
+ T(X)U_h^-(X)&=\det T(X)\,U_{h-1}^-(\tau X)
+\end{align*}
+show that the two rows in \(\mathcal D_A\) kill the same nonzero
+column at each retained point. The second identity suffices
+even if \(\det T(X)=0\). At a sample other than the last, applying
+\(D(X_m)\) to \(Z_m\) gives a nonzero scalar times \(Z_{m+2}\)
+by \eqref{eq:step}, with the extra factor
+\(X_m^{289}K_m/K_{m+2}\). Thus both rows kill \(Z_m\ne0\).
+We lose at most \(16\) moduli of degree at most \(16\) in each
+of the eight lines, and one sample. Since
+\(8\cdot16^2+1\le2064\), at least \(\mathcal R-2J-2064\) distinct nonzero roots
+are retained. The two identities for the formal series after
+\eqref{eq:jet} give
+\[
+ \ord_0\mathcal D_A\ge J,\qquad
+ \deg\mathcal D_A\le 2a'+578-J .
+\]
+For the second inequality reverse the determinant at degree \(2a'+578\).
+Both rows of the reversal kill \((1,W)^t\) modulo \(y^J\),
+the second up to the constant \(\tau^{a'}\).
+These root counts force \(2a'\ge\mathcal R-2064-578\).
+
+Let \(a'\) now be the least degree admitting a nonzero solution.
+Dimension gives \(a'\le\floor{\mathcal R/2}\). At any degree \(b'\)
+with \(a'+b'<\mathcal R\) every solution is proportional over
+\(K(X)\) to the fixed minimal-degree solution. Indeed the
+determinant of the two solutions has the
+\(\mathcal R-2J\) finite roots, vanishes to order \(J\) at zero,
+and has degree at most \(a'+b'-J\). Fix a nonzero \(c_*\in K\) outside
+the sample points and the roots of the moduli. Evaluation at
+\(c_*\) has rank at most one in this range, since all pairwise
+determinants vanish. Its kernel is exactly \(X-c_*\) times
+the solution space at degree \(b'-1\). Indeed this factor is
+invertible modulo every \(G\) and nonzero at every sample.
+It is a unit at zero and its reversal \(1-c_*y\) is a unit in
+the other Taylor expansion. Thus the dimension increases by at most
+one per degree from \(a'\) through \(\mathcal R-a'-1\), and by
+at most two thereafter. At \(N\ge\mathcal R-a'\) it is at most
+\[
+       (\mathcal R-2a')+2(N-\mathcal R+a'+1)=2N+2-\mathcal R .
+\]
+The reverse inequality is automatic. The prescribed \(N\) satisfies
+the required inequality since \(\mathcal R-a'\) is an integer
+at most \((\mathcal R+578+2064)/2\).
+\end{proof}
+
+Choose any nonsingular \(\mathcal R\)-rowed square minor of this
+system and write \(\Delta\) for its determinant. The remainder
+coordinates are the coefficients modulo \(G\) in increasing degree.
+We compare upper and lower bounds for
+\[
+              \mathcal L=\frac{1}{2n^3}
+                      \lgp\abs{N_{K/\QQ}(\Delta)} .
+\]
+This is where we leave the problem of finding a polynomial row.
+We only need the determinant. Any congruence satisfied by the
+image of \emph{every} integral row gives information about the
+columns we chose, and we never have to find a small solution
+of the equations.
+
+\section{Divisibility of the determinant}\label{sec:arith}
+There are three sources of divisibility. Two moduli in the same
+list, or in different lists of the same sign, give a resultant.
+A sample can coincide with a root modulo a prime power. Finally,
+two singular steps can give more divisibility than the resultant
+accounts for. We treat the first two here. Sections~\ref{sec:pairs}
+and~\ref{sec:extra} deal with the third.
+
+View the equations as a map into a product of copies of \(\OO\)
+and quotients \(\OO[X]/G\), clearing the Taylor coefficients by
+a fixed integer to the power \(J\). The log of the resulting
+change in the norm is \(O(n^2)\) by \eqref{eq:coeff}. Use the
+remainder equations first, positive lists followed by negative
+lists and in increasing \(s\) within each sign. Ties may be
+broken in any order. Use the sample equations next and the Taylor
+coefficients last.
+
+For an integral map of full rank the index of its image divides the
+index obtained using just the columns of our minor. The latter index
+is the absolute norm of its determinant, by restriction of scalars
+to \(\ZZ\). The index of the full image is the product of the
+indices in successive output coordinates, each taken on the kernel
+of all preceding coordinates. This follows from the exact sequence
+given by projection onto the first coordinate and induction.
+We group the coefficients of each remainder in a single coordinate.
+
+It will help to keep track of the following quantities. We give the
+counts to leading order.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Meaning\\
+\midrule
+\(Mn\) & Number of even sample indices \(m\)\\
+\(D_\sigma n\) & Number of roots of sign \(\sigma\)\\
+\(m_\sigma(t)n\) & Number of these roots with \(s>nt\)\\
+\(W_\sigma n^2\) & Sum of their radius parameters \(s\) over the whole sign\\
+\(Rn\) & Order of the minor, \(2J+(D_++D_-+M)n+O(1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(m_\sigma\) and \(W_\sigma\) are given explicitly below.
+The parameter \(s\) is positive for either sign, with
+\(\abs X=\phi^{\sigma s}\).
+
+\subsection{Resultants within each sign}
+For a modulus \(G\) let \(P_G\) be the product of all earlier
+moduli of the same sign. For integral \(A\) in the preceding
+kernel, \(P_G\) divides both entries of \(A U^\sigma_{H_s}\)
+as Laurent polynomials. This follows by nesting, pairwise coprimality
+over \(K\), and monic division. In the \(G\)-coordinate the image
+therefore has index
+\[
+          \abs{N_{K/\QQ}(\Res(P_G,G))}\,\mathfrak i_G ,
+\]
+where \(\mathfrak i_G\) is the index after division by \(P_G\).
+Indeed multiplication by \(P_G\) on \(\OO[X]/G\) has that first
+index. Write \(u_+=\max(u,0)\) and set
+\[
+ m_\sigma(t)=\sum_{\lambda\sigma} h_\lambda(z_\lambda-t)_+,
+ \qquad W_\sigma=\int_0^\infty m_\sigma(t)\,dt
+             =\frac12\sum_{\lambda\sigma}h_\lambda z_\lambda^2.
+\]
+Two roots in distinct moduli of the same sign, at radii \(s,s'\),
+contribute \(\abs{s-s'}+O(1)\) to the log of the absolute norm
+of the resultant, using both embeddings. Indeed the second root
+sets are the reciprocals of the first. The log radii lie on
+\(\frac1{24}\ZZ\), and at equal radius distinct arguments differ by
+a nontrivial \(48\)th root of unity. Thus the errors are uniform.
+The normalized contribution of the resultants of sign \(\sigma\) is
+\begin{equation}\label{eq:within}
+ C_\sigma=\frac12 D_\sigma W_\sigma
+       -\frac12\int_0^\infty m_\sigma(t)^2\,dt
+\end{equation}
+up to \(o(1)\). In fact the sum of \(\abs{s-s'}\) over unordered
+pairs of roots is the integral over levels of the number above
+the level times the number below it. At level \(nt\) the first
+count is \(nm_\sigma(t)+O(1)\).
+
+\subsection{Divisors of the sample values}\label{sec:samples}
+Over \(K\) we kept the sample points separate from all the
+roots. Modulo a prime dividing a Fibonacci number this separation
+can disappear. We want to know when the condition at a root
+already forces the sample value to vanish modulo a power of
+that prime.
+Throughout, the rank \(d\) of a prime \(p\) is the least positive
+index with \(p\mid F_d\). Put \(e_p=\ord_p F_d\).
+For \(p>5\), \(q\) has order \(d\) in the residue field at each
+prime of \(\OO\) over \(p\), and also modulo \(p^{e_p}\), by Binet.
+The residue field is split or quadratic and \(q\overline q=1\),
+so \(d\) divides \(p-1\) or \(p+1\). In particular, for ranks
+tending to infinity \(p\) exceeds any fixed constant.
+At a bounded positive multiple \(td\), \(F_{td}\) has valuation
+\(e_p\) once \(p>t\). All valuations below are normalized by
+\(\ord_p p=1\).
+
+For the list \(\lambda\) of slope \(k\) and sign \(\sigma\),
+use the layers in Table~\ref{tab:layers} with \(0<\eta=\ell/k<1536\).
+For each sample \(m\) take ranks \(d\) with
+\begin{equation}\label{eq:ranks}
+         km=\ell d+\sigma r,\qquad 0<r/k<n y_\eta(m/n).
+\end{equation}
+For instance, in the first layer of the \(8^+\) list the
+relation is \(8m=d+r\). For a fixed \(m\) we are using ranks
+just below \(8m\). In a negative list the ranks lie on the
+other side of the corresponding endpoint. The width depends
+on the list as well as on \(\eta\).
+Section~\ref{sec:numbers} gives the widths and checks disjointness
+of the rank intervals. Each width is at most its cutoff.
+In the \(2^+\) line use only \(d\equiv2\pmod4\).
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+list&layers \(\ell\)&list&layers \(\ell\)\\
+\midrule
+\(8^+\)&\(1\) or \(5,7\bmod8\)&\(1^+\)&all\\
+\(6^+_1\)&\(1\bmod6\)&\(1^-\)&all\\
+\(8^-\)&\(2\bmod8\)&\(2^+\)&odd\\
+\(6^-\)&\(4\bmod12\)&\(6^+_2\)&\(2\bmod12\)\\
+\bottomrule
+\end{tabular}
+\caption{Layers used for the sample values. In the first entry \(1\)
+is a single layer.}\label{tab:layers}
+\end{table}
+
+The distance from \(\eta d\) towards \(m\) to the next distinct
+point of the grids \(d\ZZ/6,d\ZZ/7,d\ZZ/8\) exceeds
+\(\abs{m-\eta d}\) by a fixed positive multiple of \(n\).
+For \(2^+\) only, omit the grid \(d\ZZ/7\) in this distance test.
+We may omit bounded neighborhoods of all endpoints and crossings.
+Since the number of layers is fixed, this costs \(O(n)\) in the log
+per sample. The ranks in use satisfy \(d\asymp n\).
+
+We claim that on the kernel of the remainder equations,
+\begin{equation}\label{eq:samplediv}
+                   A(X_m)Z_m\in\left(\prod_d P_d^*\right)\OO,
+\end{equation}
+the product being over the ranks selected at \(m\).
+First, \(G(X_m)\equiv0\pmod {p^{e_p}}\) for the listed remainder.
+Substitute \(X_m^2=q^{-m}\) in Table~\ref{tab:moduli}.
+For the signed choices use \(q^{d/2}=-1\) for even \(d\).
+For example in \(6^-\), \(r=\ell d-6m\) is a multiple of four,
+and \(X_m^3/q^{r/4}=q^{-\ell d/4}=1\).
+For \(6^+_2\), \(r=6m-\ell d\) is even. If \(4\mid r\),
+then \(d\) is even and \(X_m^3/\tau^{r/4}=q^{-\ell d/4}=-1\).
+Otherwise \(X_m^6=\tau^{r/2}\). The other tests use the same
+identities. At slope six, \(3\mid r\) implies \(3\mid d\)
+but \(3\nmid\ell\). The removed factor would imply
+\(X_m^4=q^{-\sigma r/3}\), contradicting the order of \(q\)
+even in the residue field. Thus \(A(X_m)\) annihilates the full
+matrix product modulo \(p^{e_p}\).
+
+For positive lists start at \(m-2H_s\) and for negative lists
+start at \(m+2H_s\). Write \(m'\) for this starting index.
+Write \(L=\min(m,m')\), \(R=\max(m,m')\) and put
+\[
+ \Gamma=\prod_{h=L,L+2,\ldots,R-2}\gamma(X_h),\qquad
+ \Lambda=\prod_{h=L,L+2,\ldots,R-2}\ell_{1,1}(X_h),\qquad
+ \Pi_k(j)=\prod_{i=kL+j+1}^{kR+j} F_i .
+\]
+Since the even number of factors in each run removes the signs,
+\eqref{eq:step} gives the scalar \(c_F\) on the raw frame and
+the determinant \(D_F\) of the forward product as
+\[
+ c_F=\frac{5^{7H_s}\Pi_6(0)\Pi_8(1)}{\Gamma\Pi_7(0)},\qquad
+ D_F=\frac{5^{14H_s}\Lambda\Pi_6(0)\Pi_8(1)}{\Gamma^2}.
+\]
+Put \(\omega=\ord_p/e_p\). The valuations of the
+scalars on the integral columns, forward and reverse, are
+\begin{align*}
+ \omega_\to&=\omega(c_F)+\omega(K_L)-\omega(K_R),\\
+ \omega_\gets&=\omega(D_F)-\omega(c_F)+\omega(K_R)-\omega(K_L).
+\end{align*}
+The second formula follows by applying the adjugate to the
+forward identity. We obtain
+\[
+\begin{array}{c|cc|ccc|cc|cc|cc}
+ &K_L&K_R&\Pi_6&\Pi_7&\Pi_8&\Gamma&\Lambda&c_F&D_F&\omega_\to&\omega_\gets\\\hline
+ 8^+,6^+_1,6^+_2 &0&1&1^*&0&0^*&0&0&1&1&0&1\\
+ 8^-,6^-         &1&1&1^*&0&0^*&0&0&1&1&1&0\\
+ 1^+,1^-         &1&1&1&1&1&0&0&1&2&1&1\\
+ 2^+\text{ short}&0&1&1&0&1&1&1&1&1&0&1\\
+ 2^+\text{ long} &0&0&1&1&1&1&1&0&1&0&1
+\end{array}
+\]
+Here the arguments of the \(\Pi_k\) are as in \(c_F\), and the
+two starred entries are interchanged at slope eight.
+We give the details. Up to the bounded omissions, a run contributes
+one for each multiple of \(d\) in it. Only \(V_d\) can contribute
+to \(K_L,K_R\) since all index quotients are bounded,
+\(p\) tends to infinity and the two endpoint factors
+\(F_{8L+1},F_{8R+1}\) are units. Thus \(\omega(K_h)\) is one
+precisely when \(d\le8h\) and \(\delta_h(d)\le0\).
+
+For example, at \(8^-\) the fractional part of \(\ell/8\) is
+\(1/4\). Discarding the common integral period, the triples of
+floors at \(L,R\) are \((1,1,1)\), \((1,1,2)\) in the order
+\(6,7,8\). Hence \(\delta\) changes from \(0\) to \(-1\) and
+only \(\Pi_8\) contains a multiple. The same calculation at
+\(6^-\) uses the fraction \(2/3\). In the first line \(\delta\)
+changes from \(1\) to \(0\) except at the single layer \(\ell=1\)
+of \(8^+\), where \(8L<d\). At slope one all three multiples
+occur in one step and \(\delta=0\) at both ends. In these three
+lines \(\Gamma,\Lambda\) are units. Indeed a nonunit factor
+would require \(2h+1\) or \(2h+3\) divisible by \(d\), or
+\(q^{h+1}=-1\) or \(q^{h+2}=-1\) in the residue field.
+
+For \(2^+\), \(d\equiv2\bmod4\) makes \(\ell d/2\) odd.
+Both runs \(\Pi_6,\Pi_8\) cross a multiple in the step starting
+at \(h=\ell d/2-1\). Here \(X_h^2+q\) and \(\ell_{1,1}(X_h)\)
+each have valuation one, since \(q^{\ell d/2}=-1\bmod p^{e_p}\)
+and \(\omega(1-q^{\ell d})=1\). All other factors of \(\Gamma,\Lambda\)
+are units. Just to the left the floor triple is \((2,3,3)\)
+after removal of periods. To the right it is \((3,3,4)\) up to
+the next slope-seven point, then \((3,4,4)\) up to the next
+slope-eight point. Thus \(\delta\) is \(1,-1,1\), respectively.
+This verifies both lines for \(2^+\), including the extension
+from \(\ell d/2+d/14\) to \(\ell d/2+d/8\).
+
+Thus in every line except slope one the matrix carries \(Z_{m'}\)
+to a unit times \(Z_m\). At slope one call the matrix \(B_1\).
+It carries \(Z_{m'}\) to a scalar of valuation \(e_p\) times
+\(Z_m\). Hence \(\adj(B_1)Z_m=0\bmod p^{e_p}\).
+There is a single singular step, with a unit entry by the diagonal
+resultant. Modulo \(p^{e_p}\) the matrix is therefore equivalent
+to \(\operatorname{diag}(1,0)\). It follows that
+\(\ker\adj(B_1)=\operatorname{im}B_1\). This proves
+\eqref{eq:samplediv} also in the last remaining case.
+
+\subsection{When one remainder does not suffice}
+In some intervals the scalar in the transfer uses up the power
+of \(p\) we obtain from a single remainder. We can still get
+\eqref{eq:samplediv} if the product acquires two powers before
+we divide by the scalar. We use the remainders of slopes six
+and eight together. Which of the two singular steps comes first
+depends on the parity of the period.
+For \(0\le h<512\) define \(\eta_6,\eta_8,w_h\) by
+\[
+\begin{array}{c|ccc}
+ h & \eta_6-h & \eta_8-h & w_h-h\\\hline
+ \text{even}&1/3&3/8&3/7\\
+ \text{odd}&2/3&5/8&5/7
+\end{array}
+\]
+Put \(u_h=\min(\eta_6,\eta_8)\), \(v_h=\max(\eta_6,\eta_8)\)
+and \(t=m/n\). Let \(L_h\) be the affine function with the
+same values at \(f,g\) as
+\[
+     \max\left(\frac{t-I}{\eta_6},\,\frac{t-a}{\eta_8},\,\frac{t}{w_h}\right),
+ \qquad\text{and put}\qquad U_h(t)=t/v_h .
+\]
+Keep \(h\) if \(L_h<U_h\) at both endpoints. By convexity we
+may take all ranks in
+\[
+                       L_h(t)<d/n<U_h(t)
+\]
+with the usual bounded omissions. Thus \(v_h<m/d<w_h\).
+The intervals for distinct \(h\) are disjoint. No center from
+Table~\ref{tab:layers} lies in \([v_h,w_h]\). For even \(h\)
+the layer at \(v_h\) is \(8h+3\), excluded from \(8^-\).
+For odd \(h\) it is \(6h+4\equiv10\bmod12\), whereas \(6^-\)
+uses \(4\bmod12\). A positive interval coming from below would
+cross the slope-eight or slope-six point at \(v_h\).
+Both grids enter the distance test even for \(2^+\).
+A negative interval coming from above would cross the slope-seven
+point at \(w_h\), which every negative list tests.
+
+Use the remainders
+\[
+       r_6=6(m-\eta_6d),\qquad r_8=8(m-\eta_8d).
+\]
+They are positive, \(r_6/6\le In,\ r_8/8\le an\).
+The two moduli from \(6^+_2,8^+\) vanish at \(X_m\) modulo
+\(p^{e_p}\). Put \(\ell_k=k\eta_k\). Then
+\(\ell_6\equiv2,10\bmod12\). For \(4\mid r_6\), \(d\) is even
+and \(\ell_6/2\) is odd, giving \(X_m^3/\tau^{r_6/4}=-1\).
+Otherwise \(X_m^6=\tau^{r_6/2}\). Since \(3\nmid\ell_6\), the
+removed factor, if present, is a unit as before. At slope eight
+\(\ell_8\) is odd, as required.
+
+Put \(s=m-u_hd=\max(r_6/6,r_8/8)\). By nesting, each modulus
+divides both entries of \(A U^+_{H_s}\). The moduli are coprime
+over \(K\) and monic, so their product divides both entries over
+\(\OO\). At \(X_m\) this gives divisibility by \(p^{2e_p}\).
+
+Take \(R=m,\ L=m-2H_s\) in the scalar calculation. Then
+\(u_h d-4\le L<u_h d-2\). After subtracting \(h(6,7,8)\)
+the triples of floors at \(L\) and \(R\) are
+\[
+\begin{array}{c|cc}
+ h & L & R\\\hline
+ \text{even}&(1,2,2)&(2,2,3)\\
+ \text{odd}&(3,4,4)&(4,4,5).
+\end{array}
+\]
+There is no half-period between the endpoints.
+Thus \(\Pi_6,\Pi_8\) each contribute one, \(\Pi_7,\Gamma\)
+are units, and \(\omega(K_L)=0,\ \omega(K_R)=1\).
+Thus \(\omega_\to=1\). Multiplying by the integral column
+\(Z_L\) and dividing out the scalar of valuation \(e_p\)
+leaves \(p^{e_p}\) in \(A(X_m)Z_m\).
+This proves \eqref{eq:samplediv} with both sets of ranks.
+
+Define \(\rho_0=3/9.86960440109<\rho\). By \eqref{eq:primary}
+the samples contribute at least \(M\mathcal B+o(1)\) to
+\(\mathcal L\), with \(\mathcal B=\mathcal B_0+\mathcal B_1\) and
+\begin{equation}\label{eq:mass}
+ \mathcal B_0=\sum_{\lambda,\ell}
+   \frac{\rho_0}{c_\lambda\eta^2}\,
+   \frac{1}{g-f}\int_f^g(2t y_\eta(t)-\sigma y_\eta(t)^2)\,dt,
+ \qquad
+ c_\lambda=\begin{cases}6&\lambda=2^+,\\1&\text{otherwise}.\end{cases}
+\end{equation}
+For the additional ranks take
+\begin{equation}\label{eq:massplus}
+       \mathcal B_1=\frac{\rho_0}{g-f}
+        \sum_h\int_f^g\big(U_h(t)^2-L_h(t)^2\big)\,dt ,
+\end{equation}
+summing over the retained \(h\). Indeed for the first sum
+the interval endpoints divided by \(n\) are \(t/\eta\)
+and \((t-\sigma y_\eta(t))/\eta\). The prefix asymptotic is uniform
+over these endpoints by compactness, and the even samples give a
+Riemann sum. In \eqref{eq:samplediv} the index in \(\OO\) is the
+square of the integer divisor.
+
+\section{Products which vanish at two crossings}\label{sec:pairs}
+Two singular matrices need not have zero product. In our case
+we can sometimes show that the image of the first, carried
+through all the intervening steps, lies in the kernel of the
+second modulo \(p^{e_p}\). The whole product then vanishes.
+We will use this to obtain extra powers in the remainder
+equations themselves.
+
+It is awkward to see the cancellation by multiplying the
+matrices \(T\) in order. We can get to the same pair of rows by
+changing the interpolation indices in a different order. This
+lets us put the two factors responsible for the cancellation
+where we can see them.
+
+\subsection{Changing the path}
+Temporarily let \(a,h,t,b,c,L\) denote row indices as in
+Section~\ref{sec:rows}. Normalize a move of the pair of rows by the
+ratio of the final to the initial value of \(F_a!F_{L+1}!\).
+By \eqref{eq:a1}, \eqref{eq:a2} and \eqref{eq:tmove} the normalized
+matrices for increasing \(a\) or \(t\) by one are
+\begin{align*}
+ M_a&=\mat{-\epsilon F_{b+1}F_{L+2}&F_{a+L+2}F_{L+2}\\
+   -\epsilon F_{b+1}F_{a+L+3}&
+   F_{a+L+3}F_{a+L+2}+\epsilon' F_{c+1}F_{a+1}},\\
+ M_t&=\mat{0&F_{L+2}\\-\epsilon F_{b+1}&F_{a+L+2}+\epsilon F_{t+1}},
+ \qquad \epsilon=(-1)^{a+h},\quad\epsilon'=(-1)^{L+h}.
+\end{align*}
+Two more moves keep \(L\) fixed. Increasing \(a\) and decreasing
+\(t\) by one has first row \((-\epsilon F_t,F_{L+1})\)
+and second row \((-\epsilon F_{b+1},F_{a+L+2})\), by
+\eqref{eq:a1} and \eqref{eq:tmove} at \(t-1\).
+Increasing \(h\) by one and decreasing \(t\) by two uses
+\eqref{eq:hmove} with \(j=-2,-1\). Its only possible denominators
+are \(F_b,F_{b-1}\), from solving \eqref{eq:tmove} backwards.
+
+Start at \((6m,m/2,m)\) and finish at the triple for \(m+2s\).
+Use \(4\mid m\), and replace \(F_{im+j}\) throughout by \(f_{i,j}(X)\),
+and Lucas numbers in the same way. The product for any fixed path
+between these triples is
+\begin{equation}\label{eq:path}
+ \left(\prod_{j=1}^{14s} f_{7,j}(X)\right)
+ \left(\prod_{j=0}^{s-1}5^{-7}\gamma(\tau^j X)\right)U_s^-(X)^{\rm adj},
+\end{equation}
+where the superscript denotes the adjugate, so the last factor is
+\(T(\tau^{s-1}X)\cdots T(X)\). Indeed the initial pair is
+invertible, and the normalization telescopes by \eqref{eq:step}.
+The identity holds at infinitely many \(X=\phi^m\), by taking the
+initial \(m\) sufficiently large after fixing all the offsets.
+This proves the rational function identity. In particular the
+moves may be chosen by prescribing integer offsets from a local
+starting value, even a half-integer.
+
+\subsection{The local calculation}
+Fix a sufficiently large rank \(d\) and a prime of this rank.
+At each place of \(K\) above \(p\), work in the ring of integers
+of a finite unramified extension of \(\QQ_p\), modulo \(p^{e_p}\).
+In this quotient take a square root \(Z\) of \(q\) of order
+\(2d\) and either solution of
+\[
+                  y^{-2}=Z^{2w},\qquad w\in\tfrac12\ZZ .
+\]
+These choices are possible by taking roots in the residue field
+or a finite extension and lifting, since \(p\nmid 2d\).
+At integer \(w\) call \(y=Z^{-w}\) the positive choice.
+Multiplication of the argument by \(\tau\) advances the label by two.
+At an argument of label \(m_0\), the factor \(f_{i,j}\)
+vanishes if \(im_0+j\in d\ZZ\), and is a unit otherwise.
+This follows from \(Z^d=-1\) and the order in the residue field.
+
+A step starting at label \(m_0\) crosses the positions \(u\) with
+\(6u\in d\ZZ,\ 1\le6(u-m_0)\le12\), and the positions \(v\) with
+\(8v\in d\ZZ,\ 2\le8(v-m_0)\le17\). We use the shortest consecutive
+product on \(w+2\ZZ\) containing the indicated steps. In particular,
+we keep the step specified by \(2\le8(v-m_0)\le17\) even when
+its right endpoint differs from the real crossing \(v\). At
+cutoffs we discard a bounded number of labels so that the whole
+step is present.
+For example take \(u=d/6\), \(v=d/4\). On moving from
+the initial label \(m_0\) to the final one we pass a zero
+of \(F_{6m_0+i}\) at \(i=d-6m_0\) and a zero of
+\(F_{8m_0+j}\) at \(j=2d-8m_0\). The path can be changed
+so that both zeros occur in one \(M_a\). For the pairs
+containing an integer multiple of \(d\) we will need a second
+zero product because of the slope-seven factor in
+\eqref{eq:path}. Positions in the lemma are in units of \(d\).
+
+\begin{lemma}\label{lem:pairs}
+The products of \(T\) crossing the following pairs vanish modulo
+\(p^{e_p}\), at both choices of root. The same holds on reversing
+the interval and using adjugates.
+\[
+\begin{array}{c|l}
+ w&\text{pairs}\\\hline
+ \tfrac12\ZZ &(1/6,1/4),\ (1/3,3/8),\
+                      (5/8,2/3),\ (3/4,5/6)\\
+ \ZZ+\tfrac12 &(2/3,3/4),\ (5/6,7/8)\\
+ \ZZ &(7/8,1),\ (0,1/8)
+\end{array}
+\]
+We may translate by an integer period, and in the nonintegral
+case the simple pairs may also be translated by half a period.
+\end{lemma}
+\begin{proof}
+Write \(m_0,m_1\) for the initial and final labels,
+\(2s=m_1-m_0\). First take a pair on the first two lines.
+Let \(u,v\) be the actual positions of slope six and eight,
+respectively, in either order. Set \(i=6(u-m_0),\ j=8(v-m_0)\).
+At fixed \(L\) increase \(a\) by \(i-1\), then increase \(t\)
+by \(j-2\). The next \(M_a\) is zero. Indeed its two factors
+\(F_{a+1},F_{L+2}\) vanish, as does \(F_{a+L+3}\) by addition
+of the indices. Finish \(a\) and then \(h\) at fixed \(L\),
+then finish \(t\). The possible denominator indices in these moves
+run from \(8v-m_1\) to \(8v-m_0-1\). Those in the first product
+of \eqref{eq:path} run from \(7m_0+1\) to \(7m_1\).
+All are strictly half-integral in the nonintegral case. In the
+integral case both intervals are contained between consecutive
+multiples of \(d\), with lower multiples \(1,2,4,5\), respectively,
+for the four pairs on the first line. A zero of \(\gamma\) requires
+a common position of slopes six and eight, and none is present.
+Thus all factors we have to cancel are units.
+
+At an integer multiple of \(d\) one factor of slope seven vanishes.
+We give paths with two separate zero products to allow for that
+factor. In the following description indices are given by their
+values on the local path. For instance at a move whose index \(a\)
+has reached \(6d\), the affine expression for that index is
+\(6m+6(d-m_0)\) before specialization. The signs are always
+computed before specialization, with \(4\mid m\).
+
+For \((7/8,1)\) we have \(J_0=7d-8m_0\in[2,17]\)
+and \(m_1=d\) or \(d+1\). Choose \(\Delta_0=20\) or \(21\)
+so \(d-\Delta_0\equiv m_0\bmod2\).
+At fixed \(L\) increase \(2h\) to \(d-\Delta_0\), then \(a\)
+to \(6d-1\). Increase \(t\) until \(L=7d-2\). Now \(M_a\)
+is zero as above, with distinguished indices \(6d,7d\).
+Increase \(t\) until \(L=8m_1\). Finish \(h\) and \(a\) at
+fixed \(L\). The first changes in \(h\) use denominators strictly
+between \(6d\) and \(7d\), since the final \(b\) there is
+\(6d-J_0+\Delta_0\). The last changes in \(h\) use denominators
+above \(7m_1\) and below \(8d\), ending at \(7m_1+2,7m_1+1\).
+
+The long run of \(t\)-moves after the zero \(M_a\) gives the
+second zero product. Since \(F_a\) vanishes there, Binet gives
+\(F_{a+k}=A_* F_k\), with \(A_*=\phi^{6(d-m_0)}y_0^6\)
+and \(y_0\) the initial argument. Here
+\(A_*^2=q^{-6(d-m_0)}q^{-6m_0}=1\) in the quotient ring.
+In particular \(F_{b+1}=A_* F_{t+1}\), and
+\[
+ M_t\binom{1}{A_*}=
+ \binom{A_* F_{L+2}}
+ {-\epsilon A_* F_{t+1}+(A_*F_{L+2}+\epsilon F_{t+1})A_*}
+ = A_* F_{L+2}\binom{1}{A_*}.
+\]
+At \(t+1=d\) the first column is zero and the second lies on
+this line. At \(L+2=8d\) the matrix kills the line. The two moves occur in this order at
+\(L=8d-\Delta_0-1,8d-2\).
+
+For the last pair translate to \((1,9/8)\). Now
+\(m_0=d-1\) or \(d-2\), and \(8m_1\ge9d-1\).
+At fixed \(L\) increase \(2h\) to \(m_1\), then \(a\) to \(6d-1\).
+The first run ends at \(b=8m_0-m_1\), so the denominators
+are strictly between \(6d\) and \(7d\) for large \(d\).
+Increase \(t\) to \(L=8d-2\). Use the zero \(M_a\) with
+indices \(6d,8d\), then increase \(t\) to \(L=8m_1\).
+The line calculation applies at \(L=7d+m_1-1,9d-2\), respectively.
+Finish \(a\) at fixed \(L\).
+
+In either path the one vanishing factor of slope seven has unit
+derivative in \(X\), by the binomial formula and \(p>7\).
+At the simultaneous step the squared argument is \(q\) or \(q^2\),
+so \(\gamma\) is again a unit. Differentiate \eqref{eq:path}
+before specializing. Every summand on the path side still contains
+a zero product. On the right only the derivative of the one factor
+survives. This proves the two remaining assertions.
+Taking adjugates gives the reverse products.
+\end{proof}
+
+\section{The extra powers in the remainder equations}\label{sec:extra}
+Fix \(d,p,w,y\) as in Section~\ref{sec:pairs}. A vanishing
+product at \(y\) might only tell us something we already know.
+For example, if an earlier modulus of the same sign vanishes
+there, we have already counted its contribution in the resultant
+\eqref{eq:within}. We therefore divide out the earlier factors
+before asking how much divisibility remains at \(y\).
+One power in this section means \(p^{e_p}\).
+We may delete fixed bounded neighborhoods of the
+endpoints and of the finitely many specified subdivision points
+of each interval of labels. These deletions cost \(O(1)\) powers
+per rank and hence \(O(n^2)\) in the log of the norm.
+
+\subsection{Division and evaluation}
+Say that a modulus of list \(\lambda\) has center \(t\) at the
+label \(w\) if
+\[
+                 r=\sigma k(w-t)>0 .
+\]
+For it to vanish at \(y\), it is necessary that \(kt=\ell d\)
+for an integer \(\ell\), by the parent binomial of
+Table~\ref{tab:moduli}. All tests in the table can be made modulo
+\(p^{e_p}\). Indeed the ratios being tested are roots of unity
+of order prime to \(p\) there. In particular a match in the
+residue field gives a match to the full precision.
+For a matching modulus \(G\), lift \(y\) to an exact root \(y_G\)
+of \(G\) over the unramified extension. This is possible since
+the parent binomial has unit derivative at \(y\). For a slope-six
+quotient the removed factor and the quotient therefore have disjoint
+root sets in the residue field.
+
+Suppose that, on the preceding kernel, an entry of the divided
+image at \(G\) must vanish to \(h\) powers upon evaluation at
+\(y_G\). We mean here the value of the polynomial representing
+the whole remainder coordinate after division by \(P_G\).
+Count \(h\) for this root. For distinct roots of the same \(G\)
+modulo \(p\), we can add the counts. Indeed over a splitting
+unramified ring the evaluation map is an isomorphism, by the
+Vandermonde determinant. The exponent of the index over a local
+ring is the sum of the valuations of its elementary divisors
+and is unchanged by unramified extension. Thus a total count
+\(h_G\) at each place over \(p\) gives
+\[
+                   p^{2e_p h_G}\mid\mathfrak i_G .
+\]
+Here the residue degrees over \(p\) sum to two. Our choices work
+at every place above \(p\). We sum over distinct roots only
+within a given coordinate. Two different moduli may use the same
+root since each estimate holds on its own preceding kernel.
+
+We use the following four rules to count powers at a root.\label{sec:fourrules}
+
+\begin{enumerate}
+\item If the product from \(w\) to the charged center contains a
+whole pair of Lemma~\ref{lem:pairs}, it gives one power at \(y_G\).
+Disjoint pairs give one each, by factoring the product. We can
+first remove any initial segment on the side next to the row \(A\).
+In doing so, divide out the earlier moduli of the same sign with
+\(H_{s'}\) at most the length of that segment. The resulting row
+is integral by nesting and monic division. For example, to retain
+a pair beginning a distance \(L\) from \(w\), remove
+\(\max(0,\floor{L/2}-5)\) steps. Every remaining earlier modulus
+meeting this root must then have its center in the retained
+interval enlarged by a bounded amount, by the ordering in \(s\).
+For large \(d\) the distinct centers on the grids in that interval
+are separated by at least \(d/24\).
+\item Suppose \(w\) is inside a pair \((t,t')\), and the positive
+condition at \(t\) is available. Let \(L\) be the forward product
+through \(t\) up to \(w\), and \(R\) the forward product from \(w\)
+through \(t'\). Modulo \(p^{e_p}\), \(RL=0\) and \(L\) has just
+one singular step, with a unit entry by Lemma~\ref{lem:step}.
+Since \(\det L=0\), a unit pivot reduces \(L\) by invertible
+row and column operations to \(\operatorname{diag}(1,0)\). Thus
+over the quotient ring we have
+\[
+       \{v:vL=0\}=\{u\adj L:u\ \text{a row}\}.
+\]
+Now \(A(y)L=0\) and \(\adj L\adj R=\adj(RL)=0\), giving
+\(A(y)\adj R=0\). This gives one power on the negative
+side, also when there are further pairs to the right.
+\item Ordinarily we will exclude all remaining earlier moduli
+of the same sign at the selected root. If one with a different
+center \(t'\) is present, it costs at most one power for the
+intervals here. In fact, for slope \(k'\) and remainder \(r'\)
+it divides \(X^{2k'}-q^{-\sigma r'}\).
+At \(y_G\) the \(k\)-th power of \(y_G^{2k'}q^{\sigma r'}\)
+is \(q^{kk'(t-t')}\). The exponent is a nonzero bounded
+multiple of \(d\). The difference from \(1\) therefore has
+valuation \(e_p\), by Binet. The same estimate applies to each
+such modulus separately.
+\item A special case saves even this cost. Suppose the earlier
+modulus at an end of a pair is \(H_1\) from slope one, and the
+product including that end first, in order from the row, is
+\(L R\). Cut \(L\) at the prescribed length for \(H_1\) after
+the initial segment of rule 1. It has just the one singular step.
+For the integral row \(F\) left by that rule, \(Y=FL/H_1\)
+is integral by monic division, since \(H_1\) is coprime to the
+removed factors. Now \(H_1^2\mid\det L\) by the double zero in
+Section~\ref{sec:equations}. Hence \(Y\adj L=F\det L/H_1\)
+vanishes modulo \(H_1\). At \(y\), \(LR=0\) and \(L\) is
+equivalent to \(\operatorname{diag}(1,0)\). Thus \(Y\) is in
+the row space of \(L\) and \(YR=0\). This proves that the pair
+still gives one power after division by \(H_1\).
+\end{enumerate}
+
+\subsection{Which roots occur}
+Here are the residue tests we use. Write \(w\) as an integer or a
+strict half-integer, the latter meaning \(w\in\ZZ+1/2\).
+At integer labels put \(y=\epsilon Z^{-w}\) with \(\epsilon=\pm1\).
+
+\begin{itemize}
+\item At slope eight the remainder \(r\) has the parity of
+\(\ell d\) and, for even \(r\), \(y^8/q^{-\sigma r/2}=(-1)^\ell\).
+Thus \(8^+\) uses odd layers, and \(8^-\) uses the layers
+\(2\bmod4\). For the latter, when \(4\mid r\) the extra test is
+\(y^4/q^{r/4}=(-1)^{\ell/2}=-1\) for even \(\ell\).
+\item At slope six the analogous ratio for even \(r\) is
+\(y^6/q^{-\sigma r/2}=(-1)^\ell\). For \(3\mid r\) a root
+removed by the cut has \(y^4=q^{-\sigma r/3}\), which forces
+\(3\mid\ell\) by the order of \(Z\). The \(6^-\) cubic therefore
+can occur in \(0\le t\le d\) only at \(d/3,2d/3\), and only at
+integer labels. Indeed an odd layer fails the sign test, and at
+an integral multiple of \(d\) the only possible cubic root at our
+label is removed. At the two remaining centers the exact tests are
+\[
+\begin{array}{c|cc}
+ &w\bmod2&\epsilon\\\hline
+ d/3&d\bmod2&-1\\
+ 2d/3&0&+1
+\end{array}
+\]
+by \(4\mid r\) and the value of \(y^3/q^{r/4}\).
+For \(6^+_2\) at \(d/3\) with integer \(w\), if \(4\mid r\)
+one needs the positive sign. For \(r\equiv2\bmod4\) either
+sign works.
+\item Slope one needs an integer label and center in \(d\ZZ\).
+At such a center neither positive slope six list can meet the
+same root. For \(6^+_1\) the sign fails and for \(6^+_2\)
+a matching root would be removed by the cut. At slope two the
+center must be a half-period modulo \(d\), since the allowed
+remainder and sign give \(Z^{-2t}=-1\).
+\end{itemize}
+
+\subsection{One power from either side of a pair}
+For a pair \(u<v\) in the next table take
+\begin{equation}\label{eq:commonwin}
+                 v-z_- n<w<u+z_+ n ,
+\end{equation}
+where \(z_+,z_-\) are the cutoffs of the indicated lists.
+The entries in the first two columns are in units of \(d\).
+Take both signs unless specified.
+\[
+\begin{array}{cc|cc|l}
+ u/d&v/d&\text{positive at }u&\text{negative at }v&w\\\hline
+ 1/6&1/4&6^+_1&8^-&\ZZ\\
+ 1/6&1/4&6^+_1&8^-&\ZZ+1/2\\
+ 2/3&3/4&6^+_1&8^-&\ZZ+1/2\\
+ 5/8&2/3&8^+&6^-&2\ZZ,\ \epsilon=+1\\
+ 7/8&1&8^+&1^-&\ZZ
+\end{array}
+\]
+Count one power at the negative modulus if \(w<v\), and at
+the positive modulus if \(w>v\).
+The tests above give the required memberships. On the third
+line the positive remainder is odd. In the first three lines
+the opposite positive list \(8^+\) at the right endpoint and
+the negative cubic at the left endpoint are excluded. On the
+fourth line \(6^+_1\) at \(2d/3\) fails the sign test, and
+\(6^+_2\) there requires the negative choice, since \(w\) is even.
+On the last line a remaining \(1^+\) at \(d\) is handled by
+rule 4. There are no intervening centers. Thus rule 1 applies
+outside the pair, and rule 2 inside it.
+
+For example, take the first line and
+\[
+       \max(d/6,d/4-cn)<w<\min(d/4,d/6+bn).
+\]
+The charged modulus \(G\) has \(r=2d-8w\). The positive
+modulus at \(d/6\) has \(r'=6w-d\). Both vanish at each
+\(y=\pm Z^{-w}\), by the tests just given. The prescribed lengths
+extend past the two crossings by at most four units of the label.
+Thus the positive product \(L\) ends at \(w\), the forward
+product \(R\) starts there, and \(RL=0\) modulo \(p^{e_p}\).
+No initial segment is removed in this case. Both signs of the
+remainder equations have been ordered so that the positive
+condition is already in force. It gives \(A(y)L=0\), whence
+\(A(y)\adj R=0\) by rule 2. No earlier negative modulus has
+a center between \(w\) and \(d/4\) or meets this root at \(d/4\).
+Consequently \(P_G(y_G)\) is a unit. Dividing by it still gives
+zero modulo \(p^{e_p}\) at \(y_G\). Each of the two roots gives
+one power after the resultant, so these two choices alone give
+\(p^{4e_p}\mid\mathfrak i_G\).
+
+For strict half-integers add the pairs
+\((d/3,3d/8),(5d/6,7d/8)\), using
+\[
+                     v+an<w<u+bn .
+\]
+Both signs give \(6^+_1\) at \(u\), by odd remainder on the first
+pair and odd layer on the second. A possible \(8^+\) at \(v\)
+is outside its cutoff. Rule 1 again gives one power.
+
+For another \(8^-\) contribution at \(3d/4\), take integer labels
+\begin{equation}\label{eq:integerwin}
+ 3d/4-cn<w<\min(2d/3,5d/8+an)
+\end{equation}
+and exclude the positive choice at even \(w\). These choices
+omit exactly the phase of the cubic at \(2d/3\). Use the pair
+\((5d/8,2d/3)\), and use the \(8^+\) at its left endpoint
+for rule 2 when needed. This gives one power.
+In each list a center and remainder determine the label. Distinct
+centers modulo \(d\) at fixed remainder give distinct root squares
+since \(Z\) has order \(2d\). At equal centers the listed phases
+are disjoint. This proves the required separation.
+
+\subsection{Repeated powers and the two cubic roots}
+At an integer label write \(\mathcal C_1,\mathcal C_2\) for the
+choices that meet the negative cubic at \(d/3,2d/3\), respectively,
+when the remainder is in range. Thus
+\[
+ \mathcal C_1=\{(w,-1): w\equiv d\pmod2\},\qquad
+ \mathcal C_2=\{(w,1): w\equiv0\pmod2\}.
+\]
+Use \(\mathcal C_*\) for the remaining choices. Counting signs
+per unit of length, the densities are \(1/2,1/2,1\).
+Write \(E_1,E_2\) for the possible earlier \(8^-\) moduli at
+\(d/4,3d/4\). Number the pairs in units of \(d\) as follows.
+\[
+\begin{array}{c|cccc}
+ i&0&1&2&3\\\hline
+ \pi_i&(0,1/8)&(1/6,1/4)&(1/3,3/8)&(5/8,2/3)\\[2pt]
+ i&4&5&6&7\\\hline
+ \pi_i&(3/4,5/6)&(7/8,1)&(2/3,3/4)&(-1/6,-1/8)
+\end{array}
+\]
+
+Table~\ref{tab:powers} gives the remaining negative contributions.
+The four rules on page~\pageref{sec:fourrules} allow us to use
+whole pairs or a positive condition inside a pair, and account
+for earlier factors and the exception for \(H_1\).
+The lower endpoint for \(w\) is the center minus the cutoff
+times \(n\). Put \(U_\circ=\min(d/8,Un)\). The last column gives
+the total number of powers left at a root. Where several windows
+apply to the same root at a fixed modulus, take the largest
+count. In \eqref{eq:extra} we add one power for each increment
+in this count.
+
+\begin{table}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ccccccc}
+\toprule
+List&Center$/d$&Choices&Upper end&Pairs&Earlier factors&Powers\\
+\midrule
+\(8^-\)&\(1/4\)&all integers&\(U_\circ\)&\(0,1\)&none&2\\
+\(8^-\)&\(3/4\)&half&\(3d/8\)&\(2,6\)&none&2\\
+\(8^-\)&\(3/4\)&half&\(-d/6\)&\(7,1,2,6\)&\(E_1\)&3\\
+\midrule
+\(6^-\)&\(1/3\)&\(\mathcal C_1\)&\(U_\circ\)&\(0,1\)&\(E_1\)&1\\
+\(6^-\)&\(2/3\)&\(\mathcal C_2\)&\(3d/8\)&\(2,3\)&none&2\\
+\(6^-\)&\(2/3\)&\(\mathcal C_2\)&\(d/8\)&\(0,1,2,3\)&\(E_1\)&3\\
+\midrule
+\(8^-\)&\(3/4\)&\(\mathcal C_*\)&\(3d/8\)&\(2,3\)&none&2\\
+\(8^-\)&\(3/4\)&\(\mathcal C_2\)&\(3d/8\)&\(2,3\)&one cubic&1\\
+\(8^-\)&\(3/4\)&\(\mathcal C_1,\mathcal C_2\)&\(d/8\)&\(0,1,2,3\)&\(E_1\), one cubic&2\\
+\(8^-\)&\(3/4\)&\(\mathcal C_*\)&\(d/8\)&\(0,1,2,3\)&\(E_1\)&3\\
+\midrule
+\(1^-\)&1&\(\mathcal C_1,\mathcal C_*\)&\(2d/3\)&\(3,4,5\)&\(E_2\)&2\\
+\(1^-\)&1&\(\mathcal C_2\)&\(d/3\)&\(2,3,4,5\)&\(E_2\), one cubic&2\\
+\(1^-\)&1&\(\mathcal C_*\)&\(d/3\)&\(2,3,4,5\)&\(E_2\)&3\\
+\(1^-\)&1&\(\mathcal C_1,\mathcal C_2\)&\(d/8\)&\(0,1,2,3,4,5\)&\(E_1,E_2\), one cubic&3\\
+\(1^-\)&1&\(\mathcal C_*\)&\(d/8\)&\(0,1,2,3,4,5\)&\(E_1,E_2\)&4\\
+\bottomrule
+\end{tabular}
+\caption{Negative powers, with \(w\) strictly below the upper end.
+The two lines marked half use both signs on \(\ZZ+1/2\).
+Use them also with the center, upper end, pairs and earlier center
+all shifted by \(-d/2\), still on \(\ZZ+1/2\).}
+\label{tab:powers}
+\end{table}
+
+For example, take a root in \(\mathcal C_*\) in the last row of Table~\ref{tab:powers},
+with \(d-Vn<w<d/8\). The three pairs \(\pi_3,\pi_4,\pi_5\)
+cost at most \(E_2\), leaving two powers. Adding \(\pi_2\)
+costs no cubic and gives a third power. Adding \(\pi_0,\pi_1\)
+costs at most \(E_1\) in addition, giving a fourth power. Here
+rule 2 covers a start inside \(\pi_0\), and rule 4 covers a
+division at the origin. The three nested tests give four powers
+in total.
+
+We verify the table. First consider \(\pi_0\). If \(w>0\)
+use rule 2 with \(1^+\) at zero. If \(w<0\) remove the prefix
+up to just before zero. The only earlier negative modulus that
+can meet the root from there through the end of this pair is
+\(1^-\) at zero. Rule 4 retains the power even when this
+modulus occurs. For \(w<d/8\) the condition \(w<Un\)
+in the positive case follows from the lower endpoints for the
+three later centers. In fact the targets \(2d/3,3d/4,d\)
+give \(d<24en/13,\ d<8cn/5,\ d<8Vn/7\), respectively,
+and \(3e\le13U,\ c\le5U,\ V\le7U\).
+
+When the first pair is \(\pi_2\), if \(w>d/3\) we have
+\(w<3d/8\). On strict half-integers the positive modulus
+at \(d/3\) is in \(6^+_1\) by odd remainder. At the translated
+center \(-d/6\) it is in the same list by odd layer. We have
+\(d<8cn/3\) and \(c\le9b\), giving the cutoff. At integer labels
+we use \(6^+_2\). The choices here are in \(\mathcal C_2\)
+or \(\mathcal C_*\), precisely the ones for which that positive
+modulus meets the root. The cutoff follows from \(w-d/3<d/24\),
+\(d<24en/7\) or \(d<8cn/3\), and \(e\le7I,\ c\le9I\).
+For a first pair \(\pi_3\) at \(1^-\), if \(w>5d/8\)
+we have \(w-5d/8<d/24\), \(d<3Vn\) and \(V\le8a\).
+Thus \(8^+\) applies. These are all uses of rule 2 in the table.
+
+After trimming, read off the remaining earlier centers from the
+residue tests. On strict half-integers only \(E_1\) is possible
+before \(E_2\) in the longer product, and it lies outside the
+shorter product. For integer labels the cubic choices are disjoint,
+so at most one earlier cubic can occur. In particular a root at
+\(2d/3\) cannot meet the cubic at \(d/3\). For \(E_2\) the
+first power on \(\mathcal C_2\) uses two pairs because of the
+possible cubic at \(2d/3\). The earlier window
+\eqref{eq:integerwin} excludes exactly these choices. For \(1^-\)
+the six pairs beginning at zero give six powers before allowing for
+\(E_1,E_2\) and the possible cubic. This leaves three powers
+on \(\mathcal C_1,\mathcal C_2\) and four on \(\mathcal C_*\).
+
+Now consider the third power at \(2d/3\). At the
+lifted root \(x\) of the cubic put \(r=4d-6w,\ R'=2d-8w\).
+Then \(x^{24}=q^{2r}\), while the earlier \(E_1\) divides
+\(X^{24}-q^{3R'/2}\) in either parity of \(d\). At \(x\) the
+latter has value \(q^{3R'/2}(q^{5d}-1)\), of valuation \(e_p\).
+The four pairs, including the divided row at the origin, give
+valuation at least \(4e_p\) before division by this earlier
+factor. We retain at least \(3e_p\). Rule 3 gives the other
+entries in the same way. The smaller intervals in each phase
+are nested, and the distinct centers for each list are distinct
+modulo \(d\). Thus the increments in the table can be added.
+
+\subsection{The positive quadratics}
+At center \(d/2\) take \(2w=d+4k+2,\ k\in\ZZ\), with both
+signs and \(w<d/2+zn\). Then \(y^2=-q^{-(2w-d)/2}\), as
+required for \(2^+\). The pair \((5d/8,2d/3)\) gives one power
+for \(w>2d/3+bn\). For \(w>5d/6+bn\) include the second
+pair \((3d/4,5d/6)\), giving two powers. Indeed, trim up to the
+farthest pair from the charged center. Every other positive list
+has cutoff at most \(b\), and in the interval retained the
+only possible \(2^+\) is the charged modulus.
+
+For even \(d\), lower the first threshold to \(2d/3+In\).
+The possible slope six layers are \(3,4\), and both remainders
+are even. At layer 4 the \(6^+_1\) sign fails. At layer 3
+this list loses the root by the cut, since \(3\mid r\) and
+\(y^2=-q^{-r/6}\). The remaining relevant cutoffs are at most
+\(I\), since there is no slope one position here.
+
+If \(d\equiv2\bmod4\), lower that threshold for the positive
+choice to \(5d/8+an\). In this case \(2w\) is divisible by four.
+At layer 3 the remainder is \(2\bmod4\) and
+\(y^6=-q^{-r/2}\), excluding \(6^+_2\). At layer 4 the
+remainder is divisible by four and \(y^3=q^{-r/4}\), excluding
+the same list. The last possible slope eight center is \(5d/8\).
+We still cross the full pair because the nonempty interval requires
+\(d<8(z-a)n\), and \(z\le4a\) implies \(d/24<an\).
+
+\subsection{Summing the powers}\label{sec:count}
+For example, the interval in \eqref{eq:commonwin} for the first pair has
+endpoints \(d/4-cn\) and \(d/6+bn\). Its length, when positive,
+is \((b+c)n-d/12\). There are two choices of sign at each
+integer label. This explains the width \(b+c\), the factor
+\(12\) and the density \(2\) in the calculation below.
+
+In general, for each \(d\) count labels with their signs and powers.
+An interval of length \((nA-d/L)_+\) of density \(h_0\) contributes
+\[
+             \frac{\rho h_0 L^2 A^3}{3}+o(1)
+\]
+to \(\mathcal L\) after summation over \(d\). Indeed by
+\eqref{eq:primary} the limit is
+\(2\rho h_0\int_0^\infty t(A-t/L)_+\,dt\).
+Multiply by \(1/3\) or \(1/6\) if the ranks are restricted
+to even \(d\) or \(d\equiv2\bmod4\), respectively.
+For example the five lines of \eqref{eq:commonwin} have densities
+\(2,2,2,1/2,2\) and \(L=12,12,12,24,8\). In
+\eqref{eq:integerwin} we subtract \((an-d/24)_+\)
+from \(((a+c)n-d/8)_+\), both at density \(3/2\).
+For the second integer power at \(d/4\) the difference is
+\(((c+U)n-d/4)_+-(Un-d/8)_+\), at density two.
+Here \(c\ge U\). In \eqref{eq:integerwin} we require \(c\ge2a\)
+for that expression without further clipping. These inequalities
+hold for our parameters. At \(d/3\) we use
+\[
+            ((e+U)n-d/3)_+-(Un-d/8)_+
+\]
+at density \(1/2\), since \(3e\ge5U\).
+
+The first two lines of \eqref{eq:extra} count the simple pairs
+through \eqref{eq:integerwin}. The next four count, in order,
+the first \(8^-\) group, the \(6^-\) group, the integer
+\(8^-\) group at \(3d/4\), and the \(1^-\) group in
+Table~\ref{tab:powers}. For example the shorter \(6^-\)
+interval at \(2d/3\)
+has \(L=24/13\), giving \(\tfrac{96}{169}e^3\). In the last
+two groups the entries with upper end \(d/8\) have combined
+density two in each group. A lower bound for the extra contribution
+is \(\rho_0\mathcal P_0+o(1)\), where
+\begin{align}
+ \mathcal P_0={}&288(b+c)^3+96(a+e)^3+\tfrac{128}3(a+V)^3
+  \notag\\
+ &+768(b-a)^3+32(a+c)^3-288a^3\notag\\
+ &+\tfrac{32}3(c+U)^3-\tfrac{128}3 U^3
+  +\tfrac{256}{27}c^3+\tfrac{192}{121}c^3\notag\\
+ &+\tfrac32(e+U)^3-\tfrac{32}3 U^3
+  +\tfrac{96}{49}e^3+\tfrac{96}{169}e^3\notag\\
+ &+\tfrac{64}{27}c^3+\tfrac{32}{27}c^3+\tfrac{128}{75}c^3\notag\\
+ &+\tfrac92 V^3+\tfrac38 V^3+\tfrac34 V^3+\tfrac{128}{147}V^3\notag\\
+ &+15(z-b)^3+4\big((z-I)^3-(z-b)^3\big)
+  +\tfrac{16}9(z-a)^3-(z-I)^3 .
+  \label{eq:extra}
+\end{align}
+In the last line, for the positive quadratics, the unrestricted
+contributions have \(L=6,3\). The even-rank increment is a
+difference at \(L=6\). The last increment is a difference
+at \(L=8,6\) and density \(1/2\).
+All the differences we have counted are nonnegative. We can now
+put the three contributions together. The resultants give
+\(C_++C_-\), the samples give \(M\mathcal B\), and the powers
+remaining after division give \(\rho_0\mathcal P_0\). Thus
+\begin{equation}\label{eq:lower}
+       \mathcal L\ \ge\
+       C_++C_-+M\mathcal B+\rho_0\mathcal P_0+o(1).
+\end{equation}
+
+\section{The small column at a quadratic root}\label{sec:star}
+We turn to the upper bound for the same determinant. There is
+one family for which multiplying bounds for the individual
+matrices would be particularly wasteful. At one root of each
+quadratic in \(2^+\), the column points in the direction given
+by the ratio of our two errors. We use this direction to
+obtain a negative quadratic term in the log of the column norm.
+
+In this section we work in the real embedding with \(\phi>1\).
+The support of \(D\) gives, at any root of a modulus with
+\(\abs{X}=\phi^{\sigma s}\),
+\begin{equation}\label{eq:generic}
+                   \lgp\norm{B_G(X)}\le289s^2/4+O(s+1).
+\end{equation}
+Indeed the sum of the absolute log radii in the product is
+\(s^2/4+O(s+1)\). One of the two roots of each \(2^+\) modulus
+has a considerably smaller bound.
+
+\begin{lemma}\label{lem:star}
+For \(r=4k+2\) and \(s=2k+1\) in \(2^+\), put
+\(\beta_*=-x\), \(X_*=\tau^{k+1}\beta_*\).
+Then \(X_*\) is a root and
+\[
+                    \lgp\norm{B_G(X_*)}\le-100s^2/4+O(s+1).
+\]
+For all sufficiently large \(s\) this column lies on the line
+spanned by \((1,W(1/X_*))^t\).
+\end{lemma}
+
+\begin{proof}
+To identify the direction it is useful to evaluate the error
+series once away from the sample points. For \(\abs{y}<1\) put
+\begin{align*}
+ u_0(y)&=1,\qquad
+ u_{i+1}(y)=xy\frac{(1-q^{i+1}y^{12})(1-q^{i+1}y^{14})}
+                        {(1-q^{i+1})(1-q^{i+2}y^{28})}u_i(y),\\
+ v_i(y)&=\frac{1-q^{i+1}y^{14}}{1-q^{i+2}y^{28}}u_i(y),\\
+ A_*(y)&=\sum_{i\ge0}u_i(y),\qquad B_*(y)=xy^7\sum_{i\ge0}v_i(y).
+\end{align*}
+These series converge locally uniformly, since the multiplier in
+the first recurrence tends locally uniformly to \(xy\).
+At \(y=q^h\), the two series are precisely the errors for \(m=2h\)
+divided by \(f_0(12h,h,2h)\). This follows by substituting Binet's
+formula in \eqref{eq:f}, retaining the signs. The two initial
+multipliers involving \(h\) are \((-1)^h\phi^{-2h-1}=xy\)
+and \((-1)^h\phi^{-14h-1}=xy^7\). Thus \(B_*=A_* W\) near
+zero. By the identity theorem on the disk,
+\begin{equation}\label{eq:starline}
+  (\chi A_*+\delta B_*)A_*(qy)
+                  =(\alpha A_*+\beta B_*)B_*(qy),
+\end{equation}
+with the unmarked functions evaluated at \(y\).
+
+At \(y=x\) abbreviate \(u_i(x),v_i(x)\) by \(u_i,v_i\).
+Since \(x^{12}=q^6,\ x^{14}=-q^7,\ x^{28}=q^{14}\),
+\[
+ (1-q^{i+16})v_i=(1+q^{i+8})u_i,\qquad
+ (1-q^{i+1})u_{i+1}=-q(1-q^{i+7})v_i .
+\]
+It follows, by multiplying out, that
+\[
+ (1-q^9)v_i-(1+q^8)u_i
+     =-q^8\big((1-q^i)u_i-(1-q^{i+1})u_{i+1}\big).
+\]
+The right side sums to zero. All \(u_i\) are positive, so
+\begin{equation}\label{eq:tel}
+             \frac{B_*(x)}{A_*(x)}=x^8\frac{1+q^8}{1-q^9}.
+\end{equation}
+This value is also the ratio of the two entries in each column
+of \(T(\beta_*)\). In fact the construction in Lemma~\ref{lem:step}
+at \(\beta_*\), reducing by \(\phi^2=\phi+1\), gives
+\[
+ T(\beta_*)=54000000
+ \mat{28662-17714\phi&-1598+986\phi\\
+      514462-317955\phi&-28670+17719\phi}.
+\]
+Multiplying the bottom row by \(1-q^9\) and the top row by
+\(x^8(1+q^8)\) gives equal rows.
+
+Let \(y_i=xq^i\) and \(w_i=B_*(y_i)/A_*(y_i)\).
+These quotients are defined. For \(i\ge1\) we have
+\(\abs{y_i}\le1/3\), where the multiplier in the recurrence for
+\(u_i(y)\) has absolute value at most
+\[
+            \frac29\,\frac{(1+1/54)^2}{(1-1/2)(1-1/54)}
+              \le\frac{12}{25}.
+\]
+Hence \(\abs{A_*(y)-1}\le12/13\) on this smaller disk.
+Since \(1/y_i=\tau^{i+1}\beta_*\), \eqref{eq:starline} gives
+\[
+ T(1/y_i)\vect1{w_i}=\lambda_i\vect1{w_{i+1}},\qquad
+ \lambda_i=y_i^{-289}\big(\alpha(y_i)+\beta(y_i)w_i\big).
+\]
+The product of the factor in parentheses and
+\(\delta(y_i)-\beta(y_i)w_{i+1}\) is \(\det D_\infty(y_i)\).
+The second factor tends to \(\delta(0)\ne0\) as
+\(w_i=W(y_i)\) eventually. Consequently
+\(\abs{\lambda_i}\ll\abs{y_i}^{100}\), since \(389-289=100\).
+Now \(X_*^2=-\tau^{r/2}\), and the two rightmost factors
+in \(U_{H_s}^+(X_*)\) are \(T(\beta_*)T(\beta_*/\tau)\).
+The left one is singular by \eqref{eq:step}, so the right one
+is invertible by uniqueness of the singular step. Their image
+is the line in \eqref{eq:tel}. The chosen column is nonzero
+by construction. The other \(k\) factors contribute at most
+\(-100\sum_{i<k}(2i+1)+O(k+1)=-100k^2+O(k+1)\)
+in the log. This proves both assertions.
+\end{proof}
+
+\section{Bounding the determinant at the two embeddings}\label{sec:upper}
+The determinant in \eqref{eq:lower} was formed using coefficients
+of remainders. To use Lemma~\ref{lem:star} we want their values
+at the roots instead. Replace each set of coefficients by these
+values. This multiplies the determinant by Vandermonde factors.
+Within a single modulus all roots have the same modulus, and
+distinct arguments differ by fixed roots of unity. Thus the change
+in \(\mathcal L\) is \(o(1)\). We estimate each determinant in
+absolute value, allowing complex roots.
+
+In the first embedding use \(A^\vee\) at positive roots and at the
+samples, removing \(X^N\) at each such point. In the second the
+corresponding argument is \(X^{-1}\). Since
+\((X^{-1})^k=X^{-N}X^{N-k}\), we can take out \(X^{-N}\)
+and reflect each selected degree \(k\) to \(N-k\) on the same
+polynomial. This exchanges the Taylor lists. The direction at
+a root is unchanged up to a scalar, since
+\(\overline T(1/X)=q^7T(X)\) by \eqref{eq:reciprocal} and
+\(t_G\) is rational. The sample columns \(Z_m\) are also rational.
+We can therefore use the first convention on the reflected
+selection. In particular we have no freedom to choose a better
+minor at the second embedding.
+
+In \(\mathcal L\) we average the two logs after dividing each
+by \(n^3\). The factors we have taken out contribute
+\begin{equation}\label{eq:shift}
+       \tfrac R4(S+W_++W_-)+o(1)
+\end{equation}
+in \(\mathcal L\). To see this, take a row at \(X\).
+At the second embedding, reversing the degrees gives \(X^{-N}\).
+For a positive root or a sample the next reversal contributes
+\(X^N\), so these factors cancel. For a negative root only
+\(X^{-N}\) occurs and its log is \(Ns\). At the first embedding
+we get \(Ns\) for a positive root and \(Nm\) for a sample.
+Finally \(N/n\to R/2\). The constant multipliers on the matrices cost
+\(O(n)\) per row.
+
+Work at one embedding with this orientation. The common contribution
+from \eqref{eq:generic}, before applying Lemma~\ref{lem:star}, is
+\begin{equation}\label{eq:quad}
+                 \frac{289}{12}\sum_\lambda h_\lambda z_\lambda^3
+\end{equation}
+in units of \(n^3\). We will use the log in these units for
+determinants, and in units of \(n^2\) for individual entries.
+Bounds may include \(o(1)\) in these units, uniformly in the
+indices. There are \(O(n)\) rows with at most \(O(n)\) choices
+in each row expansion. All expansions, including the permutation
+sum for a determinant, therefore have log cost \(O(n\log n)\)
+apart from the sizes of the entries. A term with two proportional
+rows can be discarded before expanding by permutations.
+
+\subsection{Two orders for the positive roots and samples}
+The first \(J\) Taylor equations have a second use here.
+Subtracting multiples of these rows from an evaluation removes
+the beginning of its Taylor expansion without changing the
+determinant. Which coefficients are left depends on the direction
+of the column at that point. We use two lists because we
+can expand the part in the direction of the remainders using
+the convergent series \(W\). Write
+\(B=A^\vee_1,\ C=A^\vee_0+W A^\vee_1\), and denote their
+coefficient rows by \(B_i,C_i\).
+The first \(J\) rows \(C_i\) are already present. For a
+positive root \(X\) outside the distinguished set, put \(y=1/X\).
+After division by the size in \eqref{eq:generic} the row has the
+form
+\[
+                    u A^\vee_0(y)+v' A^\vee_1(y)
+\]
+with bounded coefficients. Subtract \(u\sum_{i<J}y^i C_i\).
+The remaining row is a sum of multiples of \(B_i\), \(0\le i<J\),
+and a residual row. The coefficient of \(B_i\) is
+\[
+               y^i\left(v'-u\sum_{k<J-i} W_k y^k\right),
+               \qquad W_k=[y^k]W(y).
+\]
+This has log at most \(-is+O(n)\), and all residual entries have
+log at most \(-Js+O(n)\). These estimates use ordinary unscaled
+logs in the two displayed orders of magnitude.
+
+For the distinguished root of Lemma~\ref{lem:star}, use instead
+\(C(y)\), multiply by the first entry of the column, and subtract
+the first \(J\) coefficients as before. This gives multiples of
+\(C_{J+i}\), \(0\le i<J\), with a residual at \(i=J\).
+The log bound for these rows, relative to \eqref{eq:generic},
+is now
+\[
+                   -389s^2/4-(J+i)s+O(n).
+\]
+Indeed on a sufficiently small disk the geometric coefficient
+bound in \eqref{eq:coeff} bounds the tail starting at \(2J\)
+by \(\phi^{O(n)}\abs{y}^{2J}\) on every monomial column.
+For either kind of positive root with bounded \(s\) we take the
+whole row as the residual. The loss of the displayed decay then
+costs only \(O(n)\) in the log. We call the two types of expansion the
+\(B\) and \(C\) expansions, and \(i\) the depth in its own list.
+
+At a sample use
+\[
+                 Z_m=K_m\big((u-v\xi)Q_m+v E_m\big).
+\]
+Expand the first summand by \(B\) and the second by \(C\),
+using the exact ratio in Section~\ref{sec:equations}.
+Apart from the common \(\lgp v\) and depth term \(-im\),
+the two upper bounds in units of \(n^2\), with \(t=m/n\), are
+\[
+        b_B(t)=Ht^2-H-E-j,\qquad b_C(t)=-Et^2-jt .
+\]
+This uses \eqref{eq:scale}. The first \(J\) Taylor rows have
+entries of log size \(O(n)\). No other use of these rows has
+been made in this expansion except addition of their multiples.
+
+For example, if a sample and a root both supply a multiple of
+\(B_0\), that determinant is zero. Thus the explicit depths
+within each list must be distinct, even when we take the
+samples and roots together.
+Since \(D_++M<j\), we may assign unused smaller depths to the
+residuals for an upper bound. The least loss assigns depths
+\(0,1,\ldots\) in order of decreasing radius in each list.
+All samples precede all roots. Write \(pn\) for the number of
+samples assigned to \(B\). For the following formulas we may take
+a subsequence on which the normalized count tends to \(p\),
+\(0\le p\le M\). Equivalently, the formulas hold with a uniform
+\(o(1)\) on the mesh of attainable counts.
+
+Relative to the maximum of the two scalar bounds at every sample,
+the loss in assigning the types is at least \(C_0(p-r_0/2)^2\),
+where \(C_0=2f(H+E)+j\).
+In fact \(b_B-b_C\) vanishes at \(1\) with derivative at least
+\(C_0\) throughout. The largest sample indices can be assigned
+to \(B\) even including their depths. Exchanging a \(B\)-term
+at \(t\) with a \(C\)-term at \(t'>t\), moving their depths with
+them, improves the upper bound by at least
+\((C_0-M-o(1))(t'-t)>0\). Thus the claimed loss follows by
+integrating over a length \(2\abs{p-r_0/2}\) with density \(1/2\).
+The integral of the maximum itself, with this density, is
+\(M(-E-j+L_0)\), where
+\[
+ L_0=\frac{l^2(E(1-l/3)+j/2)+r_0^2H(1+r_0/3)}{l+r_0}.
+\]
+The two ordered sample blocks have depth loss
+\begin{align*}
+ &\int_0^p t(g-2t)\,dt+\int_0^{M-p}t(g-2p-2t)\,dt\\
+ &\hspace{12mm}=\tfrac f2(p^2+(M-p)^2)+A_0(p),\qquad
+ A_0(p)=Mp^2-\tfrac23p^3+\tfrac13(M-p)^3 .
+\end{align*}
+
+For the roots the two tail counts, in units of \(n\), are
+\(m_C(t)=(z-t)_+/2,\ m_B=m_+-m_C\).
+A decreasing list of radii with tail count \(m\) has limiting
+depth loss \(\frac12\int_0^\infty m(t)^2\,dt\), by summing
+\(0+1+\cdots+(k-1)\) at a level with \(k\) roots above it.
+The samples displace the roots in the two lists by \(pn\) and
+\((M-p)n+o(n)\) depths. Thus the total depth loss for roots is
+\[
+ \frac12\int_0^\infty m_+^2-\int_0^\infty m_Bm_C
+      +p(W_+-z^2/2)+Mz^2/4 .
+\]
+Since \(z\) is the largest positive cutoff, the mixed integral is
+\[
+ \int_0^\infty m_Bm_C
+       =\tfrac12\left(zW_+-\tfrac16\sum_{\lambda+}
+                             h_\lambda z_\lambda^3-\tfrac16 z^3\right).
+\]
+Including the additional \(389s^2/4+Js\) in the distinguished
+rows gives the net constant
+\begin{equation}\label{eq:starcost}
+              T_*=\tfrac{389}{24}z^3+(j+M)z^2/4
+                       -\int_0^\infty m_Bm_C .
+\end{equation}
+
+To remove the dependence on \(p\), set
+\begin{align*}
+ W'&=W_+-z^2/2,\qquad p_0=\frac{fM-W'+C_0r_0}{2(C_0+f)},\\
+ T_0&=\tfrac f2(p_0^2+(M-p_0)^2)+p_0W'+C_0(p_0-r_0/2)^2,\\
+ T_1&=A_0(p_0)-\frac{((M-p_0)(3p_0-M))^2}{4(C_0+f-3M)} .
+\end{align*}
+The quadratic in \(T_0\) is minimized at \(p_0\).
+Since \(A_0''(p)=4M-6p\ge-6M\), expansion about \(p_0\)
+and completion of the square give the lower bound \(T_0+T_1\)
+for the quadratic plus \(A_0(p)\).
+Consequently the contribution beyond \eqref{eq:shift} and
+\eqref{eq:quad} from the positive roots and samples is at most
+\begin{equation}\label{eq:positive}
+ M\left(\frac{H+E+j}{\nu}-E-j+L_0\right)
+ -\frac12\int_0^\infty m_+^2-T_*-T_0-T_1+o(1).
+\end{equation}
+
+\subsection{The other Taylor series}\label{sec:other}
+At the other end we cannot use convergence of \(W\).
+The bound for the coefficient of degree \(k\) in \(\overline W\)
+is \(\phi^{k^2/389+O(k+1)}\). At a point of absolute value
+\(\phi^{-s}\) the exponent in the resulting estimate for the
+\(k\)-th term is \(k^2/389-ks+O(k+1)\). The quadratic part is
+smallest at \(k=389s/2\). We stop there and estimate what is
+left using the matrix recurrence.
+
+Let \(P_s\) be the part of \(\overline W\) of degree strictly
+below \(k(s)=\floor{389s/2}\). At a negative root \(y\) of
+absolute value \(\phi^{-s}\) we claim
+\begin{equation}\label{eq:trunc}
+ \lgp\norm{(-P_s(y),1)U^-_{H_s}(y)}
+                       \le(289-389)s^2/4+O(s+1).
+\end{equation}
+In the proof let \(a_1,b_1,c_1\) be the coefficientwise
+conjugates of \(a_0,b_0,c_0\). By reciprocity the first matrix,
+divided by \(T_{22}(y)\), is
+\[
+              M(y)=\mat{1&-c_1\\ a_1&b_1-a_1c_1}.
+\]
+Take \(C\) so that \(\lgp\abs{\overline W_i}\le
+ i^2/389+C(i+1)\) in \eqref{eq:coeff}. On
+\(\abs{z}\le\phi^{-s/2-C_1}\), for \(j'=0,1\) and
+\(i<k(s-2j')\), we have
+\[
+ \lgp\abs{\overline W_i(\tau^{j'}z)^i}
+ \le i(i/389-s/2+2j'-C_1)+C(i+1)
+ \le C-i
+\]
+if \(C_1\ge C+2\). Thus \(P_s(z),P_{s-2}(\tau z)\) are bounded
+on this disk. Since \(c_1(0)=0\), the denominator in the
+following expression stays bounded away from zero. For large \(s\)
+the function
+\[
+   a_1(z)+\frac{b_1(z)P_{s-2}(\tau z)}
+                   {1-c_1(z)P_{s-2}(\tau z)}-P_s(z)
+\]
+is bounded there and vanishes to order at least \(k(s)\), by
+\eqref{eq:jet} and \(k(s-2)=k(s)-389\). Thus at \(y\) it has
+log at most \(-389s^2/4+O(s+1)\), by the maximum principle
+after division by \(z^{k(s)}\). Multiplying out, we get
+\[
+ (-P_s(y),1)M(y)=\frac{b_1(y)}{1-c_1(y)P_{s-2}(\tau y)}
+       (-P_{s-2}(\tau y),1)+\text{an error of the same order}.
+\]
+The scalar has log at most \(-389s+O(1)\). Up to any step \(r\)
+the loss at the error term is at least
+\[
+      389\sum_{i<r}(s-2i)+389(s-2r)^2/4
+                   =389s^2/4+389r
+\]
+apart from \(O(s+1)\). The remaining normalized matrices are
+bounded individually. Stop at a fixed annulus and use the last
+bounded number of matrices without normalization. The factors
+\(T_{22}\) removed contribute at most \(289s^2/4+O(s+1)\).
+This proves \eqref{eq:trunc}, also for bounded \(s\) after
+increasing the implied constant.
+
+\subsection{Counting coefficients and evaluations together}\label{sec:negative}
+The truncation just made depends on the radius. We have to
+allow for the fact that two evaluations with different radii
+can still use the same Taylor coefficient. Write \(R_i^-\)
+for the coefficient row of degree \(i\) in
+\(A_0+\overline W A_1\). We estimate the \(J\) rows \(R_i^-\)
+of the system and all the negative evaluations together, on
+any choice of columns. Put
+\[
+\begin{split}
+ a_*&=389/2,\quad b_*(u)=\tfrac12(j+m_-(u)-a_*u)_+,\quad
+ i_*(u)=b_*(u)+a_*u,\\
+ \mathcal V(t)&=\int_0^\infty(b_*(u)-t)_+\,du,\qquad
+ \mathcal D(t)=\int_0^\infty(t-i_*(u))_+\,du .
+\end{split}
+\]
+The function \(i_*\) is increasing, since the negative lists have
+total density \(30<a_*\). The reason for using two functions
+\(\mathcal D,\mathcal V\) is that the coefficient of \(X^k\)
+in \(A_1\) contributes the coefficient of degree \(i-k\) of
+\(\overline W\) to \(R_i^-\) when \(k\le i\). We can split
+its quadratic bound into a part depending only on the row and
+one depending only on the column. Indeed, since
+\(i_*(u)-b_*(u)=a_*u\), we have
+\begin{equation}\label{eq:weights}
+        \mathcal D(t)+\mathcal V(h')\ge
+          \int_0^\infty(t-h'-a_*u)_+\,du=(t-h')_+^2/389 .
+\end{equation}
+In the negative block alone, multiply entries in the column
+of \(X^k\) in \(A_1\) by \(\phi^{-n^2\mathcal V(k/n)}\).
+In each determinant term we need only restore the factors for
+columns used by this block. For now we allow the cost of all
+\(A_1\) columns, at most
+\(\int_0^\infty\mathcal V(t)\,dt=\frac12\int_0^\infty b_*^2\).
+We recover the unused part in Section~\ref{sec:overlap}.
+By \eqref{eq:weights} the entries of \(R_i^-\) after scaling
+have log at most \(\mathcal D(i/n)+O(1/n)\) in units of \(n^2\).
+
+At a root of radius parameter \(s=nv\), remove
+\(\phi^{289s^2/4}\) and write the row as
+\(\gamma_0 A_0(y)+\gamma_1 A_1(y)\).
+The two scalars have log at most \(O(n)\) before normalization
+of the log, and \(\gamma_1-\gamma_0 P_s(y)\) has log at most
+\(-389s^2/4+O(n)\) by \eqref{eq:trunc}. Put
+\(I_v=\floor{ni_*(v)}\). Expand the row as
+\begin{equation}\label{eq:residual}
+         \gamma_0 \sum_{i<I_v}y^i R_i^-+\text{a residual row}.
+\end{equation}
+The scaled residual entries have log at most
+\[
+                      \mathcal D(i_*(v))-vi_*(v)+O(1/n).
+\]
+Indeed this is immediate in \(A_0\), and also in \(A_1\)
+for \(k\ge I_v\). In the latter case the entry before scaling
+is \(\gamma_1 y^k\). For \(k<I_v\) put \(b'=I_v-k\) and
+\(K'=k(s)\). Up to the factor \(y^k\) the entry is
+\[
+  \gamma_1-\gamma_0 P_s(y)+
+  \gamma_0\left(\sum_{0\le l'<K'}-\sum_{0\le l'<b'}\right)
+                     \overline W_{l'}y^{l'} .
+\]
+For \(b'\le K'\) the difference of sums runs from \(b'\)
+to \(K'-1\). For \(b'>K'\) it is the negative of the sum
+from \(K'\) to \(b'-1\). In either case the quantity
+\[
+           (l')^2/389-sl'
+                =(l'-389s/2)^2/389-389s^2/4
+\]
+on these indices is at most \((b')^2/389-sb'+O(1)\),
+since \(K'\) is within one of the minimizer. The first
+difference satisfies the same bound with \(O(n)\) in place
+of \(O(1)\) by \eqref{eq:trunc}. Multiplying back by \(y^k\),
+we get the bound
+\[
+    -vi_*(v)+(i_*(v)-k/n)^2/389+O(1/n)
+\]
+before column scaling, in units of \(n^2\). Subtract
+\(\mathcal V(k/n)\) and apply \eqref{eq:weights}.
+
+For a term using \(R_i^-\), write \(t=i/n\). Its upper estimate is
+\[
+            \mathcal D(t)-vt=-\int_0^v\min(t,i_*(u))\,du
+\]
+up to \(O(1/n)\), since \(t\le i_*(v)\).
+For the residual take \(t=+\infty\) in the integral.
+No finite depth can be used twice and all depths below \(J\)
+are taken by the Taylor rows. Thus at level \(u\), where
+\(nm_-(u)+O(1)\) roots have \(v>u\), the sum of the integrands
+divided by \(n\) is at least
+\(\int_0^{m_-(u)}\min(j+t,i_*(u))\,dt+o(1)\).
+All counts are uniform by periodicity of the lists.
+Add the Taylor cost
+\(\int_0^j\mathcal D(t)\,dt=\tfrac12\int_0^\infty(j-i_*(u))_+^2\,du\)
+and the cost of restoring the columns. The resulting estimate is
+\begin{align*}
+ &\tfrac12\int_0^\infty\big(b_*^2+(j+m_- - i_*)_+^2
+                                  -(j+m_-)^2+j^2\big)\,du\\
+ &\hspace{12mm}=-jW_--\tfrac12\int_0^\infty m_-^2\,du
+           +\tfrac14\int_0^\infty(j+m_-(u)-a_*u)_+^2\,du .
+\end{align*}
+The last term is
+\begin{equation}\label{eq:negterm}
+                  \frac{(j+D_-)^3}{12(a_*+30)}
+\end{equation}
+since \((j+D_-)/(a_*+30)<\min(c,e,V)\).
+
+\subsection{The cost of using distinct columns}\label{sec:overlap}
+So far we have excluded repeated coefficient rows within each
+expansion. We have yet to use the fact that the two expansions
+draw on the same columns. For instance, the coefficient of
+\(X^k\) in \(A_0\) is also the coefficient of \(y^{N-k}\)
+in \(A_0^\vee\). If one expansion uses that column, the other
+has to do without it.
+
+We apply the two restrictions in this order. First expand by
+rows and discard determinants with repeated coefficient rows.
+In each remaining determinant we change only the first \(J\)
+convergent Taylor rows, which are always present. Now expand
+by permutations, keeping track of the column used by each
+of these rows. The scaling of the negative block does not
+apply to these \(J\) rows.
+
+Put
+\[
+ \beta_0=(j+D_-)/2,\qquad \kappa=a_*+30,\qquad
+ h=(j-D_+-M)/2 .
+\]
+Our parameters give \(0<h<\beta_0<\min(j,R/2)\) and
+\(h<2a_*\beta_0/\kappa\).
+Measure degrees from zero, in units of \(n\). A column is low
+if its degree is below \(\beta_0\), and high otherwise. There
+are two possible columns at each degree, one in each polynomial.
+
+The negative block has \(2\beta_0 n+O(1)\) rows, just enough
+to use all the low columns. Each low column taken by a convergent
+Taylor row therefore forces a high column into the negative block,
+up to a bounded error in the count. We estimate both effects.
+
+\paragraph{High columns in the negative block.}
+Suppose a nonzero permutation term uses \(xn\) high columns in
+the block of Section~\ref{sec:negative}. For an entry of
+\(R_i^-\) at degree \(t=k/n\), put \(s'=i/n\).
+We have \(t\le s'\). At any level \(u\) the inequality
+\[
+ (s'-t-a_*u)_+\le
+ (s'-i_*(u))_++(b_*(u)-t)_+-(t-i_*(u))_+
+\]
+follows by taking the positive part of a sum if \(t\le i_*(u)\).
+If \(t>i_*(u)\) the right side is \(s'-t\).
+Compared with \eqref{eq:weights} this saves
+\begin{equation}\label{eq:high}
+                \int_0^v (t-i_*(u))_+\,du ,
+\end{equation}
+where we may take \(v=\infty\) for the coefficient rows.
+For a residual at radius \(nv\) use \(s'=i_*(v)\).
+When \(k<I_v\) the preceding estimate for the entry before
+scaling gives the same saving. Indeed \(t<i_*(v)\), so
+\((t-i_*(u))_+=0\) for \(u\ge v\). For \(k\ge I_v\) the direct
+bound is \(-vt+O(1/n)\), and the difference is
+\[
+        \mathcal D(i_*(v))+v(t-i_*(v))
+           =\int_0^v(t-i_*(u))_+\,du+O(1/n)
+\]
+since \(t\ge i_*(v)-1/n\).
+
+On \(0\le u\le2\beta_0/\kappa\),
+\[
+ b_*(u)=\beta_0-\kappa u/2,\qquad
+ i_*(u)=\beta_0+(a_*-30)u/2 .
+\]
+At level \(u\) at most \(30un+O(1)\) entries are lost to
+the restriction \(v\le u\) for residuals. At most another
+\((a_*-30)un+O(1)\) high columns fall below \(i_*(u)\).
+Filling the smallest remaining degrees first, the sum of the
+integrands in \eqref{eq:high} divided by \(n\) is at least
+\((x-a_*u)_+^2/4+o(1)\), since each degree occurs at most twice.
+The integral of the main term over this range is
+\[
+         \frac{x^3-(x-2a_*\beta_0/\kappa)_+^3}{12a_*}.
+\]
+Thus we save at least
+\begin{equation}\label{eq:neghigh}
+         \frac{\min(x,2a_*\beta_0/\kappa)^3}{2334}+o(1)
+\end{equation}
+since \(12a_*=2334\).
+
+\paragraph{Low columns omitted by the negative block.}
+The block has \(2\beta_0 n+O(1)\) rows, so it omits
+\(xn+O(1)\) low columns, counting also columns outside the minor.
+For each omitted column of degree \(s'<\beta_0\) we save
+\((\beta_0-s')^2/\kappa\) in entry units. Indeed for the
+\(A_1\) column this is precisely the unused scaling cost
+\(\mathcal V(s')\). For \(A_0\), use the Taylor row at degree
+\(s'\), which is present since \(\beta_0<j\). It has to use
+an \(A_1\) column of degree \(t\le s'\), since its only
+\(A_0\) entry is in the omitted column. The row allowance
+\(\mathcal D(s')\) is zero. After scaling we save at least
+\[
+   \mathcal V(t)-(s'-t)^2/(2a_*)
+       \ \ge\ (\beta_0-s')^2/\kappa
+\]
+up to \(O(1/n)\), by \(\kappa<2a_*\). These matched columns
+are low and distinct, and none is itself omitted. Thus in each
+nonzero permutation term the savings are disjoint. An omitted
+\(A_1\) column leaves its scaling cost unused. An omitted
+\(A_0\) column saves on the entry used by its Taylor row.
+The estimate \eqref{eq:high} applies only to high columns
+used by the negative block.
+
+\paragraph{Decay of the convergent coefficients.}
+We replace the first \(J\) rows \(C_i\) by rows for which
+there is a useful bound at every degree. In the notation of
+\eqref{eq:jet} solve
+\[
+ \vect{Q_\infty(y)}{P_\infty(y)}
+ =\frac1{\delta(0)}
+ \mat{\delta(y)&-\beta(y)\\ -\chi(y)&\alpha(y)}
+ \vect{Q_\infty(qy)}{P_\infty(qy)},\qquad
+ \vect{Q_\infty(0)}{P_\infty(0)}=\vect{1}{0} .
+\]
+The constant matrix is \(\operatorname{diag}(1,0)\), so
+recursion determines the series uniquely. In degree \(k>0\)
+one divides the first component by \(1-q^k\), bounded away
+from zero. By uniqueness in \eqref{eq:jet},
+\(P_\infty=Q_\infty W\). Both coefficients in degree \(k\)
+have log absolute value at most
+\[
+                            -k^2/578+O(k+1).
+\]
+In fact each uses only degrees \(i<k\) with \(k-i\le578\),
+multiplied by \(q^i\) and fixed coefficients. The estimate
+follows by induction since \(i^2/578+2i\ge k^2/578-578\).
+
+Replace \(C_i\), \(0\le i<J\), by the coefficient of \(y^i\)
+in \(Q_\infty A_0^\vee+P_\infty A_1^\vee\). This operation
+is unit triangular. On a column of reversed degree \(k'\)
+the entry is zero for \(k'>i\) and otherwise has log at most
+\(-(i-k')^2/578+O(n)\) in unscaled base-\(\phi\) logarithms.
+
+\paragraph{The column used by each Taylor row.}
+Put \(K'=\ceil{\beta_0 n}\), \(L'=N-K'+1\).
+There are \(hn+O(1)\) rows with \(L'\le i<J\), since \(N=Rn/2+O(1)\).
+Dropping the first two of these rows does not change the leading
+term. A row at offset \(s=i-L'\) uses one column of degree \(k\).
+Continue with unscaled logs and put
+\(P=578,\ \Lambda_0=P+\kappa=802.5\).
+
+If \(k<K'\), put \(y=K'-1-k\). The reversed degree is \(L'+y\).
+The negative block omits this column, so the two estimates just
+proved save, up to \(O(n)\),
+\[
+              \frac{(s-y)_+^2}{P}+\frac{y^2}{\kappa}
+                    \ \ge\ \frac{s^2}{\Lambda_0}.
+\]
+Indeed \(\beta_0 n-k\ge y\). Distinct rows use distinct columns,
+so each omitted column is charged at most once.
+
+If \(k\ge K'\), put \(b=k-K'\). The reversed degree is \(L'-1-b\).
+The saving from the Taylor row alone is
+\[
+ \frac{(s+b+1)^2}{P}
+   =\frac{s^2}{\Lambda_0}
+      +\left(\frac1P-\frac1{\Lambda_0}\right)s^2
+      +\frac{2s(b+1)+(b+1)^2}{P}.
+\]
+Thus all the rows together give \(h^3n^3/(3\Lambda_0)+O(n^2)\)
+from the common first term.
+
+Let \(m\) of the rows use \(k\ge K'\). On these rows the offsets
+\(s\) are distinct and each \(b\) occurs at most twice. Hence
+\[
+ \sum s^2\ge m^3/3-O(n^2),\qquad
+ \sum(b+1)^2\ge m^3/12-O(n^2).
+\]
+For the second inequality give the two columns at \(b\) the
+labels \(2b,2b+1\). In increasing order the \(i\)-th label is
+at least \(i-1\), so the corresponding \(b+1\) is at least
+\(i/2\). Summing the squares gives the stated bound.
+
+The mixed term needs a little care since large \(s\) could be
+paired with small \(b\). On \emph{any} \(w\) of the rows the
+same argument gives \(\sum(b+1)\ge w^2/4\). At least \(m-u-1\)
+offsets exceed \(u\), so
+\[
+ \sum s(b+1)\ge\sum_{u=0}^{m-1}\ \sum_{s>u}(b+1)
+              \ge\sum_{u=0}^{m-1}\frac{(m-1-u)^2}{4}
+              =m^3/12+O(n^2).
+\]
+
+Write \(v=m/n\). The negative block omits at least
+\((h-v)n+O(1)\) low columns. Thus \(x\ge h-v+O(1/n)\).
+Since \(h<2a_*\beta_0/\kappa\), the same lower bound applies
+to the minimum in \eqref{eq:neghigh}. Returning to determinant
+units, the saving at each embedding is at least
+\[
+ \frac{h^3}{3\Lambda_0}+\frac{(h-v)^3}{2334}
+       +\left(\frac7{12P}-\frac1{3\Lambda_0}\right)v^3+o(1)
+       \ \ge\ \frac{h^3}{1851}+o(1).
+\]
+Indeed we may replace \(v\) by \(\min(v,h)\) at a cost of \(o(1)\).
+The last two cubic coefficients exceed \(1/48.32^2\) and
+\(1/41.04^2\), respectively. Use
+\(a^3/r^2+b^3/s^2\ge(a+b)^3/(r+s)^2\)
+for \(a,b\ge0,\ r,s>0\), and
+\(1/(3\Lambda_0)+1/89.36^2>1/1850\).
+
+\section{The numerical comparison}\label{sec:numbers}
+We now have two estimates for \(\mathcal L\). For the upper
+bound add \eqref{eq:shift}, \eqref{eq:quad}, \eqref{eq:positive}
+and the negative estimate ending in \eqref{eq:negterm}, then
+subtract \(h^3/1851\). We save this much at each embedding,
+so averaging preserves the full saving.
+
+Subtract the lower bound \eqref{eq:lower}. By \eqref{eq:within}
+the two integrals of \(m_\sigma^2\) cancel exactly. The
+divisibility at the samples and the extra powers in the
+remainders enter with minus signs. Letting the exceptional
+denominators tend to infinity would therefore give
+\begin{equation}\label{eq:energy}
+\begin{split}
+ 0\le \mathcal E={}&\tfrac R4(S+W_++W_-)
+     +\tfrac{289}{12}\sum_\lambda h_\lambda z_\lambda^3
+     -\tfrac12 D_+W_+-(j+D_-/2)W_-\\
+ &+\frac{(j+D_-)^3}{12(389/2+30)}
+      -\rho_0\mathcal P_0-T_*-T_0-T_1-\frac{h^3}{1851}\\
+ &+M\left((H+E+j)/\nu-E-j+L_0-\mathcal B\right).
+\end{split}
+\end{equation}
+
+The parameters, multiplied by \(10^9\), are
+\[
+\begin{array}{ccc@{\qquad}rrrr}
+ j&l&r_0&a&b&c&e\\\hline
+ 182147687&622779&353368&819497&1075950&1949154&2245454\\[3pt]
+ &&&U&V&z&I\\
+ \cline{4-7}
+ &&&1017271&2546773&2932688&830866
+\end{array}
+\]
+They give \(D_+=0.145254934,\ D_-=0.060855058,\ R=0.5708934395\).
+In particular \(0<M,\ D_++M<j,\ R<1\).
+For the lists and the two Taylor estimates we use
+\[
+\begin{gathered}
+ 0<a\le I\le b<z\le4a,\quad 0<U\le\min(b,c),\quad
+ 2a\le c\le\min(9I,5U),\\
+ e\le7I,\quad 5U\le3e\le13U,\quad V\le\min(8a,7U),\\
+ S>W_++W_-,\qquad (j+D_-)/\kappa<\min(c,e,V),\\
+ C_0>M,\quad 0<p_0<M,\quad C_0+f>3M,\quad
+ 0<h<\beta_0<\min(j,R/2),\quad h<2a_*\beta_0/\kappa .
+\end{gathered}
+\]
+These follow by substitution.
+
+It remains to put a lower bound on the sample contribution
+\(\mathcal B=\mathcal B_0+\mathcal B_1\). For \(\mathcal B_0\)
+we choose the widths in \eqref{eq:ranks} so that a sample never
+uses the same rank twice. We do the calculation with rational
+numbers, rounding the contributions down. Form all the entries of
+Table~\ref{tab:layers} with \(0<\eta=\ell/k<1536\), in
+increasing order of \(\eta\), putting the negative sign first
+in a tie. Let \(d_0\) be the distance from \(\eta\) in direction
+\(\sigma\) to the next distinct point of the grids
+\(\ZZ/6,\ZZ/7,\ZZ/8\). For \(2^+\) omit \(\ZZ/7\), so \(d_0=1/8\).
+With \(\theta=1-10^{-10}\), take the provisional width
+\[
+        y'=\min\left(z_\lambda,
+              \frac{\theta f d_0}{\eta+\max(0,\sigma)d_0}\right).
+\]
+Set \(y=y'\), except for a negative entry immediately preceded
+in this order by a positive entry at \(\eta'<\eta\) of provisional
+width \(y''\). Then use
+\[
+       y=\min\left(y',\max\left(0,
+               \frac{\theta f(\eta-\eta')-\eta y''}{\eta'}\right)\right).
+\]
+Omit entries with zero width. Put \(Y=\min(z_\lambda,gy/f)\).
+Check \(0<y\le Y\le z_\lambda,\ fY\le gy\), and
+\[
+                y\eta<d_0\min(f,f-\sigma y).
+\]
+Take the open interval between \(f/\eta\) and
+\((f-\sigma y)/\eta\) for each entry. Check that each upper
+endpoint lies below the preceding lower endpoint, allowing equality
+only for the two sides of the same center at slope one.
+These tests suffice for the whole sample interval. Indeed let
+\(y_\eta(t)\) be affine in \(t\) with endpoint values \(y,Y\)
+at \(f,g\). Then \(y_\eta(t)/t\le y/f\). The intervals after
+division by \(t\) only shrink, and the strict distance inequality
+persists.
+
+For each retained entry add
+\[
+  \frac{\rho_0}{c_\lambda\eta^2}\,y(f+g-\sigma y),
+   \qquad
+  \frac{\rho_0}{c_\lambda\eta^2}\,(Y-y)
+                     \frac{f+2g-\sigma(2y+Y)}3 ,
+\]
+rounding each down separately to a multiple of \(10^{-30}\).
+Before rounding, their sum is the integral in \eqref{eq:mass}
+with its factor, by integration of a quadratic.
+Two different preceding entries matter here. In computing \(y\)
+we use the preceding entry of the full list, with its provisional
+width \(y'\), even if that entry was shortened or omitted.
+In comparing endpoints we use the preceding \emph{retained}
+interval. Write \(P,Q\) for the two summands just displayed.
+\[
+\begin{array}{l}
+ N_0\gets0,\quad S_0'\gets0,\quad \mathrm{prev}\gets\varnothing\\
+ \text{for each entry in the order above}\\
+ \qquad\text{compute }y'\text{ and then }y\text{ using }\mathrm{prev}\\
+ \qquad\mathrm{prev}\gets(\eta,\sigma,y')\\
+ \qquad\text{if }y>0\text{ then}\\
+ \qquad\qquad\text{compute }Y,\ P,\ Q\text{ and check the endpoints}\\
+ \qquad\qquad N_0\gets N_0+1,\quad
+       S_0'\gets S_0'+\floor{10^{30}P}+\floor{10^{30}Q}.
+\end{array}
+\]
+There are \(8704\) retained entries. The sum of the rounded
+terms multiplied by \(10^{30}\) is
+\[
+                    92430433679483580157489143807 .
+\]
+For \eqref{eq:massplus}, use all integers \(h\) between \(0\)
+and \(511\) inclusive. Write \(L_f,L_g,U_f,U_g\) for the endpoint
+values of the two affine functions. When \(L_f<U_f,\ L_g<U_g\)
+add
+\[
+ \floor{\frac{10^{30}\rho_0}{3}
+       \left(U_f^2+U_fU_g+U_g^2-L_f^2-L_fL_g-L_g^2\right)} .
+\]
+The \(462\) nonempty intervals have \(50\le h\le511\).
+The sums for even and odd \(h\), respectively, are
+\[
+   1385067853669480464277960,\qquad 1279200784946893661298750 .
+\]
+Adding these and rounding the first term down once more gives
+\[
+ \mathcal B\ \ge\ 0.0924304336794835+
+                \frac{2664268638616374125576710}{10^{30}} .
+\]
+Since \(M>0\), substituting this lower bound for \(\mathcal B\)
+can only increase the right side of \eqref{eq:energy}. With
+\(\nu=\testexp\), write the resulting rational number as
+\(P'/Q'\), \(Q'>0\). Integer arithmetic gives
+\[
+                  -26Q'<10^{13}P'<-25Q'.
+\]
+Thus even with the rounded lower bound the right side lies
+between \(-2.6\cdot10^{-12}\) and \(-2.5\cdot10^{-12}\).
+This contradicts \eqref{eq:energy}. Thus \(\mu(\xi)\le\nu<\bound\).
+For all sufficiently large \(b\) and every \(a\in\ZZ\), irrationality
+gives \(\abs{\xi-a/b}\ge b^{-\nu}>b^{-\bound}\), as claimed.
+
+\section*{Formalization and acknowledgments}
+The accompanying Lean formalization proves both conclusions of
+Theorem~\ref{thm:main}. It allows unreduced fractions in the
+definition of the exponent. This gives the same exponent here.
+For positive exponents, reducing a fraction preserves the strict
+upper bound for the error. Since \(\xi\) is irrational, fractions
+converging to it cannot have bounded reduced denominators.
+The polynomial identities and the final numerical comparison
+can also be checked separately in exact arithmetic.
+
+The interpolation and the normalization of the series come from
+\cite{first}. The formal proof uses an adaptation of OpenAI's Lean proof of
+the Cauchy--Binet formula \cite{cb}. OpenAI Astra and Sol models
+assisted substantially with mathematical development, Lean
+formalization, manuscript preparation, and review. Gemini 4 Neon
+assisted with the historical comparison.
+
+\begin{thebibliography}{9}
+\bibitem{andre}
+R.~Andr\'e-Jeannin,
+Irrationalit\'e de la somme des inverses de certaines suites r\'ecurrentes,
+\emph{C.~R. Acad. Sci. Paris S\'er. I Math.} \textbf{308} (1989), 539--541.
+
+\bibitem{prevost}
+M.~Pr\'evost,
+On the irrationality of \(\sum t^n/(A\alpha^n+B\beta^n)\),
+\emph{J.~Number Theory} \textbf{73} (1998), 139--161. \href{https://doi.org/10.1006/jnth.1998.2304}{doi:10.1006/jnth.1998.2304}.
+
+\bibitem{map}
+T.~Matala-aho and M.~Pr\'evost,
+Irrationality measures for the series of reciprocals from recurrence sequences,
+\emph{J.~Number Theory} \textbf{96} (2002), 275--292.
+\href{https://doi.org/10.1006/jnth.2002.2795}{doi:10.1006/jnth.2002.2795}.
+
+\bibitem{progressions}
+T.~Matala-Aho and M.~Pr\'evost,
+Quantitative irrationality for sums of reciprocals of Fibonacci and Lucas numbers,
+\emph{Ramanujan J.} \textbf{11} (2006), 249--261.
+\href{https://doi.org/10.1007/s11139-006-6511-4}{doi:10.1007/s11139-006-6511-4}.
+
+\bibitem{first}
+R.~M.~Casper, \emph{The irrationality exponent of the reciprocal
+Fibonacci constant is less than \(2.761839125\)}, December 15, 2026.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000078\&version=1}{Palomar entry PALOMAR-2026-12-19-000078}.
+
+\bibitem{casperlambert}
+R.~M.~Casper,
+\href{https://github.com/Mattie/math/blob/b268792fdca834536dd190a8f1d89efadbf9af03/preprints/A-wider-irrationality-range-for-rational-base-Lambert-series-December-3-2026/paper.pdf}{\emph{A wider irrationality range for rational-base Lambert series}},
+preprint, December 3, 2026.
+
+\bibitem{cb}
+OpenAI, Cauchy--Binet formula, in
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Probability/SpanningForest/CauchyBinet.lean}{\emph{OpenAI Math}},
+Lean development, 2026.
+\end{thebibliography}
+\end{document}
