@@ -1,0 +1,19 @@
+name: Palomar full preflight for the square-sine limit
+on:
+  push:
+    branches: [release/palomar-square-sine]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-square-sine'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@3b141ab0924673aa660985e7c1b3ac51442e5663
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 3b141ab0924673aa660985e7c1b3ac51442e5663
+      request_id: ss90190e4224
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalizations/SquareSineFlintHills","comparator_config_path":"formalizations/SquareSineFlintHills/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'

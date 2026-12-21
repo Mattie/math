@@ -1,0 +1,39 @@
+Original corollaries, proofs and packaging by Ryan Matthew Casper, 2026.
+The MIT license in LICENSE applies to original contributions.
+
+This distribution incorporates Lean sources from OpenAI math, Apache-2.0.
+https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean
+The included license is third-party/OpenAI/LICENSE.
+
+The project includes 950 modules from lean/OAI. The local PeriodLoop
+helper is separate.
+
+Of these upstream modules, 172 have been adapted for Lean and
+Mathlib 4.37.0, including inherited changes to imports, visibility,
+polynomial and derivative proofs. Changes also include updates to
+algebra maps, matrix operations, valuations and topology. The affected
+files carry adaptation notices. See third-party/OpenAI/CHANGES.txt.
+
+The selected definitions
+and lemmas in SmallDivisors/Approximation.lean and SmallDivisors/Spacing.lean
+are adapted under Apache-2.0 from the following sources in
+lean/OAI/NumberTheory/PiExponent at the same revision.
+
+    Statement.lean
+    Approximation/Exponent.lean
+    Analysis/FlintHills.lean
+    Analysis/DyadicSpacing.lean
+    Analysis/FiniteSpacing.lean
+
+OpenAI's curve-period approximation theorem supplies the estimate used
+for the powers of π. The rational-shift argument and the two tail proofs
+are original contributions.
+
+Mathlib and its dependencies retain their own licenses and credits.
+
+The supporting Lean development is reproduced from Mattie/math,
+2d8ee5b1ae3575d900721c6b472e0fb4443fe46c, Flint Hills and Cookson Hills
+tails, PALOMAR-2026-12-20-000151 v1. This package replaces the challenge,
+solution, audit and submission metadata with the square-sine limit.
+The proof of nonvanishing in Solution.lean adapts OpenAI's FlintSine.lean,
+theorem sin_nat_ne_zero (Apache-2.0), as recorded in README.md.

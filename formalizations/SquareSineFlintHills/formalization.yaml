@@ -1,0 +1,74 @@
+version: "v0.4"
+project:
+  name: "The square-sine limit from Flint Hills convergence"
+  description: >-
+    For natural numbers n tending to infinity, n² |sin n| tends to positive
+    infinity. Convergence of the Flint Hills series implies that eventually
+    n³ sin² n exceeds one, giving the lower bound n² |sin n| > √n.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J82"]
+sources:
+  - title: "Has n² |sin n| limit?"
+    type: "web discussion"
+    id: "https://mathoverflow.net/questions/83550"
+    relationship: formalizes
+    note: "We prove the positive-infinity answer with natural indices and angles in radians."
+  - title: "Answer on the reciprocal sequence 1/(n² sin n)"
+    authors: ["George Lowther"]
+    id: "https://math.stackexchange.com/a/20609"
+    type: "web discussion"
+    relationship: background
+    note: "Earlier argument for the equivalent vanishing of the signed reciprocal."
+  - title: "The tails of the Flint Hills and Cookson Hills series decay with exponent one"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: adapts
+    location: "Corollary 2, November 25, 2026"
+    id: "https://github.com/Mattie/math/blob/ed78fe95c726511b5b4f581e40cea9bd7495d8e7/preprints/The-tails-of-the-Flint-Hills-and-Cookson-Hills-series-decay-with-exponent-one-November-25-2026/paper.pdf"
+    note: "The summability conclusion supplies the premise for this deduction."
+  - title: "Arithmetic tensor geometry, periods and transcendence"
+    authors: ["OpenAI"]
+    type: other
+    relationship: background
+    id: "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md"
+    note: "The formalized tails theorem uses the curve-period estimate for 1/π."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000151&version=1"
+    relationship: builds-on
+    note: "Includes the supporting sources from Mattie/math at 2d8ee5b1ae3575d900721c6b472e0fb4443fe46c. Uses SmallDivisors.flint_hills_tail."
+  - id: "https://github.com/Mattie/math/tree/9b23b3b8193175e35116bf1f39c344bdc870ef79/formalizations/SquareSine"
+    relationship: other
+    note: "Our earlier Lean 4.33.1 formalization of the same limit used OpenAI's π result and the Cookson contributors' adaptations."
+  - id: "https://github.com/openai/math/tree/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean"
+    relationship: builds-on
+    note: "OpenAI support modules incorporated via the registered tails project. See NOTICE."
+  - id: "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/NumberTheory/PiExponent/Analysis/FlintSine.lean"
+    relationship: adapts
+    note: "The sine nonvanishing proof follows sin_nat_ne_zero."
+  - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    relationship: builds-on
+    note: "Mathlib for Lean 4.37.0."
+status:
+  scope: "Unconditional convergence to positive infinity along natural numbers."
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: SquareSine.limit, file: Solution.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: "The yes/no question is answered by proving divergence to positive infinity in the extended sense."
+alignment:
+  limit: >-
+    The two atTop filters express an eventual lower bound for every real
+    threshold. At positive indices the sine is nonzero by irrationality of π.
+    Summability implies eventual term size below one. Multiplication by n
+    and comparison of squares give the threshold bound.
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI GPT-6 agents assisted with the deduction, Lean proof, source adaptation, packaging and verification."
+review:
+  status: "unchecked"
+  notes: "No independent human review is claimed. The registered tails result is cited as an input."
