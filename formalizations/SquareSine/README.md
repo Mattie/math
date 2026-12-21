@@ -1,12 +1,18 @@
 # The square-sine limit
 
-Along the natural numbers, **n² |sin n| tends to positive infinity**. The Lean 4.33.1 declaration `SquareSine.limit` proves the literal statement below with no hypotheses. [Endpoint](SquareSine.lean)
+Along the natural numbers, **n² |sin n| tends to positive infinity**. Both Lean developments prove the same unconditional statement, `SquareSine.limit`.
 
 ```lean
 Filter.Tendsto (fun n : ℕ => (n : ℝ) ^ 2 * |Real.sin n|) Filter.atTop Filter.atTop
 ```
 
-The proof specializes OpenAI’s rational approximation argument for π to exponent 5/2. It gives a positive constant c for which n² |sin n| ≥ 2c√n for every positive n. The demanding steps concern interpolation on a blowup and the degree of the polynomials that realize the jets. [Research note and attribution](RESEARCH.md) · [Reusable theorems and exact imports](REUSABLE.md)
+## From Flint Hills convergence · Lean 4.37.0
+
+The terms of the convergent Flint Hills series tend to zero. Once $1/(n^3\sin^2 n)<1$, nonvanishing of $\sin n$ gives $n^2|\sin n|>\sqrt n$. The [short proof](../SquareSineFlintHills/Solution.lean) uses only the convergence part of our tail theorem. [Derivation, sources and verification](../SquareSineFlintHills/README.md)
+
+## From Diophantine approximation · Lean 4.33.1
+
+The [original proof](SquareSine.lean) specializes OpenAI’s rational approximation argument for π to exponent 5/2. It gives a positive constant c for which n² |sin n| ≥ 2c√n for every positive n. The demanding steps concern interpolation on a blowup and the degree of the polynomials that realize the jets. [Research note and attribution](RESEARCH.md) · [Reusable theorems and exact imports](REUSABLE.md)
 
 | What to read | Where to start |
 | --- | --- |
