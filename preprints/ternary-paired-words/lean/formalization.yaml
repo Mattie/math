@@ -95,5 +95,11 @@ automation:
     - method: agent
       tool_setup: "OpenAI Astra agents assisted substantially with mathematical development, Lean formalization, manuscript preparation and review."
 review:
-  status: "unchecked"
-  notes: "No human peer review is claimed."
+  status: agent-reviewed
+  reviewers:
+    - "OpenAI Astra (independent review agent)"
+  notes: >-
+    A separate agent compared the selected Lean declarations and definitions
+    with the paper, checked the source attributions and examined the mechanical
+    verification report. This review was separate from development feedback.
+    No human peer review is claimed.
