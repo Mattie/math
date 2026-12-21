@@ -35,7 +35,7 @@ Each preprint includes its own citation metadata, license notices, and AI-use di
 
 ## Formalization contributions
 
-- [The square-sine limit](formalizations/SquareSine/README.md) — a Lean 4.33.1 proof that n² |sin n| tends to infinity, with the complete local Left to Solve proof tree for mo-83550.
+- [The square-sine limit](formalizations/SquareSine/README.md) — two Lean proofs that $n^2|\sin n|\to\infty$, via Diophantine approximation and Flint Hills convergence. [Lean 4.37.0 proof](formalizations/SquareSineFlintHills/Solution.lean) · [Left to Solve proof tree](formalizations/SquareSine/site/FILE-GUIDE.md)
 - [Flint Hills and Cookson Hills](formalizations/FlintCooksonHills/README.md) — a short Cookson convergence proof and catalogue endpoints, using OpenAI's existing formal Flint theorem.
 
 Research notes: [Effective approximation — certificates and open questions](research-notes/effective-approximation/README.md).
