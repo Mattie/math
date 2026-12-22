@@ -1,0 +1,15 @@
+Python 3.12.6
+Check SHA256 3d715c835cf58621a3acbfa325c2b0c4c0ffb1bc16d15dd4307401a403b4e9cd
+Square root 4851 positive rows, beta exceptions [(1, 1, '4')]
+Compressed integrals 2144
+Odd primes 283145 exceptional (k,p) 1642
+Covered 3995537 degrees by 812 blocks, remaining 4462 through 6256
+Pi test 2 0 4 bracket / 10^8 85840734 85840735
+Pi test 1 2 3 bracket / 10^8 14159265 14159266
+Pi test 0 4 10/3 bracket / 10^8 172566611 172566612
+Pi test 3 2 19/6 bracket / 10^8 90266447 90266448
+Pi test 4 4 22/7 bracket / 10^8 6195997 6195998
+Pi test 5 6 377/120 bracket / 10^8 106578830 106578831
+Rows 2608012 exact gcd 240494 on axes 3367 pi tests 6
+Constant remainder [(1, 2, '3'), (2, 0, '4'), (3, 2, '19/6'), (4, 4, '22/7')]
+Independent checks passed

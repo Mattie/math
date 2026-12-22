@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpecCheck.admissible",
+    "SpecCheck.claim",
+    "SpecCheck.first",
+    "SpecCheck.minimizer",
+    "SpecCheck.convergents",
+    "SpecCheck.second"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

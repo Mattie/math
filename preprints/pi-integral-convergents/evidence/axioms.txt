@@ -1,0 +1,6 @@
+'SpecCheck.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.convergents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpecCheck.second' depends on axioms: [propext, Classical.choice, Quot.sound]

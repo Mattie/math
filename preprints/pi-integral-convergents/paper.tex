@@ -1,0 +1,521 @@
+% © 2026 Ryan Matthew Casper. All rights reserved.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The only convergents of π obtained by varying the exponents in Dalzell’s integral are 3 and 22/7}, pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{v_2}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\dd}{\,dx}
+\title{The only convergents of $\pi$ obtained by varying\\
+the exponents in Dalzell's integral are $3$ and $22/7$}
+\author{Ryan Matthew Casper}
+\date{December 21, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Dalzell's integral for $22/7-\pi$ has numerator $x^4(1-x)^4$
+and denominator $1+x^2$.
+We prove that replacing the numerator by $x^A(1-x)^B$ gives only
+two regular continued fraction convergents of $\pi$, namely $3$ and
+$22/7$, as $A,B$ range over nonnegative integers with $4\mid 2A-B$.
+With denominator $\sqrt{1-x^2}$ and arbitrary positive integer
+exponents there are none. In both families we determine all reduced
+approximations $p/q$ with $q^2|\pi-p/q|\le1$. In the first family
+we use a polynomial of smaller degree to test divisibility of $q$
+by large odd primes for which adding $A$ and $B$ in that base
+produces no carry. In the second we bound the power of
+two dividing $p$. The resulting exponential bounds leave finite
+ranges that we check by exact arithmetic. We have formalized both
+classifications and the exponential bounds in Lean.
+\end{abstract}
+
+\section{The approximations}
+
+In Dalzell's identity \cite{dalzell}
+\[
+ \int_0^1\frac{x^4(1-x)^4}{1+x^2}\dd=\frac{22}{7}-\pi
+\]
+the integral gives both the sign and the size of the error.
+Increasing the exponents makes the integral smaller, but the
+denominator of the reduced fraction can grow quite rapidly. For example,
+\[
+ \int_0^1\frac{x^5(1-x)^6}{1+x^2}\dd
+ =2\left(\pi-\frac{377}{120}\right).
+\]
+The error has decreased by a factor of about $17$, while the
+denominator has grown from $7$ to $120$. In particular,
+$|\pi-377/120|>1/120^2$.
+
+Backhouse \cite{backhouse} considered the integrals
+\[
+ I_{A,B}=\int_0^1\frac{x^A(1-x)^B}{1+x^2}\dd.
+\]
+Lucas \cite[Section 2, (10)]{manuscript} credits Nield with the
+special case $A=B=4n$. In an earlier paper \cite[Section 2]{lucas}
+he stated that the integrals $I_{A,B}$ do not give $355/113$ and
+compared them with a second family with denominator $\sqrt{1-x^2}$.
+The first entry in his table \cite[Table 1]{lucas} is
+$I_{1,2}=(\pi-3)/2$, giving the initial convergent $3$.
+In his 2007 manuscript \cite[Section 3]{manuscript} he remarked
+that for positive exponents the integrals $I_{A,B}$ give no
+convergent after $22/7$.
+
+Allowing a polynomial factor changes
+the answer. With denominator $1+x^2$, multiplying $x^8(1-x)^8$ by
+$25+816x^2$ gives an integral proportional to $355/113-\pi$
+\cite{lucas,nimbran}.
+
+For a rational $r=p/q$ in lowest terms with $q>0$, put
+$P(r)=q^2|\pi-r|$. Every regular continued fraction convergent
+of $\pi$ satisfies $P(r)<1$. We use the rational specified by the
+integral throughout.
+
+Our work on the irrationality exponents of arctangents of rational
+numbers led us to consider the size of $P(r)$. For the special case
+$\arctan 1=\pi/4$ we used OpenAI's theorem that $\mu(\pi)=2$
+\cite{openai} and rational scaling \cite[Section 8]{arctan}.
+In the notation above, the bound in our account of the determinant
+argument \cite[Theorem 1.1]{twocase} reads $P(p/q)>q^{-\varepsilon}$
+for each fixed $\varepsilon>0$ and all sufficiently large $q$.
+Since $q^{-\varepsilon}$ tends to zero, this bound leaves open
+which of the fractions supplied by the integrals satisfy $P(p/q)<1$.
+
+Let $A,B$ be nonnegative integers. The remainder on division of
+$x^A(1-x)^B$ by $1+x^2$ is constant precisely when $4\mid 2A-B$.
+Indeed its value at $i$ is $2^{B/2}\exp(i\pi(2A-B)/4)$, and the
+linear coefficient of the remainder is the imaginary part of this
+value. That coefficient would contribute a multiple of $\log 2$.
+Saouter \cite[Theorem 1]{saouter} gives the corresponding criterion
+for the more general denominator $x^2-2x\cos\theta+1$.
+Under the divisibility condition write
+\begin{equation}\label{division}
+ x^A(1-x)^B=(1+x^2)S(x)+C,\qquad
+ C=(-1)^{(2A-B)/4}2^b,\quad b=B/2 .
+\end{equation}
+Thus $S\in\Z[x]$, and the rational in question is
+\begin{equation}\label{fraction}
+ r=-\frac4C\int_0^1 S(x)\dd,\qquad \pi-r=\frac4C I_{A,B}.
+\end{equation}
+
+\begin{theorem}\label{main}
+For $A,B\ge0$ with $4\mid 2A-B$, the complete list with $P(r)\le1$ is
+\[
+\begin{array}{c|cccc}
+(A,B)&(1,2)&(2,0)&(3,2)&(4,4)\\ \hline
+r&3&4&19/6&22/7 .
+\end{array}
+\]
+Only $3$ and $22/7$ are convergents. The pair $(4,4)$ uniquely
+minimizes $P(r)$. For $L=A+B\ge4\,000\,000$ we have $P(r)>\exp(L/100)$.
+\end{theorem}
+
+All three positive-exponent examples in the table occur in
+\cite[Table 1]{lucas}. To prove exhaustiveness we need a lower
+bound for $q$. Hirschhorn \cite{hirsch} noted the primes
+in a denominator before cancellation for $B=4$ and even $A$.
+For each odd prime $\sqrt L<\ell\le L$, we add $A$ and $B$ in
+base $\ell$. A carry makes $\ell$ divide the binomial coefficient
+in the error estimate. In the absence of a carry we can test
+directly whether $\ell$ survives cancellation in $q$.
+
+For the second family of Lucas \cite[(3)]{lucas}, let $a,b$ be
+positive integers and write
+\begin{equation}\label{root}
+ J_{a,b}=\int_0^1\frac{x^a(1-x)^b}{\sqrt{1-x^2}}\dd
+ =(-1)^a(E\pi/2-O),\qquad r=2O/E .
+\end{equation}
+Here $E,O$ are positive rationals given explicitly in Section~\ref{wallis}.
+\begin{theorem}\label{second}
+For \eqref{root} the only pair with $P(r)\le1$ is $(1,1)$,
+which gives $4$. No member is a convergent. For $n=a+b$,
+\[
+ P(r)>\frac{(16/9)^n}{8(n+1)^9}.
+\]
+\end{theorem}
+
+\section{Odd primes in the reduced denominator}
+
+Return to \eqref{division}. Write $D=\binom LB$. The beta integral
+and $1/(1+x^2)>1/2$ on $(0,1)$ give
+\begin{equation}\label{beta}
+ |\pi-r|>\frac{2^{1-b}}{(L+1)D}.
+\end{equation}
+For an odd prime $\sqrt L<\ell\le L$, put
+\[
+ A=a\ell+u,\qquad B=c\ell+w,\qquad 0\le u,w<\ell,\qquad
+ k=\lfloor L/\ell\rfloor .
+\]
+If $u+w\ge\ell$, the factorial formula gives $v_\ell(D)=1$.
+Otherwise $a+c=k<\ell$. In this case the denominator test involves
+only $a,c$. Define
+\[
+ t+is=i^{-a}(1-i)^{-c},\qquad
+ T_{a,c}(x)=\frac{x^a(1-x)^c(t+sx)-1}{1+x^2},\qquad
+ H_{a,c}=\int_0^1 T_{a,c}(x)\dd .
+\]
+The numerator vanishes at $\pm i$, so $2^c T_{a,c}\in\Z[x]$
+has degree at most $k-1$. Also $-2<H_{a,c}<0$. Indeed, for
+$c>0$ we have $|t+sx|\le 2^{-c/2}\sqrt{1+x^2}<1$ on $(0,1)$.
+For $c=0$ the linear factor is one of $\pm1,\pm x$ and $a>0$.
+
+\begin{lemma}\label{odd}
+If $u+w<\ell$, then $\ell\mid q$ if and only if
+$\ell\nmid\num(H_{a,c})$, where $\num$ denotes the reduced numerator.
+\end{lemma}
+\begin{proof}
+For a polynomial over $\F_\ell$ set
+\[
+ \mathcal C(f)=\sum_{j\ge1}[x^{j\ell-1}]f\,x^{j-1}.
+\]
+In $\ell\int_0^1 S(x)\dd$ the only terms surviving modulo $\ell$
+are those of degree $j\ell-1$, with weight $1/j$. Here $j\le k<\ell$.
+Consequently the residue is $\int_0^1\mathcal C(S)\dd$, interpreted
+coefficientwise. Since $\deg S\le L-2$ and $L<\ell^2$, the reduced
+denominator of $\int_0^1 S(x)\dd$ contains at most one factor of
+$\ell$, and $-4/C$ is a unit at $\ell$.
+
+Since $\mathcal C(g(x^\ell)f)=g(x)\mathcal C(f)$, multiplying
+\eqref{division} by $(1+x^2)^{\ell-1}$ and applying $\mathcal C$ gives
+\[
+ (1+x^2)\mathcal C(S)=x^a(1-x)^c U-C\chi,\qquad
+ U=\mathcal C\bigl(x^u(1-x)^w(1+x^2)^{\ell-1}\bigr).
+\]
+Here $\chi=\binom{\ell-1}{(\ell-1)/2}=(-1)^{(\ell-1)/2}$ in
+$\F_\ell$. The degree inside the last operator is at most $3\ell-3$,
+so $\deg U\le1$. Modulo $1+x^2$, the inverses of $x$ and $1-x$
+are $-x$ and $(1+x)/2$. Hence $U=C\chi(t+sx)$ modulo $1+x^2$,
+and the degree bound makes this a polynomial identity. We obtain
+$\mathcal C(S)=C\chi T_{a,c}$. The denominators in $H_{a,c}$
+divide $2^c k!$, which is prime to $\ell$. This proves the test.
+\end{proof}
+
+\section{The power of two}
+
+Let $W=\int_0^1 S(x)\dd$ and write $v=\ord$ on the rationals,
+with $v(0)=+\infty$. The factor $2^b$ in $C$ contributes to $q$
+unless it cancels against $4W$. We isolate a single term that
+determines $v(W)$.
+
+\begin{lemma}\label{two}
+If $b>0$, then $v(W)\le v(b)$ and
+\[
+ v(q)\ge \max\{0,b-2-\lfloor\log_2 b\rfloor\}.
+\]
+\end{lemma}
+\begin{proof}
+Put $F=1+x^2$. Expand $(1-x)^{2b}=(F-2x)^b$.
+The last term, combined with the constant in \eqref{division}, gives
+\[
+ (-2)^b\int_0^1\frac{x^{A+b}-(-1)^{(A+b)/2}}{F}\dd .
+\]
+Since $A\equiv b\pmod2$, the quotient is an integer polynomial in
+$x^2$. This contribution has valuation at least $b$. The other terms are
+\[
+ U_k=(-2)^k\binom bk\int_0^1 x^{A+k}F^{b-1-k}\dd,\qquad 0\le k<b.
+\]
+If $A+k=2r$, then $s=b-1-k$ is positive and odd. Expanding
+$F=2-(1-x^2)$ and evaluating the beta integrals gives
+\[
+ 2^{-s}\int_0^1 x^{2r}F^s\dd
+ =\sum_{h=0}^s\frac{(-1)^h s!/(s-h)!}
+ {\prod_{m=0}^h(2r+2m+1)}.
+\]
+The first two summands cancel modulo two and every later numerator
+is even. Thus $v(U_k)\ge k+s+1=b$.
+
+For $A+k$ odd write
+\[
+ \kappa=1-(b\bmod 2),\quad d=b-\kappa,\quad
+ a=(A+\kappa-1)/2,\quad k=\kappa+2j .
+\]
+Then $d$ is positive and odd, $a\ge0$ and $0\le2j\le d-1$.
+On substituting $y=x^2$ we have to integrate
+$y^{a+j}(1+y)^{d-1-2j}/2$ from zero to one. Extending the
+interval to $[-1,1]$ cancels the factor $1/2$ for every even
+power of $y$ and eliminates the odd powers. We then subtract the
+integral over $[-1,0]$.
+On the symmetric interval each monomial, including the factor $1/2$,
+integrates to zero or a rational with odd denominator. On the other
+interval the beta integral gives
+\[
+ M_j=-\frac{(-2)^k(-1)^{a+j}}2\binom bk
+       \frac{(a+j)!(d-1-2j)!}{(a+d-j)!},\qquad
+ v(U_k-M_j)\ge k+v\binom bk .
+\]
+For $j=0$ this yields
+\[
+ v(M_0)=\kappa-1+v\binom b\kappa-v(a+d)-v\binom{a+d-1}a .
+\]
+When $\kappa=0$ this is negative. When $\kappa=1$ it is at most
+$v(b)<b$, and every relevant $k$ is odd, so
+$k\binom bk=b\binom{b-1}{k-1}$ gives $v\binom bk\ge v(b)$.
+In either case all the error terms have strictly larger valuation.
+
+Finally, for $j\ge1$, cancellation of factorials gives
+\[
+ \frac{M_j}{M_0}=(-1)^j\frac{4^j\kappa!}{(2j+\kappa)!}
+ \frac{d}{d-2j}\prod_{h=1}^j(a+h)(a+d+1-h).
+\]
+The middle quotient of odd numbers is a unit. By Legendre's
+formula the first fraction has valuation equal to the number of
+ones in the binary expansion of $j$, hence at least one.
+It follows that $v(W)=v(M_0)\le v(b)$, including $d=1$ when
+there is just one main term. Now use \eqref{fraction}.
+\end{proof}
+
+\section{A uniform lower bound}
+
+Let $q_o$ denote the odd part of $q$. For $L\ge1$ take any product
+$Q$ of distinct odd primes $\sqrt L<\ell\le L$ such that, whenever
+$u+w<\ell$ in the notation of Section~2, the corresponding $H_{a,c}$ has numerator prime to $\ell$.
+Lemma~\ref{odd} and the carry case give $Q\mid q_oD$.
+By Lemma~\ref{two}, $2^{\ord(q)}\ge2^b/(4L)$, also true for $b=0$.
+Together with \eqref{beta} this gives
+\begin{equation}\label{budget}
+ P(r)>\frac{Q^2\,2^b}{8L^2(L+1)D^3}
+ >\frac{Q^2}{8L^2(L+1)2^{69L/25}} .
+\end{equation}
+Indeed $D2^{-B/6}\le(1+2^{-1/6})^L$ by the binomial theorem,
+and $(1+2^{-1/6})^3<(1891/1000)^3<2^{69/25}$. The two
+numerical comparisons follow by raising to powers six and 25,
+respectively.
+
+Suppose $L\ge4\,000\,000$. Start with the primes $L/65<\ell\le L$,
+all above $\sqrt L$, and remove those failing the condition on $Q$.
+For fixed $k=\lfloor L/\ell\rfloor$ there is at most one pair
+$(a,c)$ among the removed primes. Indeed both floors are
+nonincreasing in $\ell$ and their sum is $k$. We can therefore
+bound the product of all the removed primes at this $k$ by a
+single numerator. Since $1\le k\le64$,
+\[
+ 1\le|\num(H_{a,c})|\le|2^c k! H_{a,c}|<2^{k+1}k!\le2^{7k+1}.
+\]
+The sum of the logarithms of the removed primes is therefore
+less than $\sum_{k=1}^{64}(7k+1)\log 2=14624\log 2<12000$.
+
+Write $\theta(x)=\sum_{\ell\le x,\ \ell\ {\rm prime}}\log\ell$.
+Dusart \cite[Theorem 5.2, $k=2$, $\eta_k=0.2$]{dusart} gives
+$|\theta(x)-x|\le0.2x/\log^2x$ for $x\ge3\,594\,641$.
+At $L/65$ we use only $\theta(x)\le2x$ for $x\ge2$.
+Indeed every prime in $(m+1,2m+1]$ divides
+$\binom{2m+1}m\le 2^{2m}$, so
+$\theta(2m+1)\le\theta(m+1)+2m\log2$. Induction gives the
+bound since even integers above two add no prime. As $\log L>10$,
+\[
+ \log Q\ge\theta(L)-\theta(L/65)-12000
+ > (0.998-2/65-0.003)L>0.964L.
+\]
+We have $\log(8L^2(L+1))<L/1000$ at the cutoff and thereafter
+by differentiation. Using $\log 2<25/36$ in \eqref{budget} gives
+$\log P(r)>(1.928-69/36-0.001)L>L/100$.
+
+\section{The finite range}\label{finite}
+
+We describe the exact computation in \texttt{checks/finite.py}.
+At $L=0$ the rational is zero. For $1\le L<4\,000\,000$ we first
+discard entire degrees using \eqref{budget}. Only the next step
+needs the individual exponents.
+
+\paragraph{A bound valid for every pair of a given degree.}
+For $1\le k\le64$ compute $N_k=\prod_{c=0}^k|\num(H_{k-c,c})|$
+by polynomial division and rational integration. For each odd prime
+$\ell<4\,000\,000$ add the integer
+$w_\ell=\lfloor\log_2(\ell^{64})\rfloor$ to the degrees in
+\[
+ [\ell,\min(\ell^2,65\ell)).
+\]
+Subtract it on $[k\ell,(k+1)\ell)$ if $1\le k\le64$, $k<\ell$
+and $\ell\mid N_k$. Intersect all intervals with the degree range.
+These additions require only the two endpoints of each interval,
+followed by a cumulative sum. The resulting score $s$ satisfies
+$s/64\le\log_2 Q$ for the product of retained primes, whatever
+the split of $L$. Write $\lambda(m)=1+\lfloor\log_2 m\rfloor$
+for positive integers. Discard the degree if
+\[
+ 2s/64>\lambda(8L^2(L+1))+69L/25 .
+\]
+There remain $4599$ degrees, the largest being $6262$.
+
+\paragraph{A bound for each pair.}
+For each remaining $L$ start a fresh sum over $0\le B\le L$.
+Use the same prime range before the subtractions, and put
+$L=k\ell+z$, $0\le z<\ell$. For each $0\le c\le k$ add
+$w_\ell$ on the closed interval $[c\ell,c\ell+z]$ if
+$\ell\nmid\num(H_{k-c,c})$. This interval is exactly where
+$\lfloor B/\ell\rfloor=c$ and no carry occurs. Now $s/64$
+bounds $\log_2 q_o$ from below directly. The condition $4\mid 2A-B$
+becomes $B\equiv2L\pmod4$. For these $B$ let $h$ be the bound
+of Lemma~\ref{two}, or zero for $b=0$.
+By \eqref{beta} a pair can be discarded if
+\[
+ 2s/64+1+2h>b+\lambda((L+1)D).
+\]
+Of $2\,771\,556$ pairs tested, the undecided ones lie in
+$1037$ degrees through $1478$.
+
+\paragraph{Exact reduction.}
+We now compute the reduced denominator for every admissible pair
+in these degrees, $146\,388$ pairs in all. For a common scale
+$M=\operatorname{lcm}(1,\ldots,1478)$, set
+\[
+ R_0=R_1=0,\qquad R_j=M/(j-1)-R_{j-2}\quad(2\le j\le1478).
+\]
+This recurrence follows by dividing $x^j$ by $1+x^2$ and
+keeping the rational part of the integral, scaled by $M$.
+Each simultaneous replacement $R_j\gets R_j-R_{j+1}$ introduces
+one factor $1-x$. After $B$ steps, \eqref{division} gives
+$R_A=MW$, so
+\[
+ q=\frac{2^bM}{\gcd(4R_A,2^bM)} .
+\]
+Only six pairs have $2q^2\le2^b(L+1)D$. For these we use
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, bounding each arctangent
+by the partial sums with 16 and 17 terms. The table gives
+integers $m$ such that $m<10^8P(r)<m+1$.
+\[
+\begin{array}{crr@{\qquad}crr}
+\toprule
+(A,B)&r&m&(A,B)&r&m\\ \midrule
+(2,0)&4&85840734 &(1,2)&3&14159265\\
+(0,4)&10/3&172566611 &(3,2)&19/6&90266447\\
+(4,4)&22/7&6195997 &(5,6)&377/120&106578830\\
+\bottomrule
+\end{array}
+\]
+These bounds prove the list and the minimum. The first three
+convergents are $3,22/7,333/106$, with subsequent denominators
+larger than $106$. This proves Theorem~\ref{main}.
+
+As a check, \texttt{checks/independent.py} groups degrees into
+intervals, retaining primes valid throughout an interval and
+discarding a prime if any possible $k$ there has $\ell\mid N_k$.
+The first computation rounded down the weight of each prime.
+This one bounds products of consecutive primes using outward
+rounding of the partial products, then takes integer bounds on
+their logarithms. It subdivides each undecided interval until
+the estimate succeeds or a single degree remains.
+It treats the remaining $4462$ degrees by moving along a fixed
+degree, using
+\[
+ (1-x)^4+4x^4=(1+x^2)(1-4x+5x^2).
+\]
+Multiplication by $x^{A-4}(1-x)^B$ gives the next quotient integral
+from the preceding one and three beta integrals. This calculation
+uses the same two denominator lemmas and gives the same six
+enclosures for $P(r)$.
+
+\section{The square-root denominator}\label{wallis}
+
+\begin{proof}[Proof of Theorem~\ref{second}]
+Put $x=\sin\theta$. The moments $I_j=\int_0^{\pi/2}\sin^j\theta\,d\theta$
+satisfy $jI_j=(j-1)I_{j-2}$ for $j\ge2$, so
+\[
+ I_{2s}=\frac{\pi}{2}e_s,\quad e_s=\frac{\binom{2s}s}{4^s},
+ \qquad I_{2s+1}=o_s=\frac{4^s}{(2s+1)\binom{2s}s}.
+\]
+In the expansion of $(1-x)^b$ the sign is constant on each parity
+class of the index. Thus \eqref{root} holds with
+\[
+ E=\sum_{\substack{0\le k\le b\\a+k\ {\rm even}}}
+ \binom bk e_{(a+k)/2},\qquad
+ O=\sum_{\substack{0\le k\le b\\a+k\ {\rm odd}}}
+ \binom bk o_{(a+k-1)/2}.
+\]
+Both sums are positive and $|\pi-r|=2J_{a,b}/E$.
+
+Here the power of two occurs in the numerator of $r$.
+Let $d(s)$ count the ones in the binary expansion of $s$.
+Legendre's formula gives $v(o_s)=2s-d(s)=-v(e_s)$.
+This is strictly increasing in $s$ since $d(s+1)\le d(s)+1$.
+Write $u=\lfloor a/2\rfloor$, $w=\lfloor n/2\rfloor$,
+$\kappa=1-(a\bmod 2)$ and $\eta=n\bmod2$.
+The first index in $O$ is $\kappa$. If it is zero, its binomial
+coefficient is one. Otherwise all indices are odd and
+$v\binom bk\ge v(b)$, with equality at $k=1$. Thus the first
+term uniquely minimizes the valuation. In $E$ the same argument
+with index $b-k$ selects the last term, at $k=b-\eta$.
+Consequently
+\[
+ v(r)=1+2u+2w-d(u)-d(w)+(\kappa-\eta)v(b).
+\]
+Since $2^{d(s)}\le s+1$ and $2^{v(b)}\le b$, this gives
+\[
+ p\ge2^{v(r)}\ge\frac{2^{n+a}}{2(n+1)^3}.
+\]
+The central binomial coefficient is the largest in its row,
+so $e_s\ge1/(2s+1)$. Also $e_s,o_s\le1$ by the recurrence.
+The weights on each parity sum to $2^{b-1}$. Hence
+$r\le2(n+1)$, $q\ge2^{n+a}/(4(n+1)^4)$ and $E\le2^b$.
+Using $J_{a,b}>1/((n+1)\binom na)$ we obtain
+\[
+ P(r)>\frac{2^{n+3a}}{8(n+1)^9\binom na}
+ \ge\frac{(16/9)^n}{8(n+1)^9},
+\]
+where the last inequality uses $8^{-a}\binom na\le(9/8)^n$.
+
+The bound exceeds one at $n=100$ and increases thereafter, since
+$16\cdot101^9>9\cdot102^9$. For $2\le n<100$ the script
+\texttt{checks/wallis.py} forms the two rational sums above for
+$1\le a<n$, reduces $2O/E$, and tests
+$2q^2>(n+1)\binom na E$. Of the $4851$ pairs only $(1,1)$
+fails this sufficient test. Here $J_{1,1}=1-\pi/4$, so $r=4$
+and $0<P(r)<1$. This proves the assertion.
+\end{proof}
+
+\paragraph{Formalization.}
+We have formalized Theorems~\ref{main} and~\ref{second} in Lean,
+including the proofs for the finite ranges. In the Lean proof we bound
+$\theta(L)-\theta(L/65)$ from below using a linear combination
+of logarithms of factorials in place of Dusart's estimate. We also obtain
+$P(r)\ge\exp(L/12)$ for all
+sufficiently large $L$ when $B>0$.
+
+\paragraph{Acknowledgment.}
+OpenAI models assisted substantially with the mathematical arguments,
+the computations and the Lean formalization. OpenAI Astra agents
+assisted with the preparation and review of the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{backhouse} N. Backhouse, Pancake functions and approximations
+to $\pi$, \emph{Math. Gaz.} \textbf{79} (1995), 371--374.
+\bibitem{arctan} R. M. Casper,
+\href{https://github.com/Mattie/math/blob/898ce86f084103572a27926d202d8563cf9db666/preprints/The-irrationality-exponent-of-nonzero-rational-arctangents-is-2-October-7-2026/build/manuscript.md}{\emph{The irrationality exponent of
+nonzero rational arctangents is 2}}, preprint, October 7, 2026.
+\bibitem{twocase} R. M. Casper,
+\href{https://github.com/Mattie/math/blob/645d8e48bae645ed9d6c1eb7758dbd98539f9774/preprints/The-irrationality-exponent-of-pi-through-a-two-case-determinant-argument-October-11-2026/build/main.tex}{\emph{The irrationality exponent of
+$\pi$ through a two-case determinant argument}}, preprint, October 11,
+2026, revised November 26, 2026.
+\bibitem{dalzell} D. P. Dalzell, On $22/7$, \emph{J. London Math. Soc.}
+\textbf{19} (1944), 133--134.
+\bibitem{dusart} P. Dusart, Estimates of some functions over primes
+without R.H., \href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1} (2010).
+\bibitem{hirsch} M. D. Hirschhorn, More on $\pi$,
+\emph{Gaz. Aust. Math. Soc.} \textbf{34} (2007), 168--169.
+\bibitem{lucas} S. K. Lucas, Integral proofs that $355/113>\pi$,
+\emph{Gaz. Aust. Math. Soc.} \textbf{32} (2005), 263--266.
+\bibitem{manuscript} S. K. Lucas,
+\href{https://www.math.ucla.edu/~vsv/resource/general/integral\%20approximations\%20to\%20pi.pdf}{Integral approximations to $\pi$ with nonnegative integrands},
+manuscript, May 2007. See also Approximations to $\pi$ derived from
+integrals with nonnegative integrands, \emph{Amer. Math. Monthly}
+\textbf{116} (2009), 166--172.
+\bibitem{nimbran} S. K. Lucas and A. S. Nimbran, Monotonic series for
+fractions near $\pi$ and their convergents, \emph{Math. Gaz.}
+\textbf{106} (2022), 300--309.
+\bibitem{openai} OpenAI,
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026}{\emph{The irrationality exponent of $\pi$ is 2}},
+preprint, September 24, 2026.
+For a separate formalization of $\mu(\pi)=2$, see R. M. Casper,
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000092\&version=1}{Palomar verification}
+of the result for $\pi^n$ with $n=1$.
+\bibitem{saouter} Y. Saouter, New pancake series for $\pi$,
+\emph{Math. Gaz.} \textbf{104} (2020), 296--303.
+\href{https://hal.science/hal-02280806v1}{Author's version}.
+\end{thebibliography}
+\bigskip\noindent{\small © 2026 Ryan Matthew Casper. All rights reserved.}
+\end{document}

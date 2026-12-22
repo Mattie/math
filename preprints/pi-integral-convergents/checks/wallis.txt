@@ -1,0 +1,7 @@
+Python 3.12.6
+Source SHA-256 28ea5604409b180dead9248f9a1d0b53a5d5ff52580320c9494f7dd357b66c62
+Lucas unweighted square-root kernel: 4267 pairs, all valuations and bounds passed.
+Rows with beta lower bound <=1: [(1, 1, '4')]
+All 4851 positive pairs of degree below 100 checked. Exceptions: [(1, 1)]
+Lucas (12) with the extra quadratic weight reproduces 355/113.
+All square-root checks use the exact Wallis recurrence. No approximation of π was used.

@@ -1,0 +1,610 @@
+module
+
+public import classify.finite.GeneratedBasis
+
+@[expose] public section
+
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 16384
+namespace PiIntegral.Bulk
+def ps768_984 : Nat := 0x38608df6d10df04454fbb1bde70087e8421ea1106798066531caf3f46bdb832f2b9f35a37a1f38c0a65dff202f94c624f45648083af6754cf723bce9245a5401edfabceb97900a895d24cb99b72b6441dfb9df18b78c004bf420559499d43851085df48d7e4f6bbcc57e79b9533e01e4d76e9f80ac709145c6fa2ce2d10f339929395f3f0ea12b5150ea33fb0e092fbd8e0f98e8a9f5a96508cc672e36050ed006e1cd7b1cb944fa62a42df2c7d164020fabd9ac41b4daff24e2a4b332e648bb08ad835c3af7f8edfa7aef6ea835323b10413bf709c5891d17602d098b5916c7e3a1c122be5e900e6867394143f4d298da5286fd089e9c054724959466e33d401c9a13ce852464ec659bd84b528ae1417a1717a9bc71c9c515a508aae8df7080396f1a458974e3227cc40bb9cea589a7f860ad3ae6dce3e08a45600a5fe859faaa8e533efa7a5d1ea83747106e1a6794155e7b5155b4b721
+theorem s768_984 (r : Rules) : r.span 5857 7760 ps768_984 :=
+  r.primeSpan 216 0x793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 7760 128 ps768_984 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps96_97 : Nat := 0x209
+theorem s96_97 (r : Rules) : r.span 521 522 ps96_97 :=
+  r.primeSpan 1 0x209 521 522 32 ps96_97 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps107_109 : Nat := 0x57e3f
+theorem s107_109 (r : Rules) : r.span 599 602 ps107_109 :=
+  r.primeSpan 2 0x96400257 599 602 32 ps107_109 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps109_114 : Nat := 0x518e44b6cce7
+theorem s109_114 (r : Rules) : r.span 607 632 ps109_114 :=
+  r.primeSpan 5 0x2770009ac002690009940025f 607 632 32 ps109_114 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps114_117 : Nat := 0xfe50d95
+theorem s114_117 (r : Rules) : r.span 641 648 ps114_117 :=
+  r.primeSpan 3 0x287000a0c00281 641 648 32 ps114_117 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps118_123 : Nat := 0x7b490cea2959
+theorem s118_123 (r : Rules) : r.span 659 684 ps118_123 :=
+  r.primeSpan 5 0x2ab000a94002a1000a5400293 659 684 32 ps118_123 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps123_126 : Nat := 0x14786003
+theorem s123_126 (r : Rules) : r.span 691 710 ps123_126 :=
+  r.primeSpan 3 0x2c5000af4002b3 691 710 32 ps123_126 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps137_145 : Nat := 0x2b093e76ed60ce08218d
+theorem s137_145 (r : Rules) : r.span 797 840 ps137_145 :=
+  r.primeSpan 8 0xd1c0033d000cec00337000cd40032b000ca40031d 797 840 32 ps137_145 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps145_149 : Nat := 0x7e2cd8f281
+theorem s145_149 (r : Rules) : r.span 853 864 ps145_149 :=
+  r.primeSpan 4 0xd7c0035b000d6400355 853 864 32 ps145_149 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps163_164 : Nat := 0x3d1
+theorem s163_164 (r : Rules) : r.span 977 978 ps163_164 :=
+  r.primeSpan 1 0x3d1 977 978 32 ps163_164 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps164_165 : Nat := 0x3d7
+theorem s164_165 (r : Rules) : r.span 983 984 ps164_165 :=
+  r.primeSpan 1 0x3d7 983 984 32 ps164_165 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps165_177 : Nat := 0x105ecf49029ae31fdf43ab5151675b7
+theorem s165_177 (r : Rules) : r.span 991 1062 ps165_177 :=
+  r.primeSpan 12 0x10940041b0010640040f00102400407000ff4003fb000fd4003f1000f94003df 991 1062 64 ps165_177 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps177_182 : Nat := 0x53ba1dc49ac6b
+theorem s177_182 (r : Rules) : r.span 1063 1094 ps177_182 :=
+  r.primeSpan 5 0x44500110c0043f0010b400427 1063 1094 64 ps177_182 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps182_185 : Nat := 0x4ffb76d3
+theorem s182_185 (r : Rules) : r.span 1097 1110 ps182_185 :=
+  r.primeSpan 3 0x45500113c00449 1097 1110 64 ps182_185 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps185_186 : Nat := 0x45d
+theorem s185_186 (r : Rules) : r.span 1117 1118 ps185_186 :=
+  r.primeSpan 1 0x45d 1117 1118 64 ps185_186 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps213_235 : Nat := 0x4c4e9189a786c3da4ea83f1284492b7d1f027adad618413f2915e3c277
+theorem s213_235 (r : Rules) : r.span 1319 1488 ps213_235 :=
+  r.primeSpan 22 0x173c005cb001724005bf0016cc005ad0016ac005a700167c005990016540059300163c005810015dc00565001574005570015440052f0014a400527 1319 1488 64 ps213_235 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps235_241 : Nat := 0xa2ef8261f38e86b1
+theorem s235_241 (r : Rules) : r.span 1489 1532 ps235_241 :=
+  r.primeSpan 6 0x17ec005f300179c005db001754005d1 1489 1532 64 ps235_241 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps241_245 : Nat := 0x543555522fd
+theorem s241_245 (r : Rules) : r.span 1543 1560 ps241_245 :=
+  r.primeSpan 4 0x185c0061100183400607 1543 1560 64 ps241_245 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps245_246 : Nat := 0x61f
+theorem s245_246 (r : Rules) : r.span 1567 1568 ps245_246 :=
+  r.primeSpan 1 0x61f 1567 1568 64 ps245_246 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps246_247 : Nat := 0x623
+theorem s246_247 (r : Rules) : r.span 1571 1572 ps246_247 :=
+  r.primeSpan 1 0x623 1571 1572 64 ps246_247 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps288_295 : Nat := 0x142e602bc7e05ae9306d
+theorem s288_295 (r : Rules) : r.span 1889 1950 ps288_295 :=
+  r.primeSpan 7 0x79d001e340078b001de400773001db400761 1889 1950 64 ps288_295 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps295_296 : Nat := 0x79f
+theorem s295_296 (r : Rules) : r.span 1951 1952 ps295_296 :=
+  r.primeSpan 1 0x79f 1951 1952 64 ps295_296 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps296_350 : Nat := 0x4a08cfec9c8c8a375d1afe38321c434f94cd7c42899d5cb99dbbd8b66a301f0f33c6c5da3e739e2f338c4a2afbcdbf951cfce7ae17639a09fd948a0b0f4437a89e28611c1aa20a58d9443b
+theorem s296_350 (r : Rules) : r.span 1973 2372 ps296_350 :=
+  r.primeSpan 54 0x250c009350024bc0092b0024940092300247400907002414008f90023d4008ef0023a4008e1002374008db00232c008c30022fc008bd0022b4008a500227c0089b00220c008710021a40085f0021740085900214c008510021040083f0020cc0082900209c008230020840081500203c00805001fdc007ed001fac007e1001f6c007d3001f3c007cd001f24007c3001eec007b5 1973 2372 64 ps296_350 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps350_371 : Nat := 0x151b8f3f31cdab8ac30d654e40f6fceb50d85ebe486e102c7fe5f77754e3
+theorem s350_371 (r : Rules) : r.span 2377 2544 ps350_371 :=
+  r.primeSpan 21 0x9ef0027ac009e3002764009c70026b4009a900268c0099b00263c00989002614009770025c40096b00257c009590025540094f00253400949 2377 2544 64 ps350_371 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps371_376 : Nat := 0x18ab884bdab7eab
+theorem s371_376 (r : Rules) : r.span 2549 2592 ps371_376 :=
+  r.primeSpan 5 0xa1f00284c009fd0027dc009f5 2549 2592 64 ps371_376 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps376_377 : Nat := 0xa21
+theorem s376_377 (r : Rules) : r.span 2593 2594 ps376_377 :=
+  r.primeSpan 1 0xa21 2593 2594 64 ps376_377 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps377_378 : Nat := 0xa31
+theorem s377_378 (r : Rules) : r.span 2609 2610 ps377_378 :=
+  r.primeSpan 1 0xa31 2609 2610 64 ps377_378 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps378_379 : Nat := 0xa39
+theorem s378_379 (r : Rules) : r.span 2617 2618 ps378_379 :=
+  r.primeSpan 1 0xa39 2617 2618 64 ps378_379 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps379_380 : Nat := 0xa3d
+theorem s379_380 (r : Rules) : r.span 2621 2622 ps379_380 :=
+  r.primeSpan 1 0xa3d 2621 2622 64 ps379_380 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps380_512 : Nat := 0x1a30fe7fe1c6922e70cf4c1950890275b18eee2d85a996e74ddbb64506af38e4724b669dcea655009590c82f771ad180b6843e4c20cfed5341500620d4887f52abd38c1e863d9fdad9797820567503ec6095fd19533187bac5d1d4c7344e8a4b0817dca51dc844ace7aacf6b0a07a647ab4bb0f5a134482b822a56c8a02df1083fc574cf3fdba9c4b83f7a39813621b7f09ce99d4efd5bf3f74a5816f9f37f74cd368cfdd4ed849551c0fda46bc03630c7fedb7a8fdb516f0d1c1363b2d4fd71
+theorem s380_512 (r : Rules) : r.span 2633 3674 ps380_512 :=
+  r.primeSpan 132 0x396400e5700392c00e3b0038d400e2f00389c00e2100387400e1700382400dff0037f400df300379c00de500376c00dd500374c00dcd00372400dc70036f400db70036ac00da300363400d8b00361c00d8500360400d790035a400d5500353c00d3f0034f400d2d0034ac00d2100347c00d1300343c00d0300340400cfb0033dc00cf10033ac00ce500338c00cc70032ec00cb90032d400cb300327400c9500324400c8900320c00c770031cc00c6d00318400c5f00316c00c410030c400c2f00309400c1100302c00c07002fec00bf5002fa400be1002f7400bcf002f2c00bc3002ee400bb7002e6c00b99002e4c00b8d002e2400b7b002dbc00b65002d7400b57002d4400b47002cfc00b2d002ca400b23002c6c00b15002c4400b03002bcc00af1002bb400ae7002b9400ad9002b3c00ac1002af400ab5002aac00aa9002a7c00a99002a5c00a93002a2c00a85002a0400a7f0029ec00a750029bc00a6700298c00a6100295c00a49 2633 3674 64 ps380_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps512_528 : Nat := 0x3c0fb058108c2cbcc1af9e75cc2e2ec3b13ab6f93d543c3b
+theorem s512_528 (r : Rules) : r.span 3677 3804 ps512_528 :=
+  r.primeSpan 16 0x3b6c00ed5003b4400ec3003ae400eb7003ac400e9b003a5400e8f003a1c00e7d0039d400e710039ac00e5d 3677 3804 64 ps512_528 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps528_536 : Nat := 0x9aaa941da5c700f6d9aad959
+theorem s528_536 (r : Rules) : r.span 3821 3878 ps528_536 :=
+  r.primeSpan 8 0x3c9400f17003c3400f0b003c1c00ef9003bbc00eed 3821 3878 64 ps528_536 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps536_540 : Nat := 0xd1c15cb6374d
+theorem s536_540 (r : Rules) : r.span 3881 3912 ps536_540 :=
+  r.primeSpan 4 0x3d1c00f43003cc400f29 3881 3912 64 ps536_540 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps540_541 : Nat := 0xf4d
+theorem s540_541 (r : Rules) : r.span 3917 3918 ps540_541 :=
+  r.primeSpan 1 0xf4d 3917 3918 64 ps540_541 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps541_542 : Nat := 0xf4f
+theorem s541_542 (r : Rules) : r.span 3919 3920 ps541_542 :=
+  r.primeSpan 1 0xf4f 3919 3920 64 ps541_542 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps542_543 : Nat := 0xf53
+theorem s542_543 (r : Rules) : r.span 3923 3924 ps542_543 :=
+  r.primeSpan 1 0xf53 3923 3924 64 ps542_543 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps543_544 : Nat := 0xf59
+theorem s543_544 (r : Rules) : r.span 3929 3930 ps543_544 :=
+  r.primeSpan 1 0xf59 3929 3930 64 ps543_544 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps544_545 : Nat := 0xf5b
+theorem s544_545 (r : Rules) : r.span 3931 3932 ps544_545 :=
+  r.primeSpan 1 0xf5b 3931 3932 64 ps544_545 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps545_768 : Nat := 0x1088e700a8f7d1a9b5bc48751a0cb62b460526a759f87dc5b71f2dc62022eeb32ff33f25de082feb6dd9fe6443b7bf74e1b11a2cc5109ac5f93d56082e5b70c0c1b74dab86f61ef415696577a2ea06f7fbbfed825cfadfbff84b3fc230515fab6e6b9ecb566dd685b91de171442be9bb7d985dfa0d3f960814cf7fdfae82de3f77df28972531eb1e94bdc122f24c73c8c0c15530819764f80c9f5fcdc744da8dfd599e3f0809929bfa18736a0804063b065738bd32a28721f1e415157be02416967ba0f937789a256437fd56e4743d44db977d461ab1dbba10b8a4398abb470f32db2c7504b3a00d6e46127ed0ffe5c2c9d4f9b672b7f093ba65e5127b0c7ba268a8fd23b345a13bb568c329ad0c2821075c692e06573a501aafbe83ae22bbee5eb0f0bc3221d67544dceb81d1ee3a614f5ce38bbfa135ae2cec211c64583ea940067f7b8713b22b84ec60004489c3967d4977da097b
+theorem s545_768 (r : Rules) : r.span 3943 5852 ps545_768 :=
+  r.primeSpan 223 0x16db005b64016d3005b3c016c3005af4016b5005abc016a9005a7c01697005a4c016750059bc0166d0059a40165500593c016450058f4016390058cc0162500586c016190058540161300583c0160900581c015f700575c015cd005714015c10056ec015b500566c015970056440158f00560c0157f0055f40156b00559c0156500557c0154900550c015410054f4015370054ac015290054940151f00545c0151100542c0150500539c014e3005354014cb0052f4014b70052c4014a100527c01499005234014750051c40146f0051ac01459005134014450050ec014330050bc0142100506c013ff004fe4013f3004fb4013eb004f7c013d9004f54013c3004eec013af004e7c0139d004e4c01391004e2c01387004e040137b004db401369004d9c0135d004d5c0134f004d2401345004d0c01337004cb401327004c640130d004c1c012fd004b7c012d1004b34012c1004afc012b9004ad4012b3004abc01297004a3c0127d0049e4012730049c40125f00494c01247004904012370048c40122b0048a40122300487c0121d004834011fb0047d4011ef00479c011d7004744011c500470c011ab00469c011a50046840119b004634011830046040116f0045a40116300457c0115900451c011450044e40112d00449c0111500442c011050043f4010f30043c4010e7004324010c10042ec010b10042bc010a500428c0109d00424c0109100421c010850041ec010790041cc010690041440103f0040f4010390040ac010250040840101f00403c01003003ff400ffb003fbc00fe9003f6400fd3003f4400fbb003ed400fb3003eb400fa7003e8c00fa1003e5400f7f003dac00f67 3943 5852 128 ps545_768 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_988 : Nat := 0x2e7783e277e29e13a9d4b65479fdfa692dec25ce7b006e4f7a00a0c52d3c547997b75119c63e1219bca0325d4716fc5df647ddfa88fead122fec5cde9189f5019449061dd9e7950e5be942b36ea6d2d6e26c1a2f00188fe711b3f5e8e5d52722e21996f6a344aa3143f2f9e6dd52c2ce7ce054df69c3c34ab309964f6ff2a897cabf204bb3c52048686fee0d8961d1ecd8a75e93105a4c898ffcf8cdd0ece1e8c3ba04c4a104395a9e66f02ea4b61245dd3b9089d5106b471f25d0abeab197ebc47701eb7d8eb91cd2c871eae164c6becd9a7064f1466db93ab7681505de9cd14f5898f176f55f6aac8cc42bf8553dca1ef42834b2dc3176ae3ab28265d34d2d1f96c7cf947b7a515b637aeb921672e61f4e0c76278b642282cbb11e69d73809d75b067ac30ae064ea032966eceac69236767f2f84833cacb8669a7c48c54da9edfe8fbc27c392a4a2a3a1bb37439aa71dd44d98780fa33ba79ab04592dab
+theorem s768_988 (r : Rules) : r.span 5857 7824 ps768_988 :=
+  r.primeSpan 220 0x7a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 7824 128 ps768_988 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps229_256 : Nat := 0x3d55ef598eff421f6f0d64a04ef458383dfbb17f34dabaa093fbe1a723836d16eb046e69
+theorem s229_256 (r : Rules) : r.span 1453 1622 ps229_256 :=
+  r.primeSpan 27 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf0016cc005ad 1453 1622 64 ps229_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_996 : Nat := 0x21776ad91fdb1b25dd7e8f61d56f81f1dc6e8ca38f9a6339867c2c25533269c086f0b99d7e264477d360db9065e373010d9a9ff6fac902f6b84d99ab5ae05e3dc8fddfff8bc3207e5e8baf244705c813192dcb33e7f27cfc9471d16bb0e4c5c644792e0ea3782a444c0202fb66a5b13e25ab9b3aff9a3183855fbe1d21aba5c06a232d2612da7bdc0f8ca4ba7470df6a7329ee9d1b61b972b07cd18c8806cf37db51d3ffa5b9f08fbf54d5581f3da0ac5ff00e3e106d7b5c1e30257b04d51fb864c2e6b354c3e7feb10394606d12aaeec7e69ab283bd51a93f4c253936ad3567a937a51bd92585174c76a0f38363011154e9a26d2c7535d5ba4d535f0a83303b32d7afd18462c6eb34379a3cd7ac77bc53673da85fdc7d9c259f033574a6e893fa6a45ebcebd661c7ab7a5f9b09133c410cc3ed00d0f36b1a8adbedf58df9a2257cc4297d06f824a3900c0046c3852ff9998e6eca9469428d402691fac157b2d8a4df742cbf2868a84c2739
+theorem s768_996 (r : Rules) : r.span 5857 7884 ps768_996 :=
+  r.primeSpan 228 0x7b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 7884 128 ps768_996 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps77_79 : Nat := 0x280a9
+theorem s77_79 (r : Rules) : r.span 401 410 ps77_79 :=
+  r.primeSpan 2 0x66400191 401 410 32 ps77_79 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps120_125 : Nat := 0x89183e766501
+theorem s120_125 (r : Rules) : r.span 673 702 ps120_125 :=
+  r.primeSpan 5 0x2bd000acc002ab000a94002a1 673 702 32 ps120_125 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps125_127 : Nat := 0x7c74b
+theorem s125_127 (r : Rules) : r.span 709 720 ps125_127 :=
+  r.primeSpan 2 0xb3c002c5 709 720 32 ps125_127 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps137_138 : Nat := 0x31d
+theorem s137_138 (r : Rules) : r.span 797 798 ps137_138 :=
+  r.primeSpan 1 0x31d 797 798 32 ps137_138 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps138_146 : Nat := 0x2e0f5a9f676988ac8445
+theorem s138_146 (r : Rules) : r.span 809 854 ps138_146 :=
+  r.primeSpan 8 0xd5400347000cf40033b000cdc00335000cac00329 809 854 32 ps138_146 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps146_150 : Nat := 0x81b9a9ee39
+theorem s146_150 (r : Rules) : r.span 857 878 ps146_150 :=
+  r.primeSpan 4 0xdb40035f000d6c00359 857 878 32 ps146_150 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps150_152 : Nat := 0xbdec3
+theorem s150_152 (r : Rules) : r.span 881 884 ps150_152 :=
+  r.primeSpan 2 0xdcc00371 881 884 32 ps150_152 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps166_167 : Nat := 0x3e5
+theorem s166_167 (r : Rules) : r.span 997 998 ps166_167 :=
+  r.primeSpan 1 0x3e5 997 998 32 ps166_167 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps167_179 : Nat := 0x12d3ec483598af1aa5e8dfb0a571097
+theorem s167_179 (r : Rules) : r.span 1009 1070 ps167_179 :=
+  r.primeSpan 12 0x10b4004270010940041b0010640040f00102400407000ff4003fb000fd4003f1 1009 1070 64 ps167_179 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps179_184 : Nat := 0x5927361da4e57
+theorem s179_184 (r : Rules) : r.span 1087 1104 ps179_184 :=
+  r.primeSpan 5 0x44f0011240044500110c0043f 1087 1104 64 ps179_184 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps184_187 : Nat := 0x52eacd03
+theorem s184_187 (r : Rules) : r.span 1109 1124 ps184_187 :=
+  r.primeSpan 3 0x46300117400455 1109 1124 64 ps184_187 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps216_236 : Nat := 0x338710ee19b099e12216e8d4393db9f028f500c69a8284f005737
+theorem s216_236 (r : Rules) : r.span 1361 1490 ps216_236 :=
+  r.primeSpan 20 0x1744005cf00172c005c90016fc005b30016b4005ab00169c0059f0016640059500164c0058f001604005770015940055d00155c00551 1361 1490 64 ps216_236 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps236_246 : Nat := 0x386745bafe3f38b201d8c1a9743
+theorem s236_246 (r : Rules) : r.span 1493 1568 ps236_246 :=
+  r.primeSpan 10 0x187c006170018440060d00181c005fb0017cc005e700176c005d5 1493 1568 64 ps236_246 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps246_249 : Nat := 0xea0e464f
+theorem s246_249 (r : Rules) : r.span 1571 1584 ps246_249 :=
+  r.primeSpan 3 0x62f0018ac00623 1571 1584 64 ps246_249 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps249_250 : Nat := 0x63d
+theorem s249_250 (r : Rules) : r.span 1597 1598 ps249_250 :=
+  r.primeSpan 1 0x63d 1597 1598 64 ps249_250 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps250_251 : Nat := 0x641
+theorem s250_251 (r : Rules) : r.span 1601 1602 ps250_251 :=
+  r.primeSpan 1 0x641 1601 1602 64 ps250_251 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps251_256 : Nat := 0x26e2e3046a88bd
+theorem s251_256 (r : Rules) : r.span 1607 1622 ps251_256 :=
+  r.primeSpan 5 0x65500194c0064d00192400647 1607 1622 64 ps251_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps295_297 : Nat := 0x3abc6b
+theorem s295_297 (r : Rules) : r.span 1951 1974 ps295_297 :=
+  r.primeSpan 2 0x1ed40079f 1951 1974 64 ps295_297 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps297_298 : Nat := 0x7bb
+theorem s297_298 (r : Rules) : r.span 1979 1980 ps297_298 :=
+  r.primeSpan 1 0x7bb 1979 1980 64 ps297_298 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps298_299 : Nat := 0x7c3
+theorem s298_299 (r : Rules) : r.span 1987 1988 ps298_299 :=
+  r.primeSpan 1 0x7c3 1987 1988 64 ps298_299 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps299_300 : Nat := 0x7c9
+theorem s299_300 (r : Rules) : r.span 1993 1994 ps299_300 :=
+  r.primeSpan 1 0x7c9 1993 1994 64 ps299_300 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps300_301 : Nat := 0x7cd
+theorem s300_301 (r : Rules) : r.span 1997 1998 ps300_301 :=
+  r.primeSpan 1 0x7cd 1997 1998 64 ps300_301 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps301_302 : Nat := 0x7cf
+theorem s301_302 (r : Rules) : r.span 1999 2000 ps301_302 :=
+  r.primeSpan 1 0x7cf 1999 2000 64 ps301_302 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps302_355 : Nat := 0x17ac9b9ff4b642e4d0fb8795f8256d2a206f81b46fc640710c5a97b0514e2d4de397d2ba8f89b263340aa4aeea4b53884f34f6fbee40d15904ed041ee7b47a4afb1313cc22d5cd507b13
+theorem s302_355 (r : Rules) : r.span 2003 2394 ps302_355 :=
+  r.primeSpan 53 0x9590025540094f0025340094900250c009350024bc0092b0024940092300247400907002414008f90023d4008ef0023a4008e1002374008db00232c008c30022fc008bd0022b4008a500227c0089b00220c008710021a40085f0021740085900214c008510021040083f0020cc0082900209c008230020840081500203c00805001fdc007ed001fac007e1001f6c007d3 2003 2394 64 ps302_355 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps355_375 : Nat := 0x30153a283560316ab210796e317cb03d9d5dedaf8bf44caa0edb96321
+theorem s355_375 (r : Rules) : r.span 2399 2580 ps355_375 :=
+  r.primeSpan 20 0x284c009fd0027dc009f50027bc009eb00278c009d900271c009ad0026a4009a300266c0098f002624009850025dc009710025ac0095f 2399 2580 64 ps355_375 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps375_380 : Nat := 0x1ab250719364c7b
+theorem s375_380 (r : Rules) : r.span 2591 2622 ps375_380 :=
+  r.primeSpan 5 0xa3d0028e400a3100288400a1f 2591 2622 64 ps375_380 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps380_382 : Nat := 0x6a58cf
+theorem s380_382 (r : Rules) : r.span 2633 2648 ps380_382 :=
+  r.primeSpan 2 0x295c00a49 2633 2648 64 ps380_382 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps382_383 : Nat := 0xa61
+theorem s382_383 (r : Rules) : r.span 2657 2658 ps382_383 :=
+  r.primeSpan 1 0xa61 2657 2658 64 ps382_383 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps383_384 : Nat := 0xa63
+theorem s383_384 (r : Rules) : r.span 2659 2660 ps383_384 :=
+  r.primeSpan 1 0xa63 2659 2660 64 ps383_384 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps384_385 : Nat := 0xa67
+theorem s384_385 (r : Rules) : r.span 2663 2664 ps384_385 :=
+  r.primeSpan 1 0xa67 2663 2664 64 ps384_385 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps385_512 : Nat := 0xe649dd7b55d518ad41b9dc70ef0657ddb9106800f8e1e22fddd1e741cd6bf70a9f1561335c63522a5d871472d3007dda550ad6b08d22496e68134080ff4cc83fb8f611610e7056f110f14d6529445fb14abc4822ddf8dd30a41a5247d4ee956805e6a685113e255c6748f0da6c4fe357c907a5727af7e1e0a3192a412aa8de4e59367adef4d3e77a45e0342f93566c222da386adfdc08391c07fa9c4f63e9ca3807633fd978b4b7f5ba78101ce42ab16533384c9a21db1e23
+theorem s385_512 (r : Rules) : r.span 2671 3674 ps385_512 :=
+  r.primeSpan 127 0xe5900395c00e4b0038ec00e350038bc00e2700388400e1d00385c00e090037fc00dfd0037cc00de700379400ddb00375400dd300373400dc900371c00dbd0036dc00dab00368c00d8d00362c00d8700361400d810035e400d6900355400d4f0034fc00d3d0034b400d2b00348400d1f00344c00d0f00340c00d010033ec00cf70033c400ceb00339400ce300331c00cbb0032e400cb50032cc00c9d00325400c9100322400c830031dc00c730031b400c6100317c00c5b00310400c310030bc00c2500304400c0b00301c00bfb002fd400be9002f8400bdd002f3c00bcb002f0c00bb9002edc00b9b002e6400b93002e3400b89002dec00b6f002d9400b5d002d5c00b51002d1c00b3f002cb400b29002c8c00b1b002c5400b11002c0c00af3002bc400aed002b9c00ae5002b6400acf002b0400abd002ad400aab002aa400a9f002a6400a97002a4c00a8b002a1400a810029fc00a7b0029d400a6f 2671 3674 64 ps385_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps512_544 : Nat := 0x18fe2036a8dd27adad3d4840be40b103aa7e89950c73f448dedd2a3e53248e775402adc10e034be5176492e4410e9017
+theorem s512_544 (r : Rules) : r.span 3677 3930 ps512_544 :=
+  r.primeSpan 32 0x3d6400f53003d3c00f4d003d1c00f43003cc400f29003c9400f17003c3400f0b003c1c00ef9003bbc00eed003b6c00ed5003b4400ec3003ae400eb7003ac400e9b003a5400e8f003a1c00e7d0039d400e710039ac00e5d 3677 3930 64 ps512_544 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps544_548 : Nat := 0xdcba9d42d5e1
+theorem s544_548 (r : Rules) : r.span 3931 3968 ps544_548 :=
+  r.primeSpan 4 0x3dfc00f6b003d9c00f5b 3931 3968 64 ps544_548 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps548_549 : Nat := 0xf95
+theorem s548_549 (r : Rules) : r.span 3989 3990 ps548_549 :=
+  r.primeSpan 1 0xf95 3989 3990 64 ps548_549 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps549_550 : Nat := 0xfa1
+theorem s549_550 (r : Rules) : r.span 4001 4002 ps549_550 :=
+  r.primeSpan 1 0xfa1 4001 4002 64 ps549_550 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps550_551 : Nat := 0xfa3
+theorem s550_551 (r : Rules) : r.span 4003 4004 ps550_551 :=
+  r.primeSpan 1 0xfa3 4003 4004 64 ps550_551 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps551_768 : Nat := 0x13cbd95054509b16e8e2cf150dc6ec45713c2cf66ed3f45c110f4b97e94b4c15c599d46378b23d29179e8587d702a53985749fd423405f36ebe84ce1b4a0a3b6df973d12737b9eb3113e70c2248533291fb1f6cef2d5d1561b395efa2cfdf59659b3d920005da8cfddb9db3d76d4f7280f0c4877bd4d969b16156bce1a66670891b64f8e350083b88b470093872be9447265a8c51ba9be2a27b23f161d3808e0adfb6fa98b33d78238fe30b691347132472a10ac99d39ef77bf3f9650f1c56977414ead63b0729c86a54f3d2f29a3387988a77f90407fef1276f6d8678125409125b0f2a1b953818471cce549a4b9fba207fe02236e779826369f86dcda0fcef7574398c45a1e971bf77ab5ac9e128c7f1f726a3ad8635797bd8fd0148433a0d1cdaffc91fd60f8d6c496063ef0adc2cdb5554deaefba50aa14a1af495ba073b1987c300f6940bd9df60bee5e7
+theorem s551_768 (r : Rules) : r.span 4007 5852 ps551_768 :=
+  r.primeSpan 217 0x16db005b64016d3005b3c016c3005af4016b5005abc016a9005a7c01697005a4c016750059bc0166d0059a40165500593c016450058f4016390058cc0162500586c016190058540161300583c0160900581c015f700575c015cd005714015c10056ec015b500566c015970056440158f00560c0157f0055f40156b00559c0156500557c0154900550c015410054f4015370054ac015290054940151f00545c0151100542c0150500539c014e3005354014cb0052f4014b70052c4014a100527c01499005234014750051c40146f0051ac01459005134014450050ec014330050bc0142100506c013ff004fe4013f3004fb4013eb004f7c013d9004f54013c3004eec013af004e7c0139d004e4c01391004e2c01387004e040137b004db401369004d9c0135d004d5c0134f004d2401345004d0c01337004cb401327004c640130d004c1c012fd004b7c012d1004b34012c1004afc012b9004ad4012b3004abc01297004a3c0127d0049e4012730049c40125f00494c01247004904012370048c40122b0048a40122300487c0121d004834011fb0047d4011ef00479c011d7004744011c500470c011ab00469c011a50046840119b004634011830046040116f0045a40116300457c0115900451c011450044e40112d00449c0111500442c011050043f4010f30043c4010e7004324010c10042ec010b10042bc010a500428c0109d00424c0109100421c010850041ec010790041cc010690041440103f0040f4010390040ac010250040840101f00403c01003003ff400ffb003fbc00fe9003f6400fd3003f4400fbb003ed400fb3003eb400fa7 4007 5852 128 ps551_768 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1002 : Nat := 0x6d5ea6623d548856c46e3a9b217ac1ae4f2ed6926b08dbe11f6de81a655116290e41ba113c7dad24b3103a89e1263b10ee787f2220faf32a3fd76db5f104baedb1debdcd1bf0b3d20f756c52ae268b4cd45b39909cf8c79ada5dcc92f90ebefaadfe2a40fbb12bb5d408480ab1bd818622acfe17bc331f123e26638a7bf3da052d539601050c468a71ed6c46e59dbab63bd276245ffc7b4072d953100fe9449dd4248969336dbb0a10bb0280000b764b8f4a13eec01d54fcbfc408b74a3e0202e9d4879e6634e1435aaabcfce5b1023a3f9800337ce18c1302fbefc54e17aac65ff6cd2abe7415371d111889741cfc62eb2060e44f2cec283da834ec60a764f3de2f14f0bf4fc520695cdc8d55f40b0f0318c92c18a2d69a6982d4a2bd4a08e66cd5dc7f677c32fc0b1c1a96f02c10fb4cc5b304f9a7d53a5103e985d923deb6e242f8ec825d029691f2b20f5b7639681b7ee29f49e8cb86e9d939ec399651edee0f2323e52394a835c043c2d58945197809e5fccb
+theorem s768_1002 (r : Rules) : r.span 5857 7938 ps768_1002 :=
+  r.primeSpan 234 0x7c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 7938 128 ps768_1002 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps81_87 : Nat := 0x1a753c1835746b
+theorem s81_87 (r : Rules) : r.span 431 458 ps81_87 :=
+  r.primeSpan 6 0x724001c10006ec001b70006c4001af 431 458 32 ps81_87 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps87_93 : Nat := 0x288f8729279ffb
+theorem s87_93 (r : Rules) : r.span 461 492 ps87_93 :=
+  r.primeSpan 6 0x7ac001e700077c001d300073c001cd 461 492 32 ps87_93 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps205_231 : Nat := 0x715c066422a0a690e4452b3ce524ac518ad1fe4e61c1655e7101d8a8810445969ccb
+theorem s205_231 (r : Rules) : r.span 1279 1460 ps205_231 :=
+  r.primeSpan 26 0x16cc005ad0016ac005a700167c005990016540059300163c005810015dc00565001574005570015440052f0014a40052700146c005170014540051100142c0050900140c004ff 1279 1460 64 ps205_231 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps231_256 : Nat := 0x1e569f4a1e2898a29e2c8300536a4404d4afabfab18e0c2e5c79c82135adc25fb9f
+theorem s231_256 (r : Rules) : r.span 1471 1622 ps231_256 :=
+  r.primeSpan 25 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf 1471 1622 64 ps231_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps256_384 : Nat := 0x53a6c3c369e56e2ac3d1695e6ec7dea43e0e47f0943d674a476661faee6be7e553f9b3dcc372e6bc5a14cf1da8d15d481f6fda75349dd9e069143a4db97a5525b054b8ac26846931f72b1908dd4239049ebb70df2dc11d96311ca2e52f5aa7608de4b43f6554cd4d84e78e28503256a99b561b7b781f962087b0f31d742a17a73dd68b516687aca7b028a159c3b6eb93fdc91f88edb8003606e5a969b32e3432695ad584ffa98f329300e9c140310cca35
+theorem s256_384 (r : Rules) : r.span 1627 2660 ps256_384 :=
+  r.primeSpan 128 0x298c00a6100295c00a490028f400a390028c400a2100287c00a130027f4009f70027d4009ef0027ac009e3002764009c70026b4009a900268c0099b00263c00989002614009770025c40096b00257c009590025540094f0025340094900250c009350024bc0092b0024940092300247400907002414008f90023d4008ef0023a4008e1002374008db00232c008c30022fc008bd0022b4008a500227c0089b00220c008710021a40085f0021740085900214c008510021040083f0020cc0082900209c008230020840081500203c00805001fdc007ed001fac007e1001f6c007d3001f3c007cd001f24007c3001eec007b5001e7c0079d001e340078b001de400773001db400761001d5c00755001d440074f001d2c00745001cdc00727001c7c00713001c24006fd001bec006f7001bc4006df001b64006d3001b34006c5001aec006b9001ab4006a3001a840069d001a14006830019fc006790019940065b 1627 2660 64 ps256_384 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps384_512 : Nat := 0x95b8a5eedf9dbb3b246b4641ac66afc037019a9e21cf5b7dfec727c9d7fde16cf7cd7661d460d2bb6b2e825b670ea1d2a2aa3bf468c1fa9db7ca043fddfb7b70edd07aec89d329865a73e1c1750463f6d406c9262b307c4e4fb0dcde937fdd42d15624e32365d76a43667c1701cb305e62c2e8a09dd288ea7c09ac68be2c2a0810205b82544c84ce8ecdf3edae5a7fed788c00dfbea9d98a1296ffeffdd854f68cd4d96d2f369fe59d26b6ef9c89781b53b7cea4d7562e567e15
+theorem s384_512 (r : Rules) : r.span 2663 3674 ps384_512 :=
+  r.primeSpan 128 0x396400e5700392c00e3b0038d400e2f00389c00e2100387400e1700382400dff0037f400df300379c00de500376c00dd500374c00dcd00372400dc70036f400db70036ac00da300363400d8b00361c00d8500360400d790035a400d5500353c00d3f0034f400d2d0034ac00d2100347c00d1300343c00d0300340400cfb0033dc00cf10033ac00ce500338c00cc70032ec00cb90032d400cb300327400c9500324400c8900320c00c770031cc00c6d00318400c5f00316c00c410030c400c2f00309400c1100302c00c07002fec00bf5002fa400be1002f7400bcf002f2c00bc3002ee400bb7002e6c00b99002e4c00b8d002e2400b7b002dbc00b65002d7400b57002d4400b47002cfc00b2d002ca400b23002c6c00b15002c4400b03002bcc00af1002bb400ae7002b9400ad9002b3c00ac1002af400ab5002aac00aa9002a7c00a99002a5c00a93002a2c00a85002a0400a7f0029ec00a750029bc00a67 2663 3674 64 ps384_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1006 : Nat := 0x61b11a12fdc64f0f4acc64e30e369b0448de5ee788a5f8ee7dd7d9d55b95a68ac772c68ba5e1b07a9cf76a618dfcc1be92787b0635e7ab393d686aaa89b78c3c3e70a45953c3641d6d60d7470f617bd24b52304f0b36336e363271c44d64a2b0e99b2cd37f1ebc33cfe9bd4f3591af1d16418ee6bf95918b03802b59a6d6481d4eec9c3c6fb22d02e4e223b7cb0d5c56c11b20448ca783bac9cd1241cf6c200df0bd26d637f37deeddeb5bae56760c7c6d746d58bf86146e203d3f2fac947a35bae0e0cadaf10772082c06841a121c83082c33042c410a2ba7a56e45236094f14905ca4e749c933ef36057f0c6982cb595b76b0d7a68db514faff7e7c17bb98c2f72b43172d4a94453222154b01e2ced17c500b2017b3ace110df648e70aa660ceb96880ad774a6e2138f0838bb3cae01b398816963fd78e565644fdcf1e2389422db02b91d0c2304ed5c3629c6ca3566aebf5e02297b52ea23209532a5f15e305b305a0a315a5906fe03138b6aadc60c5d2ba913b989c2e76f01e3
+theorem s768_1006 (r : Rules) : r.span 5857 7994 ps768_1006 :=
+  r.primeSpan 238 0x7ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 7994 128 ps768_1006 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1010 : Nat := 0x59b2662283379c3fa372c082441422b7ed8846c00f8ddb134b968e6e43bcb425f918740e65a56c7bb1f1cacc07edd3d822ddee6954534b9c34eda768e3aa5a28ce7c229007d12f80807d53dc0987304e2bc68202db0fe6aed5722c8c266af7615d4b1133b0b847e08364988e6103fdf39ae1cddce713873f443c75a5e69b20a98193ec627d84bf849243eca40f844fd30be5df8825b3a889d8c16e8c21c2b721bebe95634723b0593372e90a4139cbae7b6342cbb796ac2285ad2d52fd742c36ad7bf5a30f1ec4817cf757968f2c82eb01214bfcb1106caf179efa1e6f13abc3354739bc733394ddf07e7435ff2de5e059839eb34c570392d1fc4b0aa39a8da1f0c562b401008f6582a1ca5cf91313d7f8961a31e50e41106d9c14cc099453dfce25de4abf25a4aef0824c5a5cd3302a2b3ba6616ec94a6d29723c006c1bf1e1c05784aa6a42f9c4411cbde685ecc258fa561ffc36860b29c38aa554844435545fab2e70b37966caad4b0751d710f0045baab5f66478ff65a4f91ab2045ccdfdb98f
+theorem s768_1010 (r : Rules) : r.span 5857 8040 ps768_1010 :=
+  r.primeSpan 242 0x7d9c01f51007d2c01f49007ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 8040 128 ps768_1010 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps70_76 : Nat := 0x9dbd00638b675
+theorem s70_76 (r : Rules) : r.span 359 390 ps70_76 :=
+  r.primeSpan 6 0x6140017f0005ec001750005bc00167 359 390 32 ps70_76 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps76_88 : Nat := 0x1f1b45cb317fe9bc7c223789455
+theorem s76_88 (r : Rules) : r.span 397 462 ps76_88 :=
+  r.primeSpan 12 0x734001c9000704001bb0006dc001b10006bc001a500068c001990006440018d 397 462 32 ps76_88 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps88_99 : Nat := 0x5e30c663527e11b932a72d141
+theorem s88_99 (r : Rules) : r.span 463 542 ps88_99 :=
+  r.primeSpan 11 0x21d00082c002090007f4001f70007cc001eb00079c001df00074c001cf 463 542 32 ps88_99 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps99_119 : Nat := 0x1b0edb1f265560a8945e6dd2bb50478c23a10084ad32d67
+theorem s99_119 (r : Rules) : r.span 547 660 ps99_119 :=
+  r.primeSpan 20 0xa4c0028d000a1c00283000a04002770009ac002690009940025f000964002570009440024b0009040023b0008e4002330008b400223 547 660 32 ps99_119 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps119_137 : Nat := 0x80a1e6f43c09e276f627a8cce232b5a3a9454d964dd
+theorem s119_137 (r : Rules) : r.span 661 788 ps119_137 :=
+  r.primeSpan 18 0xc4c00305000c04002f9000bd4002ef000b9c002e3000b74002d7000b3c002c5000af4002b3000aac002a5000a8400295 661 788 32 ps119_137 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps137_167 : Nat := 0x43067e073acab751e6290a1885c73733c87e1595265c91faff428c178523f87d2e419f5189
+theorem s137_167 (r : Rules) : r.span 797 998 ps137_167 :=
+  r.primeSpan 30 0xf94003df000f5c003d1000f2c003c7000ee4003b3000eb4003a9000e8400397000e3c0038b000ddc00373000dc40036d000d7c0035b000d6400355000d1c0033d000cec00337000cd40032b000ca40031d 797 998 32 ps137_167 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps167_212 : Nat := 0x30fe4778a2ac28cc2007ccc51fc1a0cb949c7901a6891a313d8e7f75a79d77383e8ab5ad9a1db80b5f3b7307ba5006935ad1c78edf891ad119d
+theorem s167_212 (r : Rules) : r.span 1009 1304 ps167_212 :=
+  r.primeSpan 45 0x5170014540051100142c0050900140c004ff0013f4004eb001384004d500133c004cd00131c004c10012f4004b10012a4004a30012740049300122c004810011fc0046900118c0045d0011540044f0011240044500110c0043f0010b4004270010940041b0010640040f00102400407000ff4003fb000fd4003f1 1009 1304 64 ps167_212 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1013 : Nat := 0x2ab870d140f9f9c736b15f2a106ac9ea680ba6af8589a6c918177a04743c5f5cb3c5cb0c60fffe9f82a51b0d4543776ab6edf2af056aa55f01d2d70267cef1789979befbed41190c2fb7c5a3680546fa523d2e9f44abce8af297dc4f43a244df8124d0edac0b8b94281b81be565c8a55f5ad3d1542ff0d66009611d25a0ccc044d4219950478c0e7a8aa7125d8c2ac7590427d18a6bef4d0b17b1d71a8338a950180505a4f68eabe04f9a520e3dcf92c7b9cab0c7ece129c100c34f1be18c37c4d98112a7429d780628e254b9c231f48fbcb997b785869be527236efa6da4788bd0eb43e1e1bc67ede157bfa7941352e1dafac940c90e62fcb1d8178e11afc0d8bec87bb7d6eaad765e1ef3632192503f14f75058d84e4a824ca9768c1827bf0e2355e5573f081c732527185a5d6780992cf81ba6992474b8682c36e98f6883835b324e1a2e13744b2d7b1096a2e00f4883fbcce6e660d6cda7cf48dc5df831c7c5a228e4fb6871dba3a97d54cc60570e636746735770a4b0ae6df21a86ef7e3a4165c4fb5b01d
+theorem s768_1013 (r : Rules) : r.span 5857 8070 ps768_1013 :=
+  r.primeSpan 245 0x1f85007dec01f75007d9c01f51007d2c01f49007ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 8070 128 ps768_1013 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps121_126 : Nat := 0x906d9b31caa5
+theorem s121_126 (r : Rules) : r.span 677 710 ps121_126 :=
+  r.primeSpan 5 0x2c5000af4002b3000aac002a5 677 710 32 ps121_126 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1017 : Nat := 0x2894fc5e6ea98408c5af79cf5be526031bd6b8c6b1cff271ee05e9f125787bc9770074f234138bbc8d9353e3e2a5535ad249cc46276656af50c7e91144b08b0678fdc62814b34256874dc29e3238ff759a7eabc0d326095dd1a05a0f488a4a453512bc68ed5283e5e3024f63c9d6c83fb599adbcc8cec5178535e0d8255e68842b9595ae89c017e69d711766e38602bf50b2fdf4794b9219c8831d35948d1f38773f49db5485e9c6cc5e44b8f9c3c845003d0dd8c3cb56d89c13df04ffaf7e0cf8aa61cd8f0e56904d1688dd24d19fdb90c7a8d80e6bfbbc19e3b3c88f6418978b26d2e62aa142ce63aee6e3f40bab71b7e127131420ee50bcee90f7fd5b29182a2383eb873e40492e02b15f0fbb2dd2d6ca1edef6a1dadb34544b44240be034774cc2bd63a52f50d5789c8e53290a45a3c6533fde6f23d1ebf19568c448c77c419091a2dcccbb1ae025b86f1d9b9f2ce140ae588d5fdf047bc7f1975d38ad462bf7841de7b6166bb4cee7992aa243f8cdb15a0549af6aa9db6d68cacc62c1042aa85f6f99bc0d87ba14bd54367
+theorem s768_1017 (r : Rules) : r.span 5857 8094 ps768_1017 :=
+  r.primeSpan 249 0x1f9d007e6401f97007e4401f85007dec01f75007d9c01f51007d2c01f49007ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 8094 128 ps768_1017 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps189_206 : Nat := 0x49268ca4b3771abbdec9219b0518bdbf55590d7bfc9b
+theorem s189_206 (r : Rules) : r.span 1153 1280 ps189_206 :=
+  r.primeSpan 17 0x4ff0013f4004eb001384004d500133c004cd00131c004c10012f4004b10012a4004a30012740049300122c00481 1153 1280 64 ps189_206 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps206_256 : Nat := 0x2b05db683a093d8ca604f51791305cc200ce95137c4f5f6f62a1520f3b2aabaa063c90b1c97e5d97347aa5ee45f599a96df8dba185a226899a327fb66447353e2beb
+theorem s206_256 (r : Rules) : r.span 1283 1622 ps206_256 :=
+  r.primeSpan 50 0x1954006530019340064900191c006410018f40062f0018ac0062300187c006170018440060d00181c005fb0017cc005e700176c005d5001744005cf00172c005c90016fc005b30016b4005ab00169c0059f0016640059500164c0058f001604005770015940055d00155c005510014bc0052900149c0051b00145c005150014440050b00142400503 1283 1622 64 ps206_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps344_512 : Nat := 0x5063f844a7d19a048c5f425a609b713b9f57ed7c09e5229aa659687c84a4a7dd03fa2f11d6f55cb48708eab549a25de9f24235bc26d351d889a3d8206c22e1c5e96e099282b5c5d14427b5100f3072f11976f2de0c38e9b4ea1691bf2a010bddbedd31fb8614e258ca782eabca888dfad71eae57af28987ea9eb0f748390b01316cd956537d15bc78f9bde48728e523255c897c946826c47dfa1fe2c5c2e4fbd1329c50b42eaaafa4fe0cdf4acd6e24da724e2eccd7be693b579e4232725aea4a6fc93d56f494a2cd0c907d11ed3ce1753895996aecd754a3fb88d7bea4519fcd337820b5230f1d583503e0df778fb5817039
+theorem s344_512 (r : Rules) : r.span 2339 3674 ps344_512 :=
+  r.primeSpan 168 0x396400e5700392c00e3b0038d400e2f00389c00e2100387400e1700382400dff0037f400df300379c00de500376c00dd500374c00dcd00372400dc70036f400db70036ac00da300363400d8b00361c00d8500360400d790035a400d5500353c00d3f0034f400d2d0034ac00d2100347c00d1300343c00d0300340400cfb0033dc00cf10033ac00ce500338c00cc70032ec00cb90032d400cb300327400c9500324400c8900320c00c770031cc00c6d00318400c5f00316c00c410030c400c2f00309400c1100302c00c07002fec00bf5002fa400be1002f7400bcf002f2c00bc3002ee400bb7002e6c00b99002e4c00b8d002e2400b7b002dbc00b65002d7400b57002d4400b47002cfc00b2d002ca400b23002c6c00b15002c4400b03002bcc00af1002bb400ae7002b9400ad9002b3c00ac1002af400ab5002aac00aa9002a7c00a99002a5c00a93002a2c00a85002a0400a7f0029ec00a750029bc00a6700298c00a6100295c00a490028f400a390028c400a2100287c00a130027f4009f70027d4009ef0027ac009e3002764009c70026b4009a900268c0099b00263c00989002614009770025c40096b00257c009590025540094f0025340094900250c009350024bc0092b00249400923 2339 3674 64 ps344_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1021 : Nat := 0x2709fa802064f33a62dce222e6d5711676930272ce17d835d470c2eb63a2e4091cb4b3915cf38a0c6aab7acc796bc7e1cfc12ead1a339002394c5ef30fb90f25133981da9a59915dcf0c9bb3235ef5fca2a43bba5c98648ec741d2854a40cf13e5a99dccd5df9623a2c2f079e0ac8965d3e262d32d0d7402223dda07aa2025120d212355d218160da1aaa8ebff5d47065025dcb12d81d15086a6857c056ed040328efaee3f8fe01c7987f5d6773cbaac18c55eb1e7716e3e133989aed9a26730085c95380c0ff39c4dfc2f92e23bd3abf6057383ab7d93e2b5e95a1f22bf2294ef1db7f37fa46386a6fbf423ceab32fe899c24fd2a90af556596c338fb8931f7a100fb955fb041d22d616bdedebfee2328430548b8b754feea0fa742a2b36268cbca1b9e743d2ee8dc06c763a65db280c460f6c1eb03c9aca61a6a08851051f56811ff60b1088248dc9582dae9d99da484a139a5d4e84dc164733555230829946f0c9bc7b2d80f6e7352e42752626f8c3b9ee1daac666487da00be6bc05a039feb674f253a6fd8a7656e05b4cb2e7c2f6e6a432b
+theorem s768_1021 (r : Rules) : r.span 5857 8124 ps768_1021 :=
+  r.primeSpan 253 0x1fbb007ed401faf007e9401f9d007e6401f97007e4401f85007dec01f75007d9c01f51007d2c01f49007ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 8124 128 ps768_1021 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps87_90 : Nat := 0x5f0f6b9
+theorem s87_90 (r : Rules) : r.span 461 468 ps87_90 :=
+  r.primeSpan 3 0x1d300073c001cd 461 468 32 ps87_90 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps90_91 : Nat := 0x1df
+theorem s90_91 (r : Rules) : r.span 479 480 ps90_91 :=
+  r.primeSpan 1 0x1df 479 480 32 ps90_91 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps105_106 : Nat := 0x24b
+theorem s105_106 (r : Rules) : r.span 587 588 ps105_106 :=
+  r.primeSpan 1 0x24b 587 588 32 ps105_106 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps111_113 : Nat := 0x5d3e3
+theorem s111_113 (r : Rules) : r.span 617 620 ps111_113 :=
+  r.primeSpan 2 0x9ac00269 617 620 32 ps111_113 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps114_119 : Nat := 0x685e7f21eac3
+theorem s114_119 (r : Rules) : r.span 641 660 ps114_119 :=
+  r.primeSpan 5 0x293000a3400287000a0c00281 641 660 32 ps114_119 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps119_122 : Nat := 0x11f36ba9
+theorem s119_122 (r : Rules) : r.span 661 678 ps119_122 :=
+  r.primeSpan 3 0x2a5000a8400295 661 678 32 ps119_122 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps154_155 : Nat := 0x38f
+theorem s154_155 (r : Rules) : r.span 911 912 ps154_155 :=
+  r.primeSpan 1 0x38f 911 912 32 ps154_155 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps155_168 : Nat := 0x1cb7870b111863bb654b4064487821e59
+theorem s155_168 (r : Rules) : r.span 919 1010 ps155_168 :=
+  r.primeSpan 13 0x3f1000f94003df000f5c003d1000f2c003c7000ee4003b3000eb4003a9000e8400397 919 1010 32 ps155_168 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps168_171 : Nat := 0x3ed19b5b
+theorem s168_171 (r : Rules) : r.span 1013 1022 ps168_171 :=
+  r.primeSpan 3 0x3fd000fec003f5 1013 1022 32 ps168_171 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps171_172 : Nat := 0x407
+theorem s171_172 (r : Rules) : r.span 1031 1032 ps171_172 :=
+  r.primeSpan 1 0x407 1031 1032 64 ps171_172 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps183_188 : Nat := 0x6278e93b17c35
+theorem s183_188 (r : Rules) : r.span 1103 1130 ps183_188 :=
+  r.primeSpan 5 0x46900118c0045d0011540044f 1103 1130 64 ps183_188 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps188_191 : Nat := 0x5bfebb75
+theorem s188_191 (r : Rules) : r.span 1151 1164 ps188_191 :=
+  r.primeSpan 3 0x48b0012040047f 1151 1164 64 ps188_191 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps191_192 : Nat := 0x493
+theorem s191_192 (r : Rules) : r.span 1171 1172 ps191_192 :=
+  r.primeSpan 1 0x493 1171 1172 64 ps191_192 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps192_208 : Nat := 0x13b911e44404ba1c8c132406a55487c5a669a46989
+theorem s192_208 (r : Rules) : r.span 1181 1290 ps192_208 :=
+  r.primeSpan 16 0x1424005030013fc004fd0013ac004e1001354004cf001334004c7001304004bd0012c4004a900128c0049d 1181 1290 64 ps192_208 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps208_214 : Nat := 0x43e8c0bd49581dad
+theorem s208_214 (r : Rules) : r.span 1291 1320 ps208_214 :=
+  r.primeSpan 6 0x149c0051b00145c005150014440050b 1291 1320 64 ps208_214 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps214_217 : Nat := 0x8e343cb7
+theorem s214_217 (r : Rules) : r.span 1321 1362 ps214_217 :=
+  r.primeSpan 3 0x5510014bc00529 1321 1362 64 ps214_217 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps217_218 : Nat := 0x557
+theorem s217_218 (r : Rules) : r.span 1367 1368 ps217_218 :=
+  r.primeSpan 1 0x557 1367 1368 64 ps217_218 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps218_219 : Nat := 0x55d
+theorem s218_219 (r : Rules) : r.span 1373 1374 ps218_219 :=
+  r.primeSpan 1 0x55d 1373 1374 64 ps218_219 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps219_256 : Nat := 0x676c77aef48d2b59be92e5cd7a7863a33260b28a3f7546711646527cca840ebd9182a3f64b7abacb1b98faa82ca3a544a9
+theorem s219_256 (r : Rules) : r.span 1381 1622 ps219_256 :=
+  r.primeSpan 37 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf0016cc005ad0016ac005a700167c005990016540059300163c005810015dc00565 1381 1622 64 ps219_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps258_290 : Nat := 0x2b39c51ad408abdd499b80b71294eb3f30decd8d7ebfb3c78a7dcb9c9351773a5d5192c71c8566bf914cd87
+theorem s258_290 (r : Rules) : r.span 1657 1902 ps258_290 :=
+  r.primeSpan 32 0x1db400761001d5c00755001d440074f001d2c00745001cdc00727001c7c00713001c24006fd001bec006f7001bc4006df001b64006d3001b34006c5001aec006b9001ab4006a3001a840069d001a14006830019fc00679 1657 1902 64 ps258_290 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps290_304 : Nat := 0x241495c1b3ebb8eace4b6150a8cebdb06c42b59
+theorem s290_304 (r : Rules) : r.span 1907 2012 ps290_304 :=
+  r.primeSpan 14 0x1f6c007d3001f3c007cd001f24007c3001eec007b5001e7c0079d001e340078b001de400773 1907 2012 64 ps290_304 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps304_308 : Nat := 0xf62363232d9
+theorem s304_308 (r : Rules) : r.span 2017 2040 ps304_308 :=
+  r.primeSpan 4 0x1fdc007ed001fac007e1 2017 2040 64 ps304_308 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps308_309 : Nat := 0x805
+theorem s308_309 (r : Rules) : r.span 2053 2054 ps308_309 :=
+  r.primeSpan 1 0x805 2053 2054 64 ps308_309 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps309_360 : Nat := 0xea67dffb95fdf8c422385ee92e3bb3213e167e938ba17d4e7f46cc399d683f0b2dbadca32332b69593099bfeaf881416afc648ff0a107f3d5fcbefae0075df4998a830b78b1131
+theorem s309_360 (r : Rules) : r.span 2063 2438 ps309_360 :=
+  r.primeSpan 51 0x9850025dc009710025ac0095f0025640095500253c0094d002524009430024d40092f0024ac0092500248c0091d00241c009050023e4008f50023bc008e9002384008dd00236c008cb00230c008bf0022f4008ad0022940089f00226c008830021c40086900217c0085d00216400853002144008410020fc008330020a40082700208c008210020540080f 2063 2438 64 ps309_360 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps360_379 : Nat := 0x6d713e7f41ce2ff6bbe5362a8cc1e5dc3e633667c22b1b73bc99c9
+theorem s360_379 (r : Rules) : r.span 2441 2618 ps360_379 :=
+  r.primeSpan 19 0xa390028c400a2100287c00a130027f4009f70027d4009ef0027ac009e3002764009c70026b4009a900268c0099b00263c00989 2441 2618 64 ps360_379 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps379_396 : Nat := 0x2fc741a8ec944d5528651c61854e2549d155ceaa50c12ddfd
+theorem s379_396 (r : Rules) : r.span 2621 2720 ps379_396 :=
+  r.primeSpan 17 0xa9f002a6400a97002a4c00a8b002a1400a810029fc00a7b0029d400a6f00299c00a6300298400a5700292400a3d 2621 2720 64 ps379_396 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps396_397 : Nat := 0xaa9
+theorem s396_397 (r : Rules) : r.span 2729 2730 ps396_397 :=
+  r.primeSpan 1 0xaa9 2729 2730 64 ps396_397 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps397_398 : Nat := 0xaab
+theorem s397_398 (r : Rules) : r.span 2731 2732 ps397_398 :=
+  r.primeSpan 1 0xaab 2731 2732 64 ps397_398 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps398_399 : Nat := 0xab5
+theorem s398_399 (r : Rules) : r.span 2741 2742 ps398_399 :=
+  r.primeSpan 1 0xab5 2741 2742 64 ps398_399 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps399_400 : Nat := 0xabd
+theorem s399_400 (r : Rules) : r.span 2749 2750 ps399_400 :=
+  r.primeSpan 1 0xabd 2749 2750 64 ps399_400 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps400_512 : Nat := 0x1c218931c41fd3d937a67bf145c1db16571714e08d55dd0cd9c45234817b6666eae71a12763e68c1a303613174a333a7e0454d59752a5e1196640496ada937a12e5116c3e8954ac484966a25b0cd8302367ac4e6ff641dba6825bba7bc124bd476772e9782228822fac9224b3e76d8cbf1753e705d1ace04b579e4131cd0bf283c2101197501a86c78134d6c7dfe6135e72c92f78040cf9cbe41c11bb7f32bf458c667b
+theorem s400_512 (r : Rules) : r.span 2753 3674 ps400_512 :=
+  r.primeSpan 112 0x396400e5700392c00e3b0038d400e2f00389c00e2100387400e1700382400dff0037f400df300379c00de500376c00dd500374c00dcd00372400dc70036f400db70036ac00da300363400d8b00361c00d8500360400d790035a400d5500353c00d3f0034f400d2d0034ac00d2100347c00d1300343c00d0300340400cfb0033dc00cf10033ac00ce500338c00cc70032ec00cb90032d400cb300327400c9500324400c8900320c00c770031cc00c6d00318400c5f00316c00c410030c400c2f00309400c1100302c00c07002fec00bf5002fa400be1002f7400bcf002f2c00bc3002ee400bb7002e6c00b99002e4c00b8d002e2400b7b002dbc00b65002d7400b57002d4400b47002cfc00b2d002ca400b23002c6c00b15002c4400b03002bcc00af1002bb400ae7002b9400ad9002b3c00ac1 2753 3674 64 ps400_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps544_558 : Nat := 0xb619a1f7fd5ee37bb1c5290cec69a02afb0a1221db
+theorem s544_558 (r : Rules) : r.span 3931 4052 ps544_558 :=
+  r.primeSpan 14 0x3f4c00fd1003eec00fb5003ecc00fad003e9c00fa3003e8400f95003dfc00f6b003d9c00f5b 3931 4052 64 ps544_558 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps558_562 : Nat := 0xfac923e669d5
+theorem s558_562 (r : Rules) : r.span 4057 4092 ps558_562 :=
+  r.primeSpan 4 0x3fec00fef003fa400fd9 4057 4092 64 ps558_562 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps562_563 : Nat := 0xffd
+theorem s562_563 (r : Rules) : r.span 4093 4094 ps562_563 :=
+  r.primeSpan 1 0xffd 4093 4094 64 ps562_563 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps563_564 : Nat := 0x1003
+theorem s563_564 (r : Rules) : r.span 4099 4100 ps563_564 :=
+  r.primeSpan 1 0x1003 4099 4100 128 ps563_564 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps564_565 : Nat := 0x100f
+theorem s564_565 (r : Rules) : r.span 4111 4112 ps564_565 :=
+  r.primeSpan 1 0x100f 4111 4112 128 ps564_565 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps565_768 : Nat := 0x16b07597ff2324efb5be557274920ff6f95ea24e17ec6856b2fb2ce9a838f162177ed34636f40db66d745d6e7e65ead80b8c7fcb487a031cebbd5b89cfef231fa77b4ec21670acad1d11117b78f39e5c5c7962ad2c974cd0f2f5e4e3d64c4570a8da2d3178d38287608d3860deba2546e5cf11beda27a0c668fe43c0bc790e94a3ae61916db30f7e92b17b3c0ffe0862e839dedb4d097beb9f2286050c8c3a1aa4376750433f98ff54fa733ec4fb20f11d715ac6c5733dad65b0cf72af95791c4a4d45bb78d7ef5e9df882c0f9cedc4a1813eb70f8a3c499df229c190cbc1390ffbdb55a2b9717a1c2458ecececf21bd58094c5e4b321d6d09785286dab6d467fab609a527881eb085ac101a7781d2d9553ad0f3c5813c8341dce45eae396d53085b42b9ade1aae8502d57d6730c7cd297f3222ce5a6b347
+theorem s565_768 (r : Rules) : r.span 4127 5852 ps565_768 :=
+  r.primeSpan 203 0x16db005b64016d3005b3c016c3005af4016b5005abc016a9005a7c01697005a4c016750059bc0166d0059a40165500593c016450058f4016390058cc0162500586c016190058540161300583c0160900581c015f700575c015cd005714015c10056ec015b500566c015970056440158f00560c0157f0055f40156b00559c0156500557c0154900550c015410054f4015370054ac015290054940151f00545c0151100542c0150500539c014e3005354014cb0052f4014b70052c4014a100527c01499005234014750051c40146f0051ac01459005134014450050ec014330050bc0142100506c013ff004fe4013f3004fb4013eb004f7c013d9004f54013c3004eec013af004e7c0139d004e4c01391004e2c01387004e040137b004db401369004d9c0135d004d5c0134f004d2401345004d0c01337004cb401327004c640130d004c1c012fd004b7c012d1004b34012c1004afc012b9004ad4012b3004abc01297004a3c0127d0049e4012730049c40125f00494c01247004904012370048c40122b0048a40122300487c0121d004834011fb0047d4011ef00479c011d7004744011c500470c011ab00469c011a50046840119b004634011830046040116f0045a40116300457c0115900451c011450044e40112d00449c0111500442c011050043f4010f30043c4010e7004324010c10042ec010b10042bc010a500428c0109d00424c0109100421c010850041ec010790041cc010690041440103f0040f4010390040ac010250040840101f 4127 5852 128 ps565_768 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps768_1024 : Nat := 0x1347a03b2599dd9f07058138ba894c2ebe9120402401f54060165f3fbe1521e9341b86472ddd8980cbaaa97d8e893dc61e7d21926962dd71be06f3847bc3fb7021687e4ac4018b5af9147d1ba691e09d730bb7f3470ef2bd3ccb2130ae7769c6020d900e106648a226c0e78e24931c983a5cc2a873e975eb683e176055609752d86f2a1cb3b4c7ac1f961d4ad6da437b375980123100aee42a6e14916d8273d6a525d11142276f1d7d70c89bc393aefe83e30fc73c222704ba4ad7d5d24688146bb640a7fb0be0df8b2307980668f028e6e486763a94ffba303f77b44436eb5f85bc733208fc1291f0def5e47de8cb2a7033a1c08919592c927216bbb0ad7ce68e1f8655824130bea8368820c4dee08c1c9c0ab75bd6488364a6abbe3328ccaea9ac2e6104e8759f1116087a03a843c8556d11c30bb6d0f53b82b5dfa41e355857472ad67020bf510e9972a40517beedc9af788b75280dcee9a5c1ae533c43201fc3c5b8371d0b9e342f48d2df58a8a15f7126682a9538938779669030dbbaba0ac2679ba2cade31dd5a63ad50e175c48ae201d7200ea24d17
+theorem s768_1024 (r : Rules) : r.span 5857 8168 ps768_1024 :=
+  r.primeSpan 256 0x7f9c01fe1007f4c01fbb007ed401faf007e9401f9d007e6401f97007e4401f85007dec01f75007d9c01f51007d2c01f49007ce401f1b007c3c01f0d007c0401efd007bdc01eef007b8c01edd007b2c01ec7007b1401ec1007aec01ead007a8401e95007a3c01e890079c401e6d00793c01e4d00792401e3d0078bc01e2b00789401e1700784c01e0b00781c01e010077e401df500778401ddb00775c01dc50076dc01db300769c01da500767c01d9900765401d8900761c01d7d0075ec01d750075c401d6900758c01d5d00754c01d4b00750401d3f0074e401d3500748c01d2100746c01d090073e401cf300738401cc90072dc01cb500729401ca300726401c8d00722c01c810071cc01c5500713c01c4b00711401c3d0070cc01c2d0070ac01c2700706401c1300702401bf7006fbc01bd9006f5c01bd1006f1401bbf006e9c01b9d006e4401b83006dfc01b73006dac01b65006d6401b55006d3c01b47006d0401b3b006cdc01b31006cbc01b25006c8c01b05006bfc01afb006bcc01ae3006b5c01ad5006b3c01ac9006ae401ab1006ab401aab006a9c01a93006a2401a870069f401a7b0069ac01a6900694401a4d0068fc01a350068bc01a2d00688c01a2100685c01a1100681401a030067f4019ed00676c019cf00671c019b50066c4019ab0066a4019a30066640199700664c019810065e40195b00654401949006514019330064c40191b006454018fd0063d4018eb006394018df006364018d7006344018c7006304018b90062cc018ad00629c0189d00626c0188f0062140187f0061f4018770061c4018670061540184d006124018430060ec018370060d40181d00604c01807005ffc017f5005fcc017e9005f84017d5005f2c017c9005efc017b9005ecc017a5005e7c0179b005e540178d005dec01777005d8c0175d005d0401733005c9c01723005c3c01709005be4016f7005bb4016eb005b94016e1 5857 8168 128 ps768_1024 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1027 : Nat := 0x7f74265eef
+theorem s1024_1027 (r : Rules) : r.span 8171 8192 ps1024_1027 :=
+  r.primeSpan 3 0x1fff007fcc01feb 8171 8192 128 ps1024_1027 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps107_112 : Nat := 0x4b2b21d5d94d
+theorem s107_112 (r : Rules) : r.span 599 618 ps107_112 :=
+  r.primeSpan 5 0x2690009940025f00096400257 599 618 32 ps107_112 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps112_114 : Nat := 0x5f5bd
+theorem s112_114 (r : Rules) : r.span 619 632 ps112_114 :=
+  r.primeSpan 2 0x9dc0026b 619 632 32 ps112_114 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps124_129 : Nat := 0xad318c2fe085
+theorem s124_129 (r : Rules) : r.span 701 734 ps124_129 :=
+  r.primeSpan 5 0x2dd000b5c002cf000b14002bd 701 734 32 ps124_129 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps129_131 : Nat := 0x860d5
+theorem s129_131 (r : Rules) : r.span 739 744 ps129_131 :=
+  r.primeSpan 2 0xb9c002e3 739 744 32 ps129_131 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps140_142 : Nat := 0xa4f63
+theorem s140_142 (r : Rules) : r.span 821 824 ps140_142 :=
+  r.primeSpan 2 0xcdc00335 821 824 32 ps140_142 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps169_172 : Nat := 0x3fef5c69
+theorem s169_172 (r : Rules) : r.span 1019 1032 ps169_172 :=
+  r.primeSpan 3 0x407000ff4003fb 1019 1032 64 ps169_172 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps172_173 : Nat := 0x409
+theorem s172_173 (r : Rules) : r.span 1033 1034 ps172_173 :=
+  r.primeSpan 1 0x409 1033 1034 64 ps172_173 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps173_184 : Nat := 0x6acbe99166ce93269fc8b835724d
+theorem s173_184 (r : Rules) : r.span 1039 1104 ps173_184 :=
+  r.primeSpan 11 0x44f0011240044500110c0043f0010b4004270010940041b0010640040f 1039 1104 64 ps173_184 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps184_189 : Nat := 0x66c1f1c17e745
+theorem s184_189 (r : Rules) : r.span 1109 1152 ps184_189 :=
+  r.primeSpan 5 0x47f0011a40046300117400455 1109 1152 64 ps184_189 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps189_192 : Nat := 0x5d97f451
+theorem s189_192 (r : Rules) : r.span 1153 1172 ps189_192 :=
+  r.primeSpan 3 0x49300122c00481 1153 1172 64 ps189_192 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps192_193 : Nat := 0x49d
+theorem s192_193 (r : Rules) : r.span 1181 1182 ps192_193 :=
+  r.primeSpan 1 0x49d 1181 1182 64 ps192_193 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps193_194 : Nat := 0x4a3
+theorem s193_194 (r : Rules) : r.span 1187 1188 ps193_194 :=
+  r.primeSpan 1 0x4a3 1187 1188 64 ps193_194 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps194_210 : Nat := 0x178ed41d97ad02639769d2cbb60716fac7810c1ac5
+theorem s194_210 (r : Rules) : r.span 1193 1298 ps194_210 :=
+  r.primeSpan 16 0x14440050b001424005030013fc004fd0013ac004e1001354004cf001334004c7001304004bd0012c4004a9 1193 1298 64 ps194_210 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps216_219 : Nat := 0x9841cb0b
+theorem s216_219 (r : Rules) : r.span 1361 1374 ps216_219 :=
+  r.primeSpan 3 0x55d00155c00551 1361 1374 64 ps216_219 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps219_220 : Nat := 0x565
+theorem s219_220 (r : Rules) : r.span 1381 1382 ps219_220 :=
+  r.primeSpan 1 0x565 1381 1382 64 ps219_220 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps259_291 : Nat := 0x31bf519ddf2ae326122009dc6d4b22d2ffb2b4f2689f22cb8972a5e3c8993ce53c95f67adbeb41b8c82148d
+theorem s259_291 (r : Rules) : r.span 1663 1908 ps259_291 :=
+  r.primeSpan 32 0x1dcc0076d001d8400757001d5400751001d3c0074b001d1400737001c9c0071f001c4c00709001bf4006fb001bdc006f1001b7c006d9001b4c006cd001b14006bb001ae4006ad001a8c006a1001a7400685001a0c0067f 1663 1908 64 ps259_291 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps291_305 : Nat := 0x26295f2ab61c38e950987ccf5696bd5ac018ea3
+theorem s291_305 (r : Rules) : r.span 1913 2018 ps291_305 :=
+  r.primeSpan 14 0x1f84007db001f4c007cf001f34007c9001f0c007bb001ed40079f001e740078d001e2c00779 1913 2018 64 ps291_305 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps305_309 : Nat := 0xfa8808619dd
+theorem s305_309 (r : Rules) : r.span 2027 2054 ps305_309 :=
+  r.primeSpan 4 0x2014007f7001fb4007eb 2027 2054 64 ps305_309 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps309_310 : Nat := 0x80f
+theorem s309_310 (r : Rules) : r.span 2063 2064 ps309_310 :=
+  r.primeSpan 1 0x80f 2063 2064 64 ps309_310 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps310_311 : Nat := 0x815
+theorem s310_311 (r : Rules) : r.span 2069 2070 ps310_311 :=
+  r.primeSpan 1 0x815 2069 2070 64 ps310_311 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps311_362 : Nat := 0x148070d1d1bb82bc3223aaa6068b1216fadb5ab1c4b0684f06d37058a64f6ccc708c000383d106fde0c869df0d8b8c927e76ed05af102effb4349d62167db1f8a733078d0e90115
+theorem s311_362 (r : Rules) : r.span 2081 2448 ps311_362 :=
+  r.primeSpan 51 0x98f002624009850025dc009710025ac0095f0025640095500253c0094d002524009430024d40092f0024ac0092500248c0091d00241c009050023e4008f50023bc008e9002384008dd00236c008cb00230c008bf0022f4008ad0022940089f00226c008830021c40086900217c0085d00216400853002144008410020fc008330020a40082700208c00821 2081 2448 64 ps311_362 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps362_400 : Nat := 0xb723eb3db1f78db33db77737d62cbaa9eb654965459c8a7e370b40fd8f32866e593c3373b4dd93baa51eb4659d25f6c857676a087299
+theorem s362_400 (r : Rules) : r.span 2459 2750 ps362_400 :=
+  r.primeSpan 38 0x2af400ab5002aac00aa9002a7c00a99002a5c00a93002a2c00a85002a0400a7f0029ec00a750029bc00a6700298c00a6100295c00a490028f400a390028c400a2100287c00a130027f4009f70027d4009ef0027ac009e3002764009c70026b4009a900268c0099b 2459 2750 64 ps362_400 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps400_401 : Nat := 0xac1
+theorem s400_401 (r : Rules) : r.span 2753 2754 ps400_401 :=
+  r.primeSpan 1 0xac1 2753 2754 64 ps400_401 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps401_402 : Nat := 0xacf
+theorem s401_402 (r : Rules) : r.span 2767 2768 ps401_402 :=
+  r.primeSpan 1 0xacf 2767 2768 64 ps401_402 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps402_512 : Nat := 0x3df4f780e438e807b9eaf084b63396c6933b7374fbec0f5d9c86f3a69ad4a231885d37b06fbb54887df274f033d6056c47e38ccfb7aeaabe883b6b6e62322c6527bd7509a8be2f0531e8a2a5623b242cbb4ffe2ff7bc1f2a1b7b332246b68ad22a1847948b4fd6a580ec9f8465b5850fb71fc9662cecc661da4d39c8ece21b1be11e088a5cdc37fc90c5ad7c22b94ee254fa40bd0d92dfc3bc2ebe129b7acb2d5
+theorem s402_512 (r : Rules) : r.span 2777 3674 ps402_512 :=
+  r.primeSpan 110 0x396400e5700392c00e3b0038d400e2f00389c00e2100387400e1700382400dff0037f400df300379c00de500376c00dd500374c00dcd00372400dc70036f400db70036ac00da300363400d8b00361c00d8500360400d790035a400d5500353c00d3f0034f400d2d0034ac00d2100347c00d1300343c00d0300340400cfb0033dc00cf10033ac00ce500338c00cc70032ec00cb90032d400cb300327400c9500324400c8900320c00c770031cc00c6d00318400c5f00316c00c410030c400c2f00309400c1100302c00c07002fec00bf5002fa400be1002f7400bcf002f2c00bc3002ee400bb7002e6c00b99002e4c00b8d002e2400b7b002dbc00b65002d7400b57002d4400b47002cfc00b2d002ca400b23002c6c00b15002c4400b03002bcc00af1002bb400ae7002b9400ad9 2777 3674 64 ps402_512 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps558_565 : Nat := 0xfbb4379ebb93ff0f660ad
+theorem s558_565 (r : Rules) : r.span 4057 4112 ps558_565 :=
+  r.primeSpan 7 0x100f00400c00ffd003fec00fef003fa400fd9 4057 4112 128 ps558_565 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps565_566 : Nat := 0x101f
+theorem s565_566 (r : Rules) : r.span 4127 4128 ps565_566 :=
+  r.primeSpan 1 0x101f 4127 4128 128 ps565_566 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps566_567 : Nat := 0x1021
+theorem s566_567 (r : Rules) : r.span 4129 4130 ps566_567 :=
+  r.primeSpan 1 0x1021 4129 4130 128 ps566_567 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps567_568 : Nat := 0x1025
+theorem s567_568 (r : Rules) : r.span 4133 4134 ps567_568 :=
+  r.primeSpan 1 0x1025 4133 4134 128 ps567_568 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps568_569 : Nat := 0x102b
+theorem s568_569 (r : Rules) : r.span 4139 4140 ps568_569 :=
+  r.primeSpan 1 0x102b 4139 4140 128 ps568_569 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps569_570 : Nat := 0x1039
+theorem s569_570 (r : Rules) : r.span 4153 4154 ps569_570 :=
+  r.primeSpan 1 0x1039 4153 4154 128 ps569_570 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps570_768 : Nat := 0x159bb31255c01856fcc904cf5d90dd75b8297b9e35f3b69efaaf7944448ca315ebd23714439f2e440e2508d5f94213c4e91299a2f2d2b74e604613ececeb8192068397169f59c855f7e74956258b1aec15d37fcb091e20b97c44896cc414546c80acfa81a9c5d2e8b9941db259eb995b8269a9874a8a55f940203ed82cdf0b56a3bc8c988a43eb0632928ac44a812bab67fca9fd43961302ee030762f16a0f31e2a49d2e3a99ff599e9f3dbfa8648e0d1de333a1b0391349475202205585b00850506637d88bb2f450091e982136e6ec7051140f95baaceb0cf7f69ffeea2bc8fb77436a102c3e0ab6b217b0cc0bf7c8cd14528fe6ff7cc946571892e2f057e88cdb9eaae50e95fb0dd40f010067ec99d063a104e26f8e0fedb62c636ef68b7b61f421d560cf51c78f7786d82f9ee4f07
+theorem s570_768 (r : Rules) : r.span 4157 5852 ps570_768 :=
+  r.primeSpan 198 0x5b6c016d9005b4c016cf005b0c016bd005ad4016af005aa40169f005a5c016930059d40166f0059b4016690059540164f0059140163d0058e4016330058940161b0058640161500584c0160f005824016070057dc015d7005734015c5005704015bb0056d40159b00565c0159100563c015830055fc0157d0055ac015670055940155f005524015430055040153d0054dc0152b0054a40152500547c015170054440150b005414014e700538c014d500532c014bd0052dc014b10052840149f0052640148d0051d4014710051bc0146b0051640144d0051140143b0050cc0142f0050840141b004ffc013f9004fcc013ed004fac013df004f64013d5004f0c013bb004ebc0139f004e7401393004e440138b004e1c01381004dec0136d004da401367004d7401357004d3c01349004d1401343004cdc0132d004c9c01319004c3401307004bf4012df004b44012cd004b04012bf004ae4012b5004acc012af004a5c0128f0049f4012790049cc0127100497c0125300491c012410048dc012310048ac0122900488c0121f0048740120d0047ec011f50047bc011e700475c011d1004714011c30046ac011a7004694011a100466c0118d00460c011810045bc0116900458c0115f00456401147004514011390044b4011270044540110b004414010fd0043cc010f100439c010c9004304010bb0042c4010af004294010a300427401093004244010870042140107b0041e4010730041a4010510040fc0103d 4157 5852 128 ps570_768 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1034 : Nat := 0x41b05a5d286f23ef7705660ee40876059
+theorem s1024_1034 (r : Rules) : r.span 8171 8244 ps1024_1034 :=
+  r.primeSpan 10 0x80cc0202d0080a4020270080740201b00804401fff007fcc01feb 8171 8244 128 ps1024_1034 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps168_190 : Nat := 0x301ed133b890af5121a63ad5df6e59b5b50ef909cf37edf23bd0faa5
+theorem s168_190 (r : Rules) : r.span 1013 1154 ps168_190 :=
+  r.primeSpan 22 0x12040047f0011a4004630011740045500113c00449001114004430010fc0042d00109c0042500106c0041900103c0040900101c003fd000fec003f5 1013 1154 64 ps168_190 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps207_256 : Nat := 0x8959ee8b32fef8c669040ddcb296020532a9dd863d3fa4ce59682e7b402ed60610519e0d499b67d8bf7bfbc9cd30684602b452a0185ea8ec92affbe3b8421c4f9
+theorem s207_256 (r : Rules) : r.span 1289 1622 ps207_256 :=
+  r.primeSpan 49 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf0016cc005ad0016ac005a700167c005990016540059300163c005810015dc00565001574005570015440052f0014a40052700146c005170014540051100142c00509 1289 1622 64 ps207_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps288_400 : Nat := 0xde3114691520bd17f3b540f0833228319fb5ff2b116613ef97875fb04becf42fe792ff5dbd4b364a6443344db0a2fd5700d6ea6e5004069205adc69067afd9b4cc358bf2f421561a25f25a53cb09584cc26c0962f031215d3caf85c80871014f6f6b7947af75eff97a8dd13463bd77dccfe8a9cc3afad5fa6692a8605fa162631c043eba087281844d7bbf8bdc9e7f8502ed28e3f81d996b27709b18f
+theorem s288_400 (r : Rules) : r.span 1889 2750 ps288_400 :=
+  r.primeSpan 112 0x2af400ab5002aac00aa9002a7c00a99002a5c00a93002a2c00a85002a0400a7f0029ec00a750029bc00a6700298c00a6100295c00a490028f400a390028c400a2100287c00a130027f4009f70027d4009ef0027ac009e3002764009c70026b4009a900268c0099b00263c00989002614009770025c40096b00257c009590025540094f0025340094900250c009350024bc0092b0024940092300247400907002414008f90023d4008ef0023a4008e1002374008db00232c008c30022fc008bd0022b4008a500227c0089b00220c008710021a40085f0021740085900214c008510021040083f0020cc0082900209c008230020840081500203c00805001fdc007ed001fac007e1001f6c007d3001f3c007cd001f24007c3001eec007b5001e7c0079d001e340078b001de400773001db400761 1889 2750 64 ps288_400 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1042 : Nat := 0x47ee58dfa963d12e748f3d2ba73dd4fa67f18842cd1f53a10188de76a2d
+theorem s1024_1042 (r : Rules) : r.span 8171 8312 ps1024_1042 :=
+  r.primeSpan 18 0x81dc020690081940206300817c02051008134020470080cc0202d0080a4020270080740201b00804401fff007fcc01feb 8171 8312 128 ps1024_1042 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps82_88 : Nat := 0x1c4cb0898f4d01
+theorem s82_88 (r : Rules) : r.span 433 462 ps82_88 :=
+  r.primeSpan 6 0x734001c9000704001bb0006dc001b1 433 462 32 ps82_88 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps97_100 : Nat := 0x939999d
+theorem s97_100 (r : Rules) : r.span 523 548 ps97_100 :=
+  r.primeSpan 3 0x2230008740020b 523 548 32 ps97_100 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps169_191 : Nat := 0x373eed25a565294efe3296701bcf0dc908395f1d751acf38b96d85db
+theorem s169_191 (r : Rules) : r.span 1019 1164 ps169_191 :=
+  r.primeSpan 22 0x122c004810011fc0046900118c0045d0011540044f0011240044500110c0043f0010b4004270010940041b0010640040f00102400407000ff4003fb 1019 1164 64 ps169_191 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps191_208 : Nat := 0x5a378cd723219f5094bb8dca6641a90d18353b0ebdab
+theorem s191_208 (r : Rules) : r.span 1171 1290 ps191_208 :=
+  r.primeSpan 17 0x50900140c004ff0013f4004eb001384004d500133c004cd00131c004c10012f4004b10012a4004a300127400493 1171 1290 64 ps191_208 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps208_256 : Nat := 0x1b4748fed912a9c2e95cc234f79390638a29486555d89b12246cdeedc73c57c998646adbe947f99d3e752c3f1dd3fdabcb4fb441f48def1a872fdc3abb22c71
+theorem s208_256 (r : Rules) : r.span 1291 1622 ps208_256 :=
+  r.primeSpan 48 0x1954006530019340064900191c006410018f40062f0018ac0062300187c006170018440060d00181c005fb0017cc005e700176c005d5001744005cf00172c005c90016fc005b30016b4005ab00169c0059f0016640059500164c0058f001604005770015940055d00155c005510014bc0052900149c0051b00145c005150014440050b 1291 1622 64 ps208_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1047 : Nat := 0x9deb42b4c8e3b16c14b690ed8d984446c4a8bc2d3993584da6ed5b978166cac5221c951dddb
+theorem s1024_1047 (r : Rules) : r.span 8171 8370 ps1024_1047 :=
+  r.primeSpan 23 0x20b10082ac020a10082240207d0081dc020690081940206300817c02051008134020470080cc0202d0080a4020270080740201b00804401fff007fcc01feb 8171 8370 128 ps1024_1047 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1054 : Nat := 0x5eb97c25d16871f176b266a5deed0a33b8e24d546beac167cda13d10d8db75076fac17e9e2e44e445a177c815b14437ad3
+theorem s1024_1054 (r : Rules) : r.span 8171 8432 ps1024_1054 :=
+  r.primeSpan 30 0x83bc020ed00839c020e3008314020c30082e4020b10082ac020a10082240207d0081dc020690081940206300817c02051008134020470080cc0202d0080a4020270080740201b00804401fff007fcc01feb 8171 8432 128 ps1024_1054 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps171_193 : Nat := 0x496f7e504266dd3b6a1c88d9dccb8e7507941f40b587ae29a8b1aad3
+theorem s171_193 (r : Rules) : r.span 1031 1182 ps171_193 :=
+  r.primeSpan 22 0x12740049300122c004810011fc0046900118c0045d0011540044f0011240044500110c0043f0010b4004270010940041b0010640040f00102400407 1031 1182 64 ps171_193 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps193_209 : Nat := 0x158f58ec4dd271b48eb77f6363e03270a98e93dc7f
+theorem s193_209 (r : Rules) : r.span 1187 1292 ps193_209 :=
+  r.primeSpan 16 0x142c0050900140c004ff0013f4004eb001384004d500133c004cd00131c004c10012f4004b10012a4004a3 1187 1292 64 ps193_209 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps209_256 : Nat := 0x568c1bbf450a3bebe3cd437b6f1701d41aafcb51c5367864647f4aeda5eda7adcfaba91881634460bfd0f51530d48b599256b544452dfe58876f328009f3
+theorem s209_256 (r : Rules) : r.span 1297 1622 ps209_256 :=
+  r.primeSpan 47 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf0016cc005ad0016ac005a700167c005990016540059300163c005810015dc00565001574005570015440052f0014a40052700146c0051700145400511 1297 1622 64 ps209_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps1024_1058 : Nat := 0x6b762ba824854e81eca87d056692ef48b1a709c98351b32bce8952832a18f45348fb99acc45d8ac78a6b43773ea5d2d7596b2d5e50429e9
+theorem s1024_1058 (r : Rules) : r.span 8171 8468 ps1024_1058 :=
+  r.primeSpan 34 0x844c0210d0083fc020fb0083bc020ed00839c020e3008314020c30082e4020b10082ac020a10082240207d0081dc020690081940206300817c02051008134020470080cc0202d0080a4020270080740201b00804401fff007fcc01feb 8171 8468 128 ps1024_1058 f128 fact128 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps85_86 : Nat := 0x1c1
+theorem s85_86 (r : Rules) : r.span 449 450 ps85_86 :=
+  r.primeSpan 1 0x1c1 449 450 32 ps85_86 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps108_110 : Nat := 0x59107
+theorem s108_110 (r : Rules) : r.span 601 608 ps108_110 :=
+  r.primeSpan 2 0x97c00259 601 608 32 ps108_110 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps110_115 : Nat := 0x561fba0340f9
+theorem s110_115 (r : Rules) : r.span 613 642 ps110_115 :=
+  r.primeSpan 5 0x2810009dc0026b0009a400265 613 642 32 ps110_115 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps115_118 : Nat := 0x10313a91
+theorem s115_118 (r : Rules) : r.span 643 654 ps115_118 :=
+  r.primeSpan 3 0x28d000a1c00283 643 654 32 ps115_118 f32 fact32 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps179_189 : Nat := 0x23c92a50e8983e721cea589e73
+theorem s179_189 (r : Rules) : r.span 1087 1152 ps179_189 :=
+  r.primeSpan 10 0x11fc0046900118c0045d0011540044f0011240044500110c0043f 1087 1152 64 ps179_189 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps189_198 : Nat := 0xf0b3fffa53f46ddaa60e353
+theorem s189_198 (r : Rules) : r.span 1153 1218 ps189_198 :=
+  r.primeSpan 9 0x4c10012f4004b10012a4004a30012740049300122c00481 1153 1218 64 ps189_198 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps198_213 : Nat := 0x65142275aedae7517355852624a6d1139991e81
+theorem s198_213 (r : Rules) : r.span 1223 1308 ps198_213 :=
+  r.primeSpan 15 0x51b00145c005150014440050b001424005030013fc004fd0013ac004e1001354004cf001334004c7 1223 1308 64 ps198_213 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps213_219 : Nat := 0x51f767298e2cf13b
+theorem s213_219 (r : Rules) : r.span 1319 1374 ps213_219 :=
+  r.primeSpan 6 0x1574005570015440052f0014a400527 1319 1374 64 ps213_219 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps219_222 : Nat := 0xa241b373
+theorem s219_222 (r : Rules) : r.span 1381 1410 ps219_222 :=
+  r.primeSpan 3 0x5810015dc00565 1381 1410 64 ps219_222 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps222_223 : Nat := 0x58f
+theorem s222_223 (r : Rules) : r.span 1423 1424 ps222_223 :=
+  r.primeSpan 1 0x58f 1423 1424 64 ps222_223 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+def ps223_256 : Nat := 0x1d5b0fee8cfe4231360ab242fccad205e8a62dfaf0537bbbe81e305665d8e80303c62de51c65e893e7fa54dd
+theorem s223_256 (r : Rules) : r.span 1427 1622 ps223_256 :=
+  r.primeSpan 33 0x65500194c0064d001924006470019040063d0018bc0062b00188c0061f00185c00611001834006070017ec005f300179c005db001754005d100173c005cb001724005bf0016cc005ad0016ac005a700167c0059900165400593 1427 1622 64 ps223_256 f64 fact64 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end PiIntegral.Bulk

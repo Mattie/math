@@ -1,0 +1,16 @@
+3.12.6
+SHA256 e973f4eaaf0176bf966d25ca172d2c668ba9c3d99e27311c80a5e745cf56b61b
+Degrees 3999999 odd primes 283145 bad intervals 1642
+Sampled margins (units of 1/(25*SCALE) bits) {4: -28614, 8: -39778, 16: -64456, 50: -88700, 100: -130600, 240: -176290, 500: -227450, 800: -295600, 1000: -253300, 1500: -164500, 2000: -171350, 3000: -140050, 5000: 65700, 10000: 739750}
+Unresolved degrees 4599 maximum 6262 tail [5643, 5644, 5645, 5646, 5647, 5648, 5649, 6244, 6245, 6246, 6253, 6254, 6255, 6256, 6262]
+Individual no-carry tests 2771556 degrees left 1037 max 1478 tail [1436, 1437, 1438, 1439, 1440, 1441, 1442, 1443, 1444, 1446, 1448, 1478]
+Machin test 2 0 4 85840734 85840735
+Machin test 1 2 3 14159265 14159266
+Machin test 3 2 19/6 90266447 90266448
+Machin test 0 4 10/3 172566611 172566612
+Machin test 4 4 22/7 6195997 6195998
+Machin test 5 6 377/120 106578830 106578831
+Exact beta tests 146388 requiring pi bounds 6
+All rows at or below one, product bracket in units 10^(-8) [(2, 0, '4', 85840734, 85840735), (1, 2, '3', 14159265, 14159266), (3, 2, '19/6', 90266447, 90266448), (4, 4, '22/7', 6195997, 6195998)]
+Counts for admissible exponents 146388
+Classification check passed
