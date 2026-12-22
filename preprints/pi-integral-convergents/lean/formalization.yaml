@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "The only convergents of π obtained by varying the exponents in Dalzell’s integral are 3 and 22/7"
+  description: >-
+    Classifications at q²|π−p/q| ≤ 1 for two families of integrals,
+    their regular continued fraction convergents, the unique minimizing
+    pair for the first family and explicit lower bounds for both.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J04", "11J70"]
+sources:
+  - title: "The only convergents of π obtained by varying the exponents in Dalzell’s integral are 3 and 22/7"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: formalizes
+    location: "Section 1, Theorems 1 and 2, and the formalization discussion. https://github.com/Mattie/math/blob/d911764451464759b0b40b14b5bab6377892c412/preprints/pi-integral-convergents/paper.pdf"
+    note: "PDF SHA-256 9f14ff07f26650d55320436075ec9870dd6f080443dea7d49b074cc3836dbf25"
+  - title: "Integral proofs that 355/113 > π"
+    authors: ["S. K. Lucas"]
+    type: paper
+    relationship: background
+    location: "Gazette of the Australian Mathematical Society 32 (2005), 263–266, Section 2, Table 1 and equation (3)."
+    note: "Integral families and examples. The classification proofs do not assume exhaustiveness."
+  - title: "Integral approximations to π with nonnegative integrands"
+    authors: ["S. K. Lucas"]
+    type: paper
+    relationship: background
+    location: "May 2007 manuscript, Sections 2 and 3. https://www.math.ucla.edu/~vsv/resource/general/integral%20approximations%20to%20pi.pdf"
+    note: "Earlier discussion of convergents and the equal-exponent case."
+  - title: "New pancake series for π"
+    authors: ["Y. Saouter"]
+    type: paper
+    relationship: background
+    location: "Theorem 1, https://hal.science/hal-02280806v1"
+    note: "SpecCheck.admissible proves the corresponding criterion for the special denominator 1+x² directly."
+  - title: "Estimates of some functions over primes without R.H."
+    authors: ["P. Dusart"]
+    type: paper
+    relationship: background
+    location: "Theorem 5.2, https://arxiv.org/abs/1002.0442v1"
+    note: "The paper uses this estimate. The Lean proof derives its own prime interval bound."
+status:
+  scope: >-
+    The polynomial family includes all nonnegative exponents satisfying
+    the constant remainder criterion. The square-root family has positive
+    exponents. An additional eventual estimate requires only B positive.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: SpecCheck.admissible, file: review/spec/Claim.lean, comparator_config: comparator.json}
+    - {declaration: SpecCheck.first, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: SpecCheck.minimizer, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: SpecCheck.convergents, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: SpecCheck.second, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: SpecCheck.claim, file: review/spec/Claim.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: >-
+    The proof uses an elementary prime interval estimate and certified
+    intervals for the finite calculation. Its intermediate subdivisions
+    differ from the paper's. The square-root statement gives positive
+    rational witnesses for the integral. Their construction is in PiWallis.W.
+alignment:
+  general: >-
+    The statements use real interval integrals, the reduced denominator
+    Rat.den and regular convergents of GenContFract.of Real.pi.
+    The exponent criterion and polynomial identity specify the same pairs.
+automation:
+  methods:
+    - method: agent
+      tool_setup: "OpenAI models assisted with proof development, Lean formalization, writing and review."
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "A separate OpenAI Codex agent compared the theorem statements with the paper before the eventual bound was extended to include A = 0. No human review is claimed."

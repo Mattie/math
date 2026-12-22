@@ -1,0 +1,19 @@
+name: Palomar full preflight for two integral classifications
+on:
+  push:
+    branches: [release/palomar-pi-integral-convergents]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    if: github.repository == 'Mattie/math' && github.ref == 'refs/heads/release/palomar-pi-integral-convergents'
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: pif90152990a
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"preprints/pi-integral-convergents/lean","comparator_config_path":"preprints/pi-integral-convergents/lean/comparator.json","authorization_relationship":"I have approval from a responsible author or maintainer"}'
