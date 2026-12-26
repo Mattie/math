@@ -1,5 +1,6 @@
 """Regression checks for publication verification, without Lean or network access."""
 from pathlib import Path
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -11,9 +12,7 @@ PACKAGES = sorted((ROOT/'preprints').iterdir())
 # Papers may instead link to an existing proof package in formalizations/.
 LEAN_PACKAGES = [p for p in PACKAGES if (p/'lean/lean-toolchain').is_file()]
 COMPARATOR_PACKAGES = [p for p in LEAN_PACKAGES if (p/'lean/comparator.json').is_file()]
-# Require a helper unless Comparator supplies the policy. Check both when present.
-PROOF_PACKAGES = [p for p in LEAN_PACKAGES
-                  if p not in COMPARATOR_PACKAGES or (p/'scripts/check-axioms.py').is_file()]
+PROOF_PACKAGES = [p for p in LEAN_PACKAGES if (p/'scripts/check-axioms.py').is_file()]
 
 def load(path):
     spec=importlib.util.spec_from_file_location(path.stem,path)
@@ -25,6 +24,21 @@ upstream = load(Path(__file__).with_name('check-upstream.py'))
 assets = load(Path(__file__).with_name('check-release-assets.py'))
 
 class VerificationTests(unittest.TestCase):
+    def test_all_lean_packages_have_axiom_checks(self):
+        covered = set(PROOF_PACKAGES) | set(COMPARATOR_PACKAGES) | {upstream.DIGIT_PROJECT}
+        self.assertEqual(set(LEAN_PACKAGES), covered)
+
+    def test_digit_project_axioms(self):
+        lean = upstream.DIGIT_PROJECT / 'lean'
+        receipt = (lean/'verification.json').read_bytes()
+        self.assertEqual(hashlib.sha256(receipt).hexdigest(),
+                         '9ef8aa81151e8275aa3634998eef3ce16696791057b6974897f192ab70a227fd')
+        record = json.loads(receipt)
+        self.assertEqual(record['source_inventory_sha256'], upstream.DIGIT_INVENTORY)
+        targets = {'PiHeadline.digit_counts', 'PiHeadline.rational_count'}
+        self.assertEqual(set(record['theorems']), targets)
+        self.assertEqual(audit.check('\n'.join(record['checked_statements']), targets), 2)
+
     def test_comparator_axioms(self):
         for package in COMPARATOR_PACKAGES:
             with self.subTest(package=package.name):

@@ -9,6 +9,22 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
 UPSTREAM = 'adc7f1241b42e322a6451854ab7e4b4c146bf78a'
+# This project adapts the upstream modules (see lean/NOTICE). Its verified
+# source inventory includes the adaptations, proof modules and Lake pins.
+DIGIT_PROJECT = ROOT / 'preprints' / 'Digit-changes-of-pi-and-approximation-by-linear-recurrences-December-21-2026'
+DIGIT_INVENTORY = '82fd48faef96740d8edf5288aee78f871ef9d7bb67a8d009caee2e72869209a8'
+
+def check_digit_project(project):
+    lean = project / 'lean'
+    inventory = (lean / 'sources.json').read_bytes()
+    if hashlib.sha256(inventory).hexdigest() != DIGIT_INVENTORY:
+        raise ValueError('The verified digit project inventory changed.')
+    expected = json.loads(inventory)['sources']
+    files = [p for p in lean.rglob('*.lean') if '.lake' not in p.relative_to(lean).parts]
+    files.extend(lean / name for name in ('lakefile.toml', 'lake-manifest.json', 'lean-toolchain'))
+    actual = {p.relative_to(lean).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+              for p in files}
+    compare(expected, actual)
 
 def compare(expected, actual):
     """Reject missing, extra, and changed files rather than comparing overlaps."""
@@ -76,9 +92,13 @@ def check_dependency(package):
     return oai
 
 def main():
+    check_digit_project(DIGIT_PROJECT)
+    print('PASS: adapted sources and Lake pins match the verified digit project inventory.')
     expected = upstream_tree()
     count = 0
     for package in sorted((ROOT/'preprints').iterdir()):
+        if package == DIGIT_PROJECT:
+            continue  # Checked above against the adapted sources.
         source = package/'lean/OAI/NumberTheory/PiExponent'
         if source.is_dir():
             actual = {p.relative_to(source).as_posix():blob_hash(p.read_bytes()) for p in source.rglob('*.lean')}
