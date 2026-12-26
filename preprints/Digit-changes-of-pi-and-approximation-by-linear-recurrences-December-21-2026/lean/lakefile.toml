@@ -1,0 +1,86 @@
+name = "PiDigitRecurrences"
+weakLeanArgs = ["-DwarningAsError=true"]
+fixedToolchain = true
+defaultTargets = ["PiProofAudit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "SupportCore"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "PiExchangeComplexity"
+globs = ["PiExchangeComplexity", "PiExchangeComplexity.+"]
+
+
+[[lean_lib]]
+name = "BinaryST"
+
+[[lean_lib]]
+name = "EditedWindow"
+
+[[lean_lib]]
+name = "Exponent"
+
+[[lean_lib]]
+name = "LeadingScale"
+
+[[lean_lib]]
+name = "MonomialBox"
+
+[[lean_lib]]
+name = "OrderLimit"
+
+[[lean_lib]]
+name = "PiRank"
+
+[[lean_lib]]
+name = "PiRankAudit"
+
+[[lean_lib]]
+name = "STBridge"
+
+[[lean_lib]]
+name = "STForms"
+
+[[lean_lib]]
+name = "STPi"
+
+[[lean_lib]]
+name = "STPoint"
+
+[[lean_lib]]
+name = "STRational"
+
+[[lean_lib]]
+name = "STTwo"
+
+[[lean_lib]]
+name = "SharpOrder"
+
+[[lean_lib]]
+name = "SparseApproximation"
+
+[[lean_lib]]
+name = "SparseBounds"
+
+[[lean_lib]]
+name = "Target"
+
+[[lean_lib]]
+name = "WindowAnnihilator"
+
+[[lean_lib]]
+name = "PiDigitResults"
+
+[[lean_lib]]
+name = "PiProofAudit"

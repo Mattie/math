@@ -1,0 +1,3400 @@
+% © 2026 Ryan Matthew Casper. All rights reserved.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,69,115}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={A uniform lower bound of order (log N)\unichar{178} for digit changes in the first N digits of \unichar{960}},pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\al}{\overline{\Q}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fr}[1]{\left\{ #1\right\}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanof}{span}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\title{A uniform lower bound of order \((\log N)^2\)\\
+for digit changes in the first \(N\) digits of \(\pi\)}
+\author{Ryan Matthew Casper}
+\date{December 23, 2026}
+\begin{document}
+\maketitle
+\begin{center}\small © 2026 Ryan Matthew Casper. All rights reserved.\end{center}
+\begin{abstract}
+By Borel's 1909 theorem on normal numbers, the digit \(1\) has
+limiting frequency \(1/2\) in the binary expansion of almost every
+real number. For \(\pi\) this is still unknown.
+We prove that for all sufficiently large \(N\) and every integer base \(b\ge2\),
+the first \(N\) digits of \(\pi\) after the radix point contain
+more than \((\log N)^2/10\) pairs of unequal adjacent digits.
+In base two the same lower bound holds separately for the number
+of zeros and the number of ones.
+We also prove that at most \((4+o(1))\eps^{-2}\log(1/\eps)\)
+distinct reduced fractions \(p/q\) with \(q\ge2\) satisfy
+\(|\pi-p/q|\le q^{-2-\eps}\) as \(\eps\downarrow0\).
+All logarithms here are natural.
+
+Extending a run of equal digits indefinitely gives a rational
+approximation to \(\pi\). We use the approximations from many
+runs together. For both counting problems we construct an
+interpolation determinant even when the ratio of successive
+logarithms of denominators is close to one. We pull an auxiliary
+polynomial back to a product of curves and count its zeros one
+variable at a time. For the digit counts we also use the common
+powers of the base in the denominators and estimate the
+determinant on a larger circle.
+
+For \(r\) blocks of \(N\) consecutive digits, one from each of
+\(\pi,\ldots,\pi^r\), the least order of a joint real affine
+relation is asymptotic to the dimension bound \(N/(r+1)\).
+Here \(r\) is fixed,
+the offsets are \(O(N)\) and all prime factors of the common base
+belong to a fixed finite set. We may change the digits on a bounded
+number of intervals of total length \(o(N)\) in each block.
+We use the Subspace Theorem with moving rational corrections.
+
+We have formalized the bounds for digit changes, occurrences of
+each binary digit and rational approximations in Lean.
+For the affine order limit the formalization covers
+binary blocks of \(\pi\) with offsets \(O(N)\) and a bounded number
+of changed bits.
+\end{abstract}
+
+\section{Changes and recurrences}\label{sec:start}
+
+Suppose that after the first \(n\) digits of \(\pi\) in base
+\(b\), the next \(\ell\) digits are all \(a\). If we continue
+writing \(a\) indefinitely, we obtain the rational approximation
+\[
+ \left|\pi-\frac{1}{b^n}
+    \left(\fl{b^n\pi}+\frac{a}{b-1}\right)\right|
+ \le b^{-n-\ell}.
+\]
+A bound for the length of a single run tells us when the next
+change must occur. To count the changes we use the approximations
+from many runs together.
+
+Write \(d_j(x,b)=\fl{b^{j+1}x}\bmod b\) for \(j\ge0\) and
+integer \(b\ge2\). Set
+\[
+ D_b(x,N)=\#\{0\le j<N-1:d_j(x,b)\ne d_{j+1}(x,b)\}.
+\]
+Logarithms without a subscript are natural.
+Yu \cite{yu1,yu2} proved that \(D_b(\pi,N)/\log N\) tends to
+infinity in each fixed base. Darling \cite[Theorem D]{uniform}
+gave the uniform lower bound \((\log N)^{5/4}/(\log\log N)^{3/4}\)
+up to a constant.
+
+\begin{theorem}\label{th:changes}
+For all sufficiently large \(N\), uniformly over integers \(b\ge2\),
+\[
+           D_b(\pi,N)>\tfrac1{10}(\log N)^2.
+\]
+For each \(\beta\in\{0,1\}\) we have
+\[
+       \#\{0\le j<N:d_j(\pi,2)=\beta\}>\tfrac1{10}(\log N)^2.
+\]
+\end{theorem}
+
+We prove Theorem~\ref{th:changes} in Section~\ref{sec:radius}.
+An isolated one can account for two changes, so counting changes
+alone would give only half the stated bound for the number of ones.
+Instead we cut immediately after each one. All the digits in a
+piece except possibly the last are then zeros. Interchanging the
+digits gives the same argument for zeros. These bounds leave open
+whether the proportion of ones tends to \(1/2\).
+
+By OpenAI's theorem \(\mu(\pi)=2\) \cite{pi}, only finitely
+many reduced fractions \(p/q\) satisfy
+\(|\pi-p/q|\le q^{-2-\eps}\) for each \(\eps>0\).
+As \(\eps\) decreases, how many can there be? We prove
+\[
+ \#\{p/q\in\Q:q\ge2,\ (p,q)=1,\ |\pi-p/q|\le q^{-2-\eps}\}
+ \le (4+o(1))\eps^{-2}\log(1/\eps)
+ \qquad(\eps\downarrow0).
+\]
+Here \(q\) is the reduced denominator. Section~\ref{sec:ordinary}
+gives the proof. For comparison, Darling's argument
+\cite{uniform} gives \(O(\eps^{-5}\log^3(2/\eps))\).
+An explicit bound valid throughout \(0<\eps\le1\) appears
+in Corollary~\ref{cor:rationals}.
+
+A constant block satisfies \(v(j+1)=v(j)\) throughout the block.
+More generally, a dimension count gives every word of length \(N\)
+an affine relation of order at most \(\fl{N/2}\). How much
+shorter can a relation be for a block of digits of \(\pi\)?
+If we allow a different relation on each piece, we can also ask
+how many pieces we need for a given order bound.
+
+For words \(v_1,\ldots,v_r\) of length \(N\) with real entries,
+let \(A(v_1,\ldots,v_r)\) be the least \(d\ge0\) for which there
+are real numbers \(a_{ik}\), not all zero, and \(c_0\in\R\) with
+\begin{equation}\label{eq:affine}
+ \sum_{i=1}^r\sum_{k=0}^d a_{ik}v_i(j+k)=c_0
+                         \qquad(0\le j<N-d).
+\end{equation}
+We call \(d\) the affine order when it is least. Trailing
+coefficients may vanish. Thus for one word we ask when all its
+consecutive windows of length \(d+1\) lie in a proper affine
+hyperplane. Since we allow the last coefficient to vanish,
+the tested interval is part of the definition. For linear
+complexity profiles over finite fields
+see, for instance, Allouche, Han and Niederreiter \cite{profile}.
+
+Write \(P_b(N,d)\) for the least number of consecutive nonempty
+pieces partitioning the first \(N\) digits of \(\pi\) in base
+\(b\), each of affine order at most \(d\). For large \(X\) put
+\[
+              F(X)=\frac{(\log X)^{3/2}}{\sqrt{\log\log X}} .
+\]
+
+\begin{theorem}\label{th:distance}
+Put \(X=N/(d+1)\). For all sufficiently large \(X\),
+\[
+                     P_b(N,d)\ge \tfrac14 F(X)
+\]
+uniformly in \(b,N,d\). The same lower bound holds for the
+number of letters that must be replaced by other base-\(b\) digits
+to give the whole word affine order at most \(d\).
+
+In base two, for \(s\ge1\) and all sufficiently large \(N/s\),
+the numbers of agreements and of disagreements between digits
+\(j\) and \(j+s\), \(0\le j<N-s\), are each at least
+\(\tfrac14 F(N/s)\), uniformly in \(s\).
+\end{theorem}
+
+In fact we bound the sum of the squares of the logarithmic
+lengths of the pieces. In Theorem~\ref{th:moment} we give this
+estimate for disjoint intervals anywhere in the digit sequence.
+It allows a separate order bound on each interval.
+
+We also use these intervals to bound how closely
+\((a/c)b^n\pi\) can follow a polynomial modulo one. We measure
+the discrepancy by the loss in the modulus of an exponential
+sum. Write \(e(t)=\exp(2\pi\mathrm i t)\) and
+\[
+              C_b=\sum_{j\ge1}(1-\cos(2\pi b^{-j}))\asymp b^{-2}.
+\]
+
+\begin{theorem}\label{th:deficit}
+Let \(a,c,b,d\) be integers with \(a\ne0,\ c\ge1,\ b\ge2,\ d\ge0\).
+Put
+\[
+              B=1+\log_b(|a|c)+(d+1)^2\log^4(2d+2).
+\]
+For every real polynomial \(P\) of degree at most \(d\),
+\[
+  N-\left|\sum_{n=0}^{N-1}e\bigl((a/c)b^n\pi-P(n)\bigr)\right|
+                   \ge \tfrac14 C_b F(N/B)
+\]
+as soon as \(N/B\) exceeds an absolute constant.
+\end{theorem}
+
+For fixed \(a,c\) this includes \(d\le N^{1/2-\eps}\) for
+each fixed \(\eps>0\). Even for \(P=0\), a deficit of the
+size proved here is compatible with a sum of modulus \(N-o(N)\).
+
+\subsection{The order of a single relation}
+
+A count of dimensions gives \(A\le\fl{N/(r+1)}\) for arbitrary
+words. At this value of \(d\) there are at most \(r(d+1)\) rows
+and \(r(d+1)+1\) unknowns in \eqref{eq:affine}. We obtain the
+matching asymptotic lower bound for the following words.
+
+\begin{theorem}\label{th:order}
+Fix \(r\ge1\), \(C>0\) and a finite set \(S\) of primes.
+For each \(N\) take a common integer base \(b\ge2\) with all prime
+divisors in \(S\), and integers \(0\le n_i\le CN\). Form
+\[
+        v_i(j)=d_{n_i+j}(\pi^i,b)
+             \qquad(1\le i\le r,\ 0\le j<N).
+\]
+In each word we may replace the digits on a bounded number of
+disjoint intervals of total length \(o(N)\) by arbitrary base-\(b\) digits.
+For the resulting words we have
+\[
+                  \frac{A(v_1,\ldots,v_r)}{N}
+                        \longrightarrow \frac1{r+1}.
+\]
+The same conclusion holds for a bounded number of disjoint intervals of
+arbitrary lengths if on each interval in each word the signed
+difference of the original and edited words has affine order \(o(N)\).
+\end{theorem}
+
+For example we may change a single bit anywhere in the first
+\(N\) binary digits of \(\pi\), or all the bits in an interval
+of length \(\fl{\sqrt N}\). The limit of the order divided by
+\(N\) is \(1/2\) in both cases. At that scale the number of
+coefficients in \eqref{eq:affine} first exceeds the number of
+equations.
+
+\subsection{From digit blocks to rational approximations}
+
+Suppose the \(l\) digits starting at \(n\) satisfy an affine
+relation of order \(d\), with \(l\ge10(d+1)\).
+Lemma~\ref{lem:poly} and \eqref{eq:response} give integers
+\(f,p\) with
+\[
+       1\le f\le b^{10(d+1)},\qquad |f b^n\pi-p|\le b^{-l+10(d+1)} .
+\]
+We average the approximation exponents for such fractions.
+The two estimates for an interpolation determinant in
+Section~\ref{sec:det} adapt the method of OpenAI \cite{pi}
+and Darling \cite{uniform,exchange}. On the arithmetic side
+we count distinct rows. On the analytic side we count pairs
+of rows with the same transverse index. In our earlier exposition
+\cite[Section~2]{casper}, repeated transverse indices force
+distinct Taylor degrees. Here we also have to control the mean
+degree of the columns when the logarithms of successive
+denominators are close.
+
+We use two interpolation arguments. The first, in
+Section~\ref{sec:interp}, applies to centres that are distinct
+in each additive coordinate. It gives the explicit
+exclusion for widely separated denominators in Section~\ref{sec:finite}.
+To work with a fixed separation factor between successive
+values of \(\ce{\log q}\), we restrict the degree in each
+small set of variables and choose independent columns in
+increasing degree. Section~\ref{sec:mean} bounds their mean
+degree even when the last column exceeds the original cutoff.
+Section~\ref{sec:cells} gives the resulting bounds for pieces,
+edits and lags.
+
+For Theorems~\ref{th:changes} and~\ref{thm:ordinarynew} we allow
+the separation factor to tend to one. The centres are equally
+spaced, so sums of \(n\) of the \(K\) centres take at most
+\(nK\) values. We use the connection between sums of points
+and interpolation studied by Fischler and Nakamaye \cite{fn}.
+In Section~\ref{sec:product} we pull a polynomial back to a
+power of each test curve by addition. A bound for the total
+pole degree gives the second interpolation estimate. We then
+bound the mean degree by first treating the additive coordinates
+alone and then varying the weight of the remaining variable.
+
+For a run starting after \(n\) digits, the denominator
+\((b-1)b^n\) has cofactor \(b-1\), with
+\(\log_b(b-1)\le1\) in every base. The common powers of \(b\)
+give an arithmetic saving. In Section~\ref{sec:radius} separate
+weights for polynomial degree and jet order let us enlarge the
+circle in the analytic estimate while controlling the cost of
+clearing denominators. We choose the orders of interpolation
+independently of the precisions of the approximations.
+For unrestricted denominators we keep the circle fixed in
+Section~\ref{sec:ordinary}.
+
+In Section~\ref{sec:twists} we first find a short integer
+relation satisfied by a rounded polynomial, then count the
+intervals on which this relation controls the orbit.
+
+For the sharp order we fix the allowed primes and use the
+Subspace Theorem for curve periods \cite{periods}.
+Section~\ref{sec:move} treats linear forms with moving rational
+corrections. Section~\ref{sec:columns} applies the estimate to
+several groups of shifted columns.
+
+\section{Interpolation with unequal weights}\label{sec:interp}
+
+Use variables \(Y,X_1,\ldots,X_m\), \(m\ge1\), over \(\C\).
+Let \(w_i,v_i\) be positive rational numbers for \(0\le i\le m\).
+We are given \(K\ge1\) centres \((1,c_{j1},\ldots,c_{jm})\),
+\(0\le j<K\). For each \(i>0\) the \(c_{ji}\) are distinct as
+\(j\) varies. At centre \(j\) take formal parameters
+\[
+                 T=Y-1,\qquad Z_i=X_i-c_{ji}-\log(1+T).
+\]
+Give \(Y,X_i\) weights \(w_0,w_i\) and \(T,Z_i\) weights
+\(v_0,v_i\), respectively. A jet at a centre consists of the
+coefficients in \(T,Z_i\) below a prescribed weight.
+For \(i>0\), differentiation costs
+\(v_i\) in jet order and saves \(w_i\) in polynomial degree.
+The difference \(v_i-w_i\) enters the separation condition.
+
+\begin{proposition}\label{prop:interpolate}
+Let \(a,\sigma\) be positive rationals and \(L>\sqrt2\).
+Assume \(v_i>(1+\sigma)w_i\) for \(i>0\), and
+\begin{equation}\label{eq:vol}
+ K(1+a+\sigma)^{|I|}\prod_{i\in I}\frac{w_i}{v_i}
+       < 1-2/L^2\qquad
+       (I=\{0,\ldots,m\},\ \{1,\ldots,m\}).
+\end{equation}
+Put
+\[
+ d_0=v_0,\qquad d_i=v_i-w_i\ (i>0),\qquad R=4\sqrt e\,L/a .
+\]
+Assume
+\begin{equation}\label{eq:gaps}
+                w_j>R d_i\qquad(0\le i<j\le m).
+\end{equation}
+For all sufficiently large multiples \(H\) of a fixed positive
+integer, polynomials of weighted degree at most \(H\) realize
+all simultaneous prescriptions of the coefficients of weight
+less than \(H\) at all \(K\) centres. The same holds with \(Y,T\)
+omitted and ordinary parameters \(X_i-c_{ji}\). In this case
+we impose the hypotheses only for positive indices, using
+\eqref{eq:vol} for \(I=\{1,\ldots,m\}\) and \eqref{eq:gaps}
+for \(1\le i<j\le m\).
+\end{proposition}
+
+\subsection{A column in every basis}
+
+Consider a list \(v_0,\ldots,v_{n-1}\) spanning a vector space
+of dimension \(k>0\) over a field. Call an index essential if
+removing it lowers the rank. Another list \(u_i\) in the same
+space agrees with \(v_i\) for \(i>0\). A basis of a list will
+mean an index set giving a basis of the space.
+
+\begin{lemma}\label{lem:greedy}
+Let \(R,w_i,c_i\) be positive real numbers. Suppose that
+\[
+ w_j>Rc_i\quad(i<j),\qquad
+ \prod_{j\in A}w_j\le R^k\prod_{i\in B}c_i
+\]
+for every basis \(A\) of \(u\) and every basis \(B\) of \(v\).
+Then \(v\) has an essential index.
+\end{lemma}
+\begin{proof}
+Scan \(v\) from left to right, keeping the columns which increase
+the span. Call the resulting indices \(b_1<\cdots<b_k\).
+Scan from right to left and list the retained indices again in
+increasing order as \(a_1<\cdots<a_k\). If \(a_i\le b_i\), the
+columns strictly to the left of \(a_i\) are spanned by the first
+\(i-1\) columns from the first basis. Those strictly to the right
+are spanned by the last \(k-i\) columns from the second. Deletion
+of \(a_i\) leaves rank at most \(k-1\).
+
+Thus in the absence of an essential index, \(b_i<a_i\) for every
+\(i\). In particular \(a_1>0\), so the \(a_i\) also index a basis
+of \(u\). Multiplying \(w_{a_i}>Rc_{b_i}\) gives a contradiction.
+\end{proof}
+
+The argument uses the comparison once, after choosing both bases.
+Each of the \(k\) gaps pays one factor \(R\). We need no estimate
+of \(w_0\) from above in terms of \(w_1\).
+
+\subsection{A local comparison}
+
+Work first with the polynomial derivations
+\[
+        D_0=Y\partial_Y+\sum_{i>0}\partial_{X_i},
+                \qquad D_i=\partial_{X_i}\quad(i>0).
+\]
+We also need the ordinary case, with \(Y,D_0\) omitted. In
+either case charge \(d_i\) for \(D_i\), adding costs in a word
+of derivations. Let \(n\) be the number of variables in use.
+Suppose a nonzero polynomial \(F\) has support restricted by
+\begin{equation}\label{eq:trim}
+        y_i=w_i\alpha_i/N,\qquad
+        \sum_i y_i\le1,\qquad \sum_i y_i^2\le L^2/n
+\end{equation}
+for its monomials of exponent \(\alpha\), with \(N>0\).
+Each derivative preserves this restriction since no exponent
+increases. In particular the weighted degree in any \(k\)
+variables alone is at most \(LN\sqrt{k/n}\), by Cauchy--Schwarz.
+Assume that a prime \(P\) contains all word derivatives of \(F\)
+of cost at most \(aN\), including \(F\) itself. When present,
+assume \(Y\notin P\). We show that \(Y\) is constant modulo
+\(P\) in the logarithmic case and that some \(X_i\) is constant
+modulo \(P\) in the ordinary case. We will use this twice on a
+curve meeting the centres.
+
+Let \(I(t)\) be the ideal generated by the words applied to
+\(F\) of cost at most \(tN\), and set
+\[
+ h(t)=\min\{\operatorname{ht}Q:I(t)\subseteq Q\subseteq P,\
+                                      Q\text{ prime}\}.
+\]
+The height is a nondecreasing right-continuous step function
+on \([0,a]\) with values between 1 and \(n\). There
+are only finitely many costs in this range. Let
+\(t_i=\min\{t:h(t)\ge i\}\) for \(1\le i\le h(a)\),
+allowing repetitions. We need a time \(\tau\) at which the
+geometric mean of the elapsed times \(\tau-t_i\) is large
+on the same scale \(\sqrt{h(\tau)/n}\) as the degree bound.
+
+Put \(b=a\sqrt e/4\). Off the jumps write \(k=h(\tau)\) and
+\[
+       B(\tau)=\frac1k\sum_{i\le k}
+             \log^+\frac{b\sqrt{k/n}}{\tau-t_i}.
+\]
+For the \(i\)-th term set \(z=(\tau-t_i)/(b\sqrt{i/n})\).
+Taking the supremum over \(r=k/i\ge1\) bounds the term, including
+the factor \(1/k\), by \(J(z)/i\), where
+\[
+ J(z)=\sup_{r\ge1}\frac1r\log^+\frac{\sqrt r}{z}
+     =\begin{cases}
+         \log(1/z),&0<z\le e^{-1/2},\\
+         1/(2ez^2),& z>e^{-1/2}.
+       \end{cases}
+\]
+Its integral on the positive axis is \(2/\sqrt e\). Integrating
+each term from its entry time gives
+\[
+      \int_0^a B(\tau)\,d\tau
+           \le\frac{2b}{\sqrt{en}}\sum_{i=1}^n i^{-1/2}<a .
+\]
+Choose \(\tau\) off the jumps with \(B(\tau)<1\). Then
+\[
+ k=h(\tau),\qquad b_i=\tau-t_i>0\quad(1\le i\le k),\qquad
+ \left(\prod_{i=1}^k b_i\right)^{1/k}>
+                    \frac{a}{4\sqrt e}\sqrt{k/n}.
+\]
+Choose \(Q\subseteq P\) of height \(k\) containing \(I(\tau)\).
+All the comparisons below take place at this one prime.
+
+Write \(S\) for the polynomial ring localized at \(Q\), with
+maximal ideal \(\mathfrak n\) and residue field \(E\). We can
+choose \(g_i\) in the constant linear span of the generators
+of \(I(t_i)\), \(1\le i\le k\), forming a system of parameters
+in \(S\). Every prime containing \(I(t_i)S\) has height at least
+\(i\). After \(i-1\) choices, the minimal primes of the previous
+equations have height \(i-1\), by induction and the height
+theorem. Each excludes only a proper linear subspace of the
+allowed span. Avoid these finitely many subspaces. The resulting
+\(g_i\) retain \eqref{eq:trim}, and their word derivatives
+of cost at most \(b_iN\) are in \(Q\).
+
+At the generic point of \(Q\), take the quotient of the
+ambient tangent space by the tangent space to its variety.
+Let \(A\) index any basis of this normal space taken from the
+coordinate vectors and \(B\) any basis taken from the \(D_i\).
+Both lists span since \(Y\) is nonzero when present. The
+weighted local B\'ezout bound gives
+\begin{equation}\label{eq:bezout}
+       \operatorname{length}_S S/(g_1,\ldots,g_k)
+                     \le (LN\sqrt{k/n})^k/\prod_{i\in A}w_i .
+\end{equation}
+Indeed the complementary coordinates have independent
+differentials and form a transcendence basis in characteristic
+zero. Localize over their rational function field. Our prime
+is now an isolated point of the \(k\) equations in \(k\)
+variables. The complementary variables are coefficients, so we
+use the degree in the \(k\) variables alone. Clear the weights
+to integers and substitute the
+corresponding powers for the coordinates in \(A\). This is a
+finite free map of rank the product of the integer weights.
+The sum of the isolated multiplicities above the point, counted
+with residue degrees, is multiplied by that rank. Ordinary
+B\'ezout and rescaling give \eqref{eq:bezout}.
+
+We need a lower bound using all \(b_i\). For an integer \(D\ge1\)
+put \(n_i=\ce{D/b_i}\), \(J=(g_1^{n_1},\ldots,g_k^{n_k})S\).
+For \(r\ge1\),
+\begin{equation}\label{eq:upperlength}
+ \operatorname{length}_S S/J^r
+ \le \binom{r+k-1}{k}\left(\prod_i n_i\right)
+                 \operatorname{length}_S S/(g_1,\ldots,g_k).
+\end{equation}
+Filter by the powers of \(J\). The \(j\)-th graded piece is
+generated over \(S/J\) by at most \(\binom{j+k-1}{k-1}\)
+elements. To bound the length of \(S/J\), raise one generator
+at a time and filter by its powers modulo the others. Each
+quotient is an image of the quotient by the unraised generator.
+
+Derivations extend to \(S\). Every word of cost at most \(rDN\)
+applied to an element of \(J^r\) vanishes modulo \(\mathfrak n\).
+For a Leibniz term to survive, every copy of \(g_i\) in a
+powered generator would have to receive cost greater than
+\(b_iN\). Each powered generator would need more than \(DN\).
+
+Choose \(z_j\in\mathfrak n\), \(j\in B\), with
+\(D_i z_j=\delta_{ij}\) modulo \(\mathfrak n\) for \(i,j\in B\).
+This uses the identification of the normal space with the dual
+of \(\mathfrak n/\mathfrak n^2\) at the generic point. In
+\[
+  (\mathfrak n^l+J^r)/(\mathfrak n^{l+1}+J^r)
+\]
+the monomials \(z^\alpha\) of degree \(l\) with
+\(\sum_{j\in B}d_j\alpha_j\le rDN\) are independent over \(E\).
+Lift the coefficients of a relation to \(S\), apply the \(l\)
+derivations prescribed by one such \(\alpha\), and reduce modulo
+\(\mathfrak n\). A derivative on a coefficient leaves some
+\(z_j\) undifferentiated. Only the matching monomial survives,
+with factor \(\prod_j\alpha_j!\). Both ideals in the denominator
+vanish under this test. Summing over \(l\) and counting lattice
+points in a simplex gives
+\[
+ \operatorname{length}_S S/J^r\ge
+             \frac{(rDN)^k}{k!\prod_{j\in B}d_j}+o(r^k)
+\]
+for fixed \(D\). Combine with \eqref{eq:bezout} and
+\eqref{eq:upperlength}, divide by \(r^k/k!\), then let \(r\)
+and afterwards \(D\) tend to infinity. This gives
+\[
+        \prod_{i\in A}w_i\le
+            \frac{(L\sqrt{k/n})^k\prod_{j\in B}d_j}
+                 {\prod_{i=1}^k b_i}
+                          \le R^k\prod_{j\in B}d_j .
+\]
+Thus the factorials cancel before we compare bases.
+
+By Lemma~\ref{lem:greedy} and \eqref{eq:gaps}, some \(D_i\)
+is essential. Its dual form annihilates the tangent space.
+In the ordinary case some \(X_i\) is constant. In the logarithmic
+case either \(dY/Y=0\) or \(dX_i=dY/Y\) in
+\(\Omega_{E/\C}\). Both imply that \(Y\) is constant. In the
+second case, if \(Y\) were transcendental, extend it to a
+transcendence basis. Taking the trace to the corresponding
+rational function field makes a rational derivative in \(Y\)
+equal to a nonzero multiple of \(1/Y\), impossible by its Laurent
+coefficient at zero. Here derivations commute with trace in
+characteristic zero. The constants are in \(\C\), and constancy
+modulo \(Q\) implies constancy modulo \(P\).
+
+\subsection{Contact with a curve}
+
+\begin{proof}[Proof of Proposition~\ref{prop:interpolate}]
+On the smooth complete model of an irreducible affine curve
+let \(\Delta\) be the sum over places of the maximum of zero
+and the coordinate pole orders divided by their \(w_i\).
+At each place over a centre let \(\mu\) be the minimum of the
+orders of \(T,Z_i\) divided by the corresponding \(v_i\), using
+infinite order for zero. Put \(S_c=\sum\mu\) over those places.
+We claim
+\[
+                       \Delta\ge(1+\sigma)S_c .
+\]
+If this fails, \(S_c>0\). For a point uniform on
+\(\{y\ge0:\sum y_i\le1\}\) in \(n\) variables, integration in
+slices gives \(\mathbb E\sum_i y_i^2=2n/((n+1)(n+2))<2/n\).
+Thus \eqref{eq:trim} retains at least \(1-2/L^2\) of the simplex
+volume. Both boundaries have measure zero. By lattice counting
+and \eqref{eq:vol}, for all large \(N\) there is a nonzero
+polynomial \(F\) with this support whose jets vanish below
+\((1+a+\sigma)N\) at all centres. In the local
+parameters \(D_i=\partial_{Z_i}\) for \(i>0\) and
+\(D_0=(1+T)\partial_T\), so each jet order loss is at most
+\(v_i\). A positive derivative also lowers polynomial degree
+by \(w_i\), and \(D_0\) does not increase it.
+
+For a word let \(p\) be the sum of these degree drops and \(d\)
+its cost. If \(p>N\) the result is zero. For \(p\le N\) and
+\(d\le aN\), the jet order remaining is at least
+\[
+                (1+a+\sigma)N-p-d\ge (N-p)+\sigma N .
+\]
+If the restriction were nonzero it would have pole sum at
+most \((N-p)\Delta\) and zero sum at least
+\((N-p+\sigma N)S_c\), a contradiction even at \(p=N\).
+The local comparison
+therefore applies to the curve prime. The curve meets a centre,
+so \(Y\) is nonzero and its constant value must be 1.
+
+On \(Y=1\) the contact is the ordinary one with parameters
+\(X_i-c_{ji}\). Repeat the argument with a new polynomial in
+the positive coordinates, using \eqref{eq:vol} for \(n=m\).
+This also starts the proof in the ordinary case. Some positive
+coordinate is constant. The
+distinct centre values in that coordinate force all contacts
+to be over one centre. For a nonconstant coordinate \(X_i\)
+the zeros after subtracting its centre value have total order
+at least \(v_i S_c\), while its poles have total order at most
+\(w_i\Delta\). This contradicts \(v_i>(1+\sigma)w_i\).
+
+To pass from curves to interpolation, clear both weight systems
+by the same integer factor. This scales \(\Delta,\mu\) by its
+reciprocal. Compactify in \(\mathbb P(1,w_0,\ldots,w_m)\)
+and take \(l\) divisible by all degree and jet weights. The
+ample invertible sheaf \(\mathcal O(l)\) has degree \(l\Delta\)
+on the normalization of any curve meeting the chart. The pure
+powers of the homogeneous coordinates of weight \(l\) generate
+it, with ratios on the chart given by 1 and the corresponding
+affine powers. The degree is the sum of their largest pole
+orders.
+
+At the centres take the ideal of series supported in jet
+weights at least \(l\), and the unit ideal elsewhere. These
+ideals contain powers of the maximal ideals and so define an
+algebraic ideal sheaf \(\mathcal I\). Its order on each branch
+is \(l\mu\), by a pure power of a minimizing parameter. A
+sufficiently high ordinary truncation realizes this order.
+Blow up \(\mathcal I\) by \(f\), with
+\(\mathcal I\mathcal O_{\mathrm{Bl}}=\mathcal O(-E)\).
+Write \(A=f^*\mathcal O(l)\) additively.
+Then \(A-(1+\sigma)E\) is nef by the curve bound, pullback on
+curves avoiding the centres and relative ampleness of \(-E\)
+on contracted curves. For small rational \(\eps>0\) the class
+\(A-\eps E\) is ample. Interpolation between these classes
+shows that \(A-E\) is ample.
+
+On affine opens the Rees algebra is generated in degree one.
+The relative Proj identities \cite[Lemmas 30.14.2 and 30.14.3]{stacks}
+therefore give \(f_*\mathcal O(-nE)=\mathcal I^n\) and
+\(R^i f_*\mathcal O(-nE)=0\) for \(i>0\) and all large \(n\).
+By the projection formula and Serre vanishing for \(A-E\)
+\cite[Lemma 30.17.1]{stacks}, we get
+\(H^1(\mathcal I^n\otimes\mathcal O(nl))=0\).
+Sections thus surject modulo \(\mathcal I^n\), hence onto
+the coefficients of weight less than \(nl\). On the chart the
+homogeneous sections are polynomials of weighted degree at
+most \(nl\). Undoing the common scaling proves the assertion
+on multiples.
+\end{proof}
+
+\section{Two estimates for one determinant}\label{sec:det}
+
+Fix a common integer base \(b\ge2\) and \(m\) pairs
+\((p_i,q_i)\in(\Z\setminus\{0\})\times\Z_{\ge2}\). Suppose
+\begin{equation}\label{eq:pairs}
+ \begin{gathered}
+ q_i=f_i b^{n_i},\quad n_i\in\Z_{\ge0},\quad
+ f_i\in\Z,\quad 1\le f_i\le q_i^\delta,\quad
+             |\pi-p_i/q_i|\le q_i^{-\nu_i},\\
+             0\le\delta\le1,\qquad \nu_i\ge1
+                           \quad(1\le i\le m).
+ \end{gathered}
+\end{equation}
+Denominators are used as written. Put \(U=1-\delta\),
+\(x_i=\ce{\log q_i}\), \(x_*=\min x_i\), \(\nu_*=\max\nu_i\),
+and
+\[
+ W(\alpha)=\sum_i x_i\alpha_i,\qquad
+ W_\nu(\alpha)=\sum_i\nu_i x_i\alpha_i,\qquad
+ V=\left(\prod_i\nu_i\right)^{1/m}.
+\]
+Put \(w_i=x_i\) for \(i>0\), \(v_0=\kappa\),
+\(c_{ji}=2\mathrm i j p_i/q_i\), and
+\[
+           r=K(w_0/\kappa)\prod_{i=1}^m(x_i/v_i).
+\]
+Take a nonzero full-row minor \(\Delta_H\) with row and column
+indices as follows. We take \emph{all} the indicated rows and
+a selection of the indicated columns for some fixed \(J\ge1\).
+\[
+ \begin{array}{ll}
+ (j,s,\beta),&0\le j<K,\quad \kappa s+\sum_i v_i\beta_i<H,\\
+  (l,\alpha),& w_0 l+W(\alpha)\le JH .
+ \end{array}
+\]
+Here the indices are nonnegative integers or tuples of them.
+The entry is
+\[
+ [T^sZ^\beta]\,(1+T)^l
+       \prod_i(2\mathrm i j p_i/q_i+\log(1+T)+Z_i)^{\alpha_i}.
+\]
+Both estimates below apply to this same minor. Let \(M\) be
+its order, \(z_H=\log|\Delta_H|/(MH)\), and \(\bar W,\bar W_\nu\)
+the means over the rows of \(W(\beta)/H,W_\nu(\beta)/H\).
+The heights \(x_i\) and exponents \(\nu_i\) come from the
+approximations. The weights \(w_0,x_i\) measure polynomial
+degree, whereas \(\kappa,v_i\) determine which jet rows we use.
+We need both the mean degree of the chosen columns and the
+part due to \(Y\), each divided by \(H\),
+\[
+     G=\frac{\sum_{\rm col}(w_0l+W(\alpha))}{MH},\qquad
+     P_0=\frac{\sum_{\rm col} w_0l}{MH}.
+\]
+Proposition~\ref{prop:interpolate} gives \(J=1\) under its
+hypotheses. We will also need \(J=2\) with \(G\) close to one.
+Fix the tuple and all parameters before letting \(H\) grow.
+
+Simplex Riemann sums give
+\begin{align}
+ M&\sim\frac{rH^{m+1}}{(m+1)!\,w_0\prod_i x_i},&
+ \bar W&=\frac1{m+2}\sum_i\frac{x_i}{v_i}+o(1),&
+ \bar W_\nu&=\frac1{m+2}\sum_i\frac{\nu_i x_i}{v_i}+o(1).
+ \label{eq:mean}
+\end{align}
+The mean of \(s/H\) tends to \(1/(\kappa(m+2))\).
+For \(J=1\) we have \(G\le1\) and
+\(P_0\le 1/(r(m+2))+o(1)\), by summing over all columns of
+degree at most \(H\). For fixed
+\(a_i,D>0\) in dimension \(n\), we also use
+\begin{equation}\label{eq:simplex}
+ \sum_{\gamma\in\Z_{\ge0}^n}(DH-a\cdot\gamma)_+^d
+      \sim\frac{d!\,(DH)^{n+d}}{(n+d)!\prod_i a_i}
+                              \qquad(d=1,2).
+\end{equation}
+Scale the variables by \(H\) and integrate one at a time.
+
+\subsection{The common power of the base}
+
+Truncate the logarithm in coordinate \(i\) before degree
+\(T_i=\ce{v_i/\kappa}\), calling the polynomial \(G_i\).
+The minor is unchanged. Expanding the difference between
+the logarithms uses rows at the same centre with indices
+\(s',\beta+k\), where \(k\ne0\) is nonnegative and
+\(s'\le s-\sum_i T_i k_i\). They are in the row set since
+\(\kappa T_i\ge v_i\). This is a unit triangular change in
+increasing \(s\).
+
+Let
+\[
+ E_i=\sum_{\mathrm{col}}\alpha_i-\sum_{\mathrm{row}}\beta_i,
+ \quad L_i=\operatorname{lcm}(1,\ldots,T_i-1),\quad
+ \mathcal D=\prod_i L_i^{E_i},\qquad d_H=\frac{\log\mathcal D}{MH}.
+\]
+An empty least common multiple is one. A nonzero permutation
+term gives \(E_i\ge0\). We have
+\begin{equation}\label{eq:lcm}
+ d_H\le \frac{6}{\kappa}\max_i\frac{v_i}{x_i}
+                   \frac{\sum_i x_i E_i}{MH}
+        \le\frac{6}{\kappa}\max_i\frac{v_i}{x_i}(G-\bar W).
+\end{equation}
+Here \(\log\operatorname{lcm}(1,\ldots,n)\le6n\).
+For example the quotient of the least common multiples at
+\(2a\) and \(a\) divides \(\binom{2a}a\), as is seen at each
+prime power in \((a,2a]\). Iterate at powers of two and round up.
+
+Multiply each row by \(\prod_i q_i^{-\beta_i}\) and each
+column by \(\prod_i q_i^{\alpha_i}\). Expand a row by the
+binomial theorem, choosing \(0\le t\le s\) and \(k\ge0\) with
+\(\gamma=\beta+k\). The scalar
+\[
+  \left(\prod_i q_i^{k_i}\binom{\beta_i+k_i}{k_i}\right)
+                   [T^{s-t}]\prod_iG_i^{k_i}
+\]
+multiplies a row with entries
+\[
+       \binom{l}{t}\prod_i\binom{\alpha_i}{\gamma_i}
+                               (2\mathrm i j p_i)^{\alpha_i-\gamma_i}.
+\]
+These entries are zero unless \(t\le l\) and \(\gamma\le\alpha\).
+
+In a nonzero determinant summand all labels \((j,t,\gamma)\)
+are distinct, and some permutation matches the new rows to
+columns with these inequalities. Thus \(\sum_{\rm row} k_i\le E_i\)
+for each \(i\). The scalar denominators divide \(\mathcal D\)
+in total. In particular
+\(\mathcal D\prod_i q_i^{E_i}\Delta_H\) is a nonzero Gaussian
+integer divisible by \(b\) to at least the minimum of
+\(\sum_{\rm row}\sum_i n_i k_i\) over the surviving summands.
+
+For each of these summands, \(n_i\log b\ge U\log q_i\) gives
+\begin{align*}
+ &\sum_{\rm row}\sum_i n_i k_i\log b-\sum_i E_i\log q_i\\
+ &\quad\ge \sum_{\rm row}\sum_i (U\gamma_i+(1-U)\beta_i)\log q_i
+                   -\sum_{\rm col}\sum_i\alpha_i\log q_i\\
+  &\quad\ge -MHG+(1-U)MH\bar W
+                            +U\sum_{\rm row}(W(\gamma)+w_0t).
+\end{align*}
+In a matched pair \(U\gamma_i+(1-U)\beta_i-\alpha_i\le0\),
+so replacing \(\log q_i\) by \(x_i\) gives a lower bound.
+The unused \(w_0l\) in each column pays for \(Uw_0t\).
+For any \(B>0\) bound the total deficit
+below \(BH\) by summing over all possible distinct labels.
+Use \eqref{eq:simplex} with \(d=1\) in dimension \(m+1\),
+including the coordinate \(t\), and multiply by \(K\).
+After division by \(MH\) we get
+\begin{equation}\label{eq:arlower}
+ z_H\ge -G+UB+(1-U)\bar W-d_H
+                    -\frac{UKB^{m+2}}{r(m+2)}+o(1).
+\end{equation}
+
+\subsection{Repeated transverse indices}
+
+Return to the full logarithms and translate the centres in
+each positive coordinate to \(2\pi\mathrm i j\).
+The scalar in the expansion of row \((j,s,\beta)\) at index
+\(\gamma\ge\beta\), \(W(\gamma)\le JH\), is
+\[
+       \prod_i\binom{\gamma_i}{\beta_i}
+                        (2\mathrm i j(p_i/q_i-\pi))^{\gamma_i-\beta_i}.
+\]
+Its modulus is at most
+\[
+         \exp\bigl(-W_\nu(\gamma)+W_\nu(\beta)
+                         +(\log(4K)+\nu_*)JH/x_*\bigr).
+\]
+There are at most \((1+JH/x_*)^m\) choices per row, costing
+\(o(1)\) in \(z_H\). The remaining entry is the coefficient
+of \(T^s\) in \(f(2\pi\mathrm i j+\log(1+T))\), where
+\[
+       f(Z)=\left(\prod_i\binom{\alpha_i}{\gamma_i}\right)
+                      e^{lZ}Z^{|\alpha|-|\gamma|}
+\]
+for \(\gamma\le\alpha\), and zero otherwise. This uses
+\(e^{2\pi\mathrm i jl}=1\).
+
+Expand \(f\) in powers of \(Z/(32K)\). On \(|Z|=32K\),
+Cauchy's estimate bounds each coefficient by
+\(\exp(32Kl+\log(64K)JH/x_*)\). The row test on the \(n\)-th
+power has modulus at most \(2^s4^{-n}\), by Cauchy on
+\(|T|=1/2\) and \(|2\pi\mathrm i j+\log(1+T)|<8K\).
+In this absolutely convergent expansion, rows with the same
+\(\gamma\) must choose distinct degrees \(n\) or their coefficient
+rows coincide. Let \(N_\gamma\) be the number with that index.
+Of the two factors \(2^{-n}\), one sums to 2 per row and the
+other contributes at most
+\(2^{-\sum_\gamma\binom{N_\gamma}2}\).
+The permutation factor \(M!\) costs \(o(1)\) in \(z_H\).
+
+With \(c=(\log2)/2\), the part of the log bound depending on
+the indices is therefore, up to \(O(M)\),
+\[
+          MH\bar W_\nu-\sum_\gamma
+               \bigl(W_\nu(\gamma)N_\gamma+cN_\gamma^2\bigr).
+\]
+For any \(A>0\) complete the square,
+\[
+ (AH-W_\nu(\gamma))N_\gamma-cN_\gamma^2
+         \le (AH-W_\nu(\gamma))_+^2/(4c).
+\]
+Sum over \emph{all} nonnegative \(\gamma\), which is legitimate
+even for \(A>1\). Using \eqref{eq:simplex} with \(d=2\) in
+dimension \(m\) and including the row and column costs gives
+\begin{equation}\label{eq:anupper}
+ \begin{aligned}
+ z_H\le{}&-A+\bar W_\nu+\frac{w_0 A^{m+2}}{2cr(m+2)V^m}
+                   +32(K/w_0)P_0\\
+          &+\frac{\log2}{\kappa(m+2)}
+            +J\frac{\log(256K^2)+\nu_*}{x_*}+o(1).
+ \end{aligned}
+\end{equation}
+In \eqref{eq:arlower} the deficit was linear and the labels
+had one more coordinate. The quadratic term here comes from
+the number of \emph{pairs} with equal transverse index.
+
+\section{A finite exclusion of approximants}\label{sec:finite}
+
+For an integer \(a\ge0\) put
+\[
+ h=2^a,\quad u=1/h,\quad W=64h,\quad t=1/W,\quad
+ m=100(a+6)W^2,\quad D=W^{240}.
+\]
+Write \(x(q)=\ce{\log q}\). With integer \(b\ge2\) and \(0\le\delta\le1\)
+fixed, call \((p,q)\in\Z\times\N\) exceptional if
+\begin{equation}\label{eq:except}
+ q=f b^n\ge2,\quad 1\le f\le q^\delta,\quad
+            |\pi-p/q|\le q^{-1-\delta-u}
+\end{equation}
+for integers \(f,n\) with \(n\ge0\). We use the displayed
+denominator, which need not be reduced.
+
+\begin{theorem}\label{th:exclusion}
+No \(m\) exceptional pairs with the same \(a,b,\delta\) have
+\[
+       x(q_1)>D,\qquad x(q_{i+1})>D x(q_i)\quad(1\le i<m).
+\]
+\end{theorem}
+
+We use this form both for explicit counts and for a bound
+on the largest approximation exponents. In Darling's Theorem C
+\cite{uniform}, \(m\) is the same but the logarithm of the
+separation factor is of order \(m\log m\). Here it is of
+order \(\log m\).
+
+\begin{proof}
+Suppose the tuple exists and use \eqref{eq:pairs} with
+\(\nu_i=\nu=1+\delta+u\). The numerators are nonzero. Put
+\[
+ \begin{gathered}
+ \theta=1-t,\quad B=1-t/2-t^2,\quad A_0=B-t^2,\quad C=1+t/2,
+                       \quad K=\fl{C^m},\\
+ \sigma=1/(100(m+1)),\quad v_i=x_i/\theta\ (i>0),\quad
+ w_0=B^{-m},\qquad \kappa=2K(\theta/B)^m .
+ \end{gathered}
+\]
+Since \(C\theta=B+t^2/2\) and \(1/2<B<1\),
+\[
+ \kappa\le 2e^{mt^2}=2e^{100(a+6)}\le W^{201}.
+\]
+We have \(m\le W^4\). Take \(a_{\rm int}=2\sigma\) for the
+cost parameter \(a\) in Proposition~\ref{prop:interpolate} and
+\(L=4\). Then \(R=8\sqrt e/\sigma<W^{17}\). Hence \(R\kappa<D\)
+and \(R(v_i-w_i)<2W^{17}x_i\) for \(i>0\), giving \eqref{eq:gaps}.
+
+We have \(1/2<\theta<A_0<B<1\),
+\(CB\le1-t^2\), \(C\theta\le1-t/2\),
+\(B/A_0\ge1+t^2\) and \(mt^2=100(a+6)\ge100\log W\).
+Using \(\log(1+y)\ge y/2\) on \(0\le y\le1\) and \(C^m\ge2\)
+gives
+\[
+ KB^m,\ K\theta^m\le t^{100},\qquad
+ \kappa\ge(C\theta/B)^m\ge t^{-25},\qquad
+                       (A_0/B)^m\le t^{50}.
+\]
+Thus \eqref{eq:vol} holds, since \(r=1/2\),
+\((1+3\sigma)^{m+1}\le e^{.03}<7/4\) and \(K\theta^m\le t^{100}\).
+Also \((1+\sigma)\theta<1\). We can take \(J=1\).
+
+Use \(A=\nu A_0\) in \eqref{eq:anupper} and \(B\) as above in
+\eqref{eq:arlower}. Here \(V=\nu,\ \bar W_\nu=\nu\bar W\),
+and \(\bar W\le\theta\). The difference of the main terms
+is least at \(\bar W=\theta\) and is then
+\[
+  \nu(A_0-\theta)-1+UB+(1-U)\theta
+        =tu/2-(2\nu+U)t^2\ge25t^2 .
+\]
+By \eqref{eq:lcm} and the preceding bounds the sum of the fixed
+errors is at most
+\[
+       13t^{25}+66t^{100}+30t^{50}
+                     +\frac{10+2m}{x_*}<t^2.
+\]
+Indeed \(\nu\le3,\ \log K\le m,\ x_*>W^{240}\), and
+\(\log256+3+1<10\). The remaining errors tend to zero along
+the nonzero minors. This is impossible.
+\end{proof}
+
+\section{Mean degree and unequal precisions}\label{sec:mean}
+
+The cost \(G\) in \eqref{eq:arlower} is a mean. To exploit
+this, we keep every jet condition and allow columns of degree
+larger than \(H\). We first study the ordinary interpolation
+problem on \(Y=1\). We then vary the cost of one power of \(Y\)
+from its jet weight to its final degree weight. The determinant
+comparison allows an error of order \(s_m^2\) in the mean
+degree. Our bound on the largest degree alone has an error
+of order \(s_m\).
+
+\begin{theorem}\label{th:mix}
+Write
+\[
+       s_m=\sqrt{2\log m/m},\qquad C=2.15,\quad D=1.07,
+                         \quad R_0=e^{6.8}.
+\]
+Let \(0\le\tau\le1\), and suppose that for one integer \(b\ge2\)
+there are integers \(p_i,f_i,n_i\) and reals \(\rho_i\ge1\) with
+\begin{align*}
+ q_i&=f_i b^{n_i}\ge2,\quad n_i\ge0,\quad 1\le f_i\le q_i^{\tau+m^{-3}},
+ & |\pi-p_i/q_i|&\le q_i^{-\tau-\rho_i},\\
+ x_i&=\ce{\log q_i},\quad x_1>m^4,
+ & x_{i+1}&>R_0x_i\quad(1\le i<m).
+\end{align*}
+For all sufficiently large \(m\), uniformly in these data,
+\begin{equation}\label{eq:mix}
+ \frac1m\sum_i\min(\log\rho_i,Cs_m)\le D s_m,\qquad
+ \frac1m\sum_i(\rho_i-1)\le 1.61s_m .
+\end{equation}
+\end{theorem}
+
+In particular we may take \(\tau=0\) for digits or \(\tau=1\)
+for unrestricted denominators. The truncation in the first
+inequality improves the constant in our counts of intervals.
+
+\subsection{A small increase in degree}
+
+We first prove the estimate on the left of \eqref{eq:mix}
+under the extra conditions
+\begin{equation}\label{eq:restricted}
+ l_i=\log\rho_i,\qquad t=m^{-1}\sum_i l_i>s=s_m,\qquad
+                        t/2\le l_i\le Cs .
+\end{equation}
+Decrease the \(\rho_i\) to rationals with loss at most
+\(m^{-4}\) in their logarithms. Using the same notation, we
+now have \(t\ge s-m^{-4}\), \(l_i\ge t/2-m^{-4}\). Set
+\begin{align*}
+ \zeta&=1/(100(m+1)),&
+ u_i&=(1+2\zeta)\rho_i,& U_0&=(1+2\zeta)e^t,\\
+ K&=\fl{(m\log m)^{1/4}e^{mt/2}},&
+ \kappa&=2K^2/U_0^m,& v_i&=u_i x_i\quad(i>0).
+\end{align*}
+Use the centres of Section~\ref{sec:det} and \(v_0=\kappa\).
+Here \(U_0^m=\prod_i u_i\) is rational and
+\(\kappa\asymp\sqrt{m\log m}\). The original jet weights are
+fixed for the rest of the argument.
+
+Write
+\[
+ \lambda_o= K^{1/m}/U_0,\qquad
+ \lambda(w)=\left(\frac{Kw}{\kappa U_0^m}\right)^{1/(m+1)}
+                  \quad(\kappa\le w\le K).
+\]
+We have \(\lambda_o<\lambda(\kappa)\le\lambda(w)\le
+\lambda(K)=2^{-1/(m+1)}<1\) for large \(m\). In the ordinary
+problem use \(\lambda=\lambda_o\) and degree \(W\). In the
+full problem use \(\lambda=\lambda(w)\) and degree \(W+w l\)
+on \(Y^l X^\alpha\), with \(w\) rational. In each case choose
+rational \(c,a,\sigma\) with
+\[
+ .025s<\log(c/\lambda)<.0255s,\quad
+ .024s<a<.0242s,\quad .0001s<\sigma<.0002s .
+\]
+We claim that the jets of weight less than \(h\) can be
+prescribed by polynomials of degree at most
+\begin{equation}\label{eq:relax}
+                              ch+C_0
+\end{equation}
+for every \(h\ge0\). The constant \(C_0\) may depend on all
+the data including \(w\).
+
+Indeed, multiply all the jet weights by \(c\) and use
+Proposition~\ref{prop:interpolate} with \(L=1.43\).
+In dimension \(n\) the left side of \eqref{eq:vol} is at most
+\(((1+a+\sigma)\lambda/c)^n\le e^{-.0006ns}\), using
+\(\lambda_o\le\lambda\) on the fibre. This tends to zero.
+At a positive index,
+\[
+       0<\log(\lambda_o u_i)
+         =l_i-t+(\log K)/m\le Cs-t/2+o(s).
+\]
+For the strict lower bound use
+\(\log(m\log m)/(4m)-m^{-4}-O(1/(mK))>0\).
+Thus \(cu_i>1+\sigma\) and
+\(cu_i-1\le(2.1755+o(1))s\). The gaps follow from
+\[
+    4\sqrt e\cdot1.43\cdot2.1755/.024<860<R_0,\qquad
+                         R c\kappa=O(\kappa/s)=O(m)<x_1 ,
+\]
+where \(R=4\sqrt e\,L/a\). Taking the next available multiple
+at least \(ch\) proves \eqref{eq:relax}.
+
+\subsection{Ordinary columns}
+
+Order the monomials by increasing weighted degree, breaking
+ties lexicographically. At each cutoff keep a column if it
+increases the rank of the preceding columns. Call the retained
+monomials standard. A monomial is omitted exactly when it is
+the leading monomial of a polynomial vanishing on the required
+jets. The standard columns form a basis by \eqref{eq:relax}.
+These observations apply to both interpolation problems.
+
+In the ordinary problem define \(F_0(\alpha)\) as the largest
+simultaneous order of vanishing of a polynomial with leading
+monomial \(X^\alpha\). The order is the smallest weight of a
+nonzero coefficient at any centre. Translation preserves the
+degree bound \(W(\alpha)\), so the order is bounded by
+\((\max u_i)W(\alpha)\) and the maximum exists. At cutoff \(h\)
+the standard exponents are exactly \(\{F_0<h\}\). We have
+\begin{align*}
+ F_0(\alpha+\beta)&\ge F_0(\alpha)+F_0(\beta),\\
+ 0&\le F_0(\alpha+e_i)-F_0(\alpha)\le u_i x_i,\qquad
+ F_0(\alpha)\ge (W(\alpha)-C_0-1)/c .
+\end{align*}
+The first two inequalities follow by multiplication and
+differentiation. In particular differentiating the leading
+monomial \(X^{\alpha+e_i}\) in \(X_i\) preserves the leading
+position after subtraction of \(e_i\). For the last bound,
+use \eqref{eq:relax} to cancel the jets below the indicated
+cutoff with a polynomial of strictly smaller degree.
+
+In the nonnegative orthant put
+\[
+     f(y)=\lim_{N\to\infty}N^{-1}
+       F_0\bigl((\fl{Ny_i/x_i})_{i=1}^m\bigr).
+\]
+For integer \(N\) the numerator is superadditive, so Fekete's
+lemma gives a finite limit. The coordinate bounds show that
+moving from \(y\) to \(z\) changes the quotient by at most
+\(\sum_i u_i(|y_i-z_i|+x_i/N)\). A finite net gives uniform
+convergence on compact sets. Rounding \(N\) gives the same
+limit for real \(N\), so \(f\) is homogeneous of degree one.
+It is superadditive by the floor inequality. In particular
+\[
+     d/c\le f(y+d e_i)-f(y)\le u_i d\qquad(d\ge0).
+\]
+The lower bound uses superadditivity and \(f(de_i)\ge d/c\).
+
+Let \(\mathcal R=\{y\ge0:f(y)<1\}\). It is bounded and its
+boundary has measure zero, by the strict coordinate increase
+and Fubini's theorem. The standard points scaled by
+\(y_i=x_i\alpha_i/h\) stay in a fixed compact box. For any
+\(0<\xi<1\), they eventually contain all mesh points of
+\((1-\xi)\mathcal R\) and lie in \((1+\xi)\mathcal R\).
+By counting the \(K\) sets of ordinary jets and taking Riemann
+sums, we obtain
+\begin{equation}\label{eq:region}
+ |\mathcal R|=\lambda_o^m/m!,\qquad
+ \lim_{h\to\infty}\operatorname{mean}_{F_0<h}\frac{W(\alpha)}h
+       =\frac1{|\mathcal R|}\int_{\mathcal R}\sum_i y_i\,dy .
+\end{equation}
+
+\subsection{The mean degree on the fibre}
+
+The factor \(c/\lambda_o\) in \eqref{eq:relax} differs from
+one by order \(s\). We need an error of order \(s^2\).
+The first-order terms cancel when we average over the region.
+
+Let \(P\) have density \(\lambda_o^{-m}e^{-f(y)}\) and let
+\(Q\) be the product of \(m\) exponential laws of mean
+\(\lambda_o\). By homogeneity and \eqref{eq:region},
+\(\int e^{-\theta f}=\theta^{-m}\lambda_o^m\) for \(\theta>0\).
+Hence \(P\) has mass one and \(\mathbb E_P f=m\).
+Integrating \(e^{-f}=\int_f^\infty e^{-z}\,dz\) against a
+linear function gives
+\begin{equation}\label{eq:entropy}
+ \frac{m+1}{|\mathcal R|}\int_{\mathcal R}\sum_i y_i\,dy
+  =\mathbb E_P\sum_i y_i
+  =\lambda_o\bigl(m+\mathcal H(P\mid Q)\bigr),
+\end{equation}
+where \(\mathcal H(P\mid Q)=\mathbb E_P\log(dP/dQ)\).
+The last equality follows by taking the logarithm of the
+density ratio.
+
+Condition each coordinate under \(P\) on the preceding ones.
+For its conditional density \(p\), put \(S(x)=\int_x^\infty p\)
+and \(h(x)=p(x)/S(x)\). Integrating the coordinate bounds
+for \(f\) over the remaining variables gives
+\[
+ e^{-u_i d}\le p(x+d)/p(x)\le e^{-d/c}\quad(d\ge0),
+                   \qquad 1/c\le h(x)\le u_i .
+\]
+At a sample \(X\) of density \(p\), the variable \(S(X)\)
+is uniform on \((0,1)\) and
+\(\mathbb E[1/h(X)]=\int_0^\infty S=\mathbb E X\).
+Write \(L_i=\log(\lambda_o h(X))\) in coordinate \(i\).
+Factoring the joint density into conditional densities \(hS\)
+and taking logarithms gives
+\[
+        \sum_i\mathbb E_P L_i=0,\qquad
+        \mathcal H(P\mid Q)=\sum_i\mathbb E_P(L_i-1+e^{-L_i}).
+\]
+Indeed the expected log density of \(P\) is
+\(-m\log\lambda_o-m\), and each conditional log survival
+has expectation \(-1\).
+
+Now \(-.0255s\le L_i\le Cs-t/2+o(s)\).
+Multiply the two nonnegative distances to the endpoints
+and sum their expectations. The linear term drops out, so
+\[
+  \frac1m\sum_i\mathbb E_P L_i^2\le .0255s(Cs-t/2+o(s)).
+\]
+The Taylor remainder is \(O(s^3)\) in each coordinate.
+Consequently
+\begin{equation}\label{eq:fibrecost}
+  E_o:=m^{-1}\mathcal H(P\mid Q)
+       \le \tfrac12\cdot.0255s(Cs-t/2)+o(s^2).
+\end{equation}
+
+\subsection{Varying the weight of \texorpdfstring{\(Y\)}{Y}}
+
+Let \(M_H\) count the full row set at cutoff \(H\).
+At degree weight \(w\) let \(G_H(w)\) be the sum of the
+degrees of the standard columns divided by \(M_H H\). This
+is the least possible sum with that normalization, since up
+to each degree the construction has taken the entire available
+rank. On the same basis let \(P_H(w)\) be the mean of \(wl/H\).
+For each fixed rational \(w\) we claim
+\begin{equation}\label{eq:tail}
+            \limsup_{H\to\infty}P_H(w)
+                 \le\frac{\lambda(w)e^{.0255s}}{m+2}.
+\end{equation}
+
+By \eqref{eq:relax} there is a polynomial with leading
+monomial \(Y^r\) and vanishing order at least
+\(b_r=\max(0,(wr-C_0-1)/c)\). If a standard monomial at
+cutoff \(H\) contains \(Y^r\), removing that factor gives
+a standard monomial at cutoff \(H-b_r\). Otherwise multiply
+the two vanishing polynomials to contradict standardness
+at \(H\). When \(b_r\ge H\) no such monomial is standard.
+Thus there are at most \(M_{H-b_r}\) standard columns with
+\(l\ge r\), with zero count at nonpositive cutoffs. Sum
+over \(r\ge1\). Since \(M_h\) is asymptotic to a positive
+constant times \(h^{m+1}\), the upper bound on the limiting
+mean of \(wl/H\) is
+\(\int_0^c(1-z/c)^{m+1}dz=c/(m+2)\). This proves
+\eqref{eq:tail}.
+
+At \(w=\kappa\) use the polynomials
+\((Y-1)^j X^\alpha\) with \(F_0(\alpha)<H-\kappa j\).
+In increasing \(j\) the matrix is block triangular with
+invertible ordinary diagonal blocks. Replacing \((Y-1)^j\)
+by \(Y^j\) preserves the basis, since the ordinary standard
+sets are nested. Block sizes are asymptotic to a constant
+times \((H-\kappa j)^m\) as the latter cutoff grows, and
+bounded cutoffs contribute negligibly. By Riemann sums the
+mean of \(\kappa j/H\) tends to \(1/(m+2)\). Applying
+\eqref{eq:region} and \eqref{eq:entropy} to each block yields
+\[
+    \limsup_{H\to\infty}G_H(\kappa)
+             \le\frac{1+m\lambda_o(1+E_o)}{m+2}.
+\]
+
+For \(w'>w\) the basis at \(w\) is a candidate at \(w'\), so
+\[
+            G_H(w')-G_H(w)\le\frac{w'-w}w P_H(w).
+\]
+Sum over a finite rational partition of \([\kappa,K]\).
+First take the upper limit in \(H\), then refine the
+partition using \eqref{eq:tail}. The increment costs at most
+\[
+ \frac{e^{.0255s}}{m+2}\int_\kappa^K\lambda(w)\frac{dw}w
+    =\frac{(m+1)e^{.0255s}}{m+2}
+                    \bigl(\lambda(K)-\lambda(\kappa)\bigr).
+\]
+This order of limits allows the additive constant in
+\eqref{eq:relax} to vary with the partition points.
+Since \(\lambda(K)<1\), \(\lambda(\kappa)>\lambda_o\)
+and \(1-\lambda_o=t/2+o(s)\), we obtain by \eqref{eq:fibrecost}
+\begin{equation}\label{eq:cost}
+ \limsup_{H\to\infty}G_H(K)
+     \le 1+\tfrac12\cdot.0255s(Cs+t/2)+o(s^2).
+\end{equation}
+At \(w=K\), \eqref{eq:relax} gives a maximum degree of at
+most \(2H\) for all sufficiently large \(H\). Inequality
+\eqref{eq:tail} gives \(\limsup_H P_H(K)=O(1/m)\).
+
+\subsection{The determinant and the removal of the truncation}
+
+\begin{proof}[Proof of Theorem~\ref{th:mix}]
+Keep the restriction \eqref{eq:restricted} for the moment.
+Use precisely the standard columns at \(w_0=K\) for the
+original moving jets. Section~\ref{sec:det} applies with
+\(J=2\), \(r=1/2\), \(G=G_H(K)\), \(P_0=P_H(K)\) and
+\[
+   \nu_i=\tau+\rho_i,\qquad \delta=\min(1,\tau+m^{-3}),\qquad
+   U=1-\delta,\qquad B=K^{-1/m},\qquad A=VB .
+\]
+By convexity of \(x\mapsto\log(\tau+e^x)\) we have
+\(V\ge\tau+e^t\). Also \(\nu_i-\delta\le\rho_i\), so
+\eqref{eq:mean} gives
+\[
+ \bar W_\nu-\delta\bar W\le\frac{m}{(m+2)(1+2\zeta)}+o_H(1),
+ \qquad \bar W\ge1-t-O(1/m)+o_H(1),
+\]
+the latter by \(e^{-l_i}\ge1-l_i\).
+Thus \eqref{eq:lcm} and \eqref{eq:cost} give
+\(\limsup_H d_H=O(s/\kappa)=O(1/m)\).
+Since \(K B^m=K A^m/V^m=1\), both simplex errors in
+\eqref{eq:arlower} and \eqref{eq:anupper} are \(O(1/m)\).
+The remaining errors after the \(H\)-limit are \(O(1/m)\)
+as well, using \(x_1>m^4\) and \(\log K=O(ms)\).
+Comparing the bounds on the same minor gives
+\begin{align*}
+ (1+e^t)B-2&\le A+UB-2+O(m^{-3})\\
+           &\le\tfrac12\cdot.0255s(Cs+t/2)+o(s^2).
+\end{align*}
+By the definition of \(K\) the left side is at least
+\[
+ 2\cosh(t/2)\exp\left(-\frac{\log(m\log m)}{4m}\right)-2
+         \ge t^2/4-\frac{\log(m\log m)}{2m}-o(1/m).
+\]
+Putting \(y=t/s\) gives \(y^2\le1+.0255(2C+y)+o(1)\).
+At \(y=D=1.07\) the difference of the two sides without
+the error is positive and increasing. This proves \(t\le Ds\)
+with room to undo the rounding.
+
+For the first inequality in \eqref{eq:mix}, sort
+\(a_i=\min(\log\rho_i,Cs_m)\) in decreasing order. Put
+\(A_k=\sum_{i\le k}a_i\) and choose \(k\) maximizing
+\(A_k/\sqrt k\). If \(A_m>Dm s_m\), the cap implies
+\(k\ge(D/C)^2m\). Comparison with \(k-1\) gives
+\[
+         a_k\ge(1-\sqrt{1-1/k})A_k\ge A_k/(2k).
+\]
+Also \(Cs_m\le Cs_k\) and \(A_k/k>D s_k\).
+The corresponding \(k\) pairs in their original order
+satisfy the size, spacing and cofactor conditions at \(k\).
+With exponents \(\tau+\exp(a_i)\) this contradicts the
+restricted estimate just proved.
+
+For the second inequality let \(b_j\) be the \(j\)-th largest
+of the original \(\log\rho_i\). Applying the first inequality
+at common logarithm \(b_j\) on the top \(j\) entries shows
+\(b_j\le D s_j\) for all sufficiently large \(j\).
+For the remaining indices use \(\rho_i<3\) at sufficiently
+large denominators. Indeed, infinitely many written
+denominators with \(|\pi-p/q|\le q^{-3}\) would allow
+successive choices contradicting Theorem~\ref{th:exclusion}
+with \(a=0,\delta=1,b=2,n=0\).
+The cost of restoring the cap is at most
+\[
+ \frac{1}{ms_m}\sum_j (b_j-Cs_m)_+
+        \le\int_0^1(D/\sqrt y-C)_+\,dy+o(1)=D^2/C+o(1),
+\]
+by \(\log j\le\log m\) and decreasing Riemann sums.
+Replacing logs by excesses costs \(O(\sum_j b_j^2)
+=O(\log^2 m)=o(ms_m)\) in the sum. Now \(D+D^2/C<1.61\).
+\end{proof}
+
+\section{From approximations to words}\label{sec:cells}
+
+Let \(I_j=[2^j,2^{j+1})\cap\Z\) for \(j\ge0\), and write
+\(\ell=\ce{\log_2(8D)}=3+240(a+6)\). For fixed \(a,b,\delta\)
+mark \(j<\ell\) and every \(j\) for which some exceptional pair has
+\[
+                       b^{2^j}\le q\le b^{3\cdot2^j}.
+\]
+We use Darling's counting argument \cite[Section 5]{uniform}.
+Among \(m\ell+1\) marked indices in increasing order, the indices
+at positions \(\ell,2\ell,\ldots,m\ell\), counting from zero,
+would all have witnesses. At each of these indices,
+\[
+           D< 2^j\log b\le x(q)\le 5\cdot 2^j\log b.
+\]
+Consecutive witnesses would have weight ratio at least
+\(2^\ell/5>D\). Theorem~\ref{th:exclusion} therefore gives
+\begin{equation}\label{eq:loss}
+ \#\{j:j\text{ marked}\}\le m\ell\le K_0(a+6)^2h^2,
+                       \qquad K_0=241\cdot409600 .
+\end{equation}
+
+There is also a useful bound with a smaller logarithmic
+factor. For any \(h\ge1\), \(0<c_1<c_2\), and fixed
+\(b,\delta\), there are
+\begin{equation}\label{eq:loss2}
+                        O_{c_1,c_2}(h^2\log(2h))
+\end{equation}
+indices \(j\ge0\) with an exceptional pair of excess
+\(u=1/h\) in \eqref{eq:except} and
+\(c_1 2^j\log b\le x(q)\le c_2 2^j\log b\).
+Indeed, take \(m=\ce{C_1 h^2\log(2h)}\) with \(C_1\) an
+absolute constant large enough that Theorem~\ref{th:mix}
+applies and \(1.07s_m<\log(1+1/h)\). Discard
+\(O_{c_1}(\log(2h))\) initial indices to have \(x(q)>m^4\).
+In one residue class modulo a fixed integer \(k\) with
+\(2^k c_1/c_2>e^{6.8}\), any \(m\) witnesses would contradict
+the first inequality of \eqref{eq:mix} with \(\tau=\delta\)
+and \(\rho_i=1+1/h\).
+
+\begin{corollary}\label{cor:rationals}
+For \(0<\eps\le1\) the number of distinct rationals with reduced
+denominator \(q\ge2\) satisfying \(|\pi-p/q|\le q^{-2-\eps}\)
+is at most
+\[
+               32(18+4K_0)12^2\,\eps^{-3}\log^2(2/\eps).
+\]
+It is also \(O(\eps^{-3}\log(2/\eps))\).
+\end{corollary}
+\begin{proof}
+Choose a dyadic \(h\in[1/\eps,2/\eps]\) and use \(b=2,\delta=1\).
+Below \(2^{2h}\) there are at most nine values per dyadic interval
+\([Q,2Q)\) of denominators, by spacing \(1/(4Q^2)\) in an interval
+of length \(2/Q^2\). For distinct remaining values with \(q\le q'\)
+the cross product yields \(q'\ge q^{1+1/h}/2\ge q^{1+1/(2h)}\).
+For \(j=\fl{\log_2\log_2 q}\), this puts at most \(4h\) values
+in each group, and every such group marks \(j\). Apply the bound
+\(18h+4hm\ell\) to arbitrary finite subsets. Now use
+\(a+6\le12\log(2h)\) and \(\log(2h)\le2\log(2/\eps)\).
+For the second bound apply \eqref{eq:loss2} to the same
+groups with \(c_1=1,\ c_2=4\).
+\end{proof}
+
+\subsection{Cells of consecutive digits}\label{sec:windows}
+
+For this application take \(\delta=u\). At an unmarked
+index write \(P=2^j=hr\) with \(r\) a positive integer.
+For \(n\in I_j\) there cannot be integers \(p,f\) with
+\begin{equation}\label{eq:cell}
+            1\le f\le b^r,\qquad |fb^n\pi-p|\le b^{-6r}.
+\end{equation}
+Indeed \(q=fb^n\) lies between \(b^P\) and \(b^{3P}\), and
+\(f\le q^u,\ q^{2u}\le b^{6r}\). Thus \eqref{eq:cell} marks \(j\).
+In any \(9r\) consecutive positions starting in \(I_j\) the
+first \(8r\) edges cannot all be unchanged. Otherwise the
+fractional parts of \(b^n\pi\) and \(b^{n+1}\pi\) agree
+to \(8r\) places and give \eqref{eq:cell} with \(f=b-1\).
+
+Consequently, given integers \(M,T\ge1\), all but at most
+\[
+       2K_0\bigl(\ce{\log_2(18MT)}+6\bigr)^2(36MT)^2
+\]
+indices \(j\) have the following property. Every binary window
+starting in \(I_j\) of length at least \(2^j/M\) contains at
+least \(T\) zeros and \(T\) ones. Take \(a=\ce{\log_2(18MT)}\)
+and omit the marked indices and their immediate predecessors.
+Fit \(T\) cells of \(18r\) digits starting at the given position.
+The starts lie in \(I_j\) or \(I_{j+1}\), and the latter band
+uses \(2r\) in place of \(r\). Each cell contains a changed
+edge. By \eqref{eq:loss2} the exceptional count is also
+\(O((MT)^2\log(2MT))\). These bounds count exceptions
+without locating the last one.
+
+\subsection{An integer polynomial from a real relation}
+
+For a polynomial \(P=\sum_i P_i X^i\) call \(\sum_i P_i v(j+i)\)
+its response at \(j\). We first record the division step which
+will be used again for several polynomials.
+
+\begin{lemma}\label{lem:divide}
+Suppose integer polynomials \(P_i\), not all zero, have degrees
+less than \(L_i\), coefficients of modulus \(<M\), and zero
+sum of responses on words \(v_i\) at starts \(0\le j<T\).
+Suppose that the words have integer entries of modulus at most \(B\),
+that the lengths are at least \(L_i+T-1\), and that
+\(b^T>MB\sum_i L_i\). We can retain all these properties and
+arrange that some \(P_i(b)\ne0\).
+\end{lemma}
+\begin{proof}
+If every value vanishes, divide all the polynomials by \(X-b\).
+In ascending order the quotient coefficients satisfy
+\(bQ_k=Q_{k-1}-P_k\), starting with \(Q_{-1}=0\), so their
+moduli remain \(<M\). The sum \(z_j\) of quotient responses
+satisfies \(z_{j+1}=b z_j\) for \(0\le j<T\). The shorter
+polynomials give a last response at \(T\), with
+\(|z_T|\le MB\sum_i L_i<b^T\). Integrality implies \(z_0=0\).
+Continue until some value is nonzero. Each step decreases the
+largest degree.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+Let \(v\) be a base-\(b\) word of length \(N\) and affine
+order at most \(d\). Suppose \(d+1<L\le N\) and \(M\ge2\)
+is an integer with
+\[
+ M^{L-d-1}>(Lb)^{d+1},\qquad b^{N-L+1}>LMb .
+\]
+There is an integer polynomial \(P\) of degree below \(L\)
+with coefficients of modulus less than \(M\), \(P(b)>0\),
+and zero response at every \(0\le j\le N-L\).
+\end{lemma}
+\begin{proof}
+The map from \(L\) real coefficients to the responses has
+rank at most \(d+1\). Indeed the \(L-d\) translates of the
+coefficient vector in \eqref{eq:affine}, padded if necessary,
+are independent by their first nonzero positions. Each gives
+the same constant response at all these starts. Differences
+give \(L-d-1\) independent vectors in the kernel.
+
+At most \(d+1\) response coordinates therefore determine the
+rest. On the \(M^L\) arrays in \(\{0,\ldots,M-1\}^L\) these
+coordinates have at most \((LMb)^{d+1}\) joint values. Subtract
+two arrays with the same responses. Apply Lemma~\ref{lem:divide}
+with \(B=b\), and choose the sign.
+\end{proof}
+
+Suppose the word starts at position \(n\) of the expansion of
+\(\pi\). For \(e_j=\fr{b^j\pi}\) the identity
+\(b e_j=e_{j+1}+d_j(\pi,b)\) shows that
+\(\sum_i P_i e_{n+j+i}\) is multiplied by \(b\) at each
+start with zero response. Its initial value is congruent to
+\(P(b)b^n\pi\) modulo one and its final modulus is at most
+\(LM\). Hence for some \(p\in\Z\),
+\begin{equation}\label{eq:response}
+  1\le f=P(b)\le LM b^{L-1},\qquad
+                 |f b^n\pi-p|\le LM b^{-N+L-1}.
+\end{equation}
+
+\subsection{A second moment of the lengths}
+
+For the next argument the source of the rational approximations
+is immaterial. We give it first for intervals with approximations
+and then apply it to words.
+
+\begin{lemma}\label{lem:interval}
+Take a finite family of disjoint intervals \([n_i,n_i+l_i)\)
+with positive integer
+starts and lengths. Put
+\[
+           g_i=\log(1+l_i/n_i),\qquad T=\sum_i g_i .
+\]
+Suppose that for one base \(b\) we have integers \(p_i,f_i\)
+and real numbers \(\rho_i\ge1\) satisfying
+\begin{gather*}
+ q_i=f_i b^{n_i},\qquad f_i\ge1,\qquad
+ |\pi-p_i/q_i|\le q_i^{-\rho_i},\\
+ n_i\gg T^6,\qquad (\log_b f_i)/n_i\ll T^{-6},\qquad
+                l_i/n_i\le\rho_i-1+O(T^{-6}).
+\end{gather*}
+For sufficiently large \(T\), depending only on these implicit
+constants, we have
+\begin{equation}\label{eq:moment}
+  \sum_i g_i^2\le\sum_i g_i\frac{l_i}{n_i}\le 6\sqrt{T\log T},
+  \qquad
+  \#\{i\}\ge
+  \left(\frac1{1.07\sqrt{13.8}}-o(1)\right)\frac{T^{3/2}}{\sqrt{\log T}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The eventual bound \(\rho_i<3\) used in Theorem~\ref{th:mix}
+gives \(g_i<2\). Discard the intervals with \(g_i\ge.05\).
+There are \(O(1)\) of them. Indeed, their log starts are
+separated by at least \(.05\). Taking every 140th such
+interval gives consecutive \(x_i=\ce{\log q_i}\) in ratio
+greater than \(e^{6.8}\), since
+\(x_i/(n_i\log b)=1+O(T^{-6})\). A fixed sufficiently
+large number \(m_0\) of these would contradict
+\eqref{eq:mix} at \(\tau=0\), since
+\(\log\rho_i\ge.04>2.15s_{m_0}\).
+
+Concatenate the remaining logarithmic intervals
+\([\log n_i,\log(n_i+l_i))\) in order, removing the gaps.
+Let \(T'=T-O(1)\) be their total length and set
+\[
+    m=\fl{T'/6.9},\qquad a=T'/m .
+\]
+For \(0\le z<a\) take the points \(z+ja\), \(0\le j<m\).
+Before removal of the gaps they were at least \(a\) apart.
+Each belongs to an interval of length less than \(.05\),
+so the chosen starts in log coordinates are at least \(6.85\)
+apart. Thus the corresponding fractions meet the spacing
+condition of Theorem~\ref{th:mix} even after rounding.
+The size and cofactor conditions hold with \(\tau=0\).
+
+Average \eqref{eq:mix} over \(z\). Every point of \([0,T')\)
+is counted once. Since \(g_i\le\log\rho_i+O(T^{-6})\),
+on the retained family we have
+\begin{align*}
+   \frac1{T'}\sum_i g_i\min(g_i,2.15s_m)&\le1.07s_m+O(T^{-6}),\\
+   \frac1{T'}\sum_i g_i l_i/n_i&\le1.61s_m+O(T^{-6}).
+\end{align*}
+The latter proves the moment estimate, as \(1.61\sqrt{13.8}<6\)
+and the discarded contribution is \(O(1)\).
+
+To count intervals put \(d=1.07s_m\). The tangent line to
+\(1/g\) at \(d\) is negative beyond \(2.15s_m>2d\). Hence
+\[
+        \frac1g\ge \frac2d-\frac{\min(g,2.15s_m)}{d^2}
+                                           \qquad(g>0).
+\]
+Multiply by \(g_i\), sum and use the truncated bound. The
+number of retained intervals is at least
+\((1-o(1))T'/d\), as claimed.
+\end{proof}
+
+\begin{theorem}\label{th:moment}
+Take any finite collection of disjoint intervals
+\([n_i,n_i+l_i)\) of integer positions in the digits of
+\(\pi\) in one base \(b\), with \(n_i,l_i\ge1\).
+Define \(g_i,T\) as in Lemma~\ref{lem:interval}.
+If the word on each interval has affine order at most \(d_i\)
+and \(n_i\ge T^6(d_i+1)\), then \eqref{eq:moment} holds for
+all sufficiently large \(T\), with absolute threshold.
+\end{theorem}
+
+\begin{proof}
+On one interval drop the subscript \(i\), and put
+\(k=d+1,\ L=5k,\ M=bk\). If \(l\ge10k\), the hypotheses of
+Lemma~\ref{lem:poly} hold since
+\(LMb=5M^2<M^5\) and \(5k^2 b^2\le b^{5k}\).
+For the second inequality use \(k\le b^{k-1}\) and \(5\le b^3\).
+In \eqref{eq:response} we can take \(f\le b^{10k}\)
+and the error is at most \(b^{-l+10k}\).
+
+Thus for every interval there is a fraction \(p/q\) with
+\[
+ q=f b^n,\quad 1\le f\le b^{10k},\qquad
+ |\pi-p/q|\le q^{-\rho},\qquad
+                \rho=\max\left(1,\frac{n+l-10k}{n+10k}\right).
+\]
+When the second argument exceeds one we have \(l>20k\) and
+the preceding calculation applies. Otherwise take \(q=b^n\)
+and the nearest integer to \(q\pi\). For large \(T\) we
+have \(\rho<3\), so
+\[
+       l/n\le\rho-1+O(T^{-6}),\qquad (\log_b f)/n\le10T^{-6}.
+\]
+Lemma~\ref{lem:interval} proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:distance}]
+We use the count in \eqref{eq:moment}, where
+\(1/(1.07\sqrt{13.8})>1/4\). Fix a constant \(c\) strictly
+between these two numbers. We keep the coefficient \(c\) in
+the partition bound until the last step of each application.
+Put \(L=\log(N/(d+1))\). Restrict a partition of the prefix to
+\([\ce{L^6}(d+1),N)\), dropping empty pieces. Each restriction
+preserves its equation. Now \(T=L-O(\log L)\) and \(T\le L\).
+Thus \(P_b(N,d)\ge cF(N/(d+1))\) for large \(N/(d+1)\).
+For every fixed \(A\ge1\) we have
+\(cF(X/A)-1\ge F(X)/4\) eventually since \(F(X/A)\sim F(X)\).
+
+At \(d=0\), \(P_b(N,0)=D_b(\pi,N)+1\). In base two cut
+immediately after every occurrence of a chosen digit. On each
+piece every letter except possibly the last is the other digit.
+Thus the piece has order at most one, since we may put zero
+coefficient on the last position in a two-letter window. The number of
+pieces is at most the number of occurrences plus one. This gives the
+weaker bound \(F(N)/4\) for each bit, since \(F(N/2)\sim F(N)\).
+
+Similarly cut after each letter changed to produce a word of
+order at most \(d\). Padding the equation by one trailing zero
+excludes the possible final error in every piece. Use the bound
+at \(d+1\). For a lag \(s\), cut after the later endpoint of
+each pair failing \(v(j+s)=v(j)\), or, separately in base
+two, failing \(v(j+s)+v(j)=1\). Again pad by one place.
+The order is at most \(s+1\), and \(N/(s+2)\ge N/(3s)\).
+A bounded change of scale preserves the asymptotic lower bounds.
+\end{proof}
+
+The bit value may even change from band to band. For any \(J\)
+distinct indices forming a set \(E\), choose \(\beta_j\in\{0,1\}\)
+for each \(j\in E\). Then uniformly as \(J\to\infty\),
+\begin{equation}\label{eq:bands}
+ \sum_{j\in E}\#\{n\in I_j:d_n(\pi,2)=\beta_j\}
+     \ge \frac{(J\log 2)^{3/2}}{4\sqrt{\log J}}.
+\end{equation}
+Indeed discard \(j<6\log_2 J+2\) and cut the remaining bands
+after each occurrence of the chosen value. In
+Theorem~\ref{th:moment} take \(d_i=1\).
+Here \(T=(J-O(\log J))\log2\), and there are at most
+\(J\) extra pieces. In particular \eqref{eq:bands} counts the
+less frequent bit in each band if we make that choice.
+
+\subsection{Exceptional scales for a single word}
+
+Estimate \eqref{eq:loss2} bounds the number of exceptional
+scales for the order of a single word, uniformly in the base.
+
+\begin{proposition}\label{prop:orderexception}
+Fix \(C\ge0\), \(0<\eta\le1/4\) and an integer \(b\ge2\).
+Count the integers \(j\ge0\) for which some window \([n,n+N)\)
+of the base-\(b\) digits of \(\pi\) has
+\[
+ 2^j\le N<2^{j+1},\quad 0\le n\le CN,\quad A\le(1/2-\eta)N .
+\]
+There are \(O_C(\eta^{-3}\log(2/\eta))\) such scales.
+For offsets \(n=\fl{cN}\) with \(c\in[0,C]\) fixed, there
+are \(O_C(\eta^{-2}\log(2/\eta))\), uniformly in \(c\).
+\end{proposition}
+
+\begin{proof}
+We may suppose \(N\ge C_0\eta^{-4}\) for a large absolute
+\(C_0\), discarding \(O(\log(2/\eta))\) scales. Put
+\[
+ d=\fl{(1/2-\eta)N},\quad u=\ce{\eta N/8},\quad
+ L=d+1+u,\qquad M=(4Lb)^{\ce{16/\eta}}.
+\]
+Then \(M^u>(Lb)^L\), \(L\le(1/2-3\eta/4)N\) and
+\(\log_b(LMb)\le\eta N/8\). The last bound follows from
+\(\log_b(LMb)\ll\eta^{-1}\log(2N)\) by choosing \(C_0\)
+large enough. Lemma~\ref{lem:poly} and \eqref{eq:response} give
+\[
+    1\le f\le b^{(1/2-\eta/2)N},\qquad
+                    |f b^n\pi-p|\le b^{-(1/2+\eta/2)N}.
+\]
+Multiply by \(b^u\), so \(q=f b^{n+u}\) has
+\(\log_b q\ge\eta N/8\). With \(a_0=1/2-\eta/2\),
+\(z=(n+u)/N\) put \(\delta_*(z)=a_0/(a_0+z)\). Then
+\[
+ f\le q^{\delta_*(z)},\qquad
+ |q\pi-b^u p|\le b^{-(1/2+\eta/4)N}
+                   \le q^{-\delta_*(z)-\eta/(2(C+2))}.
+\]
+Indeed \(a_0+z\le C+2\).
+Choose a dyadic \(4(C+2)/\eta\le h<8(C+2)/\eta\).
+Round \(\delta_*(z)\) up to a multiple of \(1/h\) in \([0,1]\),
+allowing equality. This gives an exceptional pair at that
+rounded value. For prescribed offsets,
+\(z=c+\eta/8+O(1/N)\) and \(|\delta_*'|\le8/3\), so only
+\(O_C(1)\) rounded values occur. Otherwise there are at most
+\(h+1\).
+
+Enlarge \(C_0\) if necessary so that \(|q\pi-b^u p|>q^{-2}\),
+using \(\log_b q\ge\eta N/8\) and the eventual bound from
+Theorem~\ref{th:exclusion}. The upper bound for the same
+error now implies
+\[
+           \tfrac14 2^j\log b<x(q)\le4(C+2)2^j\log b .
+\]
+For each rounded value apply \eqref{eq:loss2}, giving
+\(O_C(\eta^{-2}\log(2/\eta))\) scales. Multiply by the
+number of rounded values.
+\end{proof}
+
+The proposition bounds how many scales to discard for each
+base. The discarded set may depend on the base. For simultaneous
+sequences and for edits we will use a different input.
+
+\section{Interpolation at equally spaced centres}\label{sec:product}
+
+The centres in Section~\ref{sec:det} have additive coordinates
+\(ja\), with \(a_i\ne0\) for every \(i\). We use this spacing twice.
+It bounds the number of sums of centres and allows us to impose
+conditions at all the centres with a single auxiliary polynomial. In the
+notation of Section~\ref{sec:interp}, write \(w_i=x_i\) and
+\(v_i=u_i x_i\) for \(i>0\), and \(w_0=w,\ v_0=\kappa\). Put
+\(\mathcal U=\prod_{i=1}^m u_i\). All weights are positive rationals. The
+ordinary interpolation problem uses only \(X\) and the parameters
+\(X_i-ja_i\). The full problem also uses \(Y\), with the parameters
+\(T,Z_i\) of Section~\ref{sec:interp}.
+
+In the interpolation argument of Fischler and Nakamaye
+\cite{fn}, sums of marked points control obstructions on
+algebraic subgroups. Here the sums of \(n\) centres take at
+most \(nK\) values. For each test curve we construct a
+polynomial on the group generated by its translated image.
+We use one coordinate basis to count monomials and a second
+to count conditions. Their weight ratio pays for the coordinates
+omitted from the second basis. The zero count on the product
+of the curve then gives a bound for weighted contacts.
+
+\begin{proposition}\label{prop:product-jets}
+Suppose \(c>0\) satisfies
+\begin{equation}\label{eq:product-gap}
+ c\min_i u_i>1,\qquad x_{i+1}\ge c u_i x_i\quad(i<m),\qquad
+ c^m \mathcal U>(m+1)K .
+\end{equation}
+Then every ordinary jet prescription below weight \(H\) is realised
+in degree at most \(cH+O(1)\). The same holds for the full problem if
+\begin{equation}\label{eq:product-volume}
+ x_1\ge c\kappa,\qquad c^{m+1}\mathcal U>(m+1)^2 K w/\kappa .
+\end{equation}
+In each case the additive constant may depend on the fixed data.
+\end{proposition}
+
+\begin{lemma}\label{lem:product-zero}
+Let \(D\) be an effective rational divisor of degree \(\Delta\) on
+a smooth complete connected complex curve \(C\). Let \(A\) be a
+nonempty finite set away from \(D\), with positive weights \(\mu_p\)
+and \(S=\sum_{p\in A}\mu_p\). Suppose a nonzero function on \(C^n\)
+is a sum of products \(\prod_k f_k(P_k)\), each with
+\((f_k)_\infty\le b_kD\) and \(\sum_k b_k\le N\).
+At some tuple in \(A^n\) it has a nonzero Taylor coefficient of
+multi-order \(\alpha\) with
+\[
+                     \sum_k\alpha_k/\mu_{p_k}\le N\Delta/S.
+\]
+\end{lemma}
+\begin{proof}
+For \(n=1\), the sum of the zero orders at \(A\) is bounded by
+\(N\Delta\), so at least one order divided by \(\mu_p\) is at most
+\(N\Delta/S\). For the induction use a basis of the first-factor
+space adapted to the nested pole bounds \(b_1D\) occurring in the
+sum. If a basis element \(f_i\) first occurs at bound \(d_iD\),
+its coefficient \(G_i\) in \(\sum_i f_iG_i\) has total budget
+\(N-d_i\). Choose a nonzero \(G_i\) with maximal \(d_i\). Extract
+one of its nonzero Taylor coefficients provided by induction at
+cost at most \((N-d_i)\Delta/S\). The same extraction from the
+original sum gives a nonzero first-factor function by linear
+independence, with poles bounded by \(d_iD\). The one-variable
+count supplies a coefficient at additional cost at most
+\(d_i\Delta/S\). Repeated marked points still have independent
+parameters on their respective factors.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:product-jets}]
+Let \(C\) be the smooth complete model of an irreducible affine
+curve meeting a centre. Let \(D\) have coefficient
+\[
+  D(p)=\max\{0,\max_i(-\ord_p X_i)/x_i,(-\ord_pY)/w\},
+\]
+omitting the \(Y\) term in the ordinary case and setting
+\(\ord_p0=+\infty\). At each branch \(p\) above a centre let
+\(\mu_p\) be the minimum of the orders of the local jet parameters
+divided by their weights. These numbers are positive and finite.
+In the full problem we may replace \(T\) by \(s=\log Y\), since
+the formal changes between \(T\) and \(s\) preserve weighted order
+with the \(Z_i\) held fixed. We show that \(\Delta\ge\beta S\)
+for a common \(\beta>1/c\).
+
+Write \(\eta=1\) if \(Y\) is present and nonconstant and \(\eta=0\)
+otherwise. A constant \(Y\) equals 1 on a curve meeting a centre,
+so the orders then reduce to the ordinary ones. Translate \(X\)
+by a centre \(j_0a\) on the curve and write \(X'=X-j_0a\).
+Let \(V\) be the span of the values of \(X'\) on the regular
+open set, \(d=\dim V\), and \(I\) the indices of the nonzero
+coordinate forms on \(V\). If \(\eta=0\) and \(I\) omits an index,
+a constant coordinate forces all marked branches to lie above
+the same centre. A nonconstant \(X_i\), after subtraction of its
+value there, has at least \(v_i S\) zeros counted with
+multiplicity and at most \(x_i\Delta\) poles. This gives the
+desired bound for any \(\beta\le\min_i u_i\). Hence we may assume
+\(I=\{1,\ldots,m\}\) when \(\eta=0\).
+
+Choose bases \(B,E\) of the coordinate forms on \(V\) by keeping
+independent forms in increasing and decreasing index order,
+respectively. The decreasing scan keeps the last nonzero
+form, so every \(i\in I\setminus E\) has a cut after it.
+For the cut after \(i\), the excess of the
+prefix count of \(B\) over that of \(E\) is the dimension of the
+intersection of the spans on the two sides. If \(i\in I\setminus E\)
+this dimension is at least one, since the \(i\)-th form is
+nonzero and spanned by later forms. The logarithm of the ratio
+of the two weight products is the sum of the prefix excesses
+times \(\log(x_{i+1}/x_i)\). By \eqref{eq:product-gap} all these
+logarithms are positive and therefore
+\begin{equation}\label{eq:product-bases}
+          \frac{\prod_{i\in E}x_i}{\prod_{i\in B}x_i}
+                   \ge\prod_{i\in I\setminus E}c u_i.
+\end{equation}
+
+Put \(n=d+\eta\ge1\). On \(V\) or \(\mathbb G_m\times V\)
+according as \(\eta=0\) or \(1\), use polynomial coordinates
+\(X'_i\) for \(i\in B\), and \(Y\) if present, with weights
+\(x_i\) and \(nw\). Consider the map from \(C^n\) which adds the
+\(X'\) values and multiplies the \(Y\) values if present.
+The images of marked tuples comprise at most \(n(K-1)+1\le nK\)
+points, with additive coordinate \(qa\) for integers \(q\)
+and multiplicative coordinate 1 if present.
+At each such point use the parameters \(X'_i-qa_i-s\)
+for \(i\in E\), of weights \(v_i\), with \(s=0\) if
+\(\eta=0\). If \(\eta=1\), add \(s\) of weight \(\kappa\) when
+\(I\) contains every index. Otherwise let \(l\) be the largest
+missing index and add \(X'_l-qa_l-s=-s\), of weight \(v_l\).
+These are independent formal parameters, since \(E\) is a
+coordinate basis on \(V\). If \(k_0\) is the extra weight, then
+\[
+                   k_0/\kappa\ge\prod_{i\notin I}c u_i .
+\]
+For the missing-index case this follows from
+\(v_l/\kappa=u_l(x_1/\kappa)\prod_{i<l}(x_{i+1}/x_i)\)
+using \(x_1\ge c\kappa\) and retaining the cuts after the other
+missing indices.
+
+In degree at most \(N\), impose vanishing below weight \(\beta N\)
+at the image points. The leading simplex volumes bound the
+limsup of the ratio of conditions to monomials by
+\[
+ nK\beta^n\frac{\prod_{i\in B}x_i}{\prod_{i\in E}v_i}
+             \left(\frac{nw}{k_0}\right)^\eta
+ \le
+ \frac{n^{1+\eta}K(w/\kappa)^\eta}{c^{m+\eta}\mathcal U}(c\beta)^n ,
+\]
+where factors with exponent zero are omitted. Indeed each
+count for weights \(b_1,\ldots,b_n\) has leading term
+\(N^n/(n!\prod_j b_j)\) at cutoff \(N\), by the lattice
+Riemann sum. For the inequality, \eqref{eq:product-bases}
+and the bound for \(k_0\) together supply all factors
+\(cu_i\) outside \(E\). At \(\beta=1/c\) the right side is
+strictly below 1 for every possible \(n,\eta\) by
+\eqref{eq:product-gap} and \eqref{eq:product-volume}.
+Choose \(\beta>1/c\) sufficiently close to \(1/c\) so all
+these inequalities hold and \(\beta\le\min_i u_i\).
+There is then a nonzero polynomial satisfying the conditions
+for sufficiently large \(N\).
+
+The map from \(C^n\) is dominant. In invariant tangent
+coordinates, a linear functional annihilating every tangent
+image from a single point would give
+\(d(bX')+b_0\,dY/Y=0\), where \(b\in V^*\), with the
+second term omitted for \(\eta=0\). When \(\eta=1\), a zero or
+pole of the nonconstant \(Y\) gives a nonzero residue of
+\(dY/Y\), whereas an exact differential has zero residue.
+Thus \(b_0=0\). Now \(bX'\) is constant and vanishes at a
+branch above \(j_0a\), so \(b=0\) by the definition of \(V\).
+Choose \(n\) points with independent tangent images on the open
+set where the map is defined. Their tuple has surjective
+differential, proving dominance.
+
+The polynomial pulls back to a nonzero function to which
+Lemma~\ref{lem:product-zero} applies. In fact a monomial
+\(Y^\ell\prod_{i\in B}(X'_i)^{\alpha_i}\) expands into
+products with \(k\)-th pole budget
+\(w\ell+\sum_{i\in B}x_i\alpha_{ik}\), where
+\(\sum_k\alpha_{ik}=\alpha_i\). The budgets sum to at most \(N\)
+because the target weight of \(Y\) is \(nw\).
+At a marked tuple, give the parameter of the \(k\)-th factor
+weight \(1/\mu_{p_k}\). The parameter \(X'_i-qa_i-s\) pulls
+back to the sum of the corresponding jet parameters from the
+factors, using the formal identity for the logarithm of a
+product of units equal to 1 at the tuple. This applies also
+to \(i=l\) when that parameter is used. The pullback of \(s\),
+when used separately, is the sum of the logarithms and has
+weighted order at least \(\kappa\). Thus substitution preserves
+the stated lower weight bounds at every marked tuple.
+Lemma~\ref{lem:product-zero} gives \(\beta N\le N\Delta/S\).
+
+For the interpolation step we may decrease \(c\) slightly to
+a rational satisfying the hypotheses, and use the curve bound
+for that value. Multiply the jet weights by this rational \(c\).
+The sum of branch contacts for the new weights is \(S/c\),
+and the pole degree is at least \(c\beta\) times this sum.
+Clear denominators in the degree and new jet weights by a
+common factor. Compactify the affine chart in the weighted
+projective space with homogenising coordinate of weight one.
+For a common multiple \(L\) of the resulting weights,
+\(\mathcal O(L)\) is invertible and ample. Its degree on a
+normalised curve is \(L\) times its pole degree in the cleared
+weights. Indeed the pure coordinate powers of degree \(L\),
+including the homogenising power, have no common zero and
+their ratios on the affine chart have largest pole divisor
+given by these weights.
+
+At each centre take the ideal of Taylor weight at least \(L\)
+in the cleared jet weights, defined algebraically by finite
+Taylor truncation. The resulting ideal sheaf \(\mathcal I\)
+has order on each marked branch equal to \(L\) times the
+cleared contact. The lower bound is by substitution and the
+upper bound by a pure power of a parameter attaining the
+minimum, represented by a sufficiently high Taylor
+truncation. On the blow-up of \(\mathcal I\), let \(A'\) be
+the pullback of \(\mathcal O(L)\) and
+\(\mathcal I\mathcal O=\mathcal O(-E')\).
+For rational \(1<b<c\beta\), the curve bound makes
+\(A'-bE'\) nef on strict transforms. It is nef also on
+contracted curves by relative ampleness of \(-E'\), and on
+curves disjoint from the centres by ampleness on the base.
+For sufficiently small rational \(\epsilon>0\),
+\(A'-\epsilon E'\) is ample by relative ampleness. Interpolating
+between these two divisors shows \(A'-E'\) is ample.
+Serre vanishing on the blow-up, the projection formula and
+relative Proj give \(\pi_*\mathcal O(-kE')=\mathcal I^k\)
+and \(R^i\pi_*\mathcal O(-kE')=0\) for \(i>0\) and large \(k\).
+It follows that
+\(H^1(\mathcal I^k\otimes\mathcal O(kL))=0\).
+The power \(\mathcal I^k\) is contained in the jet ideal of
+weight at least \(kL\), so global sections prescribe those
+jets. Sections of \(\mathcal O(kL)\) restrict to polynomials of
+degree at most \(kL\) in the cleared weights. Undoing the
+scalings and rounding up \(k\) gives the asserted \(cH+O(1)\).
+\end{proof}
+
+\subsection{The mean degree of a full minor}
+
+Fix \(w_*\ge\kappa\) rational. At each rational \(w\) between
+\(\kappa\) and \(w_*\), use all full jet rows of weight below
+\(H\), of number \(M_H\). Order columns by weighted degree
+and break ties lexicographically. Keep each column that
+increases rank. At each degree the columns kept so far span all the
+columns up to that degree. Thus we obtain an invertible square
+minor with the least possible sum of column degrees. Write \(G_H(w)\) for the
+mean degree divided by \(H\), and \(P_H(w)\) for the mean of
+\(w\ell/H\) on the same basis, with \(\ell\) the \(Y\)-exponent.
+A sequence of cutoffs suffices for the determinant comparison.
+We first find one for \(G_H(\kappa)\). To use that same sequence
+as \(w\) increases, we bound \(P_H(w)\) for all large cutoffs
+at each fixed weight.
+
+\begin{proposition}\label{prop:product-mean}
+Put
+\[
+ \lambda_o=(K/\mathcal U)^{1/m},\quad
+ \lambda(w)=(Kw/(\kappa \mathcal U))^{1/(m+1)},\quad
+ A_o=3\log(m+1)/m,\quad A_f=(m+1)^{3/(m+1)} .
+\]
+Assume Proposition~\ref{prop:product-jets} applies in the
+ordinary problem with \(c_o=e^{A_o}\lambda_o\) and in the full
+problem with \(c(w)=A_f\lambda(w)\) throughout the rational
+interval \([\kappa,w_*]\). Put \(b_i=\log(\lambda_o u_i)\).
+There is a number \(E_o\ge0\), depending only on the ordinary
+problem and satisfying the bounds below, such that along some
+sequence \(H\to\infty\) the full minors at \(w_*\) satisfy
+\begin{align}
+ \limsup_H G_H(w_*)&\le
+ \frac{1+m\lambda_o(1+E_o)+(m+1)A_f
+           (\lambda(w_*)-\lambda(\kappa))}{m+2},
+                         \label{eq:product-mean}\\
+ \limsup_H P_H(w_*)&\le \frac{c(w_*)}{m+2}.
+                         \label{eq:product-power}
+\end{align}
+The largest column degree is at most \(c(w_*)H+O(1)\) for
+every cutoff. If \(|b_i|,A_o\le B\), then
+\(E_o\le e^B A_o\max(A_o,\max_i|b_i|)\).
+More generally, for \(0<\epsilon\le B\),
+\begin{equation}\label{eq:product-tail}
+ E_o\le e^B\left(A_o\max(A_o,\epsilon)
+          +\frac{B^2}{2m}\#\{i:|b_i|>\epsilon\}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(X^\alpha\) let \(F(\alpha)\) be the greatest
+simultaneous ordinary jet order of a polynomial with that
+leading monomial in weighted degree and lexicographic order.
+It is finite by translating to one centre and bounding
+weighted jet order by the polynomial degree times
+\(\max_i u_i\). It is attained since the possible orders
+lie in a fixed discrete lattice. The ordinary greedy
+columns are exactly \(F(\alpha)<H\). With
+\(W(\alpha)=\sum_i x_i\alpha_i\), interpolation, multiplication
+and differentiation give, for some constant \(C_0\),
+\[
+ F(\alpha)\ge W(\alpha)/c_o-C_0,\qquad
+ rx_i/c_o-C_0\le F(\alpha+re_i)-F(\alpha)\le rv_i.
+\]
+For the first inequality, cancel the jets of \(X^\alpha\)
+using strictly smaller degree. Multiplication adds jet
+orders and leading exponents, giving the lower increment
+bound. Differentiation \(r\) times preserves the required
+leading position and lowers jet order by at most \(rv_i\),
+giving the upper bound.
+
+Ordinary rank counts for every cutoff imply that the
+multiset of \(F(\alpha)\) is the multiset of \(v\cdot\gamma\)
+for \(\gamma\in\N^m\), repeated \(K\) times, with \(\N\)
+including zero here. For \(\theta>0\) use the probability
+proportional to \(e^{-\theta F(\alpha)}\). Its normalisation is
+\(Z_\theta=K\prod_i(1-e^{-\theta v_i})^{-1}\).
+Condition the \(i\)-th coordinate on the preceding ones.
+Write \(p(j)\) for its mass, \(S(j)=\sum_{k\ge j}p(k)\),
+and \(h(j)=p(j)/S(j)\). The increment bounds, summed over
+the remaining coordinates, give
+\[
+ e^{-\theta rv_i}\le p(j+r)/p(j)
+     \le e^{\theta C_0-\theta rx_i/c_o}.
+\]
+If \(h_i\) is this hazard at the sampled value, put
+\(L_i=\log(\lambda_o h_i/(\theta x_i))\).
+Summing the geometric bounds yields
+\[
+ e^{-\theta C_0}(1-e^{-\theta x_i/c_o})\le h_i
+     \le 1-e^{-\theta v_i},\qquad
+       -A_o+o(1)\le L_i\le b_i+o(1).
+\]
+These errors are uniform in the sampled values at fixed data
+as \(\theta\downarrow0\).
+
+For a conditional variable \(J\) with the above mass function,
+\(\mathbb E[1/h(J)]=1+\mathbb E J\), by summing \(S(j)\).
+Also
+\[
+ -\mathbb E\log S(J)
+   =\sum_{j\ge0} S(j+1)[-\log(1-h(j))]
+   =\mathbb E\left[-\frac{1-h(J)}{h(J)}\log(1-h(J))\right]
+   =1+o(1).
+\]
+The first identity in this display follows by expanding
+\(S(j)=\prod_{k<j}(1-h(k))\) and summing nonnegative terms.
+The error is uniform in the conditioning because the hazards
+tend uniformly to zero. Factor the joint probability into
+conditional masses \(p(J)=h(J)S(J)\) and take the expected
+negative logarithm. This gives the entropy
+\(m-\sum_i\log(\theta x_i/\lambda_o)-\sum_i\mathbb E L_i+o(1)\).
+On the other hand the entropy is
+\(\log Z_\theta-\theta Z'_\theta/Z_\theta\), which gives the
+same expression without the \(\sum_i\mathbb E L_i\) term, up to
+\(o(1)\). The first-moment identity for \(1/h(J)\) now gives
+\[
+ \sum_i\mathbb E L_i=o(1),\qquad
+ \theta\mathbb E W(\alpha)
+   =\lambda_o\left(m+\sum_i\mathbb E[L_i-1+e^{-L_i}]\right)+o(1).
+\]
+All moments used here are finite by the lower degree bound
+for \(F\). Put
+\[ E_o=\limsup_{\theta\downarrow0}
+m^{-1}\sum_i\mathbb E[L_i-1+e^{-L_i}]. \]
+The lower bounds on \(L_i\) and the
+entropy identity give \(\limsup\sum_i\mathbb E|L_i|\le2mA_o\).
+Taylor's formula bounds \(L_i-1+e^{-L_i}\) by
+\(\tfrac12 e^{B+o(1)}L_i^2\). Apply the absolute first
+moment bound over all indices, or just those with
+\(|b_i|\le\epsilon\) and use \(L_i^2\le B^2+o(1)\) on the
+rest. This proves the stated bounds on \(E_o\).
+
+At \(w=\kappa\) use trial columns \(T^jX^\alpha\) with
+\(\kappa j+F(\alpha)<H\). In order of increasing \(T\)
+powers, the jet matrix is block triangular with ordinary
+basis matrices on the diagonal, since at centre \(h\) the
+coefficient at \(T^j\) of \(T^j X^\alpha\) is obtained with
+\(X_i=ha_i+Z_i\). The nested ordinary sets permit replacement
+by \(Y^jX^\alpha\) via a triangular change of columns.
+Consequently \(M_H\) also counts the trial columns and their
+cost \(C(H)=\sum_{\kappa j+F(\alpha)<H}(\kappa j+W(\alpha))\)
+bounds \(HM_H G_H(\kappa)\) from above.
+Integrate \(C(H)\) and \(HM_H\) against
+\(\theta e^{-\theta H}dH\) on \((0,\infty)\).
+Their ratio is
+\[
+ \frac{\theta\mathbb E W+\theta\kappa/(e^{\theta\kappa}-1)}
+      {1+\theta\mathbb E F+\theta\kappa/(e^{\theta\kappa}-1)} .
+\]
+Indeed a term starting at \(F+\kappa j\) contributes its
+exponential weight to the numerator and that weight times
+\(F+\kappa j+1/\theta\) to the denominator. The sum over
+\(j\) is geometric. Since \(\theta\mathbb E F\to m\)
+and bounded cutoff intervals contribute a vanishing fraction
+of the denominator, this gives a sequence of cutoffs with
+\(\limsup G_H(\kappa)\le(1+m\lambda_o(1+E_o))/(m+2)\).
+
+For a fixed rational \(w\), interpolation gives for each
+\(r\ge1\) a polynomial led by \(Y^r\) with jet order at
+least \(b_r'=\max(0,(wr-C_w)/c(w))\), where \(C_w\)
+is fixed. Indeed at positive cutoff \(b_r'\) the jets of
+\(Y^r\) can be cancelled in strictly smaller degree upon
+choosing \(C_w\) large enough. If a standard column has
+\(\ell\ge r\), its quotient by \(Y^r\) must be standard at
+cutoff \(H-b_r'\). Otherwise multiplying the two leading
+relations contradicts standardness. In particular there are
+none with \(\ell\ge r\) when \(b_r'\ge H\).
+Count columns with \(\ell\ge r\), sum over \(r\ge1\), and
+use \(M_H\sim C H^{m+1}\) from the jet simplex count to obtain
+\[
+ \limsup_H P_H(w)\le
+     \int_0^{c(w)}(1-z/c(w))^{m+1}\,dz=\frac{c(w)}{m+2}.
+\]
+The sum here is a Riemann sum with mesh \(w/H\).
+The maximum degree bound follows from interpolation and
+the greedy construction.
+
+Finally the basis at \(w\) is admissible at \(w'\ge w\).
+Thus \(G_H(w')-G_H(w)\le(w'-w)P_H(w)/w\).
+Sum on a finite rational partition and take the limsup
+along the sequence chosen at \(\kappa\). Then refine the
+partition and integrate \(c(w)/((m+2)w)\), using
+\(\lambda'(w)=\lambda(w)/((m+1)w)\). This proves
+\eqref{eq:product-mean} on that sequence and
+\eqref{eq:product-power} holds there as well. If integer
+cutoffs are needed, extend the old independent columns to
+the next integer cutoff. The additional \(O(H^m)\) rows
+come from a bounded-width shell of the simplex, and
+interpolation supplies extension columns of degree \(O(H)\).
+Passing to the greedy basis increases neither the minimum
+total cost nor the degree allowance at the new cutoff.
+\end{proof}
+
+In both applications below we assume the hypotheses of
+Proposition~\ref{prop:product-mean} for each tuple and let
+\(m\to\infty\) after the cutoff limits. For the comparison
+on the larger circle take \(w_*=\kappa \mathcal U/K\).
+If \(\max_i|b_i|=O(m^{-1/2})\) and
+\(\lambda_o=1+O(m^{-1/2})\), then \(E_o=o(1/m)\).
+Since \(\lambda(w_*)=1\) and
+\(\lambda(\kappa)=\lambda_o^{m/(m+1)}\), the numerator
+in \eqref{eq:product-mean} is \(m+1+o(1)\).
+In particular the mean degree bound is
+\(1-1/m+o(1/m)\), and the mean \(Y\)-cost bound is
+\((1+o(1))/m\). For the ordinary-denominator comparison
+with \(t>0\) tending to zero take \(w_*=K\) and \(\kappa=2K^2/\mathcal U\)
+when \(\kappa\le K\). If \(0<\lambda_o\le1\) and
+\(1-\lambda_o=O(t)\), then \(\lambda(w_*)=2^{-1/(m+1)}\)
+and the mean degree bound is \(1+E_o+O(t\log(m+1)/m)\).
+Indeed \(\lambda(\kappa)\ge\lambda_o\) and
+\(A_f=1+O(\log(m+1)/m)\). The mean \(Y\)-cost is \(O(1/m)\).
+In both cases the maximum degree is at most \(2H\) for
+large \(m\) and then large \(H\). These bounds concern a
+single minor at the final weight with all the original jet
+rows, so the lower and upper determinant estimates may use
+the same columns. All cutoff limits precede the limits in
+the number of approximants.
+
+
+\section{Quadratic lower bounds in the logarithm}\label{sec:radius}
+
+We want to enlarge the circle in the analytic estimate of
+Section~\ref{sec:det} without paying for the larger radius when
+we clear denominators. We use two weights for this purpose.
+The degree weight of \(Y\) determines the radius. The jet weight
+of \(Y-1\) controls the cost of clearing denominators.
+We also choose the transverse jet weights independently of
+the precisions of the rational approximations.
+
+\subsection{The determinant with two lists of exponents}
+
+Write \(\langle h\rangle=m^{-1}\sum_i h_i\) and
+\(\operatorname{Var}(h)=\langle h^2\rangle-\langle h\rangle^2\).
+Fix \(0<a<1/2\) and \(0<d<D\). Along a sequence with \(m\to\infty\),
+take the data of \eqref{eq:pairs}, with \(m\delta\to0\) and
+\(x_1\ge m^2\). Put \(\ell_i=\log\nu_i\), and suppose there are numbers
+\(s_i\) satisfying
+\begin{gather}
+ 0\le \ell_i,s_i\le D/\sqrt m,\qquad
+ s=\langle s_i\rangle\ge d/\sqrt m,\qquad t=\langle \ell_i\rangle,\notag\\
+ s_i\ge(1-a)s-\frac{2\log(m+1)}m,\qquad
+ \log(x_{i+1}/x_i)\ge s_i+\frac{7\log(m+1)}{2m}\quad(i<m).
+ \label{eq:radius-hyp}
+\end{gather}
+We will show that
+\begin{equation}\label{eq:radius-mixed}
+ m\left[a s\{t-(1-a)s\}
+             -\tfrac12\operatorname{Var}(\ell_i-s_i)\right]
+ \le -\log(1-2a)+o(1).
+\end{equation}
+
+Choose rational \(u_i\in[1,e^{s_i}]\) with
+\(s_i-\log u_i\le m^{-4}\). In the proof use \(s_i=\log u_i\) and
+\(s=\langle s_i\rangle\). The resulting change in the left side of
+\eqref{eq:radius-mixed} is \(o(1)\). Set
+\[
+ v_i=u_i x_i,\qquad U_s=\prod_i u_i=e^{ms},\qquad
+ K=\fl{e^{ams}},\qquad \kappa=\ce{ms},\qquad
+ w_0=\kappa U_s/K.
+\]
+Thus \(r=1\) in Section~\ref{sec:det}. For \(w\in[\kappa,w_0]\) put
+\begin{align*}
+ \lambda_o&=(K/U_s)^{1/m},&
+ \lambda(w)&=(Kw/(\kappa U_s))^{1/(m+1)},\\
+ c_o&=(m+1)^{3/m}\lambda_o,&
+ c(w)&=(m+1)^{3/(m+1)}\lambda(w).
+\end{align*}
+We first check the product interpolation hypotheses from
+Section~\ref{sec:product}. For sufficiently large \(m\), \(c_o<1\),
+and \(c(w)\ge c_o^{m/(m+1)}>c_o\). Indeed
+\[
+ \log(c_o u_i)=s_i-(1-a)s+3\log(m+1)/m+O(1/(mK))>0
+\]
+by \eqref{eq:radius-hyp} and the rounding error. The spacing follows
+from \(\log(c(w)u_i)\le s_i+3\log(m+1)/(m+1)\), which also bounds
+\(\log(c_o u_i)\). The first height exceeds \(c(w)\kappa=O_D(\sqrt m)\).
+The volume tests follow from
+\[
+ c_o^m U_s=(m+1)^3 K,\quad
+ c(w)^m U_s\ge c_o^m U_s,\quad
+ c(w)^{m+1}U_s=(m+1)^3 Kw/\kappa.
+\]
+The direction coordinates \(2\mathrm i p_i/q_i\) are nonzero.
+These checks give interpolation with degree \(c_o h+O(1)\) for the
+ordinary jets and \(c(w)h+O(1)\) for the full jets at each rational
+\(w\) in the stated range.
+
+Keep the tuple and weights fixed as \(H\to\infty\). Apply the discrete mean proposition in
+Section~\ref{sec:product} on \([\kappa,w_0]\). Its entropy bound
+gives \(E_o=O_D(m^{-3/2}\log m)\) since
+\(\max_i|\log(\lambda_o u_i)|=O_D(m^{-1/2})\). At this endpoint
+\(\lambda(w_0)=1\), \(\lambda(\kappa)=\lambda_o^{m/(m+1)}\), and
+\(\log\lambda_o=O_D(m^{-1/2})\). The large-circle specialization
+of the mean estimates therefore supplies one sequence of cutoffs
+and one full-row minor at each cutoff with
+\begin{equation}\label{eq:radius-mean}
+ \limsup_H G\le1-1/m+o(1/m),\qquad
+ \limsup_H P_0\le(1+o(1))/m .
+\end{equation}
+The column degrees are at most \(2H\) eventually. Here \(G,P_0\) are
+as in Section~\ref{sec:det}. In what follows \(o_H(1)\) denotes a
+term tending to zero with \(H\) for the fixed tuple. All subsequent
+errors in \(m\) are evaluated after that limit.
+
+In the analytic estimate take
+\[
+ R=w_0/m,\qquad c=\tfrac12\log(R/(16K)).
+\]
+In particular \(2c=(1-2a)ms+O(\log m)>0\) and
+\(2c/\kappa=1-2a+o(1)\). After the translation of the centres in
+Section~\ref{sec:det}, the coefficient of \((Z/R)^n\) in the
+column function at transverse index \(\gamma\) is bounded by
+\(\exp(Rl+2H\log(2R)/x_1)\), by Cauchy's estimate on \(|Z|=R\)
+and the bound \(|\alpha|\le 2H/x_1\) for its transverse degree.
+The test for row \((j,h,\beta)\) on that power has modulus at
+most \(2^h(8K/R)^n\), using \(|T|=1/2\). Write
+\((8K/R)^n=2^{-n}e^{-2cn}\). The \(2^{-n}\) factor sums to two
+per row. For \(N_\gamma\) rows selecting the same \(\gamma\),
+the powers must be distinct in each nonzero determinant term,
+so their sum is at least \(N_\gamma(N_\gamma-1)/2\).
+The expansion is absolutely convergent since \(8K/R<1/2\).
+The exponential factor therefore contributes at most
+\(\exp(-c\sum_\gamma N_\gamma^2+cM)\).
+
+Complete the square as in Section~\ref{sec:det}. For any \(A>0\),
+the sum of the squared deficits is bounded using
+\eqref{eq:simplex} in dimension \(m\), with coefficient \(1/(4c)\).
+The column cost from the new Cauchy bound is \(RP_0/w_0\).
+Including the translation cost gives
+\[
+ z_H\le -A+\bar W_\nu+\frac{w_0 A^{m+2}}{2c(m+2)V^m}
+      +\frac{P_0}{m}+\frac{\log 2}{\kappa(m+2)}
+      +\frac{2(\log(8KR)+\nu_*)}{x_1}+o_H(1).
+\]
+The term \(cM\), the geometric summation cost and the permutation
+and index counts are absorbed in \(o_H(1)\). The three explicit
+costs after the simplex term have combined upper limit
+\(o(1/m)\), since \(\kappa\asymp\sqrt m\),
+\(\log(KR)=O_D(\sqrt m)\), and \(x_1\ge m^2\).
+
+Use the arithmetic lower bound \eqref{eq:arlower} on this same
+minor. The matching argument applies with this \(w_0\) since the
+matched column exponent of \(Y\) is at least the label's order in
+\(Y-1\). The prime number theorem in the form
+\(\log\operatorname{lcm}(1,\ldots,n)\sim n\) sharpens
+\eqref{eq:lcm}. In fact \(\min_i v_i/\kappa\gg_D m^{3/2}\)
+and the exponents \(E_i\) in the clearing multiplier are
+nonnegative. Hence
+\[
+ d_H\le \frac{(1+o(1))\max_i u_i}{\kappa}\,(G-\bar W).
+\]
+Here one can replace \(G-\bar W\) by the smaller
+\(G-P_0-\bar W\), since \(\sum_i x_i E_i/(MH)=G-P_0-\bar W\).
+By \eqref{eq:mean},
+\(\lim_H\bar W=m\langle e^{-s_i}\rangle/(m+2)\ge1-s-O(1/m)\).
+Thus \(\limsup_H(G-\bar W)\le s+O(1/m)\). Since
+\(\kappa=ms+O(1)\) and \(s\ge d/\sqrt m\),
+we obtain \(\limsup_H d_H\le(1+o(1))/m\).
+
+We now compare the two estimates on the greedy minor at
+\(w_0\) along the sequence in \eqref{eq:radius-mean}.
+The bound for \(P_0\) holds for every cutoff sequence at
+that weight. Take \(B=K^{-1/m}\) in \eqref{eq:arlower} and
+\(A=V(2c/w_0)^{1/m}\) in the upper bound. Both approach one, and
+\(KB^m=w_0 A^m/(2cV^m)=1\), so the sum of the two simplex terms is
+\((2+o(1))/m\). Moreover
+\[
+ \lim_H\bar W_\nu
+ =\frac{m}{m+2}\langle e^{\ell_i-s_i}\rangle
+ =\langle e^{\ell_i-s_i}\rangle-2/m+o(1/m).
+\]
+Combining the inequalities and using \(m\delta\to0\) gives
+\[
+ A+B\le 1+\langle e^{\ell_i-s_i}\rangle+o(1/m).
+\]
+The terms of order \(1/m\) from the mean degree, the transverse
+mean, clearing denominators and the two deficits have coefficients
+\(-1,-2,1,2\), respectively. Now
+\(A=e^{t-s}K^{1/m}(2c/\kappa)^{1/m}\).
+The constant and linear terms of the exponential expansions
+cancel on subtracting \(1+\langle e^{\ell_i-s_i}\rangle\) from \(A+B\).
+The quadratic term is
+\[
+ \tfrac12\bigl((t-(1-a)s)^2+a^2s^2-\langle(\ell_i-s_i)^2\rangle\bigr)
+ =a s\{t-(1-a)s\}-\tfrac12\operatorname{Var}(\ell_i-s_i).
+\]
+The factor \((2c/\kappa)^{1/m}\) contributes
+\((\log(1-2a)+o(1))/m\). The cubic errors are \(O_D(m^{-3/2})\).
+This proves \eqref{eq:radius-mixed}.
+
+\subsection{Counting intervals}
+
+Consider a family under the hypotheses of Lemma~\ref{lem:interval}.
+Write \(L_i\) for the length of the interval starting at \(n_i\)
+and put \(g_i=\log(1+L_i/n_i)\), \(T=\sum_i g_i\). Define
+\[
+ Q=\frac{27}{25}-\log(5/3),\qquad \Gamma^2=\frac{\log4}{Q}.
+\]
+We show that as \(T\to\infty\) the number of intervals is at least
+\((1/(4\Gamma^2)-o(1))T^2\) and
+\begin{equation}\label{eq:radius-moment}
+             \sum_i g_i L_i/n_i\le(2\Gamma^2+o(1))\log T .
+\end{equation}
+All limits are uniform with the implicit constants in the interval
+hypotheses fixed. In the original order, the heights satisfy
+\[
+ x_i/(n_i\log b)=1+O(T^{-6}),\qquad
+ \log(x_{i+1}/x_i)\ge g_i-O(T^{-6}),
+ \qquad \log\rho_i\ge g_i-O(T^{-6}).
+\]
+The spacing inequality holds for any subsequence, by disjointness.
+We have a common cofactor exponent \(\delta=O(T^{-6})\).
+Also \(g_i<2\) for large \(T\), by the eventual bound
+\(\rho_i<3\) used in Lemma~\ref{lem:interval}.
+
+Sort the logarithmic lengths \(g_i\) in decreasing order.
+A bound \(g_i\ll i^{-1/2}\) already gives the quadratic lower
+bound for the count up to a constant. To obtain the coefficient
+in Theorem~\ref{th:changes} we bound the prefix sums and choose
+precisions and weights so that the variance of their difference
+is small.
+
+First, there is a
+constant \(C\) such that \(g_k\le C/\sqrt k\) for growing
+\(k\le T^2\). Indeed, take \(a=1/3\) and \(C>\sqrt{9\log 3}+1\).
+If \(g_k>C/\sqrt k\), take the \(k\) intervals with the largest
+logarithmic lengths and restore their original order, using equal log precisions and equal log weights
+\((C-1)/\sqrt k\) in \eqref{eq:radius-hyp}. The slack pays for
+\(O(T^{-6})\) and \(7\log(k+1)/(2k)\). The starting height is
+\(\gg T^6\ge k^2\) eventually and \(k\delta\to0\).
+Inequality \eqref{eq:radius-mixed} would give
+\((C-1)^2\le 9\log 3+o(1)\). Enlarging \(C\) covers bounded \(k\).
+
+We claim that for every growing \(j\le T^2\) within the family,
+\begin{equation}\label{eq:radius-prefix}
+                   \sum_{i=1}^j g_i\le(2\Gamma+o(1))\sqrt j .
+\end{equation}
+Suppose along a sequence the normalized sum exceeds \(2\gamma''\),
+where \(\gamma''>\gamma'>\gamma>\Gamma\).
+Discard the first \(\fl{j^{1/4}}\) terms from these prefixes.
+Their total is \(o(\sqrt j)\), so the remaining normalized sum
+exceeds \(2\gamma'\) eventually, and the largest remaining term
+tends to zero by the individual bound. Relabel the remaining list
+and choose \(m\) maximizing \(F=(\sum_{i=1}^m g_i)/\sqrt m\)
+among its prefixes. Then \(F>2\gamma'\). A bounded \(m\)
+would give \(F\to0\) since the largest remaining term tends
+to zero. Thus \(m\to\infty\).
+
+Define decreasing lists
+\[
+ b_i=2\sqrt m\,g_i/F,\qquad
+ h_i=2\sqrt m(\sqrt i-\sqrt{i-1}),\qquad 1\le i\le m.
+\]
+Both sum to \(2m\), and maximality gives
+\(\sum_{i=1}^k b_i\le\sum_{i=1}^k h_i\) for every \(k\).
+Thus \(b=Ph\) for a doubly stochastic matrix \(P\).
+Indeed, if \(b\) lay outside the convex hull of permutations of
+\(h\), a separating linear functional would exceed its maximum on
+that hull at \(b\). Sorting its coefficients in decreasing order
+can only increase its value at \(b\), leaving its maximum on the
+hull unchanged. Partial summation with the prefix inequalities
+then bounds its value at \(b\) by its value at \(h\).
+Taking a convex combination of permutation matrices gives \(P\).
+
+Take \(a=3/8\) and fix a cutoff \(L>5/3\). Define
+\[
+ \ell_i^*=\min(h_i,L),\qquad s_i^*=1+(\ell_i^*-5/3)_+,\qquad
+ \ell=\frac{\gamma}{\sqrt m}P\ell^*,\qquad
+ (s_i)_{i=1}^m=\frac{\gamma}{\sqrt m}Ps^* .
+\]
+Since \(h_i\ge1\), we have \(1\le s_i^*\le\ell_i^*\le h_i\).
+The means of the two model lists are preserved by \(P\), and
+convexity gives
+\[
+ m\operatorname{Var}(\ell_i-s_i)
+ \le\gamma^2\operatorname{Var}(\ell_i^*-s_i^*).
+\]
+Subtracting the prefix inequality at \(m-1\) from equality
+at \(m\) gives \(b_i\ge b_m\ge h_m
+=2\sqrt m/(\sqrt m+\sqrt{m-1})\ge1\). Hence
+\(g_i-\ell_i\ge(F/2-\gamma)b_i/\sqrt m
+ \ge(\gamma'-\gamma)/\sqrt m\).
+We may therefore use \(\ell_i\) as the log precision in
+\eqref{eq:radius-hyp}. Returning the selected intervals to their
+original order gives the required height spacing with \(s_i\le\ell_i\).
+As before \(m\delta\to0\) and the initial height exceeds \(m^2\).
+
+The model means converge to the integrals with
+\(h(x)=x^{-1/2}\) on \((0,1]\). For these bounded functions of
+\(h_i\) this follows by convergence of the corresponding step
+functions for \(x>0\) and bounded convergence. Splitting the
+integrals at \(z^{-2}\) gives, for \(z\ge1\),
+\[
+ \int_0^1\min(h(x),z)\,dx=2-1/z,\qquad
+ \int_0^1\min(h(x),z)^2\,dx=1+2\log z .
+\]
+Thus the two model means tend to \(2-1/L\) and \(8/5-1/L\).
+Since \((1-a)(8/5-1/L)<1\), the transferred weights have
+\(s_i\ge\gamma/\sqrt m>(1-a)s\) eventually. The other size
+conditions in \eqref{eq:radius-hyp} hold with fixed \(d,D\).
+The model difference is \(\min(h_i,5/3)-1\), so its variance
+tends to \(1+2\log(5/3)-(7/5)^2\). Consequently the lower limit
+of the left side of \eqref{eq:radius-mixed} is at least
+\[
+ \gamma^2\left[
+ \frac38(8/5-1/L)\{2-1/L-\tfrac58(8/5-1/L)\}
+ -\tfrac12\{1+2\log(5/3)-(7/5)^2\}\right].
+\]
+The bracket tends to \(Q\) as \(L\to\infty\). Choose \(L\) large
+and fixed so that this lower limit exceeds \(\log4\).
+This contradicts \eqref{eq:radius-mixed} and proves
+\eqref{eq:radius-prefix}.
+
+When the family has at most \(T^2\) intervals, apply
+\eqref{eq:radius-prefix} to the entire list, whose size grows
+since \(g_i<2\). A larger family already satisfies the lower bound.
+For \eqref{eq:radius-moment}, discard \(g_i\le 1/T\), losing at
+most one from the sum of squares. There are at most \(T^2\)
+retained terms. For each \(\epsilon>0\) their prefix sums are
+bounded by \(C_\epsilon+(2\Gamma+\epsilon)\sqrt k\), using
+\eqref{eq:radius-prefix} for growing \(k\) and \(g_i<2\) for
+bounded \(k\). Put
+\[
+ d_i=(2\Gamma+\epsilon)(\sqrt i-\sqrt{i-1})
+                  +C_\epsilon\mathbf1_{\{i=1\}}.
+\]
+Partial summation against the decreasing retained list gives
+\(\sum_{i\le m}g_i^2\le\sum_{i\le m}d_i g_i\), so Cauchy--Schwarz
+bounds the square sum by \(\sum_{i\le m}d_i^2\).
+This is \((\Gamma+\epsilon/2)^2\log m+O_\epsilon(1)\) for \(m\ge1\),
+by squaring the differences of successive square roots. The individual
+bound on the retained terms gives a bounded sum of cubes, and the
+discarded cubes sum to at most \(1/T\). Since
+\(g_i L_i/n_i=g_i^2+O(g_i^3)\) for \(0\le g_i<2\), using
+\(m\le T^2\) and then letting \(\epsilon\downarrow0\) proves
+\eqref{eq:radius-moment}.
+
+\subsection{Binary digits and digit changes}
+
+\begin{proof}[Proof of Theorem~\ref{th:changes}]
+Restrict the first \(N\) positions to
+\([\ce{2(\log N)^6},N)\). For the change count partition those
+positions into constant blocks. For a chosen binary digit cut
+after each occurrence of that digit, dropping empty pieces.
+Every position in a piece except possibly the last has the
+complementary digit. We can therefore fix the first letter of
+each two-letter window by the same equation. This gives affine
+order at most one, also for a piece of length one.
+
+In either partition the logarithmic lengths telescope to
+\(T=\log N-O(\log\log N)\), with \(T\le\log N\), and each start
+satisfies \(n_i\ge T^6(d_i+1)\), where \(d_i\le1\) is the affine
+order of the piece. The approximation construction in the proof
+of Theorem~\ref{th:moment} puts these intervals under the
+hypotheses of Lemma~\ref{lem:interval} with absolute constants.
+Our interval count therefore gives at least
+\((1/(4\Gamma^2)-o(1))(\log N)^2\) pieces. In either partition
+the number of pieces exceeds the count in question by at most one.
+
+Finally \(4\Gamma^2<10\). For example \(e^{13/25}>5/3\) and
+\(e^{7/5}>4\), by summing the exponential series through degrees
+three and five, respectively. Thus \(Q>14/25\) and
+\(\log4<7/5=(5/2)(14/25)\). The strict coefficient margin
+absorbs the subtraction of one and the asymptotic errors.
+\end{proof}
+
+\section{Exceptional rational approximations}\label{sec:ordinary}
+
+\begin{theorem}\label{thm:ordinarynew}
+As \(\eps\downarrow0\), the number of distinct rationals with
+reduced denominator \(q\ge2\) satisfying
+\[
+                  |\pi-p/q|\le q^{-2-\eps}
+\]
+is at most \((4+o(1))\eps^{-2}\log(1/\eps)\).
+\end{theorem}
+
+Darling \cite[Section~5]{uniform} groups the fractions by the
+size of \(\log q\) to obtain an explicit count. For the asymptotic
+bound we use \(\ce{\log q}\) itself. We use the weighted interpolation
+and mean-degree estimates of
+Section~\ref{sec:product}. For rational approximations the cofactor
+may be the whole denominator. This leaves only the analytic deficit
+and the denominator-clearing cost in the comparison of the two
+bounds for the determinant.
+
+\begin{proof}
+For two distinct fractions under consideration with \(q\le q'\),
+cross multiplication gives
+\[
+  1\le qq'|p/q-p'/q'|\le 2q'q^{-1-\eps}.
+\]
+If \(z=\log q\) and \(z'=\log q'\), then
+\(z'\ge(1+\eps)z-\log 2\). In particular, for \(0<\eps\le1\)
+and \(z\ge m^2\) we have
+\begin{equation}\label{eq:ordinary-rounded-gap}
+  \frac{\ce{z'}}{\ce z}
+     \ge \frac{(1+\eps)z-\log 2}{z+1}
+     \ge (1+\eps)\exp(-4/m^2)
+\end{equation}
+for all sufficiently large \(m\).
+
+Fix \(C>4\) and put
+\[
+              m=\ce{C\eps^{-2}\log(1/\eps)},\qquad
+              s_m=\sqrt{2\log m/m}.
+\]
+Suppose there are \(m\) such fractions with \(\log q\ge m^2\),
+and take them in order of increasing denominator. Put
+\(x_i=\ce{\log q_i}\), \(g=\log(1+\eps)\) and
+\(d=4\log(m+1)/m\). Choose a rational \(\rho\) with
+\[
+                t=\log\rho\in[g-d-m^{-4},g-d].
+\]
+Then \(t/\eps\to1\), \(s_m/\eps\to2/\sqrt C\), and in
+particular \(t\ge s_m\) for sufficiently small \(\eps\).
+Use \eqref{eq:pairs} with \(b=2,\ f_i=q_i,\ n_i=0,\ \delta=1\)
+and \(\nu_i=1+\rho\). All numerators are nonzero, as
+\(q_i\ge2\) and the error is less than one.
+
+We need degree allowances \(c(w)\) such that
+\(\log(c(w)u)\) stays below the rounded gap in
+\eqref{eq:ordinary-rounded-gap}. Set
+\begin{gather*}
+ \zeta=\frac1{100(m+1)},\qquad
+ u=(1+2\zeta)\rho,\qquad v_i=ux_i,\\
+ L=\log(m\log m),\qquad
+ K=\fl{\exp(mt/2+L/4)},\qquad
+ \kappa=\frac{2K^2}{u^m}.
+\end{gather*}
+Thus \(\kappa\asymp\sqrt{m\log m}\) and \(0<\kappa<K\)
+for sufficiently large \(m\). At the \(K\) centres
+\(c_{ji}=2\mathrm i j p_i/q_i\) every coordinate of the step
+is nonzero. The ordinary degree weights are \(x_i\), and
+the full problem adds \(Y\) of degree weight \(w\), with
+jet weight \(\kappa\) in that direction. For rational
+\(\kappa\le w\le K\), write
+\begin{gather*}
+ \lambda_o=(K/u^m)^{1/m},\quad
+ \lambda(w)=(Kw/(\kappa u^m))^{1/(m+1)},\\
+ c_o=\lambda_o(m+1)^{3/m},\quad
+ c(w)=\lambda(w)(m+1)^{3/(m+1)}.
+\end{gather*}
+These are admissible degree allowances in
+Section~\ref{sec:product}. Indeed \(c_o^m u^m=K(m+1)^3\)
+and \(c(w)^{m+1}u^m=(Kw/\kappa)(m+1)^3\).
+We have \(c_o<1\) and \(c(w)\ge c(\kappa)=c_o^{m/(m+1)}\).
+Consequently \(c(w)^mu^m\ge c_o^mu^m>(m+1)K\).
+The product \(c_o u=K^{1/m}(m+1)^{3/m}\) exceeds one, while
+\(\lambda(K)=2^{-1/(m+1)}\) gives
+\[
+    \log(c(w)u)\le t+\frac{7\log(m+1)}{2m}
+                     \le g-\frac4{m^2}
+                     \le\log(x_{i+1}/x_i)\qquad(i<m).
+\]
+Also \(c(w)\kappa<x_1\) and \(c(K)<2\) for large \(m\).
+
+In the ordinary mean-degree estimate of Section~\ref{sec:product},
+the lower logarithmic allowance is \(3\log(m+1)/m\) and the
+upper endpoint in every coordinate is
+\(\log(\lambda_o u)=(\log K)/m=O(t)\). Thus the ordinary mean
+correction \(E_o\) is \(O(t\log m/m)\). The shared estimate for
+varying the degree weight of \(Y\) gives full-row minors at \(w_0=K\) with \(J=2\) and, along
+a sequence of cutoffs \(H\to\infty\),
+\begin{equation}\label{eq:ordinary-mean}
+              G\le 1+O(t\log m/m)+o_H(1),\qquad
+              P_0=O(1/m)+o_H(1).
+\end{equation}
+Indeed the bound for the full mean is
+\[
+ \frac{1+m\lambda_o(1+E_o)}{m+2}
+ +\frac{m+1}{m+2}(m+1)^{3/(m+1)}
+                      \bigl(\lambda(K)-\lambda(\kappa)\bigr).
+\]
+Here \(\lambda_o\le\lambda(\kappa)\le\lambda(K)<1\) and
+\(1-\lambda_o=O(t)\). The power of \(Y\) contributes at most
+\(c(K)/(m+2)+o_H(1)\) on the same minors. All cutoff limits
+are taken at fixed \(m\) and fixed tuple.
+
+Apply \eqref{eq:arlower} and \eqref{eq:anupper} with
+\(U=0,\ r=K^2/(\kappa u^m)=1/2,\ V=1+\rho\) and
+\(A=VK^{-1/m}\). The row means in \eqref{eq:mean} give
+\[
+ \bar W_\nu-\bar W=\frac{m}{(m+2)(1+2\zeta)}+o_H(1),
+ \qquad \bar W=\frac{m}{(m+2)u}+o_H(1)=1-O(t+1/m)+o_H(1).
+\]
+By \eqref{eq:lcm} and \eqref{eq:ordinary-mean} the clearing cost
+\(d_H\) has upper limit \(O((t+1/m)/\kappa)\). The analytic
+simplex term is \(O(1/m)\) since \(KA^m/V^m=1\) and \(A=O(1)\).
+The other analytic errors have upper limit \(O(1/m)\), using
+\(x_* = x_1\ge m^2\), \(\log K=O(m)\) and the bound for \(P_0\).
+Comparing the estimates on the same minors and letting \(H\)
+tend to infinity therefore gives
+\[
+          A-2\le O\!\left(t\frac{\log m}{m}
+                           +\frac1m+\frac{t+1/m}{\kappa}\right)
+                =o(t^2).
+\]
+In the last step we used \(t\ge s_m\) and
+\(\kappa t\gg\log m\). On the other hand the floor in \(K\)
+gives
+\[
+ A\ge 2\cosh(t/2)e^{-L/(4m)}
+     =2+\frac{t^2}{4}-\frac{L}{2m}+o(t^2),
+\]
+where \(L/m=O(t^2)\) and \(t\to0\). It follows that
+\(t\le(1+o(1))s_m\), contradicting \(t/s_m\to\sqrt C/2>1\).
+There are thus fewer than \(m\) fractions with \(\log q\ge m^2\).
+
+Count each rational once, using its reduced denominator.
+For the smaller denominators, a band \(Q\le q<2Q\) contains
+at most nine of the fractions. They lie in an interval of
+length at most \(2/Q^2\) and distinct values are separated by
+at least \(1/(4Q^2)\). The dyadic bands up to
+\(\log q=2\log2/\eps\) therefore contribute \(O(\eps^{-1})\).
+Between that threshold and \(m^2\), the cross-product bound
+gives \(z'\ge(1+\eps/2)z\) for successive fractions in
+increasing denominator order. This part contributes
+\(O(\eps^{-1}\log m)\), by taking logarithms of the successive
+ratios. Both contributions are \(o(\eps^{-2}\log(1/\eps))\).
+The argument applies to every finite subset of the fractions.
+Since \(C>4\) was arbitrary, it proves the stated upper bound.
+\end{proof}
+
+\section{Polynomial phases}\label{sec:twists}
+
+We prove Theorem~\ref{th:deficit}. Write \(X=N/B\) and
+\(f(t)=1-\cos(2\pi t)\). For \(|t|\le1/2\) we have
+\(8t^2\le f(t)\le 2\pi^2t^2\), so \(C_b\asymp b^{-2}\)
+uniformly in \(b\). Add a constant to \(P\) to make the
+sum real and nonnegative. Write
+\[
+   (a/c)b^n\pi=P(n)+m_n+z_n,\qquad m_n\in\Z,\quad |z_n|\le1/2.
+\]
+The deficit is \(D=\sum_{n<N} f(z_n)\). We may assume
+\(D\le C_b F(X)\), so \(\sum z_n^2\ll b^{-2}F(X)\).
+For \(0\le n<N-1\) put
+\[
+    T(n)=bP(n)-P(n+1)=K_n+u_n,\qquad
+       K_n\in\Z,\quad |u_n|\le1/2,\qquad V=1+\sum_n u_n^2 .
+\]
+We choose nearest integers throughout. Since
+\(|u_n|\le |z_{n+1}-b z_n|\), we have \(V\ll1+F(X)\).
+
+\subsection{A short relation for the rounded polynomial}
+
+We will show that \(\max_n|u_n|=o(1/\log N)\) and find
+a nonzero polynomial
+\[
+      L(t)=\sum_{j=0}^M L_j t^j,\qquad L_j\in\{-1,0,1\},
+            \qquad M\ll(d+1)^2 V\log^3(2N)
+\]
+such that
+\begin{equation}\label{eq:annihilate}
+       \sum_j L_j Q(n+j)=0,\qquad
+       \sum_j L_j K_{n+j}=0\quad(0\le n<N-1-M)
+\end{equation}
+for every polynomial \(Q\) of degree at most \(d\).
+The first equality holds for all \(n\). The leading term
+dominates all lower powers at \(b\), so \(1\le |L(b)|\le b^{M+1}\).
+
+Put \(r=\ce{20(d+1)^2\log(2N)}\). Subsets of
+\(\{0,\ldots,N-1\}\) have at most
+\(\prod_{k=0}^d(1+N^{k+1})\le\exp(r/10)\) distinct vectors
+of power sums of orders \(0,\ldots,d\), including the size.
+We will use
+\[
+       \frac{rV\log^3(2N)}{N}\ll
+                \frac{(1+\log X)^{11/2}}X=o(1).
+\]
+Indeed \((d+1)^2\log^4(2B)\ll B\) by the definition of \(B\)
+and eventual decrease of \(\log^4(2t)/t\). Use
+\(\log(2N)=\log(2B)+\log X\).
+
+Fix \(n\) in the range of \(T\). Choose a sign
+\(\delta=\pm1\) with at least \(J=\fl{(N-2)/2}\) positions
+available in that direction. There are \(r\) distinct integers
+\(0\le t_1<\cdots<t_r\le J\) with
+\begin{equation}\label{eq:weights}
+          \sum_{j>i} u_{n+\delta(t_j-t_i)}^2\ll rV/N
+                                      \qquad(1\le i\le r).
+\end{equation}
+Give the edge \(\{s,t\}\), \(0\le s<t\le J\), weight
+\(u_{n+\delta(t-s)}^2\). The sum is at most \((J+1)V\).
+A uniform \(2r\)-subset has expected total weight \(O(r^2V/N)\).
+In a subset of at most that cost keep the \(r\) vertices
+of least weighted degree. This gives \eqref{eq:weights}.
+
+Take independent fair indicators \(A_j\) at the chosen vertices.
+By Hoeffding's inequality, on at least half the choices we have
+simultaneously for all \(i\)
+\[
+     \left|\sum_{j>i}(A_j-1/2)u_{n+\delta(t_j-t_i)}\right|
+                  \ll\sqrt{rV\log(2N)/N}.
+\]
+Two such choices have the same vector of power sums for the
+positions \(t_j\), since \(2^{r-1}>\exp(r/10)\).
+At the first position \(i\) where they differ, their difference
+has coefficient \(\pm1\). Apply the power sum identity to
+\(T(n+\delta(t-t_i))\) as a polynomial in \(t\), and reduce
+modulo one. The two tail bounds give
+\[
+         |u_n|\ll\sqrt{rV\log(2N)/N}=o(1/\log N)
+\]
+uniformly in \(n\).
+
+For the second use of power sums take
+\(M=\ce{rV\log^2(2N)}=o(N)\) and independent indicators
+\(A_j\) on \(0\le j\le M\) with mean \(p=r/(M+1)\).
+For every start in \eqref{eq:annihilate}, the sum
+\(\sum_j(A_j-p)u_{n+j}\) has variance at most
+\(pV\le1/\log^2(2N)\). Each summand is \(o(1/\log N)\)
+in modulus. Bernstein's inequality bounds the probability
+of modulus at least \(1/4\) by \(o(N^{-2})\).
+More than half the probability therefore lies on choices
+satisfying every test. Each individual choice has mass at most
+\((1-p)^{M+1}\le e^{-r}\) for large \(N\).
+Two good choices have the same vector of power sums. Let
+\(L_j\) be their difference. These coefficients annihilate
+every degree-\(d\) polynomial, including \(T\), while
+\(|\sum_j L_j u_{n+j}|<1/2\). The integer
+\(\sum_j L_j K_{n+j}\) must vanish, proving \eqref{eq:annihilate}.
+
+\subsection{Intervals between departures}
+
+Put
+\[
+      h_n=m_{n+1}-b m_n-K_n=b z_n+u_n-z_{n+1}\in\Z
+                                   \qquad(0\le n<N-1).
+\]
+Call \(n\) a departure if \(h_n\ne0\). There are \(O(F(X))\)
+departures, since each requires \(b|z_n|\ge1/2-o(1)\).
+
+Suppose \([n,n+l)\subset[0,N-1)\) has no departures.
+If \(l\ge M\), the integers \(W_i=\sum_j L_j m_{i+j}\)
+satisfy \(W_{i+1}=b W_i\) for \(n\le i<n+l-M\), by
+\eqref{eq:annihilate}. Compare the equality for \(W_{n+l-M}\)
+with \((a/c)b^{n+l-M} L(b)\pi\). The error is at most
+\((M+1)/2\), since the contribution of \(P\) vanishes.
+Dividing back and multiplying by \(c\) gives
+\[
+       \dist\bigl(aL(b)b^n\pi,\Z\bigr)
+                      \le c(M+1)b^{M-l}/2 .
+\]
+Take
+\[
+ H=\ce{M+3+\log_b(|a|c(M+1))}\ll B(1+\log X)^6 .
+\]
+For \(l>H\) use \(q=|aL(b)|b^n\). Otherwise use \(q=b^n\)
+and the nearest integer numerator. Thus at positive starts
+we obtain fractions satisfying
+\[
+  q=f' b^n,\qquad 1\le f'\le b^H,\qquad
+  |\pi-p'/q|\le q^{-\rho},\qquad
+  \rho=1+\frac{(l-H)_+}{n+H}.
+\]
+
+Take \(J=\ce{\log(2X)}\), and keep the maximal intervals
+without departures of length at least \(J\) in
+\[
+                [\ce{\max(H,B)(\log X)^9},N-1).
+\]
+At most \(O((1+F(X))J)\) positions in this range are omitted.
+Their combined logarithmic length is \(o(1)\).
+The retained length in log coordinates is therefore
+\(T=\log X-O(\log\log X)\). At these starts \(H/n\le
+(\log X)^{-9}\), and \(\rho<3\) for large \(X\). Hence
+\(l/n\le\rho-1+O(T^{-9})\).
+By Lemma~\ref{lem:interval} there are at least
+\[
+          \left(\frac1{1.07\sqrt{13.8}}-o(1)\right)F(X)
+\]
+such intervals. Except possibly for the first, each has a
+departure immediately to its left. The selected departures
+are more than \(J\) apart.
+
+\subsection{The cost of a departure}
+
+If \(n\) is selected, iteration on the next \(J\) indices gives
+\[
+     |z_{n+1}|\le b^{-J}/2+\max_i |u_i|/(b-1)=o(1).
+\]
+It follows that \(|z_n|\ge (1-o(1))/b\). At every index
+\(b|z_i|\ge |z_{i+1}|-|u_i|\) by distance to the integers.
+Thus for each fixed \(J_0\) and \(0\le j<J_0\),
+\[
+                   |z_{n-j}|\ge b^{-j-1}-o(1)/b .
+\]
+The function \(f\) is increasing on \([0,1/2]\), with
+\(|f'|\ll1/b\) on \([0,1/b]\). These \(J_0\) terms cost at least
+\[
+                 \sum_{j=1}^{J_0}f(b^{-j})-o_{J_0}(b^{-2}).
+\]
+The sets of positions are disjoint and lie inside the prefix
+for large \(X\). The omitted tail of \(C_b\) is
+\(O(4^{-J_0}b^{-2})\), uniformly in \(b\).
+First let \(X\) grow and then let \(J_0\) grow. Since
+\(1/(1.07\sqrt{13.8})>1/4\), this proves
+Theorem~\ref{th:deficit}.
+
+\section{Linear forms with moving corrections}\label{sec:move}
+
+We now fix \(S\). For a nonzero integer \(a\), let
+\(c_S(a)=|a|\prod_{p\in S}|a|_p\), the part of \(|a|\) prime to
+\(S\), where \(|p|_p=p^{-1}\). Put \(c_S(0)=1\) in products
+of cofactors. We use the following property of a subfield
+\(K\subseteq\C\).
+
+\begin{definition}\label{def:st}
+Property \(\mathrm{ST}\) holds in \(K\) if for every finite \(S\),
+every \(d\ge2\), every invertible \(d\)-rowed square matrix \(A\)
+over \(K\) and every \(\eta>0\), the nonzero \(z\in\Z^d\) satisfying
+\begin{equation}\label{eq:st}
+ \prod_{j=1}^d |(Az)_j|
+       \prod_{p\in S}\prod_{j=1}^d |z_j|_p
+                              \le \|z\|_\infty^{-\eta}
+\end{equation}
+lie in finitely many proper rational linear subspaces.
+\end{definition}
+
+OpenAI's integer Subspace Theorem for curve periods
+\cite{periods}, with the coordinate forms at the finite places,
+gives property \(\mathrm{ST}\) for the field of curve periods.
+This field contains the
+algebraic numbers and the integral of \(dz/z\) around the unit
+circle, which is \(2\pi\mathrm i\). It therefore contains \(\pi\).
+By transcendence we may take \(x_i=\pi^i\) in the results below.
+
+Consider sequences indexed by a parameter \(t\to\infty\). All
+numbers of terms, polynomials and field elements below are fixed.
+Let \(s_1,\ldots,s_e\) be nonzero rational sequences. We require
+each \(s_j=a/b\) to have a representation with
+\begin{equation}\label{eq:small}
+ a\in\Z,\quad b\in\Z_{>0},\quad
+ \log\max(|a|,b)=O(t),\qquad
+ \log(c_S(a)c_S(b))=o(t).
+\end{equation}
+This permits exponentially large \(S\)-parts in both numerator
+and denominator.
+
+\begin{theorem}\label{th:linear}
+Let \(K\) satisfy \(\mathrm{ST}\), and let
+\(1,x_1,\ldots,x_r\) be rationally independent real elements
+of \(K\). Let \(\Phi_{li}\) and \(z_i\), \(1\le l\le r\),
+\(1\le i\le f\), be fixed polynomials over \(\Q\) evaluated
+at \(s_1,\ldots,s_e\) with the representations \eqref{eq:small}.
+Let \(p,q_1,\ldots,q_f\) be integers of modulus at most
+\(\exp(O(t))\), with \(H=\max_i|q_i|>0\). Assume
+\begin{equation}\label{eq:group}
+       \max_{1\le l\le r}\left|\sum_i\Phi_{li}q_i\right|\ge e^{-o(t)}H .
+\end{equation}
+Then for each \(\eps>0\), eventually
+\begin{equation}\label{eq:linear}
+ \left(\prod_{i=1}^f c_S(q_i)\right)
+       \left|\sum_{i=1}^f q_i\left(\sum_l\Phi_{li}x_l-z_i\right)-p\right|
+                                            >e^{-\eps t}.
+\end{equation}
+\end{theorem}
+
+For the identity matrix \(\Phi\), \eqref{eq:group} is automatic.
+It prevents cancellations such as \(x_1-x_1\) when labels repeat.
+For fixed coordinate columns \(\Phi_{\cdot i}\) and
+\(z_i=0\) the estimate for curve periods
+already follows from Darling's cofactor descent
+\cite[Theorem B]{separation}. The point of
+Theorem~\ref{th:linear} is that even if \(z_i\) is a sum of many
+terms, the product contains \(c_S(q_i)\) just once for that
+index. Expanding the sum into separate coordinates in a linear
+form can cost a power of this cofactor.
+
+We use the method of adjoining monomials with a small relative
+increase in dimension, familiar from the Subspace Theorem with
+moving targets \cite{ru}. Here the logarithmic heights of the
+\(s_j\) can be comparable with \(t\). We order the monomials
+by their actual growth to control the minor that replaces
+coordinate forms. For related approximation questions with
+algebraic \(S\)-units see \cite{nair}.
+
+\begin{proof}
+Pass to a sequence of failures of \eqref{eq:linear}. By countably
+many extractions and a diagonal subsequence we may suppose that
+each rational polynomial in the \(s_j,p,q_i\) either vanishes
+eventually or is eventually nonzero. We may also suppose that
+\(t^{-1}\log|s_j|\) converges for every \(j\), by
+\eqref{eq:small}. Work modulo eventual equality. The field
+\(L=\Q(s_1,\ldots,s_e)\) is well defined in this ring of
+sequences, since nonzero polynomial sequences have eventual
+reciprocals. A rational relation among polynomial sequences
+on any infinite subsequence now holds eventually.
+
+\smallskip
+\noindent\emph{Growth of monomials.}
+For a monomial \(v=s^\alpha\) put
+\(\lambda(v)=\lim t^{-1}\log|v|\). For every finite list of such monomials
+rationally independent as classes of sequences and nonzero \(b_v\in K\cap\R\) we
+claim
+\begin{equation}\label{eq:growth}
+        \lim_{t\to\infty}t^{-1}\log\left|\sum_v b_v v\right|
+                                      =\max_v\lambda(v).
+\end{equation}
+In particular the sum is eventually nonzero. The upper bound
+and the one-term case are immediate. For the lower bound choose
+an integer \(D>0\) clearing the denominators of the entire list
+by taking a product of the denominators in \eqref{eq:small} to
+fixed powers. Then \(\log D=O(t)\) and each
+\(c_S(Dv)=e^{o(t)}\). On the integer vector \((Dv)_v\), replace
+at infinity the coordinate of a monomial \(v_0\) of largest
+weight by the given combination. The new list of forms is
+independent, and the product in \eqref{eq:st} equals
+\[
+          \frac{|\sum_v b_v v|}{|v_0|}
+                  \prod_v c_S(Dv).
+\]
+An exponential deficit along a subsequence contradicts
+\(\mathrm{ST}\), since the vector has log height \(O(t)\)
+and no proper rational subspace contains infinitely many of
+the vectors. This proves \eqref{eq:growth}.
+
+In any finite set choose a rational basis of monomials within
+each weight. The resulting weight spaces form a direct sum,
+since a nonzero term of highest weight dominates the lower ones
+by \eqref{eq:growth}. The same argument works over \(K\cap\R\).
+A product of two nonzero homogeneous expressions is nonzero and
+has the sum of the weights. Dependencies among the monomials
+themselves cause no problem.
+
+\smallskip
+\noindent\emph{A group of coordinates for the replacements.}
+Choose a maximal \(L\)-independent sublist of the \(q_i\), and
+adjoin \(p\) if it is outside their \(L\)-span. Denote the
+resulting basis by \((b_j)_{j\in I}\), using \(j=0\) for \(p\)
+when included. Clear the rational functions of \(s\) expressing
+the integers in this basis. For rational polynomials \(F_{ij}\)
+and a nonzero polynomial sequence \(P\) we have
+\[
+          Pq_i=\sum_j F_{ij}b_j,\qquad
+          Pp=\sum_j F_{0j}b_j .
+\]
+Let \(\mathcal E=\sum_i q_i(\sum_l\Phi_{li}x_l-z_i)-p\) and put
+\[
+     G_j=\sum_i\Bigl(\sum_l\Phi_{li}x_l-z_i\Bigr)F_{ij}-F_{0j},
+             \qquad \sum_j G_j b_j=P\mathcal E.
+\]
+Let \(\lambda_P\) denote the largest weight occurring in \(P\)
+after collecting terms in monomial bases. We can choose \(j_*\)
+so that the highest weight \(\lambda_*\) of \(G_{j_*}\) is at
+least \(\lambda_P\). Indeed, when \(0\in I\) we take \(j_*=0\)
+and \(G_0=-P\). Otherwise choose a maximizing label \(l\) in
+\eqref{eq:group}, fixed on a subsequence. We have
+\[
+      P\sum_i\Phi_{li}q_i=\sum_j D_{lj} b_j,\qquad
+               D_{lj}=\sum_i\Phi_{li} F_{ij}.
+\]
+If all the \(D_{lj}\) vanished or had highest weight less than
+\(\lambda_P\), the right side would be exponentially smaller
+than \(|P|H\) by \eqref{eq:growth} and \(|b_j|\le H\).
+This contradicts \eqref{eq:group}. In a monomial basis at the
+resulting weight, some coefficient of \(x_l\) in \(G_{j_*}\)
+is nonzero. Rational independence of \(1,x_1,\ldots,x_r\)
+prevents its cancellation.
+
+\smallskip
+\noindent\emph{Two spaces and a minor.}
+Choose \(d_0\ge1\) bounding the separate degrees of \(P,G_j\).
+Let \(V_k\) be the rational span of monomials of separate degrees
+at most \(kd_0\). Since \(1\le\dim V_k\le(1+kd_0)^e\), for any
+\(\delta>0\) there is a fixed \(k\) with
+\(\dim V_{k+1}\le(1+\delta)\dim V_k\).
+Choose monomial bases \(A,B\) by weight for the two spaces,
+with sizes \(\alpha,\beta\) respectively. Clear all monomial
+denominators in \(B\) by \(D\) as above. The integer vector
+\begin{equation}\label{eq:point}
+                      (D b_j v)_{j\in I,\ v\in B}
+\end{equation}
+has log height \(O(t)\). If a nonzero rational equation held
+on infinitely many of these vectors, cancellation of \(D\) and
+diagonal extraction would give an eventual equation. Independence
+of the \(b_j\) over \(L\) and of \(B\) over \(\Q\) excludes it.
+
+At infinity use the \(\alpha\) forms with values
+\(DuP\mathcal E\), \(u\in A\). They are fixed linear forms by
+expansion of \(uG_j\) in \(B\). We replace \(\alpha\) coordinates
+of the \(j_*\) group. To choose them, multiply each weight
+space of \(V_k\) by the top component of \(G_{j_*}\), extending
+scalars to \(K\cap\R\). On weight \(\lambda\) this is an
+injection into weight \(\lambda+\lambda_*\) of \(V_{k+1}\),
+by \eqref{eq:growth}. Choose a nonsingular maximal minor there.
+Different weights use disjoint sets of columns. In order of
+increasing weight the combined minor for the full \(G_{j_*}\)
+is block triangular with these diagonal blocks. Indeed the
+lower components can only contribute to earlier column blocks.
+For the selected columns \(B_*\subseteq B\) we have
+\[
+         \sum_{v\in B_*}\lambda(v)
+           =\sum_{u\in A}\lambda(u)+\alpha\lambda_* .
+\]
+Keeping all the other coordinate forms therefore gives an
+invertible system.
+
+\smallskip
+\noindent\emph{The product.}
+An unchanged coordinate has product \(c_S(b_j)e^{o(t)}\).
+For a replaced coordinate the finite factors contribute at most
+\(c_S(Dv)/(D|v|)\), since \(b_{j_*}\) is an integer. The changed
+rows together cost at most
+\[
+ |\mathcal E|^\alpha
+ \frac{|P|^\alpha\prod_{u\in A}|u|}{\prod_{v\in B_*}|v|}
+       e^{o(t)}
+       \ \le\ |\mathcal E|^\alpha e^{o(t)}
+\]
+by the weight identity and \(\lambda_*\ge\lambda_P\). If \(p\)
+is a basis member, only \(\beta-\alpha\) of its coordinates
+are unchanged. Writing \(Q=\prod_i c_S(q_i)\), we obtain an
+upper bound for the product in \eqref{eq:st} of
+\[
+ Q^\beta\max(1,|p|)^{\beta-\alpha}|\mathcal E|^\alpha e^{o(t)}
+     \le \exp\{-\eps\alpha t+C_0(\beta-\alpha)t+o(t)\}.
+\]
+Here \(C_0\) bounds \(t^{-1}\log(Q\max(1,|p|))\) independently
+of \(k\). Choose \(\delta<\eps/(2(C_0+1))\) in the choice of
+the two spaces. Property \(\mathrm{ST}\) now contradicts the
+independence of \eqref{eq:point} on every infinite subsequence.
+In dimension one the sole form is a fixed nonzero multiple of
+a nonzero integer coordinate, and the product is bounded below
+by the modulus of that multiple.
+\end{proof}
+
+\begin{remark}
+One may also take fixed rational functions \(\Phi_{li},z_i\) whose
+denominators are nonzero along the sequence. In the proof multiply
+\(P\) and every \(F_{ij}\) by the product of those denominators
+before forming \(G_j\). The \(G_j\) are then polynomials again.
+The choice of the group \(j_*\) compares its highest weight with
+that of the enlarged \(P\), so the same quotient estimate applies.
+\end{remark}
+
+\section{Rank of collections of shifted digit columns}\label{sec:columns}
+
+We pass from \eqref{eq:linear} to words. Here \(t=N\log b\).
+All estimates with \(o(N)\) in a base-\(b\) exponent refer to
+the same sequence \(N\to\infty\), and \(b\) may vary among the
+integers supported on \(S\).
+
+\subsection{Edits on entire intervals}
+
+\begin{lemma}\label{lem:boundary}
+Let a word \(w_0,\ldots,w_{\ell-1}\) have integer letters of
+modulus at most \(B=b^{o(N)}\), with \(B\ge b\),
+\(\ell=O(N)\) and affine order \(d=o(N)\). Then
+\begin{equation}\label{eq:boundary}
+       \sum_{j<\ell} w_j b^{-j-1}
+              =\frac{A}{D}+b^{-\ell}\frac{A'}{D}
+\end{equation}
+for integers \(A,A',D\), with \(D>0\) and
+\(\max(|A|,|A'|,D)=b^{o(N)}\).
+\end{lemma}
+
+\begin{proof}
+Take \(L=2d+3\), \(M=(4LB)^4\), increasing \(B\) to an integer
+if necessary. When \(\ell\le L+2+\ce{\log_b(2LMB)}\), the word
+has length \(o(N)\) and direct summation suffices. Otherwise
+consider the linear map from \(L\) coefficients to the responses
+at all \(\ell-L+1\) starts. The \(L-d\) translates of the given
+affine relation are linearly independent by their first nonzero
+positions, and all give the same constant response. Differences
+give \(L-d-1\) independent kernel vectors, so the rank is
+at most \(d+1\). Thus \(d+1\) or fewer response coordinates
+determine the rest.
+
+For coefficient arrays in \(\{0,\ldots,M-1\}^L\) each signed
+response takes at most \(2LMB\) values. As
+\(M^{L-d-1}>(2LB)^{d+1}\), a collision supplies a nonzero
+integer polynomial \(P\) with all responses zero. Divide out
+\(X-b\) as in Lemma~\ref{lem:divide}, using the bound \(LMB\)
+for the last response. Change sign to get \(D=P(b)>0\).
+In the product of \(P(b)\) with the left member of
+\eqref{eq:boundary}, all coefficients of \(b^{-j-1}\) for
+\(0\le j\le\ell-L\) vanish. The nonnegative exponents give
+an integer \(A\), and the remaining terms give \(b^{-\ell}A'\).
+The bound \(2L^2 MB b^{L+1}\) suffices for all three integers.
+\end{proof}
+
+Consequently the change in positional value from a bounded number
+of such pieces within a prefix of length \(O(N)\) is a sum of a
+bounded number of rationals satisfying \eqref{eq:small}. A piece
+starting at \(n\) introduces the additional factor \(b^{-n}\),
+which has no prime-to-\(S\) cost. Zero summands can be dropped.
+We always use disjoint pieces in a given word.
+
+\subsection{Several intervals of shifts}
+
+\begin{theorem}\label{th:rank}
+Let \(1,x_1,\ldots,x_r\) be as in Theorem~\ref{th:linear}.
+Fix \(C>0\), \(0<\gamma<1\) and \(J\ge1\).
+For each \(N\) use a common integer base \(b\ge2\) with prime
+divisors in \(S\).
+Write \(v_l\) for the base-\(b\) digit sequence of \(x_l\),
+possibly edited as in Theorem~\ref{th:order} in a prefix of
+length \(O(N)\). Choose, on each sequence, a set of distinct
+shifts \(0\le s\le CN\), given in total by at most \(J\)
+intervals of integers. If the total number of selected shifts
+is at most \((1-\gamma)N\), the columns
+\[
+       (v_l(j+s))_{0\le j<N}
+\]
+and the constant column of ones are linearly independent over
+\(\R\) for all sufficiently large \(N\).
+\end{theorem}
+
+The statement allows the shifts, base and edits to vary with
+\(N\), using one edited sequence for all columns with a given
+label. Without a bound on the shifts even two singleton intervals
+can fail, since two of the first \(2^N+1\) length-\(N\) binary
+windows must coincide.
+
+\begin{proof}
+Suppose there are infinitely many dependencies. Some digit
+column participates. In each stream fill all gaps of at most
+\(\eta N\) missing shifts, where \(J\eta<\gamma/4\), initially
+giving the added columns coefficient zero. Let the remaining
+intervals have starts \(n_i\), lengths \(L_i\ge1\) and stream
+labels \(\kappa(i)\). Pass to fixed counts and labels.
+Set \(u=\ce{\xi N}\) with \(0<\xi<\min(\eta/4,\gamma/(4(J+1)))\).
+Use arrays of lengths \(L_i+u\) and write
+\[
+           D'=\sum_i(L_i+u)
+                \le (1-\gamma)N+J\eta N+Ju<N .
+\]
+Consider the linear map taking these arrays to the sum of their
+responses at the \(N-u\) starts. The \(u+1\) translates of the
+dependence give the same constant there. They are independent,
+as one sees at the earliest nonzero index of a participating
+interval. Their differences give \(u\) independent directions
+in the kernel. Thus at most \(D'-u\) response coordinates suffice.
+
+Take \(M=(2D'b)^{\ce{2/\xi}}\). There are \(M^{D'}\) arrays
+with integer entries between \(0\) and \(M-1\). Each selected
+response has at most \(D'Mb\) possible values. Since
+\(M^u>(D'b)^{D'}\), subtraction gives polynomials \(P_i\) of
+degrees \(<L_i+u\) with coefficients of modulus \(<M\),
+not all zero, with zero simultaneous response. By
+Lemma~\ref{lem:divide} we may arrange that not all \(P_i(b)\)
+vanish, as \(\log_b(D'Mb)=O_\xi(\log(N+2))\).
+
+Put \(q_i=b^{n_i}P_i(b)\). For any two successive nonzero
+terms from the same stream, in order of position, we have
+\[
+ \frac{|q_i|}{|q_{i'}|}\le
+       b^{n_i+L_i+u-n_{i'}+o(N)}
+          \le b^{-(\eta-\xi)N+o(N)}.
+\]
+Here the lower bound on the later term uses just
+\(|P_{i'}(b)|\ge1\). In the stream of a largest term, the sum
+therefore has modulus at least half that of the largest term.
+This is \eqref{eq:group} with \(\Phi_{li}=1_{\kappa(i)=l}\).
+
+Let \(z_l^*\) be the original minus the edited positional value
+on stream \(l\), and \(y_l=x_l-z_l^*\). The unchanged irrational
+tail gives the indicated digits of \(y_l\). The number
+\[
+   Y_j=\sum_{i,k} (P_i)_k\,\fr{b^{n_i+k+j}y_{\kappa(i)}}
+\]
+satisfies \(Y_{j+1}=bY_j\) for \(0\le j<N-u\). Its last
+modulus is at most \(D'M\). Subtracting the integer parts gives
+an integer \(p\) such that
+\[
+ \left|\sum_i q_i(x_{\kappa(i)}-z_{\kappa(i)}^*)-p\right|
+             \le D'M b^{-N+u}.
+\]
+All log heights are \(O(t)\), and \(\prod_i c_S(q_i)\le
+b^{D'+o(N)}\). Multiplication thus gives a bound
+\(b^{-\gamma N/2+o(N)}\), since
+\(D'+u\le (1-\gamma+J\eta+(J+1)\xi)N+O(1)\).
+Each correction is an allowed sum by Lemma~\ref{lem:boundary}.
+Use one variable for each nonzero summand and pass to a
+subsequence with fixed counts. Theorem~\ref{th:linear} gives a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:order}]
+If \(d\le(1/(r+1)-\gamma)N\) on a subsequence, take \(N-d\)
+observations and the \(r\) intervals of shifts
+\([n_i,n_i+d]\). The number of observations exceeds the number
+\(r(d+1)\) of columns by at least \((r+1)\gamma N-r\).
+Since \(N-d\ge N/2\), we may enlarge the shift bound and
+use a fixed positive relative gap in the number of observations.
+Theorem~\ref{th:rank} then excludes \eqref{eq:affine}.
+Arbitrary edits on intervals of total length \(o(N)\) are
+included, since order is bounded by length. The dimension bound
+in Section~\ref{sec:start} gives the other inequality.
+\end{proof}
+
+\subsection{Differences at moving lags}
+
+Some collections of shifts enter with a prescribed ratio between
+their coefficients. In that case we can charge a single cofactor
+even when the shifts are far apart.
+
+\begin{corollary}\label{cor:filters}
+Under the hypotheses on \(x_l,b\) in Theorem~\ref{th:rank},
+form the integer word
+\[
+          v(j)=\sum_{l,s} a_{ls}d_{j+s}(x_l,b)
+                          \qquad(0\le j<N)
+\]
+with a bounded number of nonzero integer coefficients of modulus
+\(b^{o(N)}\) and shifts \(0\le s\le CN\). Suppose that
+\(\Phi_l=\sum_s a_{ls} b^s\) are not all zero.
+Then \(A(v)/N\to1/2\), also after adding a bounded number of
+disjoint pieces of affine order \(o(N)\) with integer entries of
+modulus \(b^{o(N)}\).
+\end{corollary}
+
+In particular the signed difference of binary digits
+\(d_{j+s}(\pi,2)-d_j(\pi,2)\), with letters in
+\(\{-1,0,1\}\), has asymptotically maximal real affine order
+uniformly for \(1\le s\le CN\). The same holds for the sum.
+In the difference assertion the signs of the nonzero letters
+are retained.
+
+\begin{proof}
+Let \(z\) be the original minus edited positional value, a sum
+as in Lemma~\ref{lem:boundary}. Extend the unedited word by
+the displayed formula and the edit by zeros. The positional
+value of the resulting infinite word is
+\(\sum_l\Phi_l x_l-z\) modulo an integer, since
+\(\sum_{j\ge0} b^{-j-1}d_{j+s}(x_l,b)=\fr{b^s x_l}\).
+Let an integer \(B=b^{o(N)}\), \(B\ge b\), bound the moduli of the
+resulting letters. Each positional tail has modulus at most
+\(B/(b-1)\).
+
+Suppose a relation has order \(d\le(1/2-\gamma)N\).
+Put \(u=\ce{\xi N}\), \(0<\xi<\gamma/2\), and \(L=d+1+u\).
+On \(N-L+1\) starts the response map has rank at most \(L-u\)
+by the \(u+1\) translates of the relation. As above, take
+\(M=(4LB)^{\ce{2/\xi}}\) and compare \(M^L\) arrays using
+at most \(2LMB\) possible values per selected signed response.
+This supplies an annihilator \(P\) of degree \(<L\) with
+coefficients of modulus \(<M\). The division step with bound
+\(LMB\) gives \(q=P(b)\ne0\). Write \(w_j\) for the resulting letters and
+\(T_j=\sum_{a\ge0}w_{j+a}b^{-1-a}\). Then
+\[
+  bT_j=T_{j+1}+w_j,\qquad
+           T_j=b^j T_0-\sum_{a<j}w_a b^{j-1-a}.
+\]
+Thus \(\sum_k P_k T_{j+k}\) is multiplied by \(b\) at each
+of the \(N-L+1\) starts, and its initial value is congruent to
+\(qT_0\) modulo one. This gives an integer \(p\) with
+\[
+          \left|q\left(\sum_l\Phi_l x_l-z\right)-p\right|
+                            \le LMB\, b^{-N+L-1}.
+\]
+Now \(c_S(q)\le b^{L+o(N)}\) and all log heights are \(O(t)\).
+The \(\Phi_l\) are permitted polynomials in the \(a_{ls}\)
+and \(b^s\), using the nonzero coefficients and fixing the
+number of terms by extraction. At least one \(|\Phi_l|\ge1\),
+so \eqref{eq:group} holds with one column. The product is
+at most \(b^{-N+2L+o(N)}\), contradicting
+Theorem~\ref{th:linear}. The upper bound is again by dimension.
+\end{proof}
+
+\section*{Formalization and acknowledgments}
+
+We have formalized Theorems~\ref{th:changes} and~\ref{thm:ordinarynew}
+in Lean. In Theorem~\ref{th:changes} the same threshold for \(N\)
+works in every base. In Theorem~\ref{thm:ordinarynew} the formal
+statement gives finiteness and the upper bound
+\(C\eps^{-2}\log(1/\eps)\) for each fixed \(C>4\) and all sufficiently
+small positive \(\eps\).
+
+The Lean proofs also give Theorem~\ref{th:exclusion},
+the explicit bound in Corollary~\ref{cor:rationals} and the explicit
+exception count for binary windows in Section~\ref{sec:windows}. For the counts in
+Theorem~\ref{th:distance} they give
+\(\gg(\log X)^{3/2}/\log\log X\) at the respective scales.
+For \eqref{eq:bands} the bound is \(\gg J^{3/2}/\log J\).
+For the piece count we use a bound on the number of positions
+we must delete so that every intact interval admits a relation
+of order at most \(d\). Deleting the first digit of each piece
+after the first leaves every intact interval inside one piece.
+
+For Theorem~\ref{th:order} we have formalized the case
+\(r=1,\ b=2\) with offsets \(O(N)\) and a bounded number
+of changed bits. The proof uses \cite{periods} directly and
+specializes the monomial construction to powers of two.
+
+The finiteness statement motivating Theorem~\ref{thm:ordinarynew}
+also follows from the case \(n=1\) of our earlier formalization
+of \(\mu(\pi^n)=2\) for nonzero integers \(n\)
+\cite[Theorem~1(i)]{powers}.
+
+The formal proofs adapt Darling's development \cite{exchange},
+including OpenAI's interpolation library \cite{pi}. For the
+prime number theorem in Section~\ref{sec:radius} we use the
+Lean formalization in PNT+ \cite{pnt}.
+
+OpenAI Astra and Sol agents assisted substantially with mathematical
+development, Lean formalization, manuscript preparation, and review.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{profile}
+J.-P. Allouche, G.-N. Han and H. Niederreiter,
+\emph{Perfect linear complexity profile and Apwenian sequences},
+2020. \href{https://arxiv.org/abs/2008.12160v1}{arXiv:2008.12160}.
+
+\bibitem{casper}
+R. M. Casper, \emph{The irrationality exponent of \(\pi\) through
+a two-case determinant argument}, November 26, 2026.
+\href{https://github.com/mattie/math/tree/main/preprints/The-irrationality-exponent-of-pi-through-a-two-case-determinant-argument-October-11-2026}{Manuscript and source}.
+
+\bibitem{powers}
+R. M. Casper, \emph{The irrationality exponents of integer powers of
+\(\pi\), \(\zeta(2),\zeta(3),\ldots\), Catalan's constant, and certain
+affine logarithms and logarithm ratios are all 2}, December 14, 2026.
+\href{https://github.com/Mattie/math/blob/45fc2fdf7059d7a950086df8a44d4e5bb0940c90/preprints/The-irrationality-exponents-of-integer-powers-of-pi-zeta-values-Catalans-constant-and-certain-affine-logarithms-and-logarithm-ratios-are-all-2-December-13-2026/paper.pdf}{Manuscript}.
+\href{https://github.com/Mattie/math/blob/1f0223d63920231478a8a3afd17b23eaa5149f61/Solution.lean}{Lean source}.
+\href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000092\&version=1}{Palomar verification}
+for the exponent of \(\pi^n\), \(n\ge1\).
+
+\bibitem{uniform}
+M. Darling, \emph{A uniform lower bound for digit changes of
+\(\pi\) in every integer base}, 2026.
+\href{https://hexagonmath.org/2612.03143v1}{Hexagon 2612.03143v1}.
+
+\bibitem{exchange}
+M. Darling, Lean sources accompanying \cite{uniform}, 2026.
+\href{https://doi.org/10.5281/zenodo.25309332}{Zenodo 25309332}.
+
+\bibitem{separation}
+M. Darling, \emph{Linear forms with curve-period coefficients
+and separation of digit blocks}, 2026.
+\href{https://hexagonmath.org/2612.03455v1}{Hexagon 2612.03455v1}.
+
+\bibitem{fn}
+S. Fischler and M. Nakamaye, \emph{Seshadri constants and
+interpolation on commutative algebraic groups}, 2012.
+\href{https://arxiv.org/abs/1205.4088v1}{arXiv:1205.4088v1}.
+
+\bibitem{nair}
+P. S. Nair, V. Kumar and S. S. Rout,
+\emph{Algebraic approximations to linear combinations of \(S\)-units},
+2026 revision. \href{https://arxiv.org/abs/2506.02898v4}{arXiv:2506.02898v4}.
+
+\bibitem{pi}
+OpenAI, \emph{The irrationality exponent of \(\pi\) is 2}, 2026.
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026}{Manuscript and source}.
+
+\bibitem{periods}
+OpenAI, \emph{Arithmetic tensor geometry, periods and
+transcendence}, 2026.
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L186-L200}{Integer Subspace Theorem for curve periods}.
+
+\bibitem{pnt}
+The PNT+ contributors, \emph{Prime Number Theorem and \dots},
+Lean formalization, \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea}{project sources}.
+
+\bibitem{ru}
+M. Ru and P. Vojta, Schmidt's subspace theorem with moving targets,
+\emph{Invent. Math.} \textbf{127} (1997), 51--65.
+\href{https://doi.org/10.1007/s002220050114}{doi:10.1007/s002220050114}.
+
+\bibitem{stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01YR}{Section 30.14, Coherent sheaves
+on Proj, I} and
+\href{https://stacks.math.columbia.edu/tag/0B5U}{Lemma 30.17.1}.
+
+\bibitem{yu1}
+Y.-K. Yu, \emph{The base-\(b\) irrationality exponent of \(\pi\)
+is one}, 2026. \href{https://arxiv.org/abs/2612.06532v1}{arXiv:2612.06532v1}.
+
+\bibitem{yu2}
+Y.-K. Yu, \emph{Ridout's theorem for \(\pi\)}, 2026.
+\href{https://arxiv.org/abs/2612.11441v1}{arXiv:2612.11441v1}.
+
+\end{thebibliography}
+\end{document}

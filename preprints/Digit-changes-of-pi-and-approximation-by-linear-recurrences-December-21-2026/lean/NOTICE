@@ -1,0 +1,40 @@
+Pi exchange complexity
+
+This project incorporates Lean code from OpenAI/math, available at
+https://github.com/openai/math under the Apache License, Version 2.0.
+The OAI017 source snapshot and SupportCore come from the rational_log
+vendor tree of arctan-partly-smooth. The vendor identifies upstream revision
+adc7f1241b42e322a6451854ab7e4b4c146bf78a and describes import adaptations.
+Rational logarithms project initiator and curator: Zhuying.
+
+The same-base and partly-smooth patches come from pi-same-base revision
+fcf8941ed518ec821f4f94f0fe47df347a0bf5e8. Its RESULT.md records
+3344da59991ed94f9ba711217b29c1d760badfa6 as the original OpenAI/math base.
+Portions of the digit recurrence and determinant comparison also derive
+from these patches. The OAI adaptations include ratio separation in the determinant comparison.
+
+No endorsement by upstream authors is implied.
+
+This bundle incorporates and adapts Mick Darling's PiExchangeComplexity
+at revision ebcafabf (Apache-2.0). The adapted sources include the
+PiExchangeComplexity modules and the determinant comparison under
+OAI/NumberTheory/PiExponent. See the source notices for additional attribution.
+
+The ordinary approximation count uses an adaptation of
+PiExchangeComplexity.Ordinary in proof/OrdinaryPacking.lean, Apache-2.0.
+
+The following files under proof/ adapt the PrimeNumberTheoremAnd
+project (PNT+) by its contributors, under Apache-2.0. See PNT-PLUS-LICENSE.
+https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea
+
+AssemblyPNTAsymptotics.lean
+AssemblyPNTFourier.lean
+AssemblyPNTPrimeNumeratorPNT.lean
+AssemblyPNTSmoothExistence.lean
+AssemblyPNTSobolev.lean
+AssemblyPNTSupport.lean
+AssemblyPNTWiener.lean
+
+The changes adapt imports for Lean 4.34.1, remove module mode and
+retain the part needed for the prime number theorem. Each source
+names its original file. AssemblyPNTRate.lean applies this result.

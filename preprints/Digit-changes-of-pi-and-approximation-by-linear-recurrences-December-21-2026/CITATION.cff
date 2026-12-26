@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: Please cite the paper and the mathematical sources on which your use depends.
+type: software
+title: Lean proofs for “A uniform lower bound of order (log N)² for digit changes in the first
+  N digits of π”
+authors:
+- family-names: Casper
+  given-names: Ryan Matthew
+  orcid: https://orcid.org/0009-0003-7752-2878
+version: '2026-12-23'
+keywords:
+- Diophantine approximation
+- digit changes
+- interpolation
+- affine recurrences
+preferred-citation:
+  type: article
+  title: A uniform lower bound of order (log N)² for digit changes in the first N digits of π
+  abstract: For all sufficiently large N the first N fractional digits of π have more than (log
+    N)²/10 adjacent changes in every integer base. Both binary digits occur more than (log N)²/10
+    times. We also bound the count of exceptional rational approximations and determine the asymptotic
+    order of joint affine relations on digit blocks of powers of π under fixed prime support.
+    The counting estimates and the bounded-edit binary case of the order limit are formalized
+    in Lean.
+  version: '2026-12-23'
+  year: 2026
+  authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+    orcid: https://orcid.org/0009-0003-7752-2878
