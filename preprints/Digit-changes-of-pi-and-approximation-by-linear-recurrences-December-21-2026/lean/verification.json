@@ -1,0 +1,43 @@
+{
+  "source_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source_inventory_sha256": "82fd48faef96740d8edf5288aee78f871ef9d7bb67a8d009caee2e72869209a8",
+  "baseline_modules": 1889,
+  "additional_modules": 187,
+  "theorems": [
+    "PiHeadline.digit_counts",
+    "PiHeadline.rational_count"
+  ],
+  "source_sha256": "045f4ce330e1409061dc79dbc39160a65cd5f800b91ac30b9327361ff5dc8a8d",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_statements": [
+    "PiHeadline.digit_counts :",
+    "  ∀ᶠ (N : ℕ) in Filter.atTop,",
+    "    (∀ (b : ℕ),",
+    "        2 ≤ b →",
+    "          Real.log ↑N ^ 2 / 10 <",
+    "            ↑{k ∈ Finset.range (N - 1) | ⌊Real.pi * ↑b ^ (k + 1)⌋₊ % b ≠ ⌊Real.pi * ↑b ^ (k + 1 + 1)⌋₊ % b}.card) ∧",
+    "      ∀ d < 2, Real.log ↑N ^ 2 / 10 < ↑{k ∈ Finset.range N | ⌊Real.pi * 2 ^ (k + 1)⌋₊ % 2 = d}.card",
+    "PiHeadline.rational_count {C : ℝ} (hC : 4 < C) :",
+    "  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),",
+    "    {x | 2 ≤ x.den ∧ |Real.pi - ↑x| ≤ ↑x.den ^ (-(2 + ε))}.Finite ∧",
+    "      ↑{x | 2 ≤ x.den ∧ |Real.pi - ↑x| ≤ ↑x.den ^ (-(2 + ε))}.ncard ≤ C * ((1 / ε) ^ 2 * Real.log (1 / ε))",
+    "'PiHeadline.digit_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PiHeadline.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "comparison_toolchain": "Lean 4.36.0",
+  "replay_date": "2026-12-22",
+  "export_comparison_date": "2026-12-23",
+  "solution_sha256": "ae3848a4a9acc133948a0c01d18d16619936e13f683e0c6902cef01634e59152",
+  "solution_bytes": 1489768002,
+  "specification_sha256": "8b043d7e2d21c52e5a26db6c570ac81dd44cd1e4e59f24a73d828f27dbdfd6dc",
+  "comparison": "accepted",
+  "lean_kernel": "accepted",
+  "nanoda_kernel": "accepted",
+  "strict_nanoda_declarations": 133852,
+  "release_export_byte_comparison": "identical"
+}
