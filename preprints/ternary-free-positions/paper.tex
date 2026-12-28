@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{22,69,115}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={The maximum number of free ternary positions in a chain of seven or more powers of four has square-root order},pdfauthor={Ryan Matthew Casper}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\nr}[1]{\left\lfloor #1+\tfrac12\right\rfloor}
+\setlength{\emergencystretch}{1em}
+\title{The maximum number of free ternary positions\\in a chain of seven or more powers of four\\has square-root order}
+\author{Ryan Matthew Casper}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We require a power of four and its first \(J\) successive cubes
+to omit 2 in their low ternary digits. For each fixed \(J\ge6\)
+we prove that the maximum number of positions at which we can
+choose the digits independently in the lower half of a common
+block of length \(a\) is of order \(\sqrt a\). In each power the
+block starts at the first nonzero digit above the units digit.
+
+More precisely, put \(a=1+v_3(e)\).
+We require the lowest \(3a-1\) ternary digits of each
+\((4^{e3^j}-1)/3^{a+j}\), \(0\le j\le J\), to omit 2.
+These integers agree in their lowest \(a\) digits.
+We call a set of positions \(0<p<a/2\) free if every choice
+of 0 or 1 at these positions occurs for some \(e\) at the given
+\(a\), with a 1 at position zero and zeros everywhere else
+in this block.
+For \(a,J\ge6\) and \(p\ge a/3\) it suffices to test choices
+with at most four ones besides the units digit. Four is best possible.
+We give bounds on the largest position and require a minimum spacing.
+The sums \(p+q\) with \(p<q\) must all be different.
+For \(p<i<q\) we exclude \(1\le 2i-p-q\le J\) but allow \(2i=p+q\).
+We choose the middle digits so that the same sum occurs in both
+remaining blocks, shifted in the last.
+For seven powers (\(J=6\)) a free pair exists exactly when \(a\ge55\).
+We formalize the criterion, its sharpness, bounds giving the order
+of growth and the seven-power classification in Lean.
+\end{abstract}
+
+\section{Free positions}
+
+We can prescribe any finite number of ternary digits at the right
+of a power of four provided we put a 1 in the units place.
+In particular we can choose each of the other digits from 0 and 1.
+Suppose we now cube the power six times, keeping the original
+power and each of the six cubes. How many of our choices can we
+keep if we want all seven powers to omit 2 for a specified number
+of places?
+
+If the
+first nonzero digit above the units digit is at position \(a\),
+cubing moves it to position \(a+1\). We therefore start at this digit
+in each power.
+
+For \(e>0\) put
+\[
+ a=1+v_3(e),\qquad U_j=\frac{4^{e3^j}-1}{3^{a+j}}\quad(0\le j\le J).
+\]
+The valuation of the numerator is \(a+j\). Thus we have removed the
+units digit 1 and the zeros immediately above it in each power.
+We number the positions of \(U_j\) from 0 at the right.
+A word is \emph{clean} if all its digits are 0 or 1. We require
+\begin{equation}\label{width}
+ U_j\bmod 3^{3a-1}\ \text{clean for every }j,\qquad
+ x=U_0\bmod 3^a<3^{\lceil a/2\rceil}.
+\end{equation}
+Remainders are least nonnegative. The first \(a\) digits are common
+to all rows, as follows at once by cubing. The bound on \(x\)
+leaves the upper \(\lfloor a/2\rfloor\) of these digits zero.
+
+A finite set \(T\) of positive integers is \emph{realized} at \(a,J\)
+if some \(e\) at this layer satisfies \eqref{width} with
+\[
+ x=1+\sum_{p\in T}3^p.
+\]
+Call \(P\) \emph{free} if every subset of \(P\) is realized.
+For example, to show that 16 and 24 are free at layer 55
+for seven powers, we need four first blocks,
+\[
+ 1,\qquad 1+3^{16},\qquad 1+3^{24},\qquad 1+3^{16}+3^{24}.
+\]
+We use a different exponent for each. Finding the last block
+alone would leave three cases to check.
+
+\begin{theorem}\label{test}
+Let \(a,J\ge6\) and let \(P\) be a finite nonempty set of positive
+integers with \(3p\ge a\) for every \(p\in P\). The following are equivalent.
+\begin{enumerate}
+\item \(P\) is free.
+\item Every subset of \(P\) of size at most four is realized.
+\item The following conditions hold in \(P\).
+\begin{align}
+ 2p+J+1&\le a,\label{room}\\
+ q-p&>J &&(p<q),\label{space}\\
+ p+q&\text{ are distinct} &&(p<q),\label{sidon}\\
+ 2i-p-q&\notin\{1,\ldots,J\} &&(p<i<q).\label{near}
+\end{align}
+\end{enumerate}
+For every \(J\ge6\) the number four cannot be reduced to three.
+The implication from 2 to 3 holds without \(3p\ge a\).
+\end{theorem}
+
+Condition \eqref{sidon} is the weak Sidon condition. In particular
+we allow \(p+q=2i\). Increasing the middle position from \(i\) to \(i+1\)
+would give the forbidden difference 2. We will see this asymmetry
+in the direction of a ternary carry.
+
+\begin{theorem}\label{size}
+For fixed \(J\ge6\) the maximum size of a free set is
+\(\Theta_J(\sqrt a)\) as \(a\to\infty\).
+In fact a free set of size \(k\ge1\) exists whenever
+\[
+ a\ge(24k^2+3)(J+1)+2.
+\]
+Every nonempty free set of size \(k\) at \(a,J\ge6\) satisfies
+\(k^2\le a-3J-3+3k\).
+\end{theorem}
+
+\begin{theorem}\label{seven}
+For seven rows and \(a\ge1\), a free pair exists if and only if
+\(a\ge55\). A first block with exactly three ones occurs if and
+only if \(a=5\) or \(a\ge55\).
+\end{theorem}
+
+In the example with positions 16 and 24, \(3\cdot16<55\). Conversely at \(a=35\) the pair 7 and 14
+satisfies \eqref{room}--\eqref{near} and cannot be realized.
+Thus the arithmetic criterion does not extend unchanged to all
+positions. Our argument does not decide whether testing subsets of size at most four still suffices there.
+
+Erd\H{o}s's question on powers of two concerns the entire expansion
+of a single power \cite{Lagarias}. Our earlier count of arrays
+\cite[Theorem 1]{arrays} and the width bounds in \cite[Theorem 1]{paired} concern an
+interior interval where the low block may be chosen to produce a
+given coefficient. Here we prescribe the low block itself. Its
+square and cube both enter the next two blocks. The point of
+the construction in Section~\ref{construct} is that the same choice
+of the middle digits takes care of both.
+
+\section{Two blocks of carries}
+
+Put \(H=3^{a-1}\), \(A_j=(3^j-1)/2\) and \(B_j=A_j(3^j-2)\).
+Write the initial digits of \(U_0\) as
+\[
+ x+3^a Z+3^{2a-1}z,\qquad 0\le Z<H,\quad 0\le z<3^a.
+\]
+The middle and last blocks in row \(j\) are respectively
+\begin{equation}\label{blocks}
+ S_j\bmod H,\qquad (z+D_j)\bmod 3^a,
+\end{equation}
+where
+\[
+ S_j=Z+A_jx^2,\qquad c_j=\lfloor S_j/H\rfloor,\qquad
+ D_j=6A_jxZ+B_jx^3+c_j .
+\]
+Indeed, expand \((1+3^a U_0)^{3^j}\), subtract 1 and divide by
+\(3^{a+j}\). The quadratic and cubic terms are \(3^a A_j U_0^2\)
+and \(3^{2a-1}B_j U_0^3\). Terms of degree \(r\ge4\) have valuation
+at least \((r-1)a-v_3(r)\ge3a-1\), by
+\(r\binom{3^j}{r}=3^j\binom{3^j-1}{r-1}\).
+Substitution gives \eqref{blocks}.
+
+Conversely, any such initial word with \(x\equiv1\pmod3\)
+comes from arbitrarily large exponents. Indeed 4 has order
+\(3^{b-1}\) modulo \(3^b\), by \(v_3(4^n-1)=1+v_3(n)\).
+Its powers therefore give every residue congruent to 1 modulo 3.
+Take \(b=4a-1\) and prescribe \(1+3^a U_0\) to this precision.
+The valuation fixes the layer.
+
+For an integer \(N\) the balanced digit in position \(h\) is
+\(\nr{N/3^h}\) reduced modulo 3 to \(-1,0,1\).
+Subtracting two clean words gives their balanced difference
+digit by digit. Hence in any one column of the differences from
+row zero we cannot have both signs. Conversely, if both signs
+never occur, choose the digit of row zero to be 1 wherever a
+minus sign occurs and 0 elsewhere. This gives clean translates.
+We apply the necessity to \(A_jx^2\) below position \(a-1\)
+and to \(D_j\) below position \(a\).
+
+\begin{lemma}\label{carry}
+Suppose \(a,J\ge2\) and \eqref{width} holds.
+If \(x^2<H\), all \(c_j\) vanish. In this case a one in position
+\(t\) of \(x\) implies \(2t+J+1\le a\).
+The range \(H\le x^2<11H/8\) is impossible.
+\end{lemma}
+\begin{proof}
+Every clean residue modulo \(H\) is less than \(H/2\).
+The units digits of \(Z\) and \(Z+x^2\) force \(3\mid Z\).
+Since \(B_j=1+3^j(A_j-1)\) and \(x^3\equiv1\pmod9\),
+the last blocks for \(j>0\) are \(z+1+c_j\) modulo 9.
+
+If \(x^2<11H/8\) and \(c_1>0\), then \(c_1=1\).
+Now \(S_2=4S_1-3Z>5H/2\) and \(S_2<6H\).
+Its clean remainder forces \(c_2\in\{3,4,5\}\).
+None of \(z=0,1,3,4\) modulo 9 makes both \(z+2\) and
+\(z+1+c_2\) clean modulo 9. This excludes the stated range
+and gives \(S_1<H/2\) in the other case.
+If \(j>1\) is the first index with a carry, then
+\(S_j=3S_{j-1}+x^2-2Z<2H\). Thus \(c_j=1\), and
+\(z,z+1,z+2\) cannot all have clean units digits.
+Finally \((3^J-1)3^{2t}\le2S_J<H\), as required.
+\end{proof}
+
+\section{Why four positions enter}
+
+Let \(a,J\ge6\) and suppose every subset of size at most four
+is realized. We prove necessity without the condition \(3p\ge a\).
+We first use a single position \(t\), so \(x=1+3^t\).
+For \(t=1\), the nearest integers to \(16/9\) and \(64/9\)
+are 2 and 7. They give opposite signs in column 2 of the middle
+differences for rows 1 and 2. For \(t\ge2\),
+\[
+ 1<x^2/3^{2t}\le(10/9)^2<11/8.
+\]
+As \(2t<a\), Lemma~\ref{carry} excludes \(2t=a-1\)
+and gives \eqref{room} in the remaining cases.
+
+We can use the two highest ones to measure the gap between them.
+Consider a gap \(r\ge2\) at the top of
+a word. Write \(x=3^t(1+u/3^r)\), where \(1\le u<3/2\).
+The nearest integer to \(x^2/3^{2t}\) is 1. The nearest integer to
+\(A_rx^2/3^{2t}\) is \(A_r+1\), since for \(R=3^r\)
+\[
+ \tfrac12<(1-1/R)(u+u^2/(2R))<\tfrac32.
+\]
+These give opposite signs at \(2t\) whenever \(r\le J\)
+and the column is present. Taking \(r=t,u=1\) gives \(t>J\)
+for every singleton. For a pair \(p<q\) take \(t=q,r=q-p\),
+\(u=1+3^{-p}\). If \(r=1\), the nearest integers to
+\((4/3+3^{-q})^2\) and \(4(4/3+3^{-q})^2\) are again 2 and 7,
+since \(q\ge8\). Thus \eqref{space} holds.
+
+If two sums in \eqref{sidon} coincide, write their four positions
+as \(p<q<r<s\), with \(h=p+s=q+r\). Use just these four.
+Modulo \(3^{h+2}\) we have
+\[
+ x^2\equiv L+4\cdot3^h,\qquad 0\le L<3^h/8.
+\]
+Indeed, every other term in the square is at least \(J+1\)
+places away from \(h\), and the sum of all coefficients is 25.
+In column \(h+1\) the nearest integers for rows 1 and 2, ignoring
+multiples of 3, are 1 and 5. This contradicts the sign condition.
+
+Finally take just \(p<i<q\), put \(h=p+q\), and suppose
+\(g=2i-h\) lies in \([1,J]\). Now
+\[
+ x^2\equiv L+2\cdot3^h+3^{h+g}\pmod {3^{h+g+1}},
+ \qquad 0\le L<3^h/8.
+\]
+Again the terms below \(h\) are at least \(J+1\) places away.
+Using the displayed residue, the value to round in column \(h+g\)
+of row \(g\) is
+\[
+ A_g+1+(A_gL/3^h-1)/3^g.
+\]
+It rounds to \(A_g+1\), giving a minus sign.
+For \(g\ge2\) row 1 gives 1, and for \(g=1\) row 2 gives 7
+before reduction. This proves \eqref{near}. All the columns used
+here lie below \(a-1\) by \eqref{room}.
+
+\section{A common correction for the square and cube}\label{construct}
+
+Suppose \eqref{room}--\eqref{near} hold and \(3p\ge a\)
+throughout \(P\). For \(T\subseteq P\) write
+\[
+ W=\sum_{p\in T}3^p,\qquad M=\sum_{\substack{p,q\in T\\p<q}}3^{p+q}.
+\]
+With \(x=1+W\) fixed, we have to use the same \(Z\) in every row. In the middle block,
+taking \(Z=W\) changes \(2A_jW\) to \(3^jW\), a shift of the
+digits we prescribed. Each pair of distinct positions also
+contributes twice to \(W^2\). Adding \(M\) to \(Z\) gives us
+the same shift for these pairs. We can use the same idea in the last block. Put
+\[
+ Z=W+M,\qquad z=3M,\qquad F_j=M+A_jW^2.
+\]
+Then
+\begin{align*}
+ S_j&=A_j+3^jW+F_j,\\
+ z+6A_jxZ+B_jx^3
+ &\equiv B_j+3^{j+1}A_jW+3^{j+1}F_j\pmod {3^a}.
+\end{align*}
+We chose \(z=3M\) since \(3M+6A_jM=3^{j+1}M\).
+Thus the same \(F_j\) occurs in both blocks. Once we have
+separated its digits we can use it a second time, shifted
+\(j+1\) places. The omitted terms are \(6A_jWM+B_jW^3\), divisible by \(3^a\)
+because three positions, with repetitions allowed, sum to at least \(a\).
+This is where the lower bound on the positions enters.
+
+In \(F_j\) each \(p\) contributes ones on \([2p,2p+j)\).
+Each pair \(p<q\) contributes a single one at \(p+q+j\).
+The intervals are disjoint by \eqref{space}, and the singletons
+are distinct by \eqref{sidon}. A singleton lies in the interval
+for \(i\) exactly when \(1\le2i-p-q\le j\). Spacing forces
+\(p<i<q\) in this case, so \eqref{near} excludes the intersection.
+In particular \(p+q=2i\) puts the singleton just beyond the interval.
+
+It remains to separate the three summands in each block.
+Let \(b=\min P\), \(t=\max P\).
+We have \(2t+J+1\le a\le3b\), whence \(b\ge J+1\)
+and \(t+J<2b\). Thus \(A_j\), \(3^jW\) and \(F_j\) are
+separated in that order, and \(F_j\) ends before \(2t+j\)
+(the pair terms use spacing). Hence \(S_j\) is clean and less
+than \(H\). In the last block \(B_0=0\) and for \(j>0\)
+\(B_j=1+3^j(A_j-1)\) is clean below position \(2j\).
+The intervals for \(3^{j+1}A_jW\) start at \(p+j+1\)
+and have length \(j\). They are disjoint, follow \(B_j\)
+and end before \(2b+j+1\). The shifted \(F_j\) therefore fits
+without overlap, with digits at and above \(a\) discarded.
+Reducing \(z\) modulo \(3^a\) if necessary gives the desired lift.
+
+This proves the sufficiency in Theorem~\ref{test}. For sharpness
+put \(m=J+1\), \(a=21m\) and take
+\[
+ P=\{7m,8m,9m,10m\}.
+\]
+Every proper subset satisfies the four conditions. The full set
+fails because \(7m+10m=8m+9m\). At seven rows this gives
+\(49,56,63,70\) at layer 147.
+
+\section{The number of free positions}
+
+\begin{proof}[Proof of Theorem~\ref{size}]
+We use the quadratic construction of Erd\H{o}s and Tur\'an
+\cite{ET}. Choose an odd prime \(\ell\) with \(k\le\ell\le2k\)
+by Bertrand's postulate for \(k\ge2\), and put
+\[
+ b_i=2\ell i+(i^2\bmod\ell),\qquad 0\le i<k.
+\]
+For \(k=1\) take just \(b_0=0\).
+All sums \(b_i+b_j\) are distinct up to order, including doubles.
+Indeed division by \(2\ell\) recovers \(i+j\), and reduction
+modulo \(\ell\) then recovers \(ij\) from the sum of squares.
+Thus the unordered roots modulo \(\ell\) are determined.
+
+Take \(d=\lceil a/3\rceil\) and positions \(d+(J+1)b_i\).
+Spacing and \eqref{near} follow by divisibility, and the sum
+condition is preserved. Since \(b_i<4k^2\) and
+\(a-2d\ge(a-4)/3\), integrality gives \(a-2d\ge(8k^2+1)(J+1)\) under the assumed bound. This proves \eqref{room}.
+Theorem~\ref{test} gives the lower bound.
+
+For the converse, equal positive differences of two disjoint pairs
+would give equal restricted sums. Thus a repeated difference occurs
+exactly twice, along a three-term progression. Distinct repeated
+differences have distinct midpoints, again by \eqref{sidon}.
+There are at least \(\binom{k}{2}-k\) distinct positive differences.
+The singleton argument and \eqref{room} put the positions between
+\(J+1\) and \((a-J-1)/2\), proving the upper bound.
+\end{proof}
+
+\section{The first free pair}
+
+\begin{proof}[Proof of Theorem~\ref{seven}]
+For \(a\le4\) there are fewer than three available digits.
+At \(a=5\) take \(e=82558359\). Direct reduction gives \(x=13\)
+and seven clean words of length 14. A free pair would have to
+include position 1, excluded for the singleton by the opposite balanced digits of
+16 and 64 in column 2.
+
+Let \(6\le a<55\), \(x=1+3^p+3^q\), \(1\le p<q\),
+\(2q<a\). We give the finite calculation in detail.
+Since \(x<3^{q+1}/2\), if \(2q<a-1\) then \(x^2<H\).
+Lemma~\ref{carry} gives \(2q+7\le a\), hence \(q\le23\),
+and all carries vanish. Test only the first \(2q+6\) middle digits and
+the first \(2q+7\) last-block digits. Keep the carries zero
+as proved at the original width. In particular we need not
+assume that reducing the width preserves a solution.
+If \(2q=a-1\), retain \(a\) itself, with \(3\le q\le26\).
+
+In this latter case compute \(c_j\) by rounding \(A_jx^2/H\)
+to the nearest integer, since the difference of two clean middle
+words has magnitude less than \(H/2\).
+
+In both cases we extend the middle block one digit at a time.
+Write
+\(D_j=B_jx^3+c_j+6A_jxZ\). Reject opposite signs in column
+zero of the \(D_j\). Start with the sole prefix \(w=0\).
+For \(k=0,\ldots,a-2\) (stopping at \(2q+5\) in the shortened test), replace each surviving prefix by
+the extensions \(y=w\) and \(y=w+3^k\) passing both tests:
+\begin{enumerate}
+\item the digit at \(k\) of \(y+A_jx^2\) is never 2,
+\item the balanced digits at \(k+1\) of \(B_jx^3+c_j+6A_jxy\)
+do not include both signs.
+\end{enumerate}
+The factor 6 makes the second test independent of every higher
+digit of \(Z\). A solution therefore survives every step.
+
+The table summarizes the search. Depth includes the last
+attempted extension. The last column counts prefixes before extension,
+summed over all steps and cases.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Range & Pairs & Greatest depth reached & Prefixes\\
+\midrule
+\(2\le q\le23,\ c_j=0\)&253&50&1,929,302\\
+\(3\le q\le26,\ a=2q+1\)&324&1&314\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row we take all \(1\le p<q\). Every list becomes empty.
+
+For \(55\le a\le67\) the following values give the pair.
+Use the first line for 55 and 56 and the second for 57 through 67.
+\begin{center}
+\small
+\begin{tabular}{crr}
+\toprule
+\((p,q)\)&\(Z\)&\(z\)\\
+\midrule
+\((16,24)\)&26600972642466572262564&65568064841704341953786268\\
+\((17,25)\)&239408755632959644642743&18842668920646248513056993874\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the empty set take \(Z=z=0\). For either singleton \(t\)
+take \(Z=3^t,z=0\) if \(3t\ge a\), and otherwise take
+\(Z=3^t+3^{3t-1},z=3^{4t}\). In the table and the singleton formulas take \(z\) modulo \(3^a\).
+These finite checks can be made
+by substituting in \eqref{blocks} and dividing each residue
+successively by 3, rejecting any remainder 2.
+For \(a\ge68\) take \(d=\lceil a/3\rceil\). Since \(a-2d\ge21\),
+Theorem~\ref{test} applies to \(d,d+7\).
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean proofs give Theorems~\ref{test} and
+\ref{seven} and the lower bound of Theorem~\ref{size}.
+For the upper bound they give
+\(k^2\le2\max(0,a-5J-4)+k\), which suffices for the order of growth.
+The difference count above gives the sharper estimate for large \(a\).
+For Theorem~\ref{seven} the formal proof first proves
+\(p,q-p\ge7\) and \(2q+7\le a\) for three ones at \(a\ge6\).
+This leaves just 55 pairs below layer 55.
+
+\paragraph{Acknowledgment.}
+OpenAI Astra and Sol, Anthropic Claude Opus and Google Gemini
+assisted substantially with the mathematical investigation.
+OpenAI agents also assisted with the Lean formalization,
+computations, writing and review.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{arrays}
+R.~M.~Casper, \emph{Exact counts of ternary digit arrays in a chain of powers of four},
+\href{https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-interior-arrays/paper.pdf}{preprint, December 20, 2026}.
+\bibitem{paired}
+R.~M.~Casper, \emph{Sharp width bounds for paired ternary coefficients in a chain of powers of four},
+\href{https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-paired-words/paper.pdf}{preprint, December 20, 2026}.
+\bibitem{ET}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On a problem of Sidon in additive
+number theory, and on some related problems},
+J.~London Math.~Soc. \textbf{16} (1941), 212--215.
+\href{https://doi.org/10.1112/jlms/s1-16.4.212}{doi:10.1112/jlms/s1-16.4.212}.
+\bibitem{Lagarias}
+J.~C.~Lagarias, \emph{Ternary expansions of powers of 2},
+J.~Lond.~Math.~Soc. (2) \textbf{79} (2009), 562--588.
+\href{https://doi.org/10.1112/jlms/jdn080}{doi:10.1112/jlms/jdn080}.
+\end{thebibliography}
+\end{document}

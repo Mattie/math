@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.high_iff",
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.high_realize",
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.four_test",
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.four_sharp",
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.free_bounds",
+    "Erdos406Runs.Intervals.Long.Gap.Sparse.independent_positions",
+    "Erdos406Runs.Intervals.Long.Gap.Three.exact_three",
+    "Erdos406Runs.Intervals.Long.Gap.Three.two_free_spectrum",
+    "Erdos406Runs.Intervals.Long.Gap.Three.two_independent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
