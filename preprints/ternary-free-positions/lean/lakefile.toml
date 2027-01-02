@@ -1,0 +1,19 @@
+name = "TernaryFreePositions"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+fixedToolchain = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["FirstZeroLow", "GrowWord", "FirstZeroPowers", "RestartCarry", "RestartPowers", "RestartRows", "Digits", "Words", "IntervalData", "CarryWords", "Carry", "Normalize", "Language", "Arithmetic", "Certificate", "Correct", "ToRows", "PairFormula", "SevenWords", "Fourth", "TargetDigits", "Tuples", "TupleSum", "Scatter", "MarkData", "MarkPlan", "MarkGroups", "MarkPairs", "MarkTriples", "MarkCluster", "SquareWords", "LowCube", "Copies", "TripleWords", "FirstZeroLift", "IntervalLift", "Prescribe", "Universal", "Strip", "BalancedColumns", "SignRule", "Projection", "PairedRule", "LongChains", "SharpDigits", "SharpColumns", "SharpSigns", "SharpBound", "CountRule", "CountAdmissible", "Spaced", "SharpFamily", "TwoOnes", "AllWidthEndpoints", "AllWidthFamily", "ShortPair", "PowerTest", "ExactWindow", "SlopePowers", "PowerGap", "GapSquare", "GapEarly", "GapExampleBlocks", "GapExample", "GapTerminal", "GapSmall", "GapBridge", "GapLate", "GapSpectrum", "CarrySelect", "CarryEarly", "CarryLate", "CarrySmall", "CarryGap", "FirstCarry", "CarryLongSquare", "CarryLongDigits", "CarryLong", "BroadSpectrum", "ExceptionChain", "SmallLayers", "HalfSpectrum", "TopGap", "SparseLift", "SidonPositions", "FreeUpper", "ThreeAt55", "Defect", "BandRule", "FourTest", "ThreeExclusion", "ThreeExclusionKernelDefs", "ThreeExclusionKernelPart0", "ThreeExclusionKernelPart1", "ThreeExclusionKernelPart2", "ThreeExclusionEndpoint", "ThreeWeight", "ThreeMinimum", "ThreeSpectrum", "Solution"]

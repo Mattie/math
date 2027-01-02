@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "The maximum number of free ternary positions in a chain of seven or more powers of four has square-root order"
+  description: >-
+    A set of positive positions is free if every subset occurs as the exact
+    support above the units digit in the first block of a clean chain.
+    For J successive cubings with J ≥ 6 we prove bounds giving square-root
+    growth in the layer a for fixed J. In the range 3p ≥ a we characterize
+    free sets by testing subsets of size at most four and show that three
+    do not suffice. For seven powers a free pair exists exactly from layer
+    55 onward. A block with three ones also occurs at layer 5.
+  authors: ["Ryan Matthew Casper"]
+  responsible_maintainers: ["Ryan Matthew Casper"]
+  license: "MIT"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B13"]
+sources:
+  - title: "The maximum number of free ternary positions in a chain of seven or more powers of four has square-root order"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: formalizes
+    id: "https://github.com/Mattie/math/blob/ec925b613291bad3abaefe7b01a50cb6960b2ab1/preprints/ternary-free-positions/paper.pdf"
+    location: "Theorems 1–3, December 25, 2026. Theorem 2 uses the upper bound in the verification paragraph."
+  - title: "Exact counts of ternary digit arrays in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: background
+    id: "https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-interior-arrays/paper.pdf"
+    location: "Theorem 1 on arrays at a prescribed coefficient."
+  - title: "Sharp width bounds for paired ternary coefficients in a chain of powers of four"
+    authors: ["Ryan Matthew Casper"]
+    type: paper
+    relationship: background
+    id: "https://github.com/Mattie/math/blob/2a14f1c9ccd70f312277e28d97d330739413c637/preprints/ternary-paired-words/paper.pdf"
+    location: "Theorem 1 on widths of paired coefficients."
+  - title: "On a problem of Sidon in additive number theory, and on some related problems"
+    authors: ["Paul Erdős", "Paul Turán"]
+    type: paper
+    relationship: adapts
+    id: "https://doi.org/10.1112/jlms/s1-16.4.212"
+    location: "J. London Math. Soc. 16 (1941), 212–215."
+    note: >-
+      SidonPositions proves the distinct-sums property of the classical
+      quadratic construction. We scale the marks by J+1 and translate
+      them to the upper range for the lower bound in Theorem 2.
+  - title: "Ternary expansions of powers of 2"
+    authors: ["Jeffrey C. Lagarias"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/jlms/jdn080"
+    location: "Section 3 on ternary digits of individual powers."
+related_formalizations:
+  - id: "https://github.com/Mattie/math/tree/2e33f87c1d18c0b5cf2419bac1f7b83a40c8907d/preprints/ternary-interior-arrays/lean"
+    relationship: builds-on
+    note: >-
+      This project includes 30 identical modules through Universal for
+      normalized rows, carries and realization. These modules are also
+      included in the paired-coefficient project.
+  - id: "https://github.com/Mattie/math/tree/2e33f87c1d18c0b5cf2419bac1f7b83a40c8907d/preprints/ternary-paired-words/lean"
+    relationship: builds-on
+    note: >-
+      The 38 shared modules include the preceding 30. The additional
+      modules develop the paired carry recurrence, its finite certificate
+      and its interpretation in terms of rows through ToRows.lean.
+  - id: "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    relationship: builds-on
+    note: "Finite sets, modular arithmetic, finite fields and prime selection."
+status:
+  scope: >-
+    Layer a is 1 + v₃(e) for a positive exponent e. Row j is
+    (4^(e·3^j) − 1)/3^(a+j) for 0 ≤ j ≤ J. Each row must avoid the
+    digit 2 in its first 3a−1 ternary digits. The first a digits of row
+    zero give an integer below 3^ceil(a/2). The exponent may vary with
+    the subset. The equivalence in Theorem 1 assumes a,J ≥ 6 and 3p ≥ a
+    for each position p. Theorem 3 has J = 6 and a ≥ 1.
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.high_iff, file: FourTest.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.high_realize, file: FourTest.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.four_test, file: FourTest.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.four_sharp, file: FourTest.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.free_bounds, file: FreeUpper.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Sparse.independent_positions, file: SidonPositions.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Three.exact_three, file: ThreeSpectrum.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Three.two_free_spectrum, file: ThreeSpectrum.lean, comparator_config: comparator.json}
+    - {declaration: Erdos406Runs.Intervals.Long.Gap.Three.two_independent, file: ThreeSpectrum.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: >-
+    For Theorem 2 Lean proves k² ≤ 2 max(0,a−5J−4)+k. The sharper
+    difference count and the deduction of asymptotic order from the
+    two bounds are on paper. Theorem 3 uses a finite reduction to 55
+    pairs in Lean and a separate integer enumeration in the paper.
+alignment:
+  general: >-
+    FourTest proves Theorem 1, including necessity outside the upper
+    range in the auxiliary lemma local_rule. FreeUpper and SidonPositions
+    give the bounds for Theorem 2. ThreeSpectrum proves Theorem 3 and
+    supplies arbitrarily large exponents for a fixed free pair.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        OpenAI Astra and Sol, Anthropic Claude Opus and Google Gemini
+        assisted substantially with mathematical research. OpenAI agents
+        also assisted with Lean proofs, computation, writing and review.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI GPT-6.3 Astra (independent mathematical and Lean review agents)"]
+  notes: >-
+    Separate agents reviewed the scientific argument and the nine Lean
+    targets, including definitions, nonvacuity, source identity and
+    previous kernel replay evidence. These were model reviews.

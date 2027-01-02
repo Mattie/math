@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the linked preprint."
+title: "The maximum number of free ternary positions in a chain of seven or more powers of four has square-root order"
+type: software
+license: MIT
+authors:
+  - family-names: Casper
+    given-names: Ryan Matthew
+preferred-citation:
+  type: article
+  title: "The maximum number of free ternary positions in a chain of seven or more powers of four has square-root order"
+  authors:
+    - family-names: Casper
+      given-names: Ryan Matthew
+  url: "https://github.com/Mattie/math/blob/ec925b613291bad3abaefe7b01a50cb6960b2ab1/preprints/ternary-free-positions/paper.pdf"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 25, 2026."
